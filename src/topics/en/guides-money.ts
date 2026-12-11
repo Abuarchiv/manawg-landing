@@ -688,7 +688,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 	},
 	'switch-from-splitwise-or-splid': {
 		link: 'Switching from Splitwise, Splid, Tricount or Settle Up',
-		updated: '2026-11-09',
+		updated: '2026-12-11',
 		published: '2026-10-29',
 		title: 'Switch from Splitwise, Splid, Tricount or Settle Up | ManaWG',
 		description:
@@ -699,7 +699,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 		sections: [
 			[
 				'What you need first',
-				'1. A CSV file with the expenses from Splitwise, Splid, Tricount or Settle Up. Each provider offers the export, and its menus change, so look there. For Tricount, save its Excel export as a CSV file.\n2. A flat in ManaWG in which all flatmates are already members. You match the names in the file to the members later.\n3. Whoever imports the history of other members needs admin rights in the flat.\n4. Euro amounts only: the import takes rows in euros and converts nothing.',
+				'1. A CSV file with the expenses from Splitwise, Splid, Tricount or Settle Up. Splitwise, Splid and Settle Up offer the export, and their menus change, so look there. Tricount removed its export in version 8 (2024): only a file you exported with an earlier version still imports (save the Excel export as CSV first). Without such a file, read in a screenshot of the expense list or enter the balances by hand.\n2. A flat in ManaWG in which all flatmates are already members. You match the names in the file to the members later.\n3. Whoever imports the history of other members needs admin rights in the flat.\n4. Euro amounts only: the import takes rows in euros and converts nothing.',
 			],
 			[
 				'The import in four steps',
@@ -737,7 +737,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Can I import Tricount expenses into ManaWG?',
-				'Yes, using the source Tricount CSV. Save Tricount’s Excel export as a CSV file, then the steps are the same as for Splitwise. Only euro rows are imported, while income and other currencies are listed as not imported.',
+				'Only with an old file. Tricount removed its export in version 8 (2024). If you still have an Excel export from an earlier version, save it as a CSV file and choose the source Tricount CSV, then the steps are the same as for Splitwise. Otherwise read in a screenshot of the expense list or enter the balances by hand. Only euro rows are imported, while income and other currencies are listed as not imported.',
 			],
 			[
 				'Can I import Settle Up expenses into ManaWG?',

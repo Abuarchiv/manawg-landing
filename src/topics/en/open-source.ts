@@ -5,7 +5,7 @@ import type { Topic } from '../types.ts';
 export const OPEN_SOURCE_EN: Record<string, Topic> = {
 	'open-source-flat-share-app': {
 		link: 'Open-source flat-share app',
-		updated: '2026-11-09',
+		updated: '2026-12-11',
 		published: '2026-10-29',
 		title: 'Open-source flat-share app you can self-host | ManaWG',
 		description:
@@ -52,7 +52,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Moving from Splitwise, Splid, Tricount or Settle Up',
-				'If your flat already uses Splitwise, Splid, Tricount or Settle Up, you do not start from nothing. Export the expenses as a CSV file, check the preview and undo the import if something is wrong, as set out in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). The import is part of the app, so it works the same on a self-hosted copy. Only euro amounts are imported. How ManaWG compares is on [Splitwise alternative](/splitwise-alternative), and what the free Splitwise version allows per day is in [Splitwise’s free limit](/splitwise-free-limit). Other open-source apps you can self-host are set beside ManaWG in [Open-source Splitwise alternatives](/open-source-splitwise-alternatives).',
+				'If your flat already uses Splitwise, Splid, Tricount or Settle Up, you do not start from nothing. Export the expenses from Splitwise, Splid or Settle Up as a CSV file (Tricount removed its export in version 8, only files from older versions still import), check the preview and undo the import if something is wrong, as set out in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). The import is part of the app, so it works the same on a self-hosted copy. Only euro amounts are imported. How ManaWG compares is on [Splitwise alternative](/splitwise-alternative), and what the free Splitwise version allows per day is in [Splitwise’s free limit](/splitwise-free-limit). Other open-source apps you can self-host are set beside ManaWG in [Open-source Splitwise alternatives](/open-source-splitwise-alternatives).',
 			],
 			[
 				'Limits',
