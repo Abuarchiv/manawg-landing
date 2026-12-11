@@ -11,8 +11,8 @@ const pages = {
 const text = (file: string) => readFileSync(file, 'utf8').replace(/\s+/g, ' ');
 
 test('both privacy texts show the same last-updated date', () => {
-	assert.match(text(pages['de/datenschutz']), /Stand: 26\. November 2026/);
-	assert.match(text(pages['en/privacy']), /Last updated: 26 November 2026/);
+	assert.match(text(pages['de/datenschutz']), /Stand: 11\. Dezember 2026/);
+	assert.match(text(pages['en/privacy']), /Last updated: 11 December 2026/);
 });
 
 test('both privacy texts list invite analytics and share methods', () => {
@@ -21,13 +21,18 @@ test('both privacy texts list invite analytics and share methods', () => {
 		for (const event of [
 			'invite_card_shown',
 			'invite_card_shared',
+			'solo_invite_shared',
 			'invite_card_dismissed',
 			'invite_step_shown',
 			'invite_step_shared',
 			'invite_step_skipped',
+			'signup_started',
+			'first_chore_completed',
+			'first_shopping_item_added',
 		])
 			assert.ok(body.includes(event), `${name}: ${event}`);
 		assert.match(body, /invite_card_shared.{0,100}method.{0,100}share.{0,20}copy/, name);
+		assert.match(body, /solo_invite_shared.{0,100}method.{0,100}share.{0,20}copy/, name);
 		assert.match(
 			body,
 			/invite_step_shared.{0,100}method.{0,100}share.{0,20}copy.{0,20}whatsapp/,
@@ -81,5 +86,20 @@ test('the privacy texts describe a connected AI assistant and how to disconnect 
 		assert.match(body, /MCP/, name);
 		assert.match(body, /OAuth/, name);
 		assert.match(body, revoke[name as keyof typeof revoke], name);
+	}
+});
+
+test('the privacy texts name the current host and the website storage keys', () => {
+	for (const [name, file] of Object.entries(pages)) {
+		for (const term of [
+			'Oracle',
+			'eu-frankfurt-1',
+			'Caddy',
+			'manawg_locale',
+			'manawg-theme',
+			'manawg-lader',
+		])
+			assert.ok(text(file).includes(term), `${name}: ${term}`);
+		assert.doesNotMatch(text(file), /Vercel KV/, name);
 	}
 });

@@ -15,7 +15,7 @@ export default function PrivacyPage() {
 			locale="de"
 			page="privacy"
 			title="Datenschutzerklärung"
-			intro={<p className="text-sm text-(--text-3) mb-8">Stand: 26. November 2026</p>}
+			intro={<p className="text-sm text-(--text-3) mb-8">Stand: 11. Dezember 2026</p>}
 		>
 			{/* 1. Controller */}
 			<section>
@@ -149,9 +149,11 @@ export default function PrivacyPage() {
 						Interesse an einem sicheren und stabilen Betrieb).
 					</li>
 					<li>
-						<strong>Speicherdauer:</strong> Vercel-Logs bleiben höchstens 30 Tage gespeichert. Wenn
-						Sentry für die jeweilige Bereitstellung aktiviert ist, richtet sich die Löschfrist der
-						Fehlerereignisse nach dem geltenden Sentry-Tarif.{' '}
+						<strong>Speicherdauer:</strong> Die Zugriffslogs des Webservers (Caddy) auf unserem
+						Server bleiben nur so lange gespeichert, wie es für Betrieb und Sicherheit nötig ist.
+						Läuft ManaWG vorübergehend bei Vercel, bleiben die Vercel-Logs höchstens 30 Tage
+						gespeichert. Wenn Sentry für die jeweilige Bereitstellung aktiviert ist, richtet sich
+						die Löschfrist der Fehlerereignisse nach dem geltenden Sentry-Tarif.{' '}
 						<a
 							href="https://docs.sentry.io/security-legal-pii/security/data-retention-periods/"
 							target="_blank"
@@ -161,23 +163,32 @@ export default function PrivacyPage() {
 						</a>
 					</li>
 					<li>
-						<strong>Empfänger:</strong> Vercel Inc. (USA) betreibt das Hosting und verarbeitet
-						Server-Logs. Wenn Sentry für eine App-Bereitstellung oder für diese Website (manawg.com)
-						aktiviert ist, erhält Sentry (Functional Software, Inc.) technische Fehlerdaten, etwa
-						Fehlertypen, Stacktraces (Abläufe im Code bis zu einem Fehler) und freigegebene
-						Diagnosekennzeichen. Für ManaWG ist als Sentry-Speicherregion die EU eingestellt; das
-						schließt weitere Übermittlungen nicht aus. Vor dem Versand werden veränderliche
-						Fehlermeldungen, Nutzerangaben, nicht freigegebene Kontextdaten sowie Anfrage-Header und
-						-Inhalte entfernt. Anfragepfade werden bereinigt; Werte aus URL-Abfragen und Fragmenten,
-						WG-Codes, Kalender-Zugriffstokens und signierte Datei-URLs werden unkenntlich gemacht.
-						Die Sentry-Einbindung fügt Fehlerereignissen weder Nutzerangaben noch automatisch
-						ermittelte IP-Adressen hinzu. Automatisch erfasste Sitzungsdaten und Performance-Traces
-						sendet sie nicht. Auf der Website werden Abfragewerte und Fragmente aus Seitenadressen
-						entfernt.
+						<strong>Empfänger:</strong> Seit November 2026 laufen die Website, die App und der
+						MCP-Server auf einem Server von Oracle Cloud Infrastructure in der Region Frankfurt am
+						Main (eu-frankfurt-1). Oracle (Oracle Corporation, Oracle Deutschland) verarbeitet die
+						Daten als Auftragsverarbeiter auf Grundlage des Auftragsverarbeitungsvertrags von
+						Oracle. Der Webserver Caddy schreibt dort die üblichen Zugriffslogs (unter anderem
+						IP-Adresse, Zeitpunkt, angeforderte Adresse und Browserkennung). Vercel Inc. (USA)
+						hostete ManaWG zuvor und kann wieder genutzt werden; dann betreibt Vercel das Hosting
+						und verarbeitet die Server-Logs. Wenn Sentry für eine App-Bereitstellung oder für diese
+						Website (manawg.com) aktiviert ist, erhält Sentry (Functional Software, Inc.) technische
+						Fehlerdaten, etwa Fehlertypen, Stacktraces (Abläufe im Code bis zu einem Fehler) und
+						freigegebene Diagnosekennzeichen. Für ManaWG ist als Sentry-Speicherregion die EU
+						eingestellt; das schließt weitere Übermittlungen nicht aus. Vor dem Versand werden
+						veränderliche Fehlermeldungen, Nutzerangaben, nicht freigegebene Kontextdaten sowie
+						Anfrage-Header und -Inhalte entfernt. Anfragepfade werden bereinigt; Werte aus
+						URL-Abfragen und Fragmenten, WG-Codes, Kalender-Zugriffstokens und signierte Datei-URLs
+						werden unkenntlich gemacht. Die Sentry-Einbindung fügt Fehlerereignissen weder
+						Nutzerangaben noch automatisch ermittelte IP-Adressen hinzu. Automatisch erfasste
+						Sitzungsdaten und Performance-Traces sendet sie nicht. Auf der Website werden
+						Abfragewerte und Fragmente aus Seitenadressen entfernt.
 					</li>
 					<li>
-						<strong>Drittlandübermittlung:</strong> Vercel-Logs können über Server in den USA
-						laufen. EU-Standardvertragsklauseln sind vereinbart.
+						<strong>Drittlandübermittlung:</strong> Der Server steht in der EU (Frankfurt am Main).
+						Da Oracle ein Konzern mit Sitz in den USA ist, schließt das weitere Übermittlungen nicht
+						aus; sie stützen sich auf die im Auftragsverarbeitungsvertrag von Oracle vereinbarten
+						Garantien. Läuft ManaWG bei Vercel, können Vercel-Logs über Server in den USA laufen;
+						EU-Standardvertragsklauseln sind vereinbart.
 					</li>
 				</ul>
 
@@ -246,10 +257,10 @@ export default function PrivacyPage() {
 						Sekunde, also spätestens 48 Stunden und 1 Sekunde.
 					</li>
 					<li>
-						<strong>Empfänger und Auftragsverarbeiter:</strong> Vercel KV / Upstash, Inc. (USA). Bei
-						IP-basierten Limits erhält der Dienst die ermittelte IP-Adresse ungekürzt und ungehasht
-						als Schlüsselwert. Für andere Limits verwenden wir Mitglieds-, Konto- oder WG-Kennungen;
-						die eingeladene E-Mail-Adresse wird nur als Hash übermittelt.
+						<strong>Empfänger und Auftragsverarbeiter:</strong> Upstash, Inc. (USA), Redis-Dienst
+						der App. Bei IP-basierten Limits erhält der Dienst die ermittelte IP-Adresse ungekürzt
+						und ungehasht als Schlüsselwert. Für andere Limits verwenden wir Mitglieds-, Konto- oder
+						WG-Kennungen; die eingeladene E-Mail-Adresse wird nur als Hash übermittelt.
 					</li>
 				</ul>
 
@@ -278,31 +289,32 @@ export default function PrivacyPage() {
 						über PostHog Cloud EU in Frankfurt (eu.i.posthog.com). Die App sendet nur Seitenaufrufe
 						und die Ereignisse wg_created, wg_joined, signup_submitted, signup_confirmed,
 						login_completed, invite_opened, invite_join_failed, first_expense_created,
-						invite_card_shown, invite_card_shared, invite_card_dismissed, invite_step_shown,
-						invite_step_shared und invite_step_skipped, die Website nur Seitenaufrufe und die
-						Ereignisse app_link_clicked und demo_link_clicked. Diese Ereignisse beschreiben einen
-						Schritt (etwa eine Registrierung, eine Anmeldung, das Öffnen eines Einladungslinks oder
-						die erste in der App sichtbare Ausgabe einer WG) und tragen keine Angaben zur Person.
-						Zusätzliche Eigenschaften sind bei invite_join_failed der Fehlercode der API (etwa
-						invite_expired), der aus Kleinbuchstaben, Ziffern und Unterstrichen besteht; sonst wird
-						other gesendet; bei invite_card_shared die Eigenschaft method mit share oder copy und
-						bei invite_step_shared die Eigenschaft method mit share, copy oder whatsapp. Andere
-						Ereignisse und zusätzliche Angaben, die App-Funktionen übergeben, werden vor dem Senden
-						entfernt. Mitgesendet werden außerdem eine Ereigniskennung (UUID), der Zeitpunkt, die
-						Projektkennung, eine technische Zuordnungskennung, der Hostname, der Seitenpfad und die
-						Browserkennung. In der App ersetzen Platzhalter die WG-Codes und Einladungstokens im
-						Seitenpfad. Die Website sendet zusätzlich die Domain der verweisenden Seite (etwa
-						www.google.com), nie deren vollständige Adresse, und bei app_link_clicked und
-						demo_link_clicked die feste Kennung des Knopfs (etwa hero_create). Enthält die
-						aufgerufene Adresse die Angaben utm_source, utm_medium oder ref (etwa aus einem
-						Verzeichniseintrag oder einem geteilten Link), sendet die Website deren Wert mit, aber
-						nur, wenn er aus höchstens 40 Buchstaben, Ziffern, Punkten, Bindestrichen oder
-						Unterstrichen besteht; andere Werte werden verworfen. Gemeint sind nur von ManaWG selbst
-						vergebene Kampagnenkennungen (etwa der Name eines Verzeichnisses), keine persönlichen
-						Angaben. Im Browser werden diese Angaben nur im Arbeitsspeicher der geöffneten Seite
-						gehalten (kein Cookie, kein lokaler Speicher); bei PostHog werden sie wie die übrigen
-						Ereignisdaten gespeichert (siehe Speicherdauer). Die IP-Adresse erreicht PostHog mit der
-						Anfrage.
+						invite_card_shown, invite_card_shared, solo_invite_shared, invite_card_dismissed,
+						invite_step_shown, invite_step_shared, invite_step_skipped, signup_started,
+						first_chore_completed und first_shopping_item_added, die Website nur Seitenaufrufe und
+						die Ereignisse app_link_clicked und demo_link_clicked. Diese Ereignisse beschreiben
+						einen Schritt (etwa eine Registrierung, eine Anmeldung, das Öffnen eines Einladungslinks
+						oder die erste in der App sichtbare Ausgabe einer WG) und tragen keine Angaben zur
+						Person. Zusätzliche Eigenschaften sind bei invite_join_failed der Fehlercode der API
+						(etwa invite_expired), der aus Kleinbuchstaben, Ziffern und Unterstrichen besteht; sonst
+						wird other gesendet; bei invite_card_shared und solo_invite_shared die Eigenschaft
+						method mit share oder copy und bei invite_step_shared die Eigenschaft method mit share,
+						copy oder whatsapp. Andere Ereignisse und zusätzliche Angaben, die App-Funktionen
+						übergeben, werden vor dem Senden entfernt. Mitgesendet werden außerdem eine
+						Ereigniskennung (UUID), der Zeitpunkt, die Projektkennung, eine technische
+						Zuordnungskennung, der Hostname, der Seitenpfad und die Browserkennung. In der App
+						ersetzen Platzhalter die WG-Codes und Einladungstokens im Seitenpfad. Die Website sendet
+						zusätzlich die Domain der verweisenden Seite (etwa www.google.com), nie deren
+						vollständige Adresse, und bei app_link_clicked und demo_link_clicked die feste Kennung
+						des Knopfs (etwa hero_create). Enthält die aufgerufene Adresse die Angaben utm_source,
+						utm_medium oder ref (etwa aus einem Verzeichniseintrag oder einem geteilten Link),
+						sendet die Website deren Wert mit, aber nur, wenn er aus höchstens 40 Buchstaben,
+						Ziffern, Punkten, Bindestrichen oder Unterstrichen besteht; andere Werte werden
+						verworfen. Gemeint sind nur von ManaWG selbst vergebene Kampagnenkennungen (etwa der
+						Name eines Verzeichnisses), keine persönlichen Angaben. Im Browser werden diese Angaben
+						nur im Arbeitsspeicher der geöffneten Seite gehalten (kein Cookie, kein lokaler
+						Speicher); bei PostHog werden sie wie die übrigen Ereignisdaten gespeichert (siehe
+						Speicherdauer). Die IP-Adresse erreicht PostHog mit der Anfrage.
 					</li>
 					<li>
 						<strong>Verarbeitungsregion und Drittlandübermittlungen:</strong> PostHog Cloud EU in
@@ -382,10 +394,10 @@ export default function PrivacyPage() {
 					</li>
 					<li>
 						<strong>MCP-Server:</strong> Der Assistent erreicht ManaWG über den ManaWG-MCP-Server
-						(mcp.manawg.com), der als Funktion bei Vercel läuft. Er prüft das Zugriffstoken deiner
-						Anmeldung und leitet jede Anfrage an die App weiter, die dieselben
-						Mitgliedschaftsprüfungen anwendet wie bei dir. Der Server selbst speichert keine
-						WG-Daten.
+						(mcp.manawg.com), der auf demselben Hosting läuft wie die App (siehe Abschnitt 4c). Er
+						prüft das Zugriffstoken deiner Anmeldung und leitet jede Anfrage an die App weiter, die
+						dieselben Mitgliedschaftsprüfungen anwendet wie bei dir. Der Server selbst speichert
+						keine WG-Daten.
 					</li>
 					<li>
 						<strong>Empfänger:</strong> Der Anbieter des Assistenten, den du wählst (z. B. Anthropic
@@ -423,13 +435,19 @@ export default function PrivacyPage() {
 						Framework.
 					</li>
 					<li>
-						<strong>Vercel Inc.</strong> (USA): hostet die Web-App und betreibt das Edge-Netzwerk;
-						dabei entstehen Server-Logs. Ein Auftragsverarbeitungsvertrag und
-						EU-Standardvertragsklauseln liegen vor.
+						<strong>Oracle (Oracle Corporation, Oracle Deutschland)</strong>: hostet seit November
+						2026 die Website, die App und den MCP-Server auf einem Server der Oracle Cloud
+						Infrastructure in Frankfurt am Main (EU); dabei entstehen Server-Logs (siehe Abschnitt
+						4c). Grundlage ist der Auftragsverarbeitungsvertrag von Oracle.
 					</li>
 					<li>
-						<strong>Vercel KV / Upstash, Inc.</strong> (USA): führt die Redis-basierten Zähler für
-						den Missbrauchsschutz (pro IP-Adresse oder Kennung, siehe Abschnitt 4e).
+						<strong>Vercel Inc.</strong> (USA): hostete ManaWG zuvor und wird nur bei einer Rückkehr
+						zu Vercel wieder eingesetzt; dann entstehen dort Server-Logs. Ein
+						Auftragsverarbeitungsvertrag und EU-Standardvertragsklauseln liegen vor.
+					</li>
+					<li>
+						<strong>Upstash, Inc.</strong> (USA): führt die Redis-basierten Zähler für den
+						Missbrauchsschutz (pro IP-Adresse oder Kennung, siehe Abschnitt 4e).
 					</li>
 					<li>
 						<strong>PostHog Inc.</strong>: verarbeitet die Produktanalyse über PostHog Cloud EU in
@@ -491,6 +509,18 @@ export default function PrivacyPage() {
 					Tage, bis sie synchronisiert sind) sowie Anzeige- und Ausblendeinstellungen. Wenn du den
 					Browser-Speicher löschst, werden auch diese lokalen Daten entfernt; noch nicht
 					synchronisierte Einträge gehen dabei verloren.
+				</p>
+				<p className="mt-3">
+					Die Website manawg.com setzt nur Einstellungen, die du selbst auslöst oder die der Anzeige
+					dienen; sie enthalten keine Kennung und dienen nicht der Verfolgung. Wenn du den
+					Sprachlink anklickst oder von der Seite der anderen Sprache auf eine Sprachseite
+					wechselst, speichert das Cookie manawg_locale deine Wahl ein Jahr lang (Pfad /,
+					SameSite=Lax); es trägt denselben Namen wie das Sprach-Cookie der App, wird aber für
+					manawg.com getrennt gesetzt und nicht mit app.manawg.com geteilt. Im Local Storage
+					speichert der Schlüssel manawg-theme das gewählte Farbschema (hell oder dunkel), wenn du
+					es umschaltest; bei „System“ wird er entfernt. Im Session Storage merkt sich der Schlüssel
+					manawg-lader, dass der Einleitungsbildschirm in diesem Tab schon gezeigt wurde; er endet
+					mit dem Tab.
 				</p>
 			</section>
 

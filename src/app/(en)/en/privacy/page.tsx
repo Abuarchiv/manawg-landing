@@ -17,7 +17,7 @@ export default function PrivacyPage() {
 			page="privacy"
 			title="Privacy policy"
 			intro=<p className="text-sm text-(--text-3) mb-8">
-				Last updated: 26 November 2026. This is a convenience translation. Only the{' '}
+				Last updated: 11 December 2026. This is a convenience translation. Only the{' '}
 				<a href="/datenschutz" hrefLang="de" lang="de" className={TEXT_LINK}>
 					German version
 				</a>{' '}
@@ -148,9 +148,11 @@ export default function PrivacyPage() {
 						stable operation).
 					</li>
 					<li>
-						<strong>Retention:</strong> Vercel logs are kept for 30 days at most. If Sentry is
-						enabled for the deployment in question, the deletion period for error events depends on
-						the applicable Sentry plan.{' '}
+						<strong>Retention:</strong> The access logs of the web server (Caddy) on our server are
+						kept only as long as needed for operation and security. If ManaWG temporarily runs at
+						Vercel, Vercel logs are kept for 30 days at most. If Sentry is enabled for the
+						deployment in question, the deletion period for error events depends on the applicable
+						Sentry plan.{' '}
 						<a
 							href="https://docs.sentry.io/security-legal-pii/security/data-retention-periods/"
 							target="_blank"
@@ -160,22 +162,31 @@ export default function PrivacyPage() {
 						</a>
 					</li>
 					<li>
-						<strong>Recipients:</strong> Vercel Inc. (USA) provides the hosting and processes server
-						logs. If Sentry is enabled for an app deployment or for this website (manawg.com),
-						Sentry (Functional Software, Inc.) receives technical error data, such as error types,
-						stack traces (the sequence of code leading up to an error) and approved diagnostic
-						identifiers. For ManaWG, the EU is set as the Sentry storage region; this does not rule
-						out further transfers. Before anything is sent, variable error messages, user details,
-						context data that has not been approved, and request headers and bodies are removed.
-						Request paths are cleaned; values from URL queries and fragments, flat codes, calendar
-						access tokens and signed file URLs are made unrecognisable. The Sentry integration adds
-						neither user details nor automatically detected IP addresses to error events. It does
-						not send automatically collected session data or performance traces. On the website,
-						query values and fragments are removed from page addresses.
+						<strong>Recipients:</strong> Since November 2026 the website, the app and the MCP server
+						run on a server of Oracle Cloud Infrastructure in the Frankfurt am Main region
+						(eu-frankfurt-1). Oracle (Oracle Corporation, Oracle Deutschland) processes the data as
+						a processor under Oracle’s data processing agreement. The web server Caddy writes the
+						usual access logs there (including IP address, time, requested address and browser
+						identifier). Vercel Inc. (USA) hosted ManaWG before and may be used again; in that case
+						Vercel provides the hosting and processes the server logs. If Sentry is enabled for an
+						app deployment or for this website (manawg.com), Sentry (Functional Software, Inc.)
+						receives technical error data, such as error types, stack traces (the sequence of code
+						leading up to an error) and approved diagnostic identifiers. For ManaWG, the EU is set
+						as the Sentry storage region; this does not rule out further transfers. Before anything
+						is sent, variable error messages, user details, context data that has not been approved,
+						and request headers and bodies are removed. Request paths are cleaned; values from URL
+						queries and fragments, flat codes, calendar access tokens and signed file URLs are made
+						unrecognisable. The Sentry integration adds neither user details nor automatically
+						detected IP addresses to error events. It does not send automatically collected session
+						data or performance traces. On the website, query values and fragments are removed from
+						page addresses.
 					</li>
 					<li>
-						<strong>Transfer to third countries:</strong> Vercel logs may be routed through servers
-						in the USA. EU standard contractual clauses are in place.
+						<strong>Transfer to third countries:</strong> The server is located in the EU (Frankfurt
+						am Main). As Oracle is a group headquartered in the USA, this does not rule out further
+						transfers; they rely on the safeguards agreed in Oracle’s data processing agreement. If
+						ManaWG runs at Vercel, Vercel logs may be routed through servers in the USA; EU standard
+						contractual clauses are in place.
 					</li>
 				</ul>
 
@@ -241,10 +252,10 @@ export default function PrivacyPage() {
 						and 1 second.
 					</li>
 					<li>
-						<strong>Recipients and processors:</strong> Vercel KV / Upstash, Inc. (USA). For
-						IP-based limits, the service receives the detected IP address in full, neither truncated
-						nor hashed, as a key. For other limits we use membership, account or WG IDs; the invited
-						email address is sent only as a hash.
+						<strong>Recipients and processors:</strong> Upstash, Inc. (USA), the app’s Redis
+						service. For IP-based limits, the service receives the detected IP address in full,
+						neither truncated nor hashed, as a key. For other limits we use membership, account or
+						WG IDs; the invited email address is sent only as a hash.
 					</li>
 				</ul>
 
@@ -271,17 +282,19 @@ export default function PrivacyPage() {
 						Cloud EU in Frankfurt (eu.i.posthog.com). The app sends only page views and the events
 						wg_created, wg_joined, signup_submitted, signup_confirmed, login_completed,
 						invite_opened, invite_join_failed, first_expense_created, invite_card_shown,
-						invite_card_shared, invite_card_dismissed, invite_step_shown, invite_step_shared and
-						invite_step_skipped; the website sends only page views and the events app_link_clicked
-						and demo_link_clicked. These events describe a step (for example a sign-up, a sign-in,
-						opening an invitation link or the first expense of a flat that the app shows) and carry
-						no details about the person. Additional properties are, for invite_join_failed, the API
-						error code (for example invite_expired), which consists of lowercase letters, digits and
-						underscores; otherwise other is sent; for invite_card_shared, method is share or copy;
-						and for invite_step_shared, method is share, copy or whatsapp. Other events, and extra
-						details passed on by app features, are removed before sending. Also sent are an event
-						identifier (UUID), the time, the project identifier, a technical assignment identifier,
-						the hostname, the page path and the browser identifier. In the app, placeholders replace
+						invite_card_shared, solo_invite_shared, invite_card_dismissed, invite_step_shown,
+						invite_step_shared, invite_step_skipped, signup_started, first_chore_completed and
+						first_shopping_item_added; the website sends only page views and the events
+						app_link_clicked and demo_link_clicked. These events describe a step (for example a
+						sign-up, a sign-in, opening an invitation link or the first expense of a flat that the
+						app shows) and carry no details about the person. Additional properties are, for
+						invite_join_failed, the API error code (for example invite_expired), which consists of
+						lowercase letters, digits and underscores; otherwise other is sent; for
+						invite_card_shared and solo_invite_shared, method is share or copy; and for
+						invite_step_shared, method is share, copy or whatsapp. Other events, and extra details
+						passed on by app features, are removed before sending. Also sent are an event identifier
+						(UUID), the time, the project identifier, a technical assignment identifier, the
+						hostname, the page path and the browser identifier. In the app, placeholders replace
 						flat codes and invitation tokens in the page path. The website also sends the domain of
 						the referring page (for example www.google.com), never its full address, and with
 						app_link_clicked and demo_link_clicked the fixed id of the button (for example
@@ -372,9 +385,9 @@ export default function PrivacyPage() {
 					</li>
 					<li>
 						<strong>MCP server:</strong> The assistant reaches ManaWG through the ManaWG MCP server
-						(mcp.manawg.com), which runs as a function at Vercel. It checks the access token of your
-						sign-in and forwards each request to the app, which applies the same membership checks
-						as for you. The server itself stores no flat data.
+						(mcp.manawg.com), which runs on the same hosting as the app (see section 4c). It checks
+						the access token of your sign-in and forwards each request to the app, which applies the
+						same membership checks as for you. The server itself stores no flat data.
 					</li>
 					<li>
 						<strong>Recipients:</strong> The provider of the assistant you choose (for example
@@ -410,13 +423,19 @@ export default function PrivacyPage() {
 						clauses or the EU-US Data Privacy Framework.
 					</li>
 					<li>
-						<strong>Vercel Inc.</strong> (USA): hosts the web app and runs the edge network; server
-						logs are generated in the process. A data processing agreement and EU standard
-						contractual clauses are in place.
+						<strong>Oracle (Oracle Corporation, Oracle Deutschland)</strong>: has hosted the
+						website, the app and the MCP server since November 2026 on a server of Oracle Cloud
+						Infrastructure in Frankfurt am Main (EU); server logs are generated in the process (see
+						section 4c). The basis is Oracle’s data processing agreement.
 					</li>
 					<li>
-						<strong>Vercel KV / Upstash, Inc.</strong> (USA): runs the Redis-based counters for
-						protection against misuse (per IP address or identifier, see section 4e).
+						<strong>Vercel Inc.</strong> (USA): hosted ManaWG before and is used again only if
+						ManaWG returns to Vercel; server logs are then generated there. A data processing
+						agreement and EU standard contractual clauses are in place.
+					</li>
+					<li>
+						<strong>Upstash, Inc.</strong> (USA): runs the Redis-based counters for protection
+						against misuse (per IP address or identifier, see section 4e).
 					</li>
 					<li>
 						<strong>PostHog Inc.</strong>: processes product analytics via PostHog Cloud EU in
@@ -477,6 +496,17 @@ export default function PrivacyPage() {
 					about 7 days until they are synced), and display and dismissal settings. If you clear the
 					browser storage, this local data is removed as well; entries that have not been synced yet
 					are discarded with it.
+				</p>
+				<p className="mt-3">
+					The website manawg.com sets only settings that you trigger yourself or that serve display;
+					they contain no identifier and are not used for tracking. If you click the language link
+					or arrive at a language page from its counterpart page, a cookie named manawg_locale
+					stores your choice for one year (path /, SameSite=Lax); it has the same name as the app’s
+					language cookie but is set separately for manawg.com and is not shared with
+					app.manawg.com. In local storage, the key manawg-theme holds the colour scheme you chose
+					(light or dark) when you switch it; with “System” it is removed. In session storage, the
+					key manawg-lader remembers that the intro screen has already been shown in this tab; it
+					ends with the tab.
 				</p>
 			</section>
 
