@@ -6,7 +6,7 @@ const CHECKED = 'as of 22 November 2026';
 export const ANSWERS_EN: Record<string, Topic> = {
 	'app-to-split-flat-costs': {
 		link: 'App to split flat costs',
-		updated: '2026-11-22',
+		updated: '2026-12-11',
 		published: '2026-11-22',
 		title: 'App to split flat costs: free, no daily limit | ManaWG',
 		description:
@@ -79,7 +79,7 @@ export const ANSWERS_EN: Record<string, Topic> = {
 			],
 			[
 				'Moving over from another app',
-				'If your expenses already live in Splitwise, Splid, Tricount or Settle Up, export them there as a CSV file and import them into ManaWG. Before saving you see a preview, match names and can untick single rows; an import can be undone. Only euro amounts come across. The steps are on [Switch from Splitwise or Splid](/switch-from-splitwise-or-splid). To look at the app first, open the [demo without an account](/demo).',
+				'If your expenses already live in Splitwise, Splid, Tricount or Settle Up, export them there as a CSV file (Tricount removed its export in version 8, only older files still import) and import them into ManaWG. Before saving you see a preview, match names and can untick single rows; an import can be undone. Only euro amounts come across. The steps are on [Switch from Splitwise or Splid](/switch-from-splitwise-or-splid). To look at the app first, open the [demo without an account](/demo).',
 			],
 		],
 		faq: [

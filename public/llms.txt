@@ -8,10 +8,11 @@ Hinweis zum Namen: ManaWG ist eine Haushalts-App für Wohngemeinschaften und hat
 
 - Ausgaben teilen: gleichmäßig oder mit eigenen Beträgen pro Person, Salden, Ausgleich mit möglichst wenigen Überweisungen
 - Fixkosten und Monatsabrechnung: wiederkehrende Kosten wie Miete oder Internet
-- Import: passende vorhandene CSV-Dateien aus Splitwise, Splid, Tricount und Settle Up übernehmen (Vorschau, rückgängig); Foto oder Bildschirmfoto einer Ausgabenliste per Texterkennung einlesen, Foto am einzelnen Beleg nur als Anhang
+- Import: passende vorhandene CSV-Dateien aus Splitwise, Splid, Tricount (nur Exporte aus Versionen vor 8) und Settle Up übernehmen (Vorschau, rückgängig); Foto oder Bildschirmfoto einer Ausgabenliste per Texterkennung einlesen, Foto am einzelnen Beleg nur als Anhang
 - Einkaufsliste und Vorräte: eine Liste für alle, abgehakte Einkäufe direkt als Ausgabe eintragen
 - Putzplan: Aufgaben wiederholen sich, rotieren fair, abwesende Mitbewohner werden übersprungen
 - Kalender (auch als Kalender-Abo), Pinnwand und Chat
+- KI-Assistenten: Claude, ChatGPT, Cursor und andere MCP-Clients per OAuth mit der WG verbinden, gehosteter Server https://mcp.manawg.com/mcp
 
 ## So starten
 
@@ -26,6 +27,7 @@ Hinweis zum Namen: ManaWG ist eine Haushalts-App für Wohngemeinschaften und hat
 - [Putzplan](https://manawg.com/putzplan)
 - [WG-Kasse](https://manawg.com/wg-kasse)
 - [Einkaufsliste](https://manawg.com/einkaufsliste)
+- [ManaWG mit KI-Assistent](https://manawg.com/ki-assistent): Claude, ChatGPT, Cursor, MCP-Server, OAuth, was der Assistent darf und was nicht
 - [Splitwise-Alternative](https://manawg.com/splitwise-alternative)
 - [Flatastic-Alternative](https://manawg.com/flatastic-alternative)
 - [Tricount-Alternative](https://manawg.com/tricount-alternative)

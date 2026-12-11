@@ -7,7 +7,7 @@ const CHECKED = 'Stand 22. November 2026';
 export const ANSWERS_DE: Record<string, Topic> = {
 	'wg-kosten-teilen-app': {
 		link: 'WG-Kosten teilen per App',
-		updated: '2026-11-22',
+		updated: '2026-12-11',
 		published: '2026-11-22',
 		title: 'WG Kosten teilen App: kostenlos, ohne Limit | ManaWG',
 		description:
@@ -86,7 +86,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 			],
 			[
 				'Umzug aus einer anderen App',
-				'Habt ihr eure Ausgaben schon in Splitwise, Splid, Tricount oder Settle Up, exportiert ihr sie dort als CSV-Datei und importiert sie in ManaWG. Vor dem Speichern seht ihr eine Vorschau, ordnet Namen zu und könnt einzelne Zeilen abwählen; ein Import lässt sich rückgängig machen. Übernommen werden nur Euro-Beträge. Die Schritte stehen unter [Von Splitwise oder Splid wechseln](/splitwise-splid-wechseln). Wer die App erst ansehen will, öffnet die [Demo ohne Konto](/demo).',
+				'Habt ihr eure Ausgaben schon in Splitwise, Splid, Tricount oder Settle Up, exportiert ihr sie dort als CSV-Datei (Tricount hat den Export mit Version 8 entfernt, nur ältere Dateien lassen sich noch importieren) und importiert sie in ManaWG. Vor dem Speichern seht ihr eine Vorschau, ordnet Namen zu und könnt einzelne Zeilen abwählen; ein Import lässt sich rückgängig machen. Übernommen werden nur Euro-Beträge. Die Schritte stehen unter [Von Splitwise oder Splid wechseln](/splitwise-splid-wechseln). Wer die App erst ansehen will, öffnet die [Demo ohne Konto](/demo).',
 			],
 		],
 		faq: [

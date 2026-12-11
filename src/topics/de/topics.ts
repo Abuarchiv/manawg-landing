@@ -768,7 +768,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'tricount-alternative': {
 		link: 'Tricount-Alternative',
-		updated: '2026-11-09',
+		updated: '2026-12-11',
 		published: '2026-10-27',
 		title: 'Tricount-Alternative für WG und feste Gruppen | ManaWG',
 		description:
@@ -822,13 +822,13 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Umstieg von Tricount',
-				'Gleicht offene Beträge am besten in Tricount aus und startet in ManaWG ohne Altlasten. Wollt ihr den Stand übernehmen, speichert den Excel-Export aus Tricount als CSV-Datei, wählt im Import die Quelle Tricount CSV und prüft die Vorschau. Überweisungen zwischen Personen werden als Rückzahlungen markiert, Einnahmen und Zeilen in anderen Währungen als Euro stehen als nicht importiert in der Liste. Habt ihr nur Bildschirmfotos, lest ihr eines der Ausgabenliste ein. Oder jemand trägt für jede Person, die noch Geld bekommt, eine Ausgabe mit ihr als Zahlerin ein und teilt sie von Hand auf die Schuldner auf. Wie ein Import abläuft, steht in der Anleitung zum [Umstieg](/splitwise-splid-wechseln).',
+				'Gleicht offene Beträge am besten in Tricount aus und startet in ManaWG ohne Altlasten. Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV-Datei, wählt im Import die Quelle Tricount CSV und prüft die Vorschau. Überweisungen zwischen Personen werden als Rückzahlungen markiert, Einnahmen und Zeilen in anderen Währungen als Euro stehen als nicht importiert in der Liste. Ohne so eine Datei lest ihr ein Bildschirmfoto der Ausgabenliste ein. Oder jemand trägt für jede Person, die noch Geld bekommt, eine Ausgabe mit ihr als Zahlerin ein und teilt sie von Hand auf die Schuldner auf. Wie ein Import abläuft, steht in der Anleitung zum [Umstieg](/splitwise-splid-wechseln).',
 			],
 		],
 		faq: [
 			[
 				'Kann ich Daten aus Tricount in ManaWG importieren?',
-				'Ja, falls ihr die Daten als CSV-Datei habt: Speichert den Excel-Export aus Tricount als CSV und wählt im Import die Quelle Tricount CSV. Ihr seht vorher eine Vorschau, und der Import lässt sich rückgängig machen. Übernommen werden nur Euro-Zeilen. Überweisungen zwischen Personen werden als Rückzahlungen markiert, Einnahmen und Zeilen in anderen Währungen werden nicht importiert. Ein Bildschirmfoto der Ausgabenliste lässt sich ebenfalls einlesen und vor dem Speichern korrigieren.',
+				'Nur mit einer alten Datei: Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV und wählt im Import die Quelle Tricount CSV. Sonst lest ihr ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein. Ihr seht vorher eine Vorschau, und der Import lässt sich rückgängig machen. Übernommen werden nur Euro-Zeilen. Überweisungen zwischen Personen werden als Rückzahlungen markiert, Einnahmen und Zeilen in anderen Währungen werden nicht importiert. Ein Bildschirmfoto der Ausgabenliste lässt sich ebenfalls einlesen und vor dem Speichern korrigieren.',
 			],
 			[
 				'Kann ManaWG Fremdwährungen?',

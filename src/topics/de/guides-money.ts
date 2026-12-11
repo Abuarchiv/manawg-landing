@@ -650,7 +650,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'splitwise-splid-wechseln': {
 		link: 'Von Splitwise, Splid, Tricount oder Settle Up wechseln',
-		updated: '2026-11-09',
+		updated: '2026-12-11',
 		published: '2026-10-21',
 		title: 'Von Splitwise, Splid, Tricount oder Settle Up wechseln | ManaWG',
 		description:
@@ -661,7 +661,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 		sections: [
 			[
 				'Was ihr vorher braucht',
-				'1. Eine CSV-Datei mit den Ausgaben aus Splitwise, Splid, Tricount oder Settle Up. Den Export bietet jeweils der Anbieter an, die Menüs ändern sich, schaut deshalb dort nach. Bei Tricount speichert ihr den Excel-Export als CSV-Datei.\n2. Eine WG in ManaWG, in der alle Mitbewohner schon Mitglied sind. Die Namen aus der Datei ordnet ihr später den Mitgliedern zu.\n3. Wer die Historie anderer Mitglieder importiert, braucht Admin-Rechte in der WG.\n4. Nur Euro-Beträge: Der Import übernimmt nur Zeilen in Euro und rechnet nichts um.',
+				'1. Eine CSV-Datei mit den Ausgaben aus Splitwise, Splid, Tricount oder Settle Up. Den Export bieten Splitwise, Splid und Settle Up an, die Menüs ändern sich, schaut deshalb dort nach. Tricount hat den Export mit Version 8 (2024) entfernt: Nur eine Datei, die ihr mit einer früheren Version exportiert habt, lässt sich noch importieren (Excel-Export vorher als CSV speichern). Ohne so eine Datei lest ihr ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein.\n2. Eine WG in ManaWG, in der alle Mitbewohner schon Mitglied sind. Die Namen aus der Datei ordnet ihr später den Mitgliedern zu.\n3. Wer die Historie anderer Mitglieder importiert, braucht Admin-Rechte in der WG.\n4. Nur Euro-Beträge: Der Import übernimmt nur Zeilen in Euro und rechnet nichts um.',
 			],
 			[
 				'Der Import in vier Schritten',
@@ -699,7 +699,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Kann ich Tricount-Ausgaben in ManaWG importieren?',
-				'Ja, über die Quelle Tricount CSV. Speichert den Excel-Export aus Tricount als CSV-Datei, dann geht es weiter wie bei Splitwise. Übernommen werden nur Euro-Zeilen, Einnahmen und andere Währungen stehen als nicht importiert in der Liste.',
+				'Nur mit einer alten Datei. Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV-Datei und wählt die Quelle Tricount CSV, dann geht es weiter wie bei Splitwise. Sonst lest ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein. Übernommen werden nur Euro-Zeilen, Einnahmen und andere Währungen stehen als nicht importiert in der Liste.',
 			],
 			[
 				'Kann ich Settle-Up-Ausgaben in ManaWG importieren?',

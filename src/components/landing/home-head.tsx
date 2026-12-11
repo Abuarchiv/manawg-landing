@@ -1,7 +1,7 @@
 import { JsonLd } from '@/components/JsonLd';
 import { HOME_DICT } from '@/content/home';
 import { APP_ORIGIN } from '@/lib/app-origin';
-import type { Locale } from '@/lib/locale';
+import { APP_LANGUAGES, type Locale } from '@/lib/locale';
 import { schemaIds } from '@/lib/schema-ids';
 
 // Shared by the German and the English home page: the inline mode script, the noscript style and the JSON-LD.
@@ -36,7 +36,7 @@ function homeSchemas(locale: Locale) {
 		url: APP_ORIGIN,
 		applicationCategory: 'LifestyleApplication',
 		operatingSystem: 'Web',
-		inLanguage: ['de-DE', 'en-GB'],
+		inLanguage: [...APP_LANGUAGES],
 		featureList: dict.schema.featureList,
 		isAccessibleForFree: true,
 		browserRequirements: dict.schema.browserRequirements,
