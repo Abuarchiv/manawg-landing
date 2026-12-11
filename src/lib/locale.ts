@@ -5,6 +5,8 @@ export type Locale = 'de' | 'en';
 
 export const HTML_LANG: Record<Locale, string> = { de: 'de', en: 'en-GB' };
 export const IN_LANGUAGE = { de: 'de-DE', en: 'en-GB' } as const;
+/** Interface languages of the app (de, en, es), for the SoftwareApplication JSON-LD. The site itself has no Spanish pages. */
+export const APP_LANGUAGES = ['de-DE', 'en-GB', 'es-ES'] as const;
 export const OG_LOCALE = { de: 'de_DE', en: 'en_GB' } as const;
 export const INTL_LOCALE = { de: 'de-DE', en: 'en-GB' } as const;
 
@@ -79,6 +81,7 @@ export const TOPIC_SLUG_EN: Readonly<Record<string, string>> = {
 	'open-source-wg-app': 'open-source-flat-share-app',
 	'open-source-splitwise-alternativen': 'open-source-splitwise-alternatives',
 	'putzplan-selbst-hosten': 'self-hosted-chore-tracker',
+	'ki-assistent': 'ai-assistant',
 	'wg-kosten-teilen-app': 'app-to-split-flat-costs',
 	'putzplan-wg-app-kostenlos': 'free-cleaning-rota-app',
 };
