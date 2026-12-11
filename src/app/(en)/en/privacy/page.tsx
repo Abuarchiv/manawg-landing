@@ -148,11 +148,11 @@ export default function PrivacyPage() {
 						stable operation).
 					</li>
 					<li>
-						<strong>Retention:</strong> The access logs of the web server (Caddy) on our server are
-						kept only as long as needed for operation and security. If ManaWG temporarily runs at
-						Vercel, Vercel logs are kept for 30 days at most. If Sentry is enabled for the
-						deployment in question, the deletion period for error events depends on the applicable
-						Sentry plan.{' '}
+						<strong>Retention:</strong> The error entries of the web server (Caddy) on our server
+						are overwritten continuously once their storage reaches about 30 MB. If ManaWG
+						temporarily runs at Vercel, Vercel logs are kept for 30 days at most. If Sentry is
+						enabled for the deployment in question, the deletion period for error events depends on
+						the applicable Sentry plan.{' '}
 						<a
 							href="https://docs.sentry.io/security-legal-pii/security/data-retention-periods/"
 							target="_blank"
@@ -165,21 +165,21 @@ export default function PrivacyPage() {
 						<strong>Recipients:</strong> Since November 2026 the website, the app and the MCP server
 						run on a server of Oracle Cloud Infrastructure in the Frankfurt am Main region
 						(eu-frankfurt-1). Oracle (Oracle Corporation, Oracle Deutschland) processes the data as
-						a processor under Oracle’s data processing agreement. The web server Caddy writes the
-						usual access logs there (including IP address, time, requested address and browser
-						identifier). Vercel Inc. (USA) hosted ManaWG before and may be used again; in that case
-						Vercel provides the hosting and processes the server logs. If Sentry is enabled for an
-						app deployment or for this website (manawg.com), Sentry (Functional Software, Inc.)
-						receives technical error data, such as error types, stack traces (the sequence of code
-						leading up to an error) and approved diagnostic identifiers. For ManaWG, the EU is set
-						as the Sentry storage region; this does not rule out further transfers. Before anything
-						is sent, variable error messages, user details, context data that has not been approved,
-						and request headers and bodies are removed. Request paths are cleaned; values from URL
-						queries and fragments, flat codes, calendar access tokens and signed file URLs are made
-						unrecognisable. The Sentry integration adds neither user details nor automatically
-						detected IP addresses to error events. It does not send automatically collected session
-						data or performance traces. On the website, query values and fragments are removed from
-						page addresses.
+						a processor under Oracle’s data processing agreement. The web server Caddy does not log
+						regular requests there, only failed ones; such an entry includes the IP address, time,
+						requested address and browser identifier. Vercel Inc. (USA) hosted ManaWG before and may
+						be used again; in that case Vercel provides the hosting and processes the server logs.
+						If Sentry is enabled for an app deployment or for this website (manawg.com), Sentry
+						(Functional Software, Inc.) receives technical error data, such as error types, stack
+						traces (the sequence of code leading up to an error) and approved diagnostic
+						identifiers. For ManaWG, the EU is set as the Sentry storage region; this does not rule
+						out further transfers. Before anything is sent, variable error messages, user details,
+						context data that has not been approved, and request headers and bodies are removed.
+						Request paths are cleaned; values from URL queries and fragments, flat codes, calendar
+						access tokens and signed file URLs are made unrecognisable. The Sentry integration adds
+						neither user details nor automatically detected IP addresses to error events. It does
+						not send automatically collected session data or performance traces. On the website,
+						query values and fragments are removed from page addresses.
 					</li>
 					<li>
 						<strong>Transfer to third countries:</strong> The server is located in the EU (Frankfurt

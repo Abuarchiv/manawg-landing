@@ -149,11 +149,11 @@ export default function PrivacyPage() {
 						Interesse an einem sicheren und stabilen Betrieb).
 					</li>
 					<li>
-						<strong>Speicherdauer:</strong> Die Zugriffslogs des Webservers (Caddy) auf unserem
-						Server bleiben nur so lange gespeichert, wie es für Betrieb und Sicherheit nötig ist.
-						Läuft ManaWG vorübergehend bei Vercel, bleiben die Vercel-Logs höchstens 30 Tage
-						gespeichert. Wenn Sentry für die jeweilige Bereitstellung aktiviert ist, richtet sich
-						die Löschfrist der Fehlerereignisse nach dem geltenden Sentry-Tarif.{' '}
+						<strong>Speicherdauer:</strong> Die Fehlereinträge des Webservers (Caddy) auf unserem
+						Server werden fortlaufend überschrieben, sobald ihr Speicher etwa 30 MB erreicht. Läuft
+						ManaWG vorübergehend bei Vercel, bleiben die Vercel-Logs höchstens 30 Tage gespeichert.
+						Wenn Sentry für die jeweilige Bereitstellung aktiviert ist, richtet sich die Löschfrist
+						der Fehlerereignisse nach dem geltenden Sentry-Tarif.{' '}
 						<a
 							href="https://docs.sentry.io/security-legal-pii/security/data-retention-periods/"
 							target="_blank"
@@ -167,11 +167,12 @@ export default function PrivacyPage() {
 						MCP-Server auf einem Server von Oracle Cloud Infrastructure in der Region Frankfurt am
 						Main (eu-frankfurt-1). Oracle (Oracle Corporation, Oracle Deutschland) verarbeitet die
 						Daten als Auftragsverarbeiter auf Grundlage des Auftragsverarbeitungsvertrags von
-						Oracle. Der Webserver Caddy schreibt dort die üblichen Zugriffslogs (unter anderem
-						IP-Adresse, Zeitpunkt, angeforderte Adresse und Browserkennung). Vercel Inc. (USA)
-						hostete ManaWG zuvor und kann wieder genutzt werden; dann betreibt Vercel das Hosting
-						und verarbeitet die Server-Logs. Wenn Sentry für eine App-Bereitstellung oder für diese
-						Website (manawg.com) aktiviert ist, erhält Sentry (Functional Software, Inc.) technische
+						Oracle. Der Webserver Caddy protokolliert dort keine regulären Zugriffe, nur
+						fehlgeschlagene Anfragen; ein solcher Eintrag enthält unter anderem IP-Adresse,
+						Zeitpunkt, angeforderte Adresse und Browserkennung. Vercel Inc. (USA) hostete ManaWG
+						zuvor und kann wieder genutzt werden; dann betreibt Vercel das Hosting und verarbeitet
+						die Server-Logs. Wenn Sentry für eine App-Bereitstellung oder für diese Website
+						(manawg.com) aktiviert ist, erhält Sentry (Functional Software, Inc.) technische
 						Fehlerdaten, etwa Fehlertypen, Stacktraces (Abläufe im Code bis zu einem Fehler) und
 						freigegebene Diagnosekennzeichen. Für ManaWG ist als Sentry-Speicherregion die EU
 						eingestellt; das schließt weitere Übermittlungen nicht aus. Vor dem Versand werden
