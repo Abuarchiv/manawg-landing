@@ -138,6 +138,35 @@ for (const path of PAGES) {
 	});
 }
 
+test('roommate guide offers a next step from the move-in checklist', async ({
+	page,
+	context,
+	baseURL,
+}) => {
+	if (!baseURL) throw new Error('Missing test base URL');
+	await context.addCookies([{ name: 'manawg_locale', value: 'de', url: baseURL }]);
+	await page.goto('/mitbewohner-finden');
+	await expect(
+		page.getByRole('heading', { name: 'Mitbewohner gesucht: Textvorlage für die WG-Anzeige' }),
+	).toBeVisible();
+	const checklist = page.locator('#vor-dem-einzug');
+	await expect(checklist.getByRole('listitem')).toHaveCount(4);
+	await expect(
+		checklist.getByRole('link', { name: 'kostenlose Putzplan-Vorlage' }),
+	).toHaveAttribute('href', '/putzplan-vorlage');
+	await expect(checklist.getByRole('link', { name: 'WG-Kasse' })).toHaveAttribute(
+		'href',
+		'/wg-kasse',
+	);
+	await expect(checklist.getByRole('link', { name: 'Erstellt kostenlos eure WG' })).toHaveAttribute(
+		'href',
+		'https://app.manawg.com/signup?action=create',
+	);
+	await checklist.getByRole('link', { name: 'Demo ohne Konto' }).click();
+	await expect(page).toHaveURL(/\/demo$/);
+	await expect(page.locator('iframe[title="ManaWG-Demo mit Beispieldaten"]')).toBeVisible();
+});
+
 // One static 404 page holds both languages and hides the other one with CSS.
 for (const [path, heading] of [
 	['/gibts-nicht', 'Seite nicht gefunden'],
