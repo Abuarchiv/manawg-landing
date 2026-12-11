@@ -859,7 +859,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'mitbewohner-finden': {
 		link: 'Mitbewohner finden',
-		updated: '2026-11-01',
+		updated: '2026-12-11',
 		published: '2026-10-19',
 		title: 'Mitbewohner gesucht: Textvorlage für die WG-Anzeige | ManaWG',
 		description:
@@ -918,7 +918,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Vor dem Einzug',
-				'Schickt der neuen Person die wichtigsten [Regeln](/wg-regeln) schriftlich und klärt Schlüsselübergabe und Wohnungsgeberbestätigung für die Anmeldung. Wenn eure WG [ManaWG als WG-App](/wg-app) nutzt, schickt ihr einen Einladungslink. Nach dem Beitritt sieht die neue Person Putzplan, Einkaufsliste, Kalender und Pinnwand; neue Ausgaben werden ab dann mit ihr geteilt.',
+				'1. Übergabe: Schickt der neuen Person die wichtigsten [WG-Regeln](/wg-regeln) und klärt Schlüsselübergabe und Wohnungsgeberbestätigung.\n2. Putzplan: Legt fest, ab welcher Woche die neue Person mitmacht. Wenn ihr noch keinen Plan habt, nehmt die [kostenlose Putzplan-Vorlage](/putzplan-vorlage).\n3. WG-Kasse: Einigt euch auf einen Stichtag für gemeinsame Ausgaben. Rechnet alte Posten separat ab, bevor die neue Person in die [WG-Kasse](/wg-kasse) einsteigt.\n4. Einladung: In [ManaWG](/wg-app) teilt ihr Putzplan, Einkauf und neue Ausgaben an einem Ort. [Erstellt kostenlos eure WG](https://app.manawg.com/signup?action=create) und schickt den Einladungslink in euren WG-Chat. Wenn ihr erst schauen wollt, gibt es eine [Demo ohne Konto](/demo).',
 			],
 			[
 				'Vorsicht bei unseriösen Anfragen',
