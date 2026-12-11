@@ -115,6 +115,7 @@ const PAGES = [
 	'/nebenkosten-tagesgenau-rechner',
 	'/open-source-splitwise-alternativen',
 	'/putzplan-selbst-hosten',
+	'/ki-assistent',
 	'/impressum',
 	'/datenschutz',
 	'/en/guides',
@@ -123,6 +124,7 @@ const PAGES = [
 	'/en/split-bill-by-days-calculator',
 	'/en/open-source-splitwise-alternatives',
 	'/en/self-hosted-chore-tracker',
+	'/en/ai-assistant',
 	'/en/privacy',
 ];
 

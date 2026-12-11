@@ -784,7 +784,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'tricount-alternative': {
 		link: 'Tricount alternative',
-		updated: '2026-11-09',
+		updated: '2026-12-11',
 		published: '2026-10-29',
 		title: 'Tricount alternative for flats and fixed groups | ManaWG',
 		description:
@@ -826,13 +826,13 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Switching from Tricount',
-				'It is best to settle open amounts in Tricount and start in ManaWG with a clean slate. If you want to carry the balance over, save Tricount’s Excel export as a CSV file, choose the source Tricount CSV in the import and check the preview. Money transfers between people are marked as repayments, while income and rows in currencies other than euros are listed as not imported. If you only have screenshots, you can read in one of the expense list instead. Alternatively, for each person who is still owed money, enter one expense with that person as the payer and split it by hand across those who owe. How an import works is explained in the guide [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).',
+				'It is best to settle open amounts in Tricount and start in ManaWG with a clean slate. Tricount removed its export in version 8 (2024). If you still have an Excel export from an earlier version, save it as a CSV file, choose the source Tricount CSV in the import and check the preview. Money transfers between people are marked as repayments, while income and rows in currencies other than euros are listed as not imported. Without such a file, you can read in a screenshot of the expense list instead. Alternatively, for each person who is still owed money, enter one expense with that person as the payer and split it by hand across those who owe. How an import works is explained in the guide [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).',
 			],
 		],
 		faq: [
 			[
 				'Can I import data from Tricount into ManaWG?',
-				'Yes, if you have the data as a CSV file: save Tricount’s Excel export as CSV and choose the source Tricount CSV in the import. You see a preview first, and the import can be undone. Only euro rows are imported. Money transfers between people are marked as repayments, while income and rows in other currencies are not imported. A screenshot of the expense list can also be read in and corrected before saving.',
+				'Only with an old file: Tricount removed its export in version 8 (2024). If you still have an Excel export from an earlier version, save it as CSV and choose the source Tricount CSV in the import. Otherwise read in a screenshot of the expense list or enter the balances by hand. You see a preview first, and the import can be undone. Only euro rows are imported. Money transfers between people are marked as repayments, while income and rows in other currencies are not imported. A screenshot of the expense list can also be read in and corrected before saving.',
 			],
 			[
 				'Can ManaWG handle foreign currencies?',

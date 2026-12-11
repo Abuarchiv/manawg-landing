@@ -6,9 +6,9 @@
 	"license": "Apache-2.0",
 	"repository": "github:Abuarchiv/manawg-landing",
 	"homepage": "https://manawg.com",
-	"packageManager": "pnpm@9.0.0",
+	"packageManager": "pnpm@9.15.9",
 	"engines": {
-		"node": ">=22",
+		"node": ">=24",
 		"pnpm": ">=9"
 	},
 	"browserslist": [
@@ -41,7 +41,7 @@
 		"@biomejs/biome": "^2.6.10",
 		"@playwright/test": "^1.65.2",
 		"@tailwindcss/postcss": "^4.3.5",
-		"@types/node": "^22",
+		"@types/node": "^24",
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
 		"fflate": "^0.8.3",

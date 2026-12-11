@@ -37,7 +37,7 @@ contains only the website.
 
 ## Run it locally
 
-You need Node.js 22 and pnpm 9.
+You need Node.js 24 and pnpm 9.
 
 ```sh
 corepack enable
