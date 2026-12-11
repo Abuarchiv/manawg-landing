@@ -499,12 +499,14 @@ export default function PrivacyPage() {
 				</p>
 				<p className="mt-3">
 					The website manawg.com sets only settings that you trigger yourself or that serve display;
-					they contain no identifier and are not used for tracking. If you click the language link,
-					a cookie named manawg_locale stores your choice for one year (path /, SameSite=Lax); it
-					has the same name and purpose as in the app, so app.manawg.com uses the same language. In
-					local storage, the key manawg-theme holds the colour scheme you chose (light or dark) when
-					you switch it; with “System” it is removed. In session storage, the key manawg-lader
-					remembers that the intro screen has already been shown in this tab; it ends with the tab.
+					they contain no identifier and are not used for tracking. If you click the language link
+					or arrive at a language page from its counterpart page, a cookie named manawg_locale
+					stores your choice for one year (path /, SameSite=Lax); it has the same name as the app’s
+					language cookie but is set separately for manawg.com and is not shared with
+					app.manawg.com. In local storage, the key manawg-theme holds the colour scheme you chose
+					(light or dark) when you switch it; with “System” it is removed. In session storage, the
+					key manawg-lader remembers that the intro screen has already been shown in this tab; it
+					ends with the tab.
 				</p>
 			</section>
 

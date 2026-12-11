@@ -513,12 +513,14 @@ export default function PrivacyPage() {
 				<p className="mt-3">
 					Die Website manawg.com setzt nur Einstellungen, die du selbst auslöst oder die der Anzeige
 					dienen; sie enthalten keine Kennung und dienen nicht der Verfolgung. Wenn du den
-					Sprachlink anklickst, speichert das Cookie manawg_locale deine Wahl ein Jahr lang (Pfad /,
-					SameSite=Lax); es hat denselben Namen und Zweck wie in der App, sodass app.manawg.com
-					dieselbe Sprache nutzt. Im Local Storage speichert der Schlüssel manawg-theme das gewählte
-					Farbschema (hell oder dunkel), wenn du es umschaltest; bei „System“ wird er entfernt. Im
-					Session Storage merkt sich der Schlüssel manawg-lader, dass der Einleitungsbildschirm in
-					diesem Tab schon gezeigt wurde; er endet mit dem Tab.
+					Sprachlink anklickst oder von der Seite der anderen Sprache auf eine Sprachseite
+					wechselst, speichert das Cookie manawg_locale deine Wahl ein Jahr lang (Pfad /,
+					SameSite=Lax); es trägt denselben Namen wie das Sprach-Cookie der App, wird aber für
+					manawg.com getrennt gesetzt und nicht mit app.manawg.com geteilt. Im Local Storage
+					speichert der Schlüssel manawg-theme das gewählte Farbschema (hell oder dunkel), wenn du
+					es umschaltest; bei „System“ wird er entfernt. Im Session Storage merkt sich der Schlüssel
+					manawg-lader, dass der Einleitungsbildschirm in diesem Tab schon gezeigt wurde; er endet
+					mit dem Tab.
 				</p>
 			</section>
 
