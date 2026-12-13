@@ -40,14 +40,19 @@ const stripLinks = (text: string) =>
 	text.replace(/\[([^\]]+)\]\((?:\/[a-z0-9-]*|https:\/\/[^)\s]+)\)/g, '$1');
 
 // Links in running text as [word](/path): guides point at each other in the text, not only via the list at the end.
-// Data links are written without the /en prefix; localiseHref adds it for English. [word](https://...) is an external link.
-const withLinks = (text: string, locale: Locale) =>
+// Data links are written without the /en prefix; localiseHref adds it for English. [word](https://...) is an external link;
+// a link to the guest's own site (`sponsored`) is part of the cooperation and gets rel="sponsored".
+const withLinks = (text: string, locale: Locale, sponsored?: string) =>
 	text.split(/(\[[^\]]+\]\((?:\/[a-z0-9-]*|https:\/\/[^)\s]+)\))/).map((part, i) => {
 		const m = /^\[([^\]]+)\]\((\/[a-z0-9-]*|https:\/\/[^)\s]+)\)$/.exec(part);
 		if (!m?.[1] || !m[2]) return markGerman(part, locale);
 		if (m[2].startsWith('https://')) {
 			return (
-				<a key={`${i}-${m[2]}`} href={m[2]}>
+				<a
+					key={`${i}-${m[2]}`}
+					href={m[2]}
+					rel={m[2] === sponsored ? 'sponsored noopener' : undefined}
+				>
 					{m[1]}
 				</a>
 			);
@@ -220,12 +225,14 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: Locale; slug: s
 		dateModified: isoDateTime(t.updated),
 		mainEntityOfPage: { '@type': 'WebPage', '@id': `${site}${path}` },
 		isAccessibleForFree: true,
-		// The author is the operator (name is in the legal notice); the publisher stays the organisation.
-		author: {
-			'@type': 'Person',
-			name: 'Abubakar Abditube',
-			url: `${site}${PATHS[locale].about}`,
-		},
+		// The author is the operator (name is in the legal notice), or the guest; the publisher stays the organisation.
+		author: t.guest
+			? { '@type': 'Organization', name: t.guest.name, url: t.guest.url }
+			: {
+					'@type': 'Person',
+					name: 'Abubakar Abditube',
+					url: `${site}${PATHS[locale].about}`,
+				},
 		// Name and URL included directly so the article is complete even without a resolved @id (Rich Results Test).
 		publisher: { '@type': 'Organization', '@id': ids.organisation, name: 'ManaWG', url: site },
 		isPartOf: { '@id': ids.website },
@@ -325,14 +332,23 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: Locale; slug: s
 					{t.h1}
 				</h1>
 				<TopicCta locale={locale} />
+				{t.guest && (
+					<p className={`${mono} mt-10 md:mt-16 mb-0 md:ml-[33.33%] max-w-[60ch]`}>
+						Gastbeitrag von {t.guest.name}. {t.guest.note}
+					</p>
+				)}
 				<p className="mt-10 md:mt-16 md:ml-[33.33%] max-w-[60ch] text-[clamp(18px,1.5vw,22px)] leading-[1.5] text-(--text-2)">
-					{withLinks(t.intro, locale)}
+					{withLinks(t.intro, locale, t.guest?.url)}
 				</p>
 				<p className={`${mono} mt-6 mb-0 md:ml-[33.33%]`}>
 					{txt.by}{' '}
-					<Link href={PATHS[locale].about} prefetch={false}>
-						{txt.authorName}
-					</Link>{' '}
+					{t.guest ? (
+						t.guest.name
+					) : (
+						<Link href={PATHS[locale].about} prefetch={false}>
+							{txt.authorName}
+						</Link>
+					)}{' '}
 					· {txt.published} <time dateTime={t.published}>{formatDate(t.published)}</time> ·{' '}
 					{txt.updated} <time dateTime={t.updated}>{updatedDate}</time>
 				</p>
@@ -396,12 +412,14 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: Locale; slug: s
 											className={`m-0 pl-5 md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere] text-[17px] md:text-[18px] leading-[1.65] text-(--text-2) flex flex-col gap-2 ${numbered ? '' : 'list-disc'}`}
 										>
 											{lines.map((line) => (
-												<li key={line}>{withLinks(line.replace(/^\d+\.\s*/, ''), locale)}</li>
+												<li key={line}>
+													{withLinks(line.replace(/^\d+\.\s*/, ''), locale, t.guest?.url)}
+												</li>
 											))}
 										</ListTag>
 									) : (
 										<p className="m-0 md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere] text-[17px] md:text-[18px] leading-[1.65] text-(--text-2)">
-											{withLinks(text, locale)}
+											{withLinks(text, locale, t.guest?.url)}
 										</p>
 									)}
 								</section>
@@ -431,7 +449,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: Locale; slug: s
 									{question}
 								</h3>
 								<p className="m-0 md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere] text-[17px] leading-[1.65] text-(--text-2)">
-									{withLinks(answer, locale)}
+									{withLinks(answer, locale, t.guest?.url)}
 								</p>
 							</div>
 						))}
@@ -456,7 +474,8 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: Locale; slug: s
 				{isGuide && (
 					<aside aria-label={txt.guideNoteLabel} className="divider pt-10 md:pt-14">
 						<p className={`${mono} m-0`}>
-							{txt.guideNote} <a href="mailto:info@manawg.com">info@manawg.com</a>.
+							{t.guest ? `${t.guest.note} Fehler gefunden? Schreibt an` : txt.guideNote}{' '}
+							<a href="mailto:info@manawg.com">info@manawg.com</a>.
 						</p>
 					</aside>
 				)}

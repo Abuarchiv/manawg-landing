@@ -15,6 +15,8 @@ export interface Topic {
 		/** Footnote below the table. */
 		note?: string;
 	}>;
+	/** Guest post: byline names the guest, `note` explains the cooperation, links to `url` get rel="sponsored noopener". */
+	guest?: { name: string; url: string; note: string };
 	/** Additionally emitted as FAQPage JSON-LD. */
 	faq?: Array<[string, string]>;
 	/** Last content change (ISO date), for lastmod in the sitemap. */
