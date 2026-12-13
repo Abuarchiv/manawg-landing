@@ -73,6 +73,7 @@ export function llmsFull(locale: Locale): Response {
 			`# ${t.h1}`,
 			txt.source(`${base}${localiseHref(locale, `/${slug}`)}`, t.updated),
 			...(groupOf(locale, slug)?.id === 'compare' ? [ui(locale).comparisonNotice] : []),
+			...(t.guest ? [`Gastbeitrag von ${t.guest.name}. ${t.guest.note}`] : []),
 			[absolute(t.intro), ...tablesAfter('intro')].join('\n\n'),
 			...t.sections.map(([heading, text]) =>
 				[`## ${heading}\n\n${absolute(text)}`, ...tablesAfter(heading)].join('\n\n'),

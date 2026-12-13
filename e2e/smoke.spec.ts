@@ -116,6 +116,7 @@ const PAGES = [
 	'/open-source-splitwise-alternativen',
 	'/putzplan-selbst-hosten',
 	'/ki-assistent',
+	'/sachen-einlagern-auslandssemester',
 	'/impressum',
 	'/datenschutz',
 	'/en/guides',

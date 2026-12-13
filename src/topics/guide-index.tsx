@@ -49,6 +49,7 @@ const CLUSTERS: Array<[ClusterId, string[]]> = [
 			'wg-einzug-checkliste',
 			'wg-anmeldung',
 			'wg-zwischenmiete',
+			'sachen-einlagern-auslandssemester',
 			'wg-zimmer-kuendigen',
 			'wg-auszug-checkliste',
 		],
