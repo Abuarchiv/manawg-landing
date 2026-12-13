@@ -9,8 +9,10 @@ import { related, topics } from './registry.ts';
 const heading = (t: { sections: Array<[string, string]> }, h: string) =>
 	t.sections.some(([kopf]) => kopf === h);
 
-test('slug map is a bijection over exactly the German topics', () => {
-	assert.deepEqual(Object.keys(TOPIC_SLUG_EN).sort(), Object.keys(TOPICS_DE).sort());
+// German-only pages (guest posts) have no English slug, so the language redirect never points at a missing page.
+test('slug map is a bijection over the German topics that have an English page', () => {
+	const translated = Object.keys(TOPICS_DE).filter((de) => !TOPICS_DE[de]?.guest);
+	assert.deepEqual(Object.keys(TOPIC_SLUG_EN).sort(), translated.sort());
 	const english = Object.values(TOPIC_SLUG_EN);
 	assert.equal(new Set(english).size, english.length);
 	for (const [de, en] of Object.entries(TOPIC_SLUG_EN)) {

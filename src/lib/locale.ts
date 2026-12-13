@@ -36,7 +36,7 @@ export const STATIC_PAIRS: ReadonlyArray<readonly [de: string, en: string]> = [
 	['/agb', '/en/terms'],
 ];
 
-/** German topic slug to English topic slug. A bijection; the keys are exactly the German topics. */
+/** German topic slug to English topic slug. A bijection; the keys are the German topics with an English page (guest posts are German only). */
 export const TOPIC_SLUG_EN: Readonly<Record<string, string>> = {
 	'wg-app': 'flat-share-app',
 	putzplan: 'cleaning-rota',

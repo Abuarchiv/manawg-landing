@@ -68,6 +68,7 @@ Hinweis zum Namen: ManaWG ist eine Haushalts-App für Wohngemeinschaften und hat
 - [Mitbewohner kündigen](https://manawg.com/mitbewohner-kuendigen): Untermiete, Hauptmietvertrag, Einzelverträge, ohne Mietvertrag, Fristen, Schriftform
 - [Anmeldung in der WG](https://manawg.com/wg-anmeldung): Wohnungsgeberbestätigung, Frist, Haupt- und Nebenwohnung, Abmeldung
 - [Zwischenmiete in der WG](https://manawg.com/wg-zwischenmiete): Erlaubnis, Vertrag, Miete, Kaution, Anmeldung
+- [Sachen einlagern fürs Auslandssemester](https://manawg.com/sachen-einlagern-auslandssemester): Gastbeitrag von SaveSpace, sortieren, abbauen, Kartons beschriften, Transport, Checkliste
 - [Streit in der WG lösen](https://manawg.com/wg-streit-loesen): Putzen, Lärm, Geld
 - [WG-Zimmer kündigen](https://manawg.com/wg-zimmer-kuendigen): Fristen, Beispiele mit Datum, Muster, Nachmieter, gemeinsamer Vertrag
 - [Auszug aus der WG](https://manawg.com/wg-auszug-checkliste): Kündigung, Nachmieter, Kaution, Abrechnung
