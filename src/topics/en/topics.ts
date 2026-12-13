@@ -191,7 +191,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			'Free cleaning rota and chore chart app for flatmates: tasks repeat on a set rhythm, the app shares them fairly, skips anyone away and reminds whoever is next.',
 		h1: 'Cleaning rota app: tasks, fair rotation and time away',
 		intro:
-			'You add the tasks once, and ManaWG works out the dates, who is responsible and who is away. It is a free chore app for flatmates and roommates that runs in the browser, with no note on the fridge that goes out of date. If you want a rota to print, use the [cleaning rota template](/cleaning-rota-template). The steps to your own plan are in [Make a cleaning rota](/make-a-cleaning-rota).',
+			'You add the tasks once, and ManaWG works out the dates, who is responsible and who is away. It is a free chore app for flatmates and roommates that runs in the browser, with no note on the fridge that goes out of date. If you want a rota to print, use the [cleaning rota template](/cleaning-rota-template). The steps to your own plan are in [Make a cleaning rota](/make-a-cleaning-rota). The short answer with an app comparison is on [Free cleaning rota app](/free-cleaning-rota-app).',
 		sections: [
 			[
 				'Tasks on a fixed rhythm',
@@ -207,7 +207,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Reminders on your phone',
-				'Every day ManaWG sends a push notification for assigned tasks that are due today or up to seven days overdue. It arrives at most every 18 hours for each task. Each member can switch off cleaning rota notifications. The app asks for permission before sending push. Tasks without an assigned person are announced to the whole flat, also at most every 18 hours, until someone takes them on.',
+				'Every day ManaWG sends a push notification for assigned tasks on the due day and the day after. It arrives at most every 18 hours for each task. After that the task stays visible in the plan without further push. Each member can switch off cleaning rota notifications. The app asks for permission before sending push. Tasks without an assigned person are announced to the whole flat, also on the due day and the day after.',
 			],
 			[
 				'Template or app',
@@ -266,7 +266,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			'Free app to split bills with flatmates or roommates: equal or custom shares in euros, fixed costs such as rent, few settle-up transfers, monthly statement.',
 		h1: 'The shared expenses app for costs, fixed costs and statements',
 		intro:
-			'Who paid for the loo roll, and who still owes whom? ManaWG is a free shared expenses app in English, German and Spanish for a WG (shared flat). Every expense lands in everyone’s balance at once, with no notes and no spreadsheet.',
+			'Who paid for the loo roll, and who still owes whom? ManaWG is a free shared expenses app in English, German and Spanish for a WG (shared flat). Every expense lands in everyone’s balance at once, with no notes and no spreadsheet. The short answer with a comparison to Splitwise, Tricount and Flatastic is on [App to split flat costs](/app-to-split-flat-costs).',
 		sections: [
 			[
 				'Splitting expenses in a flat',
@@ -732,7 +732,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Reminders you control yourself',
-				'Each member switches push notifications off for each area individually: noticeboard, cleaning rota, expenses, reminders, shopping, supplies, chat and calendar. The cleaning rota reminds about tasks that are due today or up to seven days overdue and assigned to someone, at most every 18 hours for each task. Tasks without an assigned person go to the whole flat. Events notify you the day before, repeating ones too. Emails such as the monthly statement or payment reminders can be switched off as well.',
+				'Each member switches push notifications off for each area individually: noticeboard, cleaning rota, expenses, reminders, shopping, supplies, chat and calendar. The cleaning rota reminds about assigned tasks on the due day and the day after, at most every 18 hours for each task. Tasks without an assigned person go to the whole flat. Events notify you the day before, repeating ones too. Emails such as the monthly statement or payment reminders can be switched off as well.',
 			],
 			[
 				'A cleaning rota with fair rotation',
@@ -784,7 +784,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'tricount-alternative': {
 		link: 'Tricount alternative',
-		updated: '2026-11-09',
+		updated: '2026-12-11',
 		published: '2026-10-29',
 		title: 'Tricount alternative for flats and fixed groups | ManaWG',
 		description:
@@ -826,13 +826,13 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Switching from Tricount',
-				'It is best to settle open amounts in Tricount and start in ManaWG with a clean slate. If you want to carry the balance over, save Tricount’s Excel export as a CSV file, choose the source Tricount CSV in the import and check the preview. Money transfers between people are marked as repayments, while income and rows in currencies other than euros are listed as not imported. If you only have screenshots, you can read in one of the expense list instead. Alternatively, for each person who is still owed money, enter one expense with that person as the payer and split it by hand across those who owe. How an import works is explained in the guide [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).',
+				'It is best to settle open amounts in Tricount and start in ManaWG with a clean slate. Tricount removed its export in version 8 (2024). If you still have an Excel export from an earlier version, save it as a CSV file, choose the source Tricount CSV in the import and check the preview. Money transfers between people are marked as repayments, while income and rows in currencies other than euros are listed as not imported. Without such a file, you can read in a screenshot of the expense list instead. Alternatively, for each person who is still owed money, enter one expense with that person as the payer and split it by hand across those who owe. How an import works is explained in the guide [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).',
 			],
 		],
 		faq: [
 			[
 				'Can I import data from Tricount into ManaWG?',
-				'Yes, if you have the data as a CSV file: save Tricount’s Excel export as CSV and choose the source Tricount CSV in the import. You see a preview first, and the import can be undone. Only euro rows are imported. Money transfers between people are marked as repayments, while income and rows in other currencies are not imported. A screenshot of the expense list can also be read in and corrected before saving.',
+				'Only with an old file: Tricount removed its export in version 8 (2024). If you still have an Excel export from an earlier version, save it as CSV and choose the source Tricount CSV in the import. Otherwise read in a screenshot of the expense list or enter the balances by hand. You see a preview first, and the import can be undone. Only euro rows are imported. Money transfers between people are marked as repayments, while income and rows in other currencies are not imported. A screenshot of the expense list can also be read in and corrected before saving.',
 			],
 			[
 				'Can ManaWG handle foreign currencies?',
@@ -883,7 +883,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'A cleaning rota with a fixed rhythm',
-				'Tasks repeat every few days or months and are assigned to a member. Bathroom, kitchen or bins: you decide how often a task comes back. Monthly intervals stay true to the calendar. Completed tasks stay visible as history. Whoever is responsible gets a push reminder in the morning if the task is due today or up to seven days overdue. To draw up a plan from scratch first, [Make a cleaning rota](/make-a-cleaning-rota) goes through it step by step.',
+				'Tasks repeat every few days or months and are assigned to a member. Bathroom, kitchen or bins: you decide how often a task comes back. Monthly intervals stay true to the calendar. Completed tasks stay visible as history. Whoever is responsible gets a push reminder in the morning on the due day and the day after. To draw up a plan from scratch first, [Make a cleaning rota](/make-a-cleaning-rota) goes through it step by step.',
 			],
 			[
 				'Expenses and cleaning rota in one app',

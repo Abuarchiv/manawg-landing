@@ -5,7 +5,7 @@ import type { Topic } from '../types.ts';
 export const OPEN_SOURCE_DE: Record<string, Topic> = {
 	'open-source-wg-app': {
 		link: 'Open-Source-WG-App',
-		updated: '2026-11-09',
+		updated: '2026-12-11',
 		published: '2026-10-29',
 		title: 'Open-Source-WG-App zum Selbsthosten | ManaWG',
 		description:
@@ -52,7 +52,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Von Splitwise, Splid, Tricount oder Settle Up umziehen',
-				'Wenn eure WG schon Splitwise, Splid, Tricount oder Settle Up nutzt, fangt ihr nicht bei null an. Exportiert die Ausgaben als CSV-Datei, prüft die Vorschau und macht den Import rückgängig, falls etwas nicht stimmt, so wie es [Von Splitwise, Splid, Tricount oder Settle Up wechseln](/splitwise-splid-wechseln) beschreibt. Der Import ist Teil der App und funktioniert deshalb auf einer selbst gehosteten Kopie genauso. Übernommen werden nur Eurobeträge. Wie ManaWG im Vergleich abschneidet, steht unter [Splitwise-Alternative](/splitwise-alternative), und was die kostenlose Splitwise-Version pro Tag erlaubt, unter [Splitwise kostenlos](/splitwise-kostenlos). Andere quelloffene Apps zum Selbsthosten stellt [Open-Source-Splitwise-Alternativen](/open-source-splitwise-alternativen) daneben.',
+				'Wenn eure WG schon Splitwise, Splid, Tricount oder Settle Up nutzt, fangt ihr nicht bei null an. Exportiert die Ausgaben aus Splitwise, Splid oder Settle Up als CSV-Datei (Tricount hat den Export mit Version 8 entfernt, nur Dateien aus älteren Versionen lassen sich noch importieren), prüft die Vorschau und macht den Import rückgängig, falls etwas nicht stimmt, so wie es [Von Splitwise, Splid, Tricount oder Settle Up wechseln](/splitwise-splid-wechseln) beschreibt. Der Import ist Teil der App und funktioniert deshalb auf einer selbst gehosteten Kopie genauso. Übernommen werden nur Eurobeträge. Wie ManaWG im Vergleich abschneidet, steht unter [Splitwise-Alternative](/splitwise-alternative), und was die kostenlose Splitwise-Version pro Tag erlaubt, unter [Splitwise kostenlos](/splitwise-kostenlos). Andere quelloffene Apps zum Selbsthosten stellt [Open-Source-Splitwise-Alternativen](/open-source-splitwise-alternativen) daneben.',
 			],
 			[
 				'Grenzen',
@@ -267,7 +267,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 		sections: [
 			[
 				'Was der Putzplan kann',
-				'Rhythmus: Jede Aufgabe wiederholt sich in Tagen oder Monaten, Monatsintervalle bleiben kalendertreu\nRotation: Beim Erledigen wählt ManaWG die Person mit der geringsten Auslastung, zugewiesene und überfällige Aufgaben zählen, überfällige stärker\nAbwesenheit: Mitglieder tragen Zeiträume ein, wer abwesend ist, wird bei der nächsten Zuweisung übergangen\nHistorie: Jede Erledigung wird festgehalten, ihr seht also, wer was wann gemacht hat\nErinnerung: Täglich eine Push-Nachricht für zugewiesene Aufgaben, die heute fällig oder bis zu sieben Tage überfällig sind, pro Aufgabe höchstens alle 18 Stunden',
+				'Rhythmus: Jede Aufgabe wiederholt sich in Tagen oder Monaten, Monatsintervalle bleiben kalendertreu\nRotation: Beim Erledigen wählt ManaWG die Person mit der geringsten Auslastung, zugewiesene und überfällige Aufgaben zählen, überfällige stärker\nAbwesenheit: Mitglieder tragen Zeiträume ein, wer abwesend ist, wird bei der nächsten Zuweisung übergangen\nHistorie: Jede Erledigung wird festgehalten, ihr seht also, wer was wann gemacht hat\nErinnerung: Täglich eine Push-Nachricht für zugewiesene Aufgaben am Fälligkeitstag und am Tag danach, pro Aufgabe höchstens alle 18 Stunden',
 			],
 			[
 				'Was ihr braucht',

@@ -8,7 +8,7 @@ export const GROUPS: Array<{
 	{
 		id: 'features',
 		name: 'Funktionen',
-		slugs: ['wg-app', 'putzplan', 'wg-kasse', 'einkaufsliste'],
+		slugs: ['wg-app', 'putzplan', 'wg-kasse', 'einkaufsliste', 'ki-assistent'],
 	},
 	{
 		id: 'compare',
@@ -21,6 +21,8 @@ export const GROUPS: Array<{
 			'tricount-alternative',
 			'ourhome-alternative',
 			'open-source-splitwise-alternativen',
+			'wg-kosten-teilen-app',
+			'putzplan-wg-app-kostenlos',
 		],
 	},
 	{
@@ -130,6 +132,7 @@ const READ_NEXT: Record<string, string[]> = {
 	'tricount-alternative': ['beste-wg-app', 'splitwise-alternative', 'wg-kasse'],
 	'flatastic-alternative': ['beste-wg-app', 'ourhome-alternative', 'putzplan'],
 	'ourhome-alternative': ['beste-wg-app', 'flatastic-alternative', 'putzplan'],
+	'ki-assistent': ['wg-app', 'open-source-wg-app', 'wg-kasse'],
 	'open-source-wg-app': ['wg-app', 'open-source-splitwise-alternativen', 'splitwise-alternative'],
 	'putzplan-selbst-hosten': ['putzplan', 'open-source-wg-app', 'putzplan-vorlage'],
 	'open-source-splitwise-alternativen': [
@@ -137,6 +140,8 @@ const READ_NEXT: Record<string, string[]> = {
 		'splitwise-alternative',
 		'beste-wg-app',
 	],
+	'wg-kosten-teilen-app': ['wg-kasse', 'wg-kosten-aufteilen', 'splitwise-kostenlos'],
+	'putzplan-wg-app-kostenlos': ['putzplan', 'putzplan-vorlage', 'flatastic-alternative'],
 	faq: ['wg-app', 'wg-kasse', 'putzplan'],
 	'ueber-manawg': ['faq', 'wg-app', 'beste-wg-app'],
 };

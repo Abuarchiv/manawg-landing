@@ -14,7 +14,7 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Run it locally
 
-You need Node.js 22 and pnpm 9.
+You need Node.js 24 and pnpm 9.
 
 ```sh
 git clone https://github.com/<you>/manawg-landing.git   # your fork
