@@ -927,7 +927,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	faq: {
 		link: 'Frequently asked questions',
-		updated: '2026-11-22',
+		updated: '2026-12-13',
 		published: '2026-10-29',
 		title: 'ManaWG FAQ: cost, sign-up, data location | ManaWG',
 		description:
@@ -951,7 +951,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'The invite link has expired. How do I get a new one?',
-				'An invite link is valid for 14 days. Any member of the flat creates a new one, with “Invite flatmates” on the flat’s start page or with “New invitation” under Settings → Access → Invitations. Old links can also be revoked there.',
+				'An invite link is valid for 14 days. Any member of the flat creates a new one under Settings → Access → Invitations with “New invitation”. While the welcome card shows on the flat’s start page, “Invite flatmates” works too. The list under Invitations also lets you revoke links that are still valid.',
 			],
 			[
 				'How are expenses split?',
