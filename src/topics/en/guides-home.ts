@@ -404,7 +404,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 	},
 	'house-rules': {
 		link: 'House rules',
-		updated: '2026-11-08',
+		updated: '2026-12-15',
 		published: '2026-10-29',
 		title: 'Roommate agreement template: 10 house rules | ManaWG',
 		description:
@@ -574,7 +574,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'When someone breaks the rules repeatedly',
-				'1. Speak to them one to one, calmly and concretely.\n2. Talk it through together at the flat meeting and ask whether the rule still fits.\n3. Agree a clear consequence, for example that missed cleaning tasks are caught up.\n4. If none of that helps, talk openly about moving out before the mood turns completely.',
+				'1. Speak to them one to one, calmly and concretely.\n2. Talk it through together at the flat meeting and ask whether the rule still fits.\n3. Agree a clear consequence, for example that missed cleaning tasks are caught up.\n4. If none of that helps, talk openly about moving out before the mood turns completely. Who can give notice to whom depends on the contract; see [asking a flatmate to leave](/asking-a-flatmate-to-leave).',
 			],
 			[
 				'House rules, Hausordnung and tenancy agreement',
