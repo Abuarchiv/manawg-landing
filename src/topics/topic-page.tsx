@@ -58,7 +58,13 @@ const withLinks = (text: string, locale: Locale, sponsored?: string) =>
 			);
 		}
 		return (
-			<Link key={`${i}-${m[2]}`} href={localiseHref(locale, m[2])} prefetch={false}>
+			<Link
+				key={`${i}-${m[2]}`}
+				href={localiseHref(locale, m[2])}
+				prefetch={false}
+				// Counted as demo_link_clicked, like the demo link under the headline.
+				data-cta={m[2] === '/demo' ? 'topic_text_demo' : undefined}
+			>
 				{m[1]}
 			</Link>
 		);

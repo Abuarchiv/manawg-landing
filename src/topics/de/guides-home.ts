@@ -400,7 +400,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 	},
 	'wg-regeln': {
 		link: 'WG-Regeln',
-		updated: '2026-10-29',
+		updated: '2026-12-15',
 		published: '2026-10-11',
 		title: 'WG-Regeln Vorlage: 10 Regeln zum Übernehmen | ManaWG',
 		description:
@@ -566,7 +566,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Wenn jemand Regeln wiederholt bricht',
-				'1. Unter vier Augen ansprechen, sachlich und konkret.\n2. In der WG-Runde gemeinsam besprechen, ob die Regel noch passt.\n3. Eine klare Folge vereinbaren, etwa dass verpasste Putzaufgaben nachgeholt werden.\n4. Hilft nichts davon, offen über einen Auszug sprechen, bevor die Stimmung ganz kippt.',
+				'1. Unter vier Augen ansprechen, sachlich und konkret.\n2. In der WG-Runde gemeinsam besprechen, ob die Regel noch passt.\n3. Eine klare Folge vereinbaren, etwa dass verpasste Putzaufgaben nachgeholt werden.\n4. Hilft nichts davon, offen über einen Auszug sprechen, bevor die Stimmung ganz kippt. Wer wem kündigen darf, hängt vom Vertrag ab; mehr dazu im Ratgeber [Mitbewohner kündigen](/mitbewohner-kuendigen).',
 			],
 			[
 				'Regeln, Hausordnung und Mietvertrag',

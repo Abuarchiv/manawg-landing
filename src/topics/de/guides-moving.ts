@@ -614,14 +614,14 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'mitbewohner-kuendigen': {
 		link: 'Mitbewohner kündigen',
-		updated: '2026-10-27',
+		updated: '2026-12-15',
 		published: '2026-10-20',
 		title: 'Mitbewohner kündigen, auch ohne Mietvertrag | ManaWG',
 		description:
 			'Mitbewohner kündigen oder ohne Mietvertrag loswerden: was bei Untermiete, Hauptmietvertrag und Einzelverträgen gilt, mit Fristen, Schriftform und Muster.',
 		h1: 'Mitbewohner kündigen: was je nach Vertrag geht',
 		intro:
-			'Wenn das Zusammenleben nicht mehr funktioniert, kommt schnell die Frage, ob man einen Mitbewohner einfach rauswerfen kann. Die Antwort hängt fast nur davon ab, wer mit wem einen Vertrag hat. Wer selbst Vermieter des Mitbewohners ist, kann kündigen, alle anderen nicht. Diese Seite gibt einen Überblick nach dem Bürgerlichen Gesetzbuch und ersetzt keine Rechtsberatung. Bei einem konkreten Fall helfen Mietervereine oder eine Anwältin für Mietrecht.',
+			'Kann ich einem Mitbewohner kündigen? Das hängt davon ab, wer mit wem einen Vertrag hat: Nur wer selbst Vermieter des Mitbewohners ist, kann ihm kündigen. Beim gemeinsamen Hauptmietvertrag kann kein Mitbewohner einem anderen kündigen, bei Einzelverträgen kann es nur der Vermieter. Diese Seite gibt einen Überblick nach dem Bürgerlichen Gesetzbuch und ersetzt keine Rechtsberatung. Bei einem konkreten Fall helfen Mietervereine oder eine Anwältin für Mietrecht.',
 		sections: [
 			[
 				'Erst klären: Wer hat welchen Vertrag?',
@@ -658,6 +658,10 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			[
 				'Mitbewohner ohne Mietvertrag loswerden',
 				'Entscheidend: Zahlt die Person für das Zimmer Miete oder nicht?\nMit Miete: Auch ohne Papier besteht ein Mietvertrag, der Vermieter schuldet die Überlassung, der Mieter die vereinbarte Miete (§ 535 BGB). Gekündigt wird schriftlich nach den Regeln oben, und die Person bleibt bis zum Ende der Frist.\nLänger als ein Jahr: Wird ein Mietvertrag für längere Zeit als ein Jahr nicht schriftlich geschlossen, gilt er für unbestimmte Zeit (§ 550 BGB). Gekündigt werden kann dann frühestens zum Ablauf eines Jahres nach Überlassung des Wohnraums.\nOhne Miete: Zahlt die Person nichts und leistet auch sonst keine Gegenleistung, ist das in der Regel kein Mietvertrag, sondern eine unentgeltliche Überlassung, also Leihe (§ 598 BGB). Ist keine Dauer vereinbart und ergibt sie sich nicht aus dem Zweck, kann die Rückgabe jederzeit verlangt werden (§ 604 Abs. 3 BGB). Fordert die Person schriftlich zum Auszug auf und setzt eine angemessene Frist.\nGrauzone: Ob Geld für Strom oder Einkäufe schon als Miete zählt und wer bei einem gemeinsamen Hauptmietvertrag die Rückgabe verlangen kann, hängt vom Einzelfall ab und ist ein Fall für einen Mieterverein.\nWenn die Person bleibt: In beiden Fällen bleibt nur der Weg über das Gericht. Schloss tauschen oder Sachen vor die Tür stellen ist verbotene Eigenmacht (§ 858 Abs. 1 BGB).',
+			],
+			[
+				'Auszug vereinbart: laufende Kosten nach Tagen teilen',
+				'Wenn alle einverstanden sind, könnt ihr laufende Kosten wie das Internet nach Tagen teilen.\nBeispiel: Das Internet kostet 30 € für 30 Tage. Eine Person bleibt die ganze Zeit, eine zieht nach Tag 10 aus, die neue zieht an Tag 11 ein.\nRechnung: 30 + 10 + 20 sind zusammen 60 Tage, also 0,50 € pro Person und Tag.\nErgebnis: Wer bleibt, zahlt 15 €, wer auszieht, 5 €, und wer einzieht, 10 €.\nMit euren eigenen Daten rechnet das der [Tagesgenau-Rechner](/nebenkosten-tagesgenau-rechner).\nFür künftige gemeinsame Ausgaben könnt ihr die neue Person per Link in eure WG in ManaWG einladen. Die [ManaWG-Demo](/demo) zeigt die App mit Beispieldaten, ohne Anmeldung.',
 			],
 			[
 				'Bevor es so weit kommt',
@@ -901,7 +905,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'wg-auszug-checkliste': {
 		link: 'WG-Auszug',
-		updated: '2026-11-06',
+		updated: '2026-12-15',
 		published: '2026-10-19',
 		title: 'WG-Auszug: Checkliste für Kündigung und Kaution | ManaWG',
 		description:
@@ -912,7 +916,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 		sections: [
 			[
 				'Kündigung und Fristen',
-				'Prüft zuerst euren [Vertrag](/wg-mietvertrag). Bei einem unbefristeten Mietvertrag gilt für Mieter meist eine Kündigungsfrist von drei Monaten. Bei einem möblierten Zimmer in der Wohnung des Hauptmieters können kürzere Fristen gelten. Beispiele mit Datum und ein Muster stehen unter [WG-Zimmer kündigen](/wg-zimmer-kuendigen). Kündigt schriftlich und sagt der WG möglichst früh Bescheid, auch wenn ihr formal noch Zeit habt. Die anderen brauchen Wochen, um jemanden zu finden.',
+				'Prüft zuerst euren [Vertrag](/wg-mietvertrag). Bei einem unbefristeten Mietvertrag gilt für Mieter meist eine Kündigungsfrist von drei Monaten. Bei einem möblierten Zimmer in der Wohnung des Hauptmieters können kürzere Fristen gelten. Beispiele mit Datum und ein Muster stehen unter [WG-Zimmer kündigen](/wg-zimmer-kuendigen). Kündigt schriftlich und sagt der WG möglichst früh Bescheid, auch wenn ihr formal noch Zeit habt. Die anderen brauchen Wochen, um jemanden zu finden. Wenn ihr klären wollt, ob ihr selbst einem Mitbewohner kündigen könnt, lest [Mitbewohner kündigen](/mitbewohner-kuendigen).',
 			],
 			[
 				'Nachmieter finden',
