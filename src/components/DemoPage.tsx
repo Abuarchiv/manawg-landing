@@ -46,9 +46,7 @@ export function DemoPage({ locale }: { locale: Locale }) {
 				<LanguageLink to={locale === 'de' ? 'en' : 'de'} href={t.other} className={LINK} />
 				{/* Solid pill, the one primary action of the page; ::after keeps the 44 px touch target around the 32 px pill. */}
 				<a
-					href={appUrl(
-						'/signup?action=create&utm_source=seo_demo&utm_medium=organic&utm_campaign=2026-12-14',
-					)}
+					href={appUrl('/signup?action=create')}
 					data-cta="demo_create"
 					className="relative inline-flex h-8 flex-none items-center whitespace-nowrap rounded-full bg-(--ink) px-2.5 text-[12px] font-semibold text-(--paper) no-underline after:absolute after:inset-x-0 after:-inset-y-[6px] after:content-['']"
 				>
@@ -65,7 +63,7 @@ export function DemoPage({ locale }: { locale: Locale }) {
 			<iframe
 				src={t.frame}
 				title={t.frameTitle}
-				className="box-border min-h-0 w-full max-w-[430px] flex-1 border-0 md:mb-4 md:rounded-[28px] md:border md:border-(--text-3)"
+				className="box-border min-h-[300px] w-full max-w-[430px] flex-1 border-0 md:mb-4 md:rounded-[28px] md:border md:border-(--text-3)"
 			/>
 		</main>
 	);
