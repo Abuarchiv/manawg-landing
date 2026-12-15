@@ -34,12 +34,8 @@ test('markdown links in the text point to existing pages', () => {
 	for (const [slug, t] of Object.entries(TOPICS_DE)) {
 		const texts = [t.intro, ...t.sections.map(([, a]) => a), ...(t.faq ?? []).map(([, a]) => a)];
 		for (const text of texts)
-			for (const m of text.matchAll(
-				/\]\((\/[a-z0-9-]*|\/demo\?utm_source=seo_wg_wechsel&utm_medium=referral&utm_campaign=2026-12-15)\)/g,
-			)) {
-				const path = (m[1] ?? '').split('?')[0] ?? '';
-				assert.ok(ok(path), `${slug}: ${m[1]}`);
-			}
+			for (const m of text.matchAll(/\]\((\/[a-z0-9-]*)\)/g))
+				assert.ok(ok(m[1] ?? ''), `${slug}: ${m[1]}`);
 	}
 });
 

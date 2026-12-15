@@ -139,7 +139,7 @@ for (const path of PAGES) {
 	});
 }
 
-test('flatmate handover demo CTA keeps its locale and campaign tags', async ({
+test('flatmate handover demo link keeps its locale and is counted', async ({
 	page,
 	context,
 	baseURL,
@@ -150,14 +150,14 @@ test('flatmate handover demo CTA keeps its locale and campaign tags', async ({
 		[
 			'/mitbewohner-kuendigen',
 			'ManaWG-Demo',
-			'/demo?utm_source=seo_wg_wechsel&utm_medium=referral&utm_campaign=2026-12-15',
+			'/demo',
 			'en',
 			'https://manawg.com/en/asking-a-flatmate-to-leave',
 		],
 		[
 			'/en/asking-a-flatmate-to-leave',
-			'try the ManaWG demo',
-			'/en/demo?utm_source=seo_wg_wechsel&utm_medium=referral&utm_campaign=2026-12-15',
+			'ManaWG demo',
+			'/en/demo',
 			'de',
 			'https://manawg.com/mitbewohner-kuendigen',
 		],
@@ -171,8 +171,9 @@ test('flatmate handover demo CTA keeps its locale and campaign tags', async ({
 		await expect(
 			page.locator(`link[rel="alternate"][hreflang="${alternateLang}"]`),
 		).toHaveAttribute('href', alternateHref);
-		await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
-		await expect(page.locator('main')).not.toContainText('[ManaWG-Demo]');
+		const demo = page.getByRole('link', { name, exact: true });
+		await expect(demo).toHaveAttribute('href', href);
+		await expect(demo).toHaveAttribute('data-cta', 'topic_text_demo');
 	}
 });
 

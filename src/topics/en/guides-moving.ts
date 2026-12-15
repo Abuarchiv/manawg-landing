@@ -667,7 +667,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			'Can you end a flatmate’s tenancy in Germany? What applies to subletting, joint tenancy and individual contracts, plus notice periods, written form and a model.',
 		h1: 'Asking a flatmate to leave in Germany: what is possible under each contract',
 		intro:
-			'Can I give notice to a flatmate? It depends on who has a contract with whom: only someone who is the flatmate’s landlord can give notice to them. With a joint main tenancy, no tenant can give notice to another; with individual contracts, only the landlord can. When living together stops working, the question comes quickly whether you can simply throw a flatmate out. This page gives an overview under the Bürgerliches Gesetzbuch (BGB, the German Civil Code) and is not legal advice. For a specific case, a Mieterverein (tenants’ association) or a lawyer specialising in tenancy law can help.',
+			'Can I give notice to a flatmate? It depends on who has a contract with whom: only someone who is the flatmate’s landlord can give notice to them. With a joint main tenancy, no tenant can give notice to another; with individual contracts, only the landlord can. This page gives an overview under the Bürgerliches Gesetzbuch (BGB, the German Civil Code) and is not legal advice. For a specific case, a Mieterverein (tenants’ association) or a lawyer specialising in tenancy law can help.',
 		sections: [
 			[
 				'First settle who has which contract',
@@ -699,11 +699,15 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'If the flatmate does not want to leave',
-				'Talk to each other first, preferably about specific incidents rather than accusations, and write down what you agree.\nWith subletting, the main tenant gives notice under the rules above. If the person then does not move out, the only route is an eviction lawsuit at the local court.\nWith a joint main tenancy, only an agreement helps: the person moves out voluntarily, and the landlord and all the other tenants agree to release them from the contract (Aufhebungsvereinbarung, a termination agreement).\nIf you voluntarily agree to split costs by day after a move-out: for €30 internet over 30 days, with one flatmate staying the whole time, one moving out after day 10 and a replacement moving in on day 11, the shares are €15 for the flatmate who stays, €5 for the one moving out and €10 for the replacement. The [split by days calculator](/split-bill-by-days-calculator) shows the split. For future shared expenses, you can invite the new flatmate to your ManaWG flat; [try the ManaWG demo](/demo?utm_source=seo_wg_wechsel&utm_medium=referral&utm_campaign=2026-12-15).\nTenants’ associations and lawyers specialising in tenancy law assess the individual case.',
+				'Talk to each other first, preferably about specific incidents rather than accusations, and write down what you agree.\nWith subletting, the main tenant gives notice under the rules above. If the person then does not move out, the only route is an eviction lawsuit at the local court.\nWith a joint main tenancy, only an agreement helps: the person moves out voluntarily, and the landlord and all the other tenants agree to release them from the contract (Aufhebungsvereinbarung, a termination agreement).\nTenants’ associations and lawyers specialising in tenancy law assess the individual case.',
 			],
 			[
 				'Getting rid of a flatmate without a tenancy agreement',
 				'What matters: does the person pay rent for the room or not?\nWith rent: a tenancy exists even without paper, with the landlord owing the use of the room and the tenant the agreed rent (§ 535 BGB). Notice is given in writing under the rules above, and the person stays until the period ends.\nLonger than a year: if a tenancy for longer than a year is not concluded in writing, it counts as open-ended (§ 550 BGB). It can then be ended at the earliest at the end of one year after the home was handed over.\nWithout rent: if the person pays nothing and gives nothing else in return, it is usually not a tenancy but an unpaid loan of the space (Leihe, § 598 BGB). If no duration was agreed and none follows from the purpose, you can ask for the room back at any time (§ 604 para. 3 BGB). Ask the person in writing to leave and set a reasonable deadline.\nGrey area: whether money for electricity or shopping already counts as rent, and who can demand the return under a joint main tenancy, depends on the case and is one for a tenants’ association.\nIf the person stays: in both cases the court is the only route. Changing the lock or putting belongings outside is forbidden self-help (§ 858 para. 1 BGB).',
+			],
+			[
+				'Move-out agreed: splitting running costs by day',
+				'If everyone agrees, you can split running costs such as the internet by day.\nExample: the internet costs €30 for 30 days. One person stays the whole time, one moves out after day 10 and the new one moves in on day 11.\nCalculation: 30 + 10 + 20 makes 60 days in total, so €0.50 per person per day.\nResult: the person who stays pays €15, the one moving out €5 and the one moving in €10.\nThe [split by days calculator](/split-bill-by-days-calculator) does this with your own dates.\nFor future shared expenses, you can invite the new person to your flat in ManaWG with a link. The [ManaWG demo](/demo) shows the app with sample data, no sign-up needed.',
 			],
 			[
 				'Before it comes to that',
@@ -993,7 +997,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 		sections: [
 			[
 				'Notice and deadlines',
-				'Check your [contract](/flat-share-tenancy-agreement) first. For an open-ended tenancy, the notice period (Kündigungsfrist) for tenants is usually three months. For a furnished room in the main tenant’s flat, shorter periods can apply. Examples with dates and a model letter are in [giving notice on a room](/give-notice-on-a-room). Give notice in writing and tell the flat share as early as possible, even if formally you still have time. The others need weeks to find someone. If you need to know whether you can ask another flatmate to leave, see [asking a flatmate to leave](/asking-a-flatmate-to-leave).',
+				'Check your [contract](/flat-share-tenancy-agreement) first. For an open-ended tenancy, the notice period (Kündigungsfrist) for tenants is usually three months. For a furnished room in the main tenant’s flat, shorter periods can apply. Examples with dates and a model letter are in [giving notice on a room](/give-notice-on-a-room). Give notice in writing and tell the flat share as early as possible, even if formally you still have time. The others need weeks to find someone. Whether you can give notice to a flatmate yourself is covered in [asking a flatmate to leave](/asking-a-flatmate-to-leave).',
 			],
 			[
 				'Finding a replacement tenant',

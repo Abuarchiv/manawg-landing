@@ -35,32 +35,17 @@ test('English markdown links point to /, /guides or a mapped slug', () => {
 			...(t.faq ?? []).map(([, text]) => text),
 		];
 		for (const text of texts) {
-			for (const m of text.matchAll(
-				/\]\((\/[a-z0-9-]*|\/demo\?utm_source=seo_wg_wechsel&utm_medium=referral&utm_campaign=2026-12-15)\)/g,
-			)) {
+			for (const m of text.matchAll(/\]\((\/[a-z0-9-]*)\)/g)) {
 				const target = m[1] ?? '';
-				const path = target.split('?')[0] ?? '';
 				assert.ok(
-					path === '/' || path === '/guides' || path === '/demo' || values.has(path.slice(1)),
+					target === '/' ||
+						target === '/guides' ||
+						target === '/demo' ||
+						values.has(target.slice(1)),
 					`${slug} -> ${target}`,
 				);
 			}
 		}
-	}
-});
-
-test('flatmate handover demo CTA retains its campaign tags in both languages', () => {
-	const expected = '/demo?utm_source=seo_wg_wechsel&utm_medium=referral&utm_campaign=2026-12-15';
-	for (const [locale, slug] of [
-		['de', 'mitbewohner-kuendigen'],
-		['en', 'asking-a-flatmate-to-leave'],
-	] as const) {
-		const topic = topics(locale)[slug];
-		assert.ok(topic);
-		const handover = topic.sections.find(([heading]) =>
-			heading.includes(locale === 'de' ? 'nicht ausziehen' : 'does not want to leave'),
-		)?.[1];
-		assert.ok(handover?.includes(`](${expected})`), `${locale}: demo campaign link`);
 	}
 });
 
