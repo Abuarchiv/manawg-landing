@@ -8,6 +8,11 @@ const TEXT = {
 		home: '/',
 		frame: '/app-demo/index.html',
 		other: '/en/demo',
+		heading: 'WG-App-Demo ohne Anmeldung',
+		example:
+			'Sieh, wer „Blumen für den Balkon“ bezahlt hat und wer wem etwas schuldet – ohne Konto.',
+		start:
+			'Erstellt eure WG in der App und ladet eine Mitbewohnerin oder einen Mitbewohner per Link ein.',
 		note: 'Beispieldaten',
 		cta: 'WG erstellen',
 		frameTitle: 'ManaWG-Demo mit Beispieldaten',
@@ -16,6 +21,9 @@ const TEXT = {
 		home: '/en',
 		frame: '/app-demo-en/index.html',
 		other: '/demo',
+		heading: 'Try the ManaWG demo',
+		example: 'See who paid for “Flowers for the balcony” and who owes what, without an account.',
+		start: 'Create your own flat in the app, then invite a flatmate with a link.',
 		note: 'Sample data',
 		cta: 'Create your flat',
 		frameTitle: 'ManaWG demo with sample data',
@@ -45,10 +53,17 @@ export function DemoPage({ locale }: { locale: Locale }) {
 					{t.cta}
 				</a>
 			</header>
+			<section className="box-border w-full max-w-[430px] flex-none px-4 py-2">
+				<h1 className="mb-1 text-[20px] leading-tight font-semibold text-(--text-1)">
+					{t.heading}
+				</h1>
+				<p className="text-[13px] leading-snug text-(--text-2)">{t.example}</p>
+				<p className="mt-1 text-[13px] leading-snug text-(--text-2)">{t.start}</p>
+			</section>
 			<iframe
 				src={t.frame}
 				title={t.frameTitle}
-				className="box-border min-h-0 w-full max-w-[430px] flex-1 border-0 md:mb-4 md:rounded-[28px] md:border md:border-(--text-3)"
+				className="box-border min-h-[300px] w-full max-w-[430px] flex-1 border-0 md:mb-4 md:rounded-[28px] md:border md:border-(--text-3)"
 			/>
 		</main>
 	);
