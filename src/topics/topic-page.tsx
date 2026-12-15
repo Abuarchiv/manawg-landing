@@ -35,16 +35,21 @@ const anchorId = (s: string) =>
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-|-$/g, '');
 
+// Only the flatmate-handover demo CTA uses an internal link with these fixed campaign tags.
+const LINK_HREF = String.raw`(?:\/[a-z0-9-]*|\/demo\?utm_source=seo_wg_wechsel&utm_medium=referral&utm_campaign=2026-12-15|https:\/\/[^)\s]+)`;
+const LINK_PATTERN = new RegExp(String.raw`(\[[^\]]+\]\(${LINK_HREF}\))`, 'g');
+const LINK_MATCH = new RegExp(String.raw`^\[([^\]]+)\]\((${LINK_HREF})\)$`);
+
 // Reduce markdown links back to the link word for machine text (schema).
 const stripLinks = (text: string) =>
-	text.replace(/\[([^\]]+)\]\((?:\/[a-z0-9-]*|https:\/\/[^)\s]+)\)/g, '$1');
+	text.replace(new RegExp(String.raw`\[([^\]]+)\]\((${LINK_HREF})\)`, 'g'), '$1');
 
 // Links in running text as [word](/path): guides point at each other in the text, not only via the list at the end.
 // Data links are written without the /en prefix; localiseHref adds it for English. [word](https://...) is an external link;
 // a link to the guest's own site (`sponsored`) is part of the cooperation and gets rel="sponsored".
 const withLinks = (text: string, locale: Locale, sponsored?: string) =>
-	text.split(/(\[[^\]]+\]\((?:\/[a-z0-9-]*|https:\/\/[^)\s]+)\))/).map((part, i) => {
-		const m = /^\[([^\]]+)\]\((\/[a-z0-9-]*|https:\/\/[^)\s]+)\)$/.exec(part);
+	text.split(LINK_PATTERN).map((part, i) => {
+		const m = LINK_MATCH.exec(part);
 		if (!m?.[1] || !m[2]) return markGerman(part, locale);
 		if (m[2].startsWith('https://')) {
 			return (

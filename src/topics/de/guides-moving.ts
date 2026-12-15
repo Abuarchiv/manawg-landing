@@ -614,14 +614,14 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'mitbewohner-kuendigen': {
 		link: 'Mitbewohner kündigen',
-		updated: '2026-10-27',
+		updated: '2026-12-15',
 		published: '2026-10-20',
 		title: 'Mitbewohner kündigen, auch ohne Mietvertrag | ManaWG',
 		description:
 			'Mitbewohner kündigen oder ohne Mietvertrag loswerden: was bei Untermiete, Hauptmietvertrag und Einzelverträgen gilt, mit Fristen, Schriftform und Muster.',
 		h1: 'Mitbewohner kündigen: was je nach Vertrag geht',
 		intro:
-			'Wenn das Zusammenleben nicht mehr funktioniert, kommt schnell die Frage, ob man einen Mitbewohner einfach rauswerfen kann. Die Antwort hängt fast nur davon ab, wer mit wem einen Vertrag hat. Wer selbst Vermieter des Mitbewohners ist, kann kündigen, alle anderen nicht. Diese Seite gibt einen Überblick nach dem Bürgerlichen Gesetzbuch und ersetzt keine Rechtsberatung. Bei einem konkreten Fall helfen Mietervereine oder eine Anwältin für Mietrecht.',
+			'Kann ich einem Mitbewohner kündigen? Das hängt davon ab, wer mit wem einen Vertrag hat: Nur wer selbst Vermieter des Mitbewohners ist, kann ihm kündigen. Bei gemeinsamem Hauptmietvertrag kann niemand einem anderen kündigen; bei Einzelverträgen nur der Vermieter. Wenn das Zusammenleben nicht mehr funktioniert, kommt schnell die Frage auf, ob man einen Mitbewohner einfach rauswerfen kann. Diese Seite gibt einen Überblick nach dem Bürgerlichen Gesetzbuch und ersetzt keine Rechtsberatung. Bei einem konkreten Fall helfen Mietervereine oder eine Anwältin für Mietrecht.',
 		sections: [
 			[
 				'Erst klären: Wer hat welchen Vertrag?',
@@ -653,7 +653,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Wenn der Mitbewohner nicht ausziehen will',
-				'Sprecht zuerst miteinander, am besten mit konkreten Vorfällen statt Vorwürfen, und haltet fest, was ihr vereinbart.\nBei Untermiete kündigt der Hauptmieter nach den Regeln oben. Zieht die Person danach nicht aus, bleibt nur die Räumungsklage beim Amtsgericht.\nBeim gemeinsamen Hauptmietvertrag hilft nur eine Einigung: Die Person zieht freiwillig aus, und Vermieter und alle übrigen Mieter vereinbaren, dass sie aus dem Vertrag entlassen wird (Aufhebungsvereinbarung).\nMietervereine und Anwälte für Mietrecht klären den Einzelfall.',
+				'Sprecht zuerst miteinander, am besten mit konkreten Vorfällen statt Vorwürfen, und haltet fest, was ihr vereinbart.\nBei Untermiete kündigt der Hauptmieter nach den Regeln oben. Zieht die Person danach nicht aus, bleibt nur die Räumungsklage beim Amtsgericht.\nBeim gemeinsamen Hauptmietvertrag hilft nur eine Einigung: Die Person zieht freiwillig aus, und Vermieter und alle übrigen Mieter vereinbaren, dass sie aus dem Vertrag entlassen wird (Aufhebungsvereinbarung).\nWenn ihr euch bei einem vereinbarten Auszug freiwillig auf eine tageweise Teilung einigt: Bei 30 € Internet für 30 Tage, einer Person, die den ganzen Zeitraum bleibt, einem Auszug nach Tag 10 und einem Einzug des Ersatzes an Tag 11, entfallen 15 € auf die bleibende Person, 5 € auf die ausziehende Person und 10 € auf den Ersatz. Der [Tagesgenau-Rechner](/nebenkosten-tagesgenau-rechner) zeigt die Aufteilung. Für künftige gemeinsame Ausgaben könnt ihr den neuen Mitbewohner in ManaWG einladen; probiert dafür die [ManaWG-Demo](/demo?utm_source=seo_wg_wechsel&utm_medium=referral&utm_campaign=2026-12-15).\nMietervereine und Anwälte für Mietrecht klären den Einzelfall.',
 			],
 			[
 				'Mitbewohner ohne Mietvertrag loswerden',
@@ -901,7 +901,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'wg-auszug-checkliste': {
 		link: 'WG-Auszug',
-		updated: '2026-11-06',
+		updated: '2026-12-15',
 		published: '2026-10-19',
 		title: 'WG-Auszug: Checkliste für Kündigung und Kaution | ManaWG',
 		description:
@@ -912,7 +912,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 		sections: [
 			[
 				'Kündigung und Fristen',
-				'Prüft zuerst euren [Vertrag](/wg-mietvertrag). Bei einem unbefristeten Mietvertrag gilt für Mieter meist eine Kündigungsfrist von drei Monaten. Bei einem möblierten Zimmer in der Wohnung des Hauptmieters können kürzere Fristen gelten. Beispiele mit Datum und ein Muster stehen unter [WG-Zimmer kündigen](/wg-zimmer-kuendigen). Kündigt schriftlich und sagt der WG möglichst früh Bescheid, auch wenn ihr formal noch Zeit habt. Die anderen brauchen Wochen, um jemanden zu finden.',
+				'Prüft zuerst euren [Vertrag](/wg-mietvertrag). Bei einem unbefristeten Mietvertrag gilt für Mieter meist eine Kündigungsfrist von drei Monaten. Bei einem möblierten Zimmer in der Wohnung des Hauptmieters können kürzere Fristen gelten. Beispiele mit Datum und ein Muster stehen unter [WG-Zimmer kündigen](/wg-zimmer-kuendigen). Kündigt schriftlich und sagt der WG möglichst früh Bescheid, auch wenn ihr formal noch Zeit habt. Die anderen brauchen Wochen, um jemanden zu finden. Wenn ihr klären wollt, ob ihr selbst einem Mitbewohner kündigen könnt, lest [Mitbewohner kündigen](/mitbewohner-kuendigen).',
 			],
 			[
 				'Nachmieter finden',

@@ -660,14 +660,14 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 	},
 	'asking-a-flatmate-to-leave': {
 		link: 'Asking a flatmate to leave',
-		updated: '2026-10-29',
+		updated: '2026-12-15',
 		published: '2026-10-29',
 		title: 'Asking a flatmate to leave in Germany | ManaWG',
 		description:
 			'Can you end a flatmate’s tenancy in Germany? What applies to subletting, joint tenancy and individual contracts, plus notice periods, written form and a model.',
 		h1: 'Asking a flatmate to leave in Germany: what is possible under each contract',
 		intro:
-			'When living together stops working, the question comes quickly whether you can simply throw a flatmate out. In Germany the answer depends almost entirely on who has a contract with whom. Only someone who is the flatmate’s landlord can give notice (kündigen), nobody else. This page gives an overview under the Bürgerliches Gesetzbuch (BGB, the German Civil Code) and is not legal advice. For a specific case, a Mieterverein (tenants’ association) or a lawyer specialising in tenancy law can help.',
+			'Can I give notice to a flatmate? It depends on who has a contract with whom: only someone who is the flatmate’s landlord can give notice to them. With a joint main tenancy, no tenant can give notice to another; with individual contracts, only the landlord can. When living together stops working, the question comes quickly whether you can simply throw a flatmate out. This page gives an overview under the Bürgerliches Gesetzbuch (BGB, the German Civil Code) and is not legal advice. For a specific case, a Mieterverein (tenants’ association) or a lawyer specialising in tenancy law can help.',
 		sections: [
 			[
 				'First settle who has which contract',
@@ -699,7 +699,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'If the flatmate does not want to leave',
-				'Talk to each other first, preferably about specific incidents rather than accusations, and write down what you agree.\nWith subletting, the main tenant gives notice under the rules above. If the person then does not move out, the only route is an eviction lawsuit at the local court.\nWith a joint main tenancy, only an agreement helps: the person moves out voluntarily, and the landlord and all the other tenants agree to release them from the contract (Aufhebungsvereinbarung, a termination agreement).\nTenants’ associations and lawyers specialising in tenancy law assess the individual case.',
+				'Talk to each other first, preferably about specific incidents rather than accusations, and write down what you agree.\nWith subletting, the main tenant gives notice under the rules above. If the person then does not move out, the only route is an eviction lawsuit at the local court.\nWith a joint main tenancy, only an agreement helps: the person moves out voluntarily, and the landlord and all the other tenants agree to release them from the contract (Aufhebungsvereinbarung, a termination agreement).\nIf you voluntarily agree to split costs by day after a move-out: for €30 internet over 30 days, with one flatmate staying the whole time, one moving out after day 10 and a replacement moving in on day 11, the shares are €15 for the flatmate who stays, €5 for the one moving out and €10 for the replacement. The [split by days calculator](/split-bill-by-days-calculator) shows the split. For future shared expenses, you can invite the new flatmate to your ManaWG flat; [try the ManaWG demo](/demo?utm_source=seo_wg_wechsel&utm_medium=referral&utm_campaign=2026-12-15).\nTenants’ associations and lawyers specialising in tenancy law assess the individual case.',
 			],
 			[
 				'Getting rid of a flatmate without a tenancy agreement',
@@ -982,7 +982,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 	},
 	'moving-out-checklist': {
 		link: 'Moving out',
-		updated: '2026-11-06',
+		updated: '2026-12-15',
 		published: '2026-10-29',
 		title: 'Moving out of a flat share in Germany: checklist | ManaWG',
 		description:
@@ -993,7 +993,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 		sections: [
 			[
 				'Notice and deadlines',
-				'Check your [contract](/flat-share-tenancy-agreement) first. For an open-ended tenancy, the notice period (Kündigungsfrist) for tenants is usually three months. For a furnished room in the main tenant’s flat, shorter periods can apply. Examples with dates and a model letter are in [giving notice on a room](/give-notice-on-a-room). Give notice in writing and tell the flat share as early as possible, even if formally you still have time. The others need weeks to find someone.',
+				'Check your [contract](/flat-share-tenancy-agreement) first. For an open-ended tenancy, the notice period (Kündigungsfrist) for tenants is usually three months. For a furnished room in the main tenant’s flat, shorter periods can apply. Examples with dates and a model letter are in [giving notice on a room](/give-notice-on-a-room). Give notice in writing and tell the flat share as early as possible, even if formally you still have time. The others need weeks to find someone. If you need to know whether you can ask another flatmate to leave, see [asking a flatmate to leave](/asking-a-flatmate-to-leave).',
 			],
 			[
 				'Finding a replacement tenant',

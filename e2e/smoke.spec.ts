@@ -139,6 +139,66 @@ for (const path of PAGES) {
 	});
 }
 
+test('flatmate handover demo CTA keeps its locale and campaign tags', async ({
+	page,
+	context,
+	baseURL,
+}) => {
+	if (!baseURL) throw new Error('Missing test base URL');
+	await context.addCookies([{ name: 'manawg_locale', value: 'de', url: baseURL }]);
+	for (const [path, name, href, alternateLang, alternateHref] of [
+		[
+			'/mitbewohner-kuendigen',
+			'ManaWG-Demo',
+			'/demo?utm_source=seo_wg_wechsel&utm_medium=referral&utm_campaign=2026-12-15',
+			'en',
+			'https://manawg.com/en/asking-a-flatmate-to-leave',
+		],
+		[
+			'/en/asking-a-flatmate-to-leave',
+			'try the ManaWG demo',
+			'/en/demo?utm_source=seo_wg_wechsel&utm_medium=referral&utm_campaign=2026-12-15',
+			'de',
+			'https://manawg.com/mitbewohner-kuendigen',
+		],
+	] as const) {
+		const response = await page.goto(path);
+		expect(response?.status()).toBe(200);
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+			'href',
+			`https://manawg.com${path}`,
+		);
+		await expect(
+			page.locator(`link[rel="alternate"][hreflang="${alternateLang}"]`),
+		).toHaveAttribute('href', alternateHref);
+		await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+		await expect(page.locator('main')).not.toContainText('[ManaWG-Demo]');
+	}
+});
+
+test('moving-out and house-rules guides link contextually to the flatmate notice guide', async ({
+	page,
+	context,
+	baseURL,
+}) => {
+	if (!baseURL) throw new Error('Missing test base URL');
+	await context.addCookies([{ name: 'manawg_locale', value: 'de', url: baseURL }]);
+	for (const [path, name, href] of [
+		['/wg-auszug-checkliste', 'Mitbewohner kündigen', '/mitbewohner-kuendigen'],
+		['/wg-regeln', 'Mitbewohner kündigen', '/mitbewohner-kuendigen'],
+		['/en/moving-out-checklist', 'asking a flatmate to leave', '/en/asking-a-flatmate-to-leave'],
+		['/en/house-rules', 'asking a flatmate to leave', '/en/asking-a-flatmate-to-leave'],
+	] as const) {
+		const response = await page.goto(path);
+		expect(response?.status()).toBe(200);
+		await expect(page.locator(`main section a[href="${href}"]`).first()).toHaveText(name);
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+			'href',
+			`https://manawg.com${path}`,
+		);
+	}
+});
+
 test('roommate guide offers a next step from the move-in checklist', async ({
 	page,
 	context,
