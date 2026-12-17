@@ -518,7 +518,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Wer stellt die Wohnungsgeberbestätigung aus?',
-				'Wohnungsgeber ist, wer euch die Wohnung überlässt. Habt ihr einen eigenen Vertrag mit dem Vermieter oder steht ihr im gemeinsamen Hauptmietvertrag, ist es der Vermieter oder die Hausverwaltung. Bei [Untermiete](/wg-mietvertrag) ist der Hauptmieter der Wohnungsgeber und muss die Bestätigung selbst ausstellen. Er muss den Einzug innerhalb der zwei Wochen bestätigen. Weigert er sich oder kommt die Bestätigung nicht rechtzeitig, sagt ihr der Meldebehörde unverzüglich Bescheid.',
+				'Wohnungsgeber ist, wer euch die Wohnung überlässt. Habt ihr einen eigenen Vertrag mit dem Vermieter oder steht ihr im gemeinsamen Hauptmietvertrag, ist es der Vermieter oder die Hausverwaltung. Bei [Untermiete](/wg-mietvertrag) ist der Hauptmieter der Wohnungsgeber und muss die Bestätigung ausstellen. Er muss den Einzug innerhalb der zwei Wochen bestätigen. Weigert er sich oder kommt die Bestätigung nicht rechtzeitig, sagt ihr der Meldebehörde unverzüglich Bescheid.',
 			],
 			[
 				'Wenn der Hauptmieter die Bestätigung verweigert',
@@ -558,7 +558,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Die erste gemeinsame Ausgabe teilen',
-				'Sprecht euch vor der ersten gemeinsamen Anschaffung nach dem Einzug kurz ab: Wer bezahlt, und wie teilt ihr den Betrag? Haltet die Ausgabe in der [WG-Kasse](/wg-kasse) fest oder probiert das Teilen gemeinsamer Ausgaben ohne Konto in der [ManaWG-Demo](/demo) aus.',
+				'Sprecht euch vor der ersten gemeinsamen Anschaffung nach dem Einzug kurz ab: Wer bezahlt, und wie teilt ihr den Betrag? Haltet die Ausgabe in der [WG-Kasse von ManaWG](/wg-kasse) fest. Wie das Teilen funktioniert, könnt ihr vorher in der [ManaWG-Demo](/demo) mit Beispieldaten ausprobieren, ohne Konto.',
 			],
 		],
 		tables: [

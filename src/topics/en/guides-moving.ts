@@ -550,7 +550,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Who issues the landlord’s confirmation of move-in?',
-				'The Wohnungsgeber (the person who provides the housing) is whoever lets you the flat. If you have your own contract with the landlord or you are named in a joint main tenancy, that is the landlord or the property management. With [subletting](/flat-share-tenancy-agreement), the Hauptmieter (main tenant) is the Wohnungsgeber and has to issue the confirmation personally. They must confirm your move-in within the two weeks. If they refuse or the confirmation does not arrive in time, you tell the registration authority without delay.',
+				'The Wohnungsgeber (the person who provides the housing) is whoever lets you the flat. If you have your own contract with the landlord or you are named in a joint main tenancy, that is the landlord or the property management. With [subletting](/flat-share-tenancy-agreement), the Hauptmieter (main tenant) is the Wohnungsgeber and has to issue the confirmation. They must confirm your move-in within the two weeks. If they refuse or the confirmation does not arrive in time, you tell the registration authority without delay.',
 			],
 			[
 				'If the main tenant refuses the confirmation',
@@ -590,7 +590,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Split your first shared purchase',
-				'Before your first shared purchase after moving in, agree who pays and how to split the cost. Record the expense in [shared expenses](/shared-expenses), or try the flow without an account in the [ManaWG demo](/demo).',
+				'Before your first shared purchase after moving in, agree who pays and how to split the cost. Record it in ManaWG’s [shared expenses](/shared-expenses). To see how splitting works first, try the [ManaWG demo](/demo) with sample data, no account needed.',
 			],
 		],
 		tables: [

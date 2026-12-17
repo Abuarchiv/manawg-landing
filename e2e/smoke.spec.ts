@@ -199,7 +199,7 @@ test('WG registration handoff links are localized and counted', async ({
 		[
 			'/wg-anmeldung',
 			'die-erste-gemeinsame-ausgabe-teilen',
-			'WG-Kasse',
+			'WG-Kasse von ManaWG',
 			'/wg-kasse',
 			'ManaWG-Demo',
 			'/demo',
