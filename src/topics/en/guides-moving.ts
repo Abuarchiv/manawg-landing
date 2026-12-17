@@ -535,7 +535,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 	},
 	'anmeldung-shared-flat': {
 		link: 'Registering your address (Anmeldung)',
-		updated: '2026-10-29',
+		updated: '2026-12-17',
 		published: '2026-10-29',
 		title: 'Anmeldung in a flat share: deadline and form | ManaWG',
 		description:
@@ -550,7 +550,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Who issues the landlord’s confirmation of move-in?',
-				'The Wohnungsgeber (the person who provides the housing) is whoever lets you the flat. If you have your own contract with the landlord or you are named in a joint main tenancy, that is the landlord or the property management. With [subletting](/flat-share-tenancy-agreement), the Hauptmieter (main tenant) is the Wohnungsgeber and has to issue the confirmation personally. They must confirm your move-in within the two weeks. If they refuse or the confirmation does not arrive in time, you tell the registration authority without delay.',
+				'The Wohnungsgeber (the person who provides the housing) is whoever lets you the flat. If you have your own contract with the landlord or you are named in a joint main tenancy, that is the landlord or the property management. With [subletting](/flat-share-tenancy-agreement), the Hauptmieter (main tenant) is the Wohnungsgeber and has to issue the confirmation. They must confirm your move-in within the two weeks. If they refuse or the confirmation does not arrive in time, you tell the registration authority without delay.',
 			],
 			[
 				'If the main tenant refuses the confirmation',
@@ -587,6 +587,10 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			[
 				'After the Anmeldung',
 				'With the registration certificate you can switch your bank account, Rundfunkbeitrag (broadcasting fee) and contracts to the new address. A flat share pays the Rundfunkbeitrag only once; how to split it is covered in the guide to the [Rundfunkbeitrag in a flat share](/rundfunkbeitrag-shared-flat). If it is your first registration in Germany, your tax ID (Steuer-ID) is sent by post, so make sure your name is on the letterbox. What else matters in the first days is summarised in the [moving-in checklist](/moving-in-checklist).',
+			],
+			[
+				'Split your first shared purchase',
+				'Before your first shared purchase after moving in, agree who pays and how to split the cost. Record it in ManaWG’s [shared expenses](/shared-expenses). To see how splitting works first, try the [ManaWG demo](/demo) with sample data, no account needed.',
 			],
 		],
 		tables: [
