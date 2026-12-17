@@ -503,7 +503,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'wg-anmeldung': {
 		link: 'Anmeldung in der WG',
-		updated: '2026-10-27',
+		updated: '2026-12-17',
 		published: '2026-10-20',
 		title: 'WG-Anmeldung: Wer stellt die Wohnungsgeberbestätigung aus?',
 		description:
@@ -518,7 +518,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Wer stellt die Wohnungsgeberbestätigung aus?',
-				'Wohnungsgeber ist, wer euch die Wohnung überlässt. Habt ihr einen eigenen Vertrag mit dem Vermieter oder steht ihr im gemeinsamen Hauptmietvertrag, ist es der Vermieter oder die Hausverwaltung. Bei [Untermiete](/wg-mietvertrag) ist der Hauptmieter der Wohnungsgeber und muss die Bestätigung selbst ausstellen. Er muss den Einzug innerhalb der zwei Wochen bestätigen. Weigert er sich oder kommt die Bestätigung nicht rechtzeitig, sagt ihr der Meldebehörde unverzüglich Bescheid.',
+				'Wohnungsgeber ist, wer euch die Wohnung überlässt. Habt ihr einen eigenen Vertrag mit dem Vermieter oder steht ihr im gemeinsamen Hauptmietvertrag, ist es der Vermieter oder die Hausverwaltung. Bei [Untermiete](/wg-mietvertrag) ist der Hauptmieter der Wohnungsgeber und muss die Bestätigung ausstellen. Er muss den Einzug innerhalb der zwei Wochen bestätigen. Weigert er sich oder kommt die Bestätigung nicht rechtzeitig, sagt ihr der Meldebehörde unverzüglich Bescheid.',
 			],
 			[
 				'Wenn der Hauptmieter die Bestätigung verweigert',
@@ -555,6 +555,10 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			[
 				'Nach der Anmeldung',
 				'Mit der Meldebescheinigung lassen sich Bankkonto, Rundfunkbeitrag und Verträge auf die neue Adresse umstellen. Den Rundfunkbeitrag zahlt die WG nur einmal, wie ihr ihn aufteilt, steht im Ratgeber zum [Rundfunkbeitrag in der WG](/rundfunkbeitrag-wg). Was in den ersten Tagen sonst wichtig ist, fasst die [Einzugs-Checkliste](/wg-einzug-checkliste) zusammen.',
+			],
+			[
+				'Die erste gemeinsame Ausgabe teilen',
+				'Sprecht euch vor der ersten gemeinsamen Anschaffung nach dem Einzug kurz ab: Wer bezahlt, und wie teilt ihr den Betrag? Haltet die Ausgabe in der [WG-Kasse von ManaWG](/wg-kasse) fest. Wie das Teilen funktioniert, könnt ihr vorher in der [ManaWG-Demo](/demo) mit Beispieldaten ausprobieren, ohne Konto.',
 			],
 		],
 		tables: [
