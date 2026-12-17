@@ -117,6 +117,7 @@ const PAGES = [
 	'/putzplan-selbst-hosten',
 	'/ki-assistent',
 	'/sachen-einlagern-auslandssemester',
+	'/wg-anmeldung',
 	'/impressum',
 	'/datenschutz',
 	'/en/guides',
@@ -126,6 +127,7 @@ const PAGES = [
 	'/en/open-source-splitwise-alternatives',
 	'/en/self-hosted-chore-tracker',
 	'/en/ai-assistant',
+	'/en/anmeldung-shared-flat',
 	'/en/privacy',
 ];
 
@@ -174,6 +176,63 @@ test('flatmate handover demo link keeps its locale and is counted', async ({
 		const demo = page.getByRole('link', { name, exact: true });
 		await expect(demo).toHaveAttribute('href', href);
 		await expect(demo).toHaveAttribute('data-cta', 'topic_text_demo');
+	}
+});
+
+test('WG registration handoff links are localized and counted', async ({
+	page,
+	context,
+	baseURL,
+}) => {
+	if (!baseURL) throw new Error('Missing test base URL');
+	await context.addCookies([{ name: 'manawg_locale', value: 'de', url: baseURL }]);
+	for (const [
+		path,
+		sectionId,
+		expenseLabel,
+		expenseHref,
+		demoLabel,
+		demoHref,
+		title,
+		description,
+	] of [
+		[
+			'/wg-anmeldung',
+			'die-erste-gemeinsame-ausgabe-teilen',
+			'WG-Kasse',
+			'/wg-kasse',
+			'ManaWG-Demo',
+			'/demo',
+			'WG-Anmeldung: Wer stellt die Wohnungsgeberbestätigung aus?',
+			'Bei Untermiete stellt der Hauptmieter die Wohnungsgeberbestätigung aus, binnen zwei Wochen. Mit Muster und Hilfe, falls er sich weigert (bis 1.000 € Bußgeld).',
+		],
+		[
+			'/en/anmeldung-shared-flat',
+			'split-your-first-shared-purchase',
+			'shared expenses',
+			'/en/shared-expenses',
+			'ManaWG demo',
+			'/en/demo',
+			'Anmeldung in a flat share: deadline and form | ManaWG',
+			'Register your address (Anmeldung) in a German flat share: the two-week deadline, who issues the landlord’s move-in confirmation and what to do if it is refused.',
+		],
+	] as const) {
+		const response = await page.goto(path);
+		expect(response?.status()).toBe(200);
+		await expect(page).toHaveTitle(title);
+		await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', description);
+		const handoff = page.locator(`#${sectionId}`);
+		await expect(handoff.getByRole('link', { name: expenseLabel, exact: true })).toHaveAttribute(
+			'href',
+			expenseHref,
+		);
+		const demo = handoff.getByRole('link', { name: demoLabel, exact: true });
+		await expect(demo).toHaveAttribute('href', demoHref);
+		await expect(demo).toHaveAttribute('data-cta', 'topic_text_demo');
+		for (const href of [expenseHref, demoHref]) {
+			const linkedPage = await page.request.get(new URL(href, baseURL).toString());
+			expect(linkedPage.status()).toBe(200);
+		}
 	}
 });
 

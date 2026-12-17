@@ -503,7 +503,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'wg-anmeldung': {
 		link: 'Anmeldung in der WG',
-		updated: '2026-10-27',
+		updated: '2026-12-17',
 		published: '2026-10-20',
 		title: 'WG-Anmeldung: Wer stellt die Wohnungsgeberbestätigung aus?',
 		description:
@@ -555,6 +555,10 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			[
 				'Nach der Anmeldung',
 				'Mit der Meldebescheinigung lassen sich Bankkonto, Rundfunkbeitrag und Verträge auf die neue Adresse umstellen. Den Rundfunkbeitrag zahlt die WG nur einmal, wie ihr ihn aufteilt, steht im Ratgeber zum [Rundfunkbeitrag in der WG](/rundfunkbeitrag-wg). Was in den ersten Tagen sonst wichtig ist, fasst die [Einzugs-Checkliste](/wg-einzug-checkliste) zusammen.',
+			],
+			[
+				'Die erste gemeinsame Ausgabe teilen',
+				'Sprecht euch vor der ersten gemeinsamen Anschaffung nach dem Einzug kurz ab: Wer bezahlt, und wie teilt ihr den Betrag? Haltet die Ausgabe in der [WG-Kasse](/wg-kasse) fest oder probiert das Teilen gemeinsamer Ausgaben ohne Konto in der [ManaWG-Demo](/demo) aus.',
 			],
 		],
 		tables: [

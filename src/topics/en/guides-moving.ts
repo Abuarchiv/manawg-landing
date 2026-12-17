@@ -535,7 +535,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 	},
 	'anmeldung-shared-flat': {
 		link: 'Registering your address (Anmeldung)',
-		updated: '2026-10-29',
+		updated: '2026-12-17',
 		published: '2026-10-29',
 		title: 'Anmeldung in a flat share: deadline and form | ManaWG',
 		description:
@@ -587,6 +587,10 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			[
 				'After the Anmeldung',
 				'With the registration certificate you can switch your bank account, Rundfunkbeitrag (broadcasting fee) and contracts to the new address. A flat share pays the Rundfunkbeitrag only once; how to split it is covered in the guide to the [Rundfunkbeitrag in a flat share](/rundfunkbeitrag-shared-flat). If it is your first registration in Germany, your tax ID (Steuer-ID) is sent by post, so make sure your name is on the letterbox. What else matters in the first days is summarised in the [moving-in checklist](/moving-in-checklist).',
+			],
+			[
+				'Split your first shared purchase',
+				'Before your first shared purchase after moving in, agree who pays and how to split the cost. Record the expense in [shared expenses](/shared-expenses), or try the flow without an account in the [ManaWG demo](/demo).',
 			],
 		],
 		tables: [
