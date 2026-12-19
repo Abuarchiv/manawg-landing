@@ -25,7 +25,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Ausgaben teilen und Schulden ausgleichen',
-				'[Gemeinsame Ausgaben](/wg-kasse) teilt ihr gleichmäßig oder mit eigenen Beträgen pro Person und ordnet sie einer von sechs Kategorien zu, etwa Lebensmittel oder Wohnen und Nebenkosten. Die Anteile ergeben immer genau den Betrag. ManaWG schlägt Ausgleiche mit wenigen Überweisungen vor. Ihr markiert sie als bezahlt, die App überweist selbst nichts. Wer für jemand anderen erfasst, trägt dabei selbst einen Anteil. Wie ihr [WG-Kosten zu zweit mit einer App teilt](/wg-kosten-teilen-app), zeigt die kurze Übersicht.',
+				'[Gemeinsame Ausgaben](/wg-kasse) teilt ihr gleichmäßig oder mit eigenen Beträgen pro Person und ordnet sie einer von sechs Kategorien zu, etwa Lebensmittel oder Wohnen und Nebenkosten. Die Anteile ergeben immer genau den Betrag. ManaWG schlägt Ausgleiche mit wenigen Überweisungen vor. Ihr markiert sie als bezahlt, die App überweist selbst nichts. Wer für jemand anderen erfasst, trägt dabei selbst einen Anteil. Wie ihr [WG-Kosten mit einer App teilt](/wg-kosten-teilen-app), zeigt die kurze Übersicht.',
 			],
 			[
 				'Fixkosten und Monatsabrechnung',
@@ -33,7 +33,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Putzplan, Einkauf und Vorräte',
-				'Die [Putzplan-App](/putzplan) wiederholt Aufgaben in Tagen oder Monaten und bestimmt nach der Auslastung, wer als Nächstes dran ist. Wer verreist ist, trägt eine Abwesenheit ein und wird bei der nächsten Zuweisung übergangen. Auch zu zweit behaltet ihr Aufgaben und Abwesenheiten mit einer [kostenlosen Putzplan-App für die WG](/putzplan-wg-app-kostenlos) gemeinsam im Blick. Auf der [gemeinsamen Einkaufsliste](/einkaufsliste) hakt ihr ab und könnt den Einkauf danach als Ausgabe erfassen. Die Vorräte zeigen, was knapp wird, und schlagen vor, was ihr nachkaufen solltet. Erinnerungen an fällige Aufgaben kommen als Push.',
+				'Die [Putzplan-App](/putzplan) wiederholt Aufgaben in Tagen oder Monaten und bestimmt nach der Auslastung, wer als Nächstes dran ist. Wer verreist ist, trägt eine Abwesenheit ein und wird bei der nächsten Zuweisung übergangen. Mehr dazu steht auf der Seite zur [kostenlosen Putzplan-App für die WG](/putzplan-wg-app-kostenlos). Auf der [gemeinsamen Einkaufsliste](/einkaufsliste) hakt ihr ab und könnt den Einkauf danach als Ausgabe erfassen. Die Vorräte zeigen, was knapp wird, und schlagen vor, was ihr nachkaufen solltet. Erinnerungen an fällige Aufgaben kommen als Push.',
 			],
 			[
 				'Kalender, Pinnwand und Chat',
