@@ -63,7 +63,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Split expenses and settle up',
-				'[Shared expenses](/shared-expenses) can be split equally or with a custom amount per person, and each belongs to one of six categories, such as groceries or housing. The shares always add up to exactly the amount. ManaWG suggests settlements with as few transfers as possible. You mark them as paid, because the app does not move money itself. If you add an expense for someone else, your own share has to be more than €0.',
+				'[Shared expenses](/shared-expenses) can be split equally or with a custom amount per person, and each belongs to one of six categories, such as groceries or housing. The shares always add up to exactly the amount. ManaWG suggests settlements with as few transfers as possible. You mark them as paid, because the app does not move money itself. If you add an expense for someone else, your own share has to be more than €0. The guide to [splitting flat costs with an app](/app-to-split-flat-costs) shows how shared bills and repayments fit together.',
 			],
 			[
 				'Fixed costs and the monthly statement',
@@ -71,7 +71,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Cleaning rota, shopping and supplies',
-				'The [cleaning rota app](/cleaning-rota) repeats tasks every few days or months and picks who is next according to workload. Anyone who is away enters their dates and is skipped at the next assignment. On the [shared shopping list](/shopping-list) you tick items off and can then record the shop as an expense. Supplies show what is running low and suggest what to buy. Reminders for due tasks arrive as push notifications.',
+				'The [cleaning rota app](/cleaning-rota) repeats tasks every few days or months and picks who is next according to workload. Anyone who is away enters their dates and is skipped at the next assignment. Read more about the [free cleaning rota app for flat shares](/free-cleaning-rota-app). On the [shared shopping list](/shopping-list) you tick items off and can then record the shop as an expense. Supplies show what is running low and suggest what to buy. Reminders for due tasks arrive as push notifications.',
 			],
 			[
 				'Calendar, noticeboard and chat',
