@@ -66,7 +66,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Modell 1: Alles gleich teilen',
-				'Jede Person zahlt denselben Anteil. Das ist einfach und passt bei Zimmern ähnlicher Größe. Beispiel: Internet kostet 36 Euro im Monat, vier Personen zahlen je 9 Euro. Bei Beträgen, die sich nicht glatt teilen lassen, bleibt ein Cent-Rest. Den sollte nicht immer dieselbe Person tragen, sondern er sollte von Buchung zu Buchung weiterwandern.',
+				'Jede Person zahlt denselben Anteil. Das ist einfach und passt bei Zimmern ähnlicher Größe. Beispiel: Internet kostet 36 Euro im Monat, vier Personen zahlen je 9 Euro. Bei Beträgen, die sich nicht glatt teilen lassen, bleibt ein Cent-Rest. Den sollte nicht immer dieselbe Person tragen, sondern er sollte von Buchung zu Buchung weiterwandern. Zieht jemand mitten im Abrechnungszeitraum ein oder aus, könnt ihr euch auf eine Aufteilung nach Wohntagen einigen und den [Tagesgenau-Rechner](/nebenkosten-tagesgenau-rechner) nutzen.',
 			],
 			[
 				'Modell 2: Miete nach Zimmergröße, Rest gleich',
