@@ -575,6 +575,20 @@ for (const [path, locale] of [
 	});
 }
 
+// Areas count in tenths of a square metre: a room below that has no share, instead of "NaN €".
+test.describe('rent calculator', () => {
+	test.use({ locale: 'de-DE' });
+
+	test('leaves out rooms that round to nothing', async ({ page }) => {
+		await page.goto('/wg-miete-rechner');
+		await page.getByLabel('Gemeinschaftsfläche in m²').fill('0');
+		const rooms = page.locator('fieldset input');
+		for (const i of [0, 1, 2]) await rooms.nth(i).fill('0,04');
+		await expect(page.getByText('Tragt die Miete und mindestens zwei Zimmer ein.')).toBeVisible();
+		await expect(page.getByText('NaN')).toHaveCount(0);
+	});
+});
+
 // The settle-up calculator answers with the fewest transfers and never scrolls sideways on a phone.
 for (const [path, locale, three, amountField] of [
 	['/wer-schuldet-wem-rechner', 'de-DE', '3 Überweisungen', 'Bezahlt von Jonas in Euro'],
