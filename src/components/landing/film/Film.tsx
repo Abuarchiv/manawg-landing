@@ -175,7 +175,7 @@ export function Film() {
 			    A narrow window shows one upright plate under the title instead. */}
 			<section id="film" data-sec="film" tabIndex={-1} className={s.hero}>
 				<div className={s.scene} data-p="" style={{ ...scene(66.7), ...clear }}>
-					<div className={s.wreath}>
+					<div className={s.wreath} data-live="late">
 						{pieces.map(({ name, w, at }) => (
 							<picture key={name}>
 								<source media="(max-aspect-ratio: 4/5)" srcSet={BLANK} />
@@ -190,11 +190,12 @@ export function Film() {
 									alt=""
 									fetchPriority="high"
 									draggable={false}
+									data-art={name}
 								/>
 							</picture>
 						))}
 					</div>
-					<picture className={s.garden}>
+					<picture className={s.garden} data-live="late">
 						<source media="(min-aspect-ratio: 4/5)" srcSet={BLANK} />
 						<img
 							src={plate('garden')}
@@ -206,6 +207,7 @@ export function Film() {
 							fetchPriority="high"
 							decoding="async"
 							draggable={false}
+							data-art="garden"
 						/>
 					</picture>
 					<div className={s.opening}>

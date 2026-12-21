@@ -28,6 +28,79 @@ interface Life {
 }
 
 const LIFE: Partial<Record<Plate, Life>> = {
+	'opening-2': {
+		cloth: [
+			[0.42, 0.45, 0.1, 0.28, 0.06, 0.007, 0.9, 1.8],
+			[0.68, 0.5, 0.07, 0.25, 0.06, 0.007, 0.9, 1.7],
+			[0.87, 0.45, 0.07, 0.25, 0.06, 0.007, 0.9, 1.9],
+			[0.91, 0.28, 0.06, 0.22, 0.04, 0.006, 0.9, 2.2],
+		],
+	},
+	'opening-3': {
+		ride: [0.035, 0.5, 0.47, 0.01, 0.7],
+		cloth: [
+			[0.86, 0.16, -0.12, 0.08, 0.1, 0.014, 0, 3],
+			[0.82, 0.8, -0.14, 0.08, 0.1, 0.014, 0, 2.7],
+		],
+	},
+	'opening-5': {
+		cloth: [
+			[0.55, 0.28, -0.45, -0.25, 0.2, 0.018, 0, 1.2],
+			[0.5, 0.35, -0.42, 0.08, 0.12, 0.02, 1.1, 2],
+			[0.5, 0.6, -0.42, 0.15, 0.14, 0.02, 1, 1.8],
+			[0.88, 0.22, -0.12, 0.28, 0.1, 0.014, 0.9, 2.6],
+		],
+	},
+	'opening-6': {
+		cloth: [
+			[0.5, 0, 0, 0.7, 0.4, 0.007, 0, 1],
+			[0.1, 0.35, -0.06, 0.45, 0.08, 0.014, 0.9, 1.6],
+			[0.83, 0.35, 0, 0.55, 0.08, 0.014, 0.9, 1.5],
+		],
+	},
+	'opening-7': { cloth: [[0.49, 0.55, 0, -0.5, 0.3, 0.008, 0.15, 1.2]] },
+	'opening-9': {
+		ride: [0.014, 0.5, 0.5, 0.012, 1.1],
+		cloth: [
+			[0.42, 0.35, 0.5, -0.25, 0.3, 0.022, 0.1, 1.6],
+			[0.7, 0.47, 0.27, 0.02, 0.12, 0.018, 1, 2.2],
+			[0.19, 0.5, 0, 0.35, 0.08, 0.01, 0, 1.5],
+			[0.37, 0.42, 0, 0.5, 0.1, 0.01, 0, 1.3],
+		],
+	},
+	// It runs off the window, so it only rises: a turn would show where it is cut
+	'opening-10': {
+		ride: [0, 0, 0, 0.007, 0.8],
+		sea: [0.006, 3, 1.3, 0.84, 0.97],
+		cloth: [[0.7, 0.08, 0, 0.35, 0.3, 0.012, 0.5, 1.1]],
+	},
+	'opening-11': {
+		ride: [0.02, 0.4, 0.5, 0.012, 1],
+		cloth: [
+			[0.5, 0.4, 0.45, -0.33, 0.2, 0.022, 0.1, 1.5],
+			[0.35, 0.38, -0.32, -0.1, 0.12, 0.016, 0.1, 1.5],
+			[0.25, 0.83, 0, 0.12, 0.08, 0.007, 0.8, 2.4],
+		],
+	},
+	'opening-12': {
+		cloth: [
+			[0.94, 0.7, 0, -0.6, 0.07, 0.007, 0.1, 1.1],
+			[0.82, 0.5, 0, -0.35, 0.06, 0.006, 0.1, 1.3],
+		],
+	},
+	garden: {
+		cloth: [
+			[0.6, 0.33, 0.12, -0.06, 0.06, 0.007, 0, 1.6],
+			[0.62, 0.32, 0.15, 0.02, 0.04, 0.009, 1, 2.2],
+			[0.86, 0.41, 0.12, -0.04, 0.07, 0.008, 0, 1.6],
+			[0.64, 0.55, 0, -0.13, 0.04, 0.005, 0.1, 1.1],
+			[0.68, 0.7, 0, -0.1, 0.1, 0.006, 0.1, 1.3],
+			[0, 0.02, 0.17, 0.02, 0.08, 0.009, 0.3, 1.4],
+			[0.68, 0.8, 0.04, 0.1, 0.06, 0.006, 0.8, 1.8],
+			[0.54, 0.78, 0, 0.12, 0.05, 0.005, 0.8, 1.7],
+			[0.83, 0.78, 0.05, 0.12, 0.06, 0.006, 0.8, 1.9],
+		],
+	},
 	ship: {
 		ride: [0.018, 0.5, 0.86, 0.007, 0.8],
 		sea: [0.005, 5, 1.5, 0.76, 0.9],
@@ -198,7 +271,7 @@ void main(){
 
 /** Fine enough for the cloaks of the procession, which is one very wide plate */
 const NET = [160, 48] as const;
-const MOST_PIXELS = 6e6;
+const MOST_PIXELS = 8e6;
 /** The green of the plates and the white in them. */
 const INK = [10 / 255, 105 / 255, 56 / 255] as const;
 const PAPER = 252 / 255;
@@ -207,17 +280,21 @@ interface Sheet {
 	img: HTMLImageElement;
 	life: Life;
 	texture: WebGLTexture;
-	/** Left, top, width and height within the scene in pixels; the way it travels, and when. */
-	box: [number, number, number, number];
-	fly: [number, number, number, number];
-	lag: number;
 	flip: boolean;
 }
 
 const pause = () => new Promise(requestAnimationFrame);
 
+const stirred = (gone: AbortSignal) =>
+	new Promise<unknown>((done) => {
+		for (const type of ['pointermove', 'pointerdown', 'scroll'])
+			addEventListener(type, done, { once: true, passive: true, signal: gone });
+	});
+
 async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void) | null> {
-	const pictures = [...scene.querySelectorAll<HTMLImageElement>(':scope > img[data-art]')].filter(
+	// The opening is complete without it: the net comes when the visitor first stirs
+	if (scene.dataset.live === 'late') await stirred(gone);
+	const pictures = [...scene.querySelectorAll<HTMLImageElement>('img[data-art]')].filter(
 		(img) => img.getClientRects().length > 0,
 	);
 	await Promise.all(
@@ -227,7 +304,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 			await img.decode().catch(() => {});
 		}),
 	);
-	if (gone.aborted) return null;
+	if (gone.aborted || pictures.length === 0) return null;
 	const canvas = document.createElement('canvas');
 	const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: true });
 	if (gone.aborted || !gl) return null;
@@ -314,38 +391,22 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 			img,
 			texture,
 			life: LIFE[img.dataset.art as Plate] ?? {},
-			box: [0, 0, 0, 0],
-			fly: [0, 0, 0, 1],
-			lag: 0,
 			flip: getComputedStyle(img).scale.startsWith('-1'),
 		});
 	}
 
-	// The canvas is as wide as the window and as high as everything in the scene
-	const frame = { left: 0, top: 0, w: 0, h: 0, scene: 0 };
+	// The canvas is as wide as the window and as high as everything in the scene, with room for what swings out
+	const frame = { top: 0, w: 0, h: 0 };
 	const measure = () => {
-		const unit = scene.offsetWidth / 100;
-		for (const sheet of sheets) {
-			const { img } = sheet;
-			const read = (name: string) => Number(img.style.getPropertyValue(name)) || 0;
-			sheet.box = [img.offsetLeft, img.offsetTop, img.offsetWidth, img.offsetHeight];
-			sheet.fly = [read('--dx') * unit, read('--dy') * unit, read('--a'), read('--d') || 1];
-			sheet.lag = read('--k') * unit;
-		}
-		const over = 0.03 * scene.offsetWidth; // what swings out over the edge of its plate
-		const top = Math.min(0, ...sheets.map(({ box, fly }) => box[1] + Math.min(0, fly[1]))) - over;
-		const cut = getComputedStyle(scene).clipPath !== 'none';
-		const foot = cut
-			? scene.offsetHeight
-			: Math.max(scene.offsetHeight, ...sheets.map(({ box }) => box[1] + box[3])) + over;
-		Object.assign(frame, {
-			left: -scene.offsetLeft,
-			top,
-			w: document.documentElement.clientWidth,
-			h: foot - top,
-			scene: scene.offsetHeight,
-		});
-		canvas.style.cssText = `position:absolute;left:${frame.left}px;top:${top}px;width:${frame.w}px;height:${frame.h}px`;
+		const room = 0.05 * scene.offsetWidth;
+		const high = scene.offsetHeight;
+		const top = Math.min(0, ...sheets.map(({ img }) => img.offsetTop)) - room;
+		const foot =
+			getComputedStyle(scene).clipPath === 'none'
+				? Math.max(high, ...sheets.map(({ img }) => img.offsetTop + img.offsetHeight)) + room
+				: high;
+		Object.assign(frame, { top, w: document.documentElement.clientWidth, h: foot - top });
+		canvas.style.cssText = `position:absolute;left:${-scene.offsetLeft}px;top:${top}px;width:${frame.w}px;height:${frame.h}px`;
 	};
 	measure();
 	const resized = new ResizeObserver(measure);
@@ -403,7 +464,6 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 		gl.scissor(0, Math.floor(h - to), w, Math.ceil(to - from));
 		gl.clearColor(0, 0, 0, 0);
 		gl.clear(gl.COLOR_BUFFER_BIT);
-		const p = Math.min(1, Math.max(0, (loop.vh - box.top) / (loop.vh + frame.scene)));
 		gl.uniform1f(u('uTime'), time);
 		gl.uniform1f(u('uWind'), wind);
 		const push = Math.min(1, 26 / Math.max(1, Math.hypot(hand.dx, hand.dy)));
@@ -416,13 +476,18 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 		);
 		const reach = 0.07 * Math.max(frame.w, 900);
 		gl.uniform2f(u('uReach'), reach / frame.w, reach / frame.h);
-		for (const { img, texture, life, box: b, fly, lag, flip } of sheets) {
-			const q = Math.min(1, Math.max(0, (p - fly[2]) / fly[3]));
-			const x = b[0] - frame.left + fly[0] * q;
-			const y = b[1] - frame.top + fly[1] * q + (p - 0.5) * lag;
-			if (y + b[3] < from / dpr - 50 || y > to / dpr + 50) continue;
+		for (const { img, texture, life, flip } of sheets) {
+			// The picture itself is still there, unseen, and says where it is
+			const b = img.getBoundingClientRect();
+			if (b.bottom < -160 || b.top > loop.vh + 160) continue;
 			gl.bindTexture(gl.TEXTURE_2D, texture);
-			gl.uniform4f(u('uBox'), x / frame.w, y / frame.h, b[2] / frame.w, b[3] / frame.h);
+			gl.uniform4f(
+				u('uBox'),
+				b.left / frame.w,
+				(b.top - top) / frame.h,
+				b.width / frame.w,
+				b.height / frame.h,
+			);
 			gl.uniform1f(u('uRatio'), img.height / img.width);
 			gl.uniform1f(u('uFlip'), flip ? 1 : 0);
 			const [turn, rx, ry, rise, pace] = life.ride ?? [0, 0, 0, 0, 0];
