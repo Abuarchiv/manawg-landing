@@ -10,9 +10,11 @@
 <style>
 :root{--sai-top:47px;--sai-bottom:34px;--sai-left:0px;--sai-right:0px}
 :root{--sticky-tabs-mask:.5rem}
-html,body{overflow:hidden}
-html.framed,html.framed *{cursor:none!important;-webkit-user-select:none;user-select:none}
-html.framed{-webkit-tap-highlight-color:transparent;touch-action:none}
+html{overflow:hidden auto;scrollbar-width:none;-webkit-tap-highlight-color:transparent}
+html:has(.demo-over){overflow:hidden}
+body{overflow-x:clip}
+/* What scrolls past the sticky header does not show above it */
+body::before{content:"";position:fixed;z-index:50;inset:0 0 auto;height:var(--sai-top);background:var(--background)}
 .demo-over{position:fixed;inset:0;z-index:60}
 .demo-still *{animation:none!important;transition:none!important}
 </style>

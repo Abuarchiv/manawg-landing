@@ -32,7 +32,7 @@ export function DemoPage({ locale }: { locale: FullLocale }) {
 	const t = TEXT[locale];
 	const [w, h, v] = PLATES.house;
 	return (
-		<main id="main" className={`night ${s.page}`}>
+		<div className={`night ${s.page}`}>
 			<header className={s.home}>
 				<Link href={t.home} prefetch={false} className={s.brand}>
 					<span className="mark h-5" />
@@ -40,30 +40,32 @@ export function DemoPage({ locale }: { locale: FullLocale }) {
 				</Link>
 				<LanguageLinks path={localiseHref(locale, '/demo')} className="text-[12px]" />
 			</header>
-			<section className={s.words}>
-				<h1>{t.heading}</h1>
-				<p>{t.example}</p>
-				<p className={s.start}>{t.start}</p>
-			</section>
-			{/* The one primary action of the page */}
-			<a
-				href={appUrl('/signup?action=create')}
-				data-cta="demo_create"
-				className={`btn ${s.action}`}
-			>
-				{t.cta}
-			</a>
-			<img
-				src={`/film/house-n-s.avif?v=${v}`}
-				srcSet={`/film/house-n-s.avif?v=${v} ${w / 2}w, /film/house-n.avif?v=${v} ${w}w`}
-				sizes="74vw"
-				alt=""
-				width={w}
-				height={h}
-				loading="lazy"
-				className={s.house}
-			/>
-			<iframe src={t.frame} title={t.frameTitle} className={s.app} />
-		</main>
+			<main className="contents">
+				<section className={s.words}>
+					<h1>{t.heading}</h1>
+					<p>{t.example}</p>
+					<p className={s.start}>{t.start}</p>
+				</section>
+				{/* The one primary action of the page */}
+				<a
+					href={appUrl('/signup?action=create')}
+					data-cta="demo_create"
+					className={`btn ${s.action}`}
+				>
+					{t.cta}
+				</a>
+				<img
+					src={`/film/house-n-s.avif?v=${v}`}
+					srcSet={`/film/house-n-s.avif?v=${v} ${w / 2}w, /film/house-n.avif?v=${v} ${w}w`}
+					sizes="74vw"
+					alt=""
+					width={w}
+					height={h}
+					loading="lazy"
+					className={s.house}
+				/>
+				<iframe src={t.frame} title={t.frameTitle} className={s.app} />
+			</main>
+		</div>
 	);
 }

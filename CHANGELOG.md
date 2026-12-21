@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 - Set the demo page on the green of the site, with the engraved house beside the phone, and let its sample calendar follow the current week and month instead of standing still in October 2026.
+- Let the app in the demo scroll by wheel and by touch, show the pointer over it and return the keyboard to the button that opened a sheet.
+- Load the plates of the home page in the size a phone shows, after the opening has arrived. Text pages have header, main and footer as landmarks; the home page reads at 400 percent zoom, and buttons keep their outline in high contrast.
 - Put a calculator that opens its page above the table of contents. The rent calculator counts areas in tenths of a square metre as it shows them and announces its result; the English calculators accept "€225.00".
 - Mark commands and addresses in the self-hosting guides as code, keep the first column of a table in view when it scrolls on a phone, and shorten page titles that search results cut off.
 - Redesign the home page as an art page: green line engravings on white with black type (Newsreader for titles, Inter for text). It opens on engraved motifs along the edges of the window, then runs six plates driven by the scroll, an engraved column in WebGL that shows real pieces of the app, the way onto a phone, the questions answered by a sphinx and a night scene with the footer. Without WebGL, and with reduced motion, the column is one still picture. The earlier canvas scenes, the phone film and the hero demo are gone.

@@ -575,6 +575,16 @@ for (const [path, locale] of [
 	});
 }
 
+// The app in the demo page scrolls by itself: it used to hand every wheel and swipe to the page around it.
+test('the demo app scrolls', async ({ page }) => {
+	await page.goto('/demo');
+	const app = page.frameLocator('iframe').locator('html[data-ready]');
+	await expect(app).toBeAttached();
+	await page.locator('iframe').hover();
+	await page.mouse.wheel(0, 300);
+	await expect.poll(() => app.evaluate((html) => html.scrollTop)).toBeGreaterThan(50);
+});
+
 // Areas count in tenths of a square metre: a room below that has no share, instead of "NaN €".
 test.describe('rent calculator', () => {
 	test.use({ locale: 'de-DE' });

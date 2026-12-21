@@ -44,7 +44,10 @@ function loadAhead(root: HTMLElement, signal: AbortSignal) {
 		if (document.readyState === 'complete') done(null);
 		else addEventListener('load', done, { once: true, signal });
 	});
-	const first = Promise.race([opened, scrolled]).then(() => load(all));
+	// A moment later the plates that were held back for the opening (Film.tsx) have their addresses
+	const first = Promise.race([opened, scrolled])
+		.then(() => new Promise((done) => setTimeout(done, 100)))
+		.then(() => load(all));
 	void Promise.all([first, scrolled]).then(() => load(later));
 }
 

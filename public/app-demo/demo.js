@@ -8,12 +8,11 @@
 	const M = JSON.parse(document.getElementById('model').textContent);
 	const Q = new URLSearchParams(location.search);
 	const REF = Q.get('ref') === '1';
-	const FRAMED = !REF && window.parent !== window;
 	const root = document.documentElement;
 	const app = document.getElementById('app');
 	const layer = document.getElementById('layer');
-	// Light like the page around it; on its own, dark with ?theme=dark
-	const light = FRAMED || Q.get('theme') !== 'dark';
+	// Light like the page around it; dark with ?theme=dark
+	const light = Q.get('theme') !== 'dark';
 	root.classList.toggle('dark', !light);
 	root.style.colorScheme = light ? 'light' : 'dark';
 	// Transition between pages: a short cross-fade with the curve of the app
@@ -280,6 +279,7 @@
 		el.innerHTML = tpl(`o-${n.o}`);
 		prep(el);
 		layer.appendChild(el);
+		if (!still) st.opener = document.activeElement;
 		st.over = el;
 		st.overKey = n.o;
 		const sty = el.querySelectorAll('[data-slot=drawer-overlay],[data-slot=drawer-popup]');
@@ -296,6 +296,8 @@
 		st.over = null;
 		st.overKey = null;
 		if (instant) return el.remove();
+		// The keyboard goes on where the overlay was opened
+		if (st.opener?.isConnected) st.opener.focus({ preventScroll: true });
 		const sty = el.querySelectorAll('[data-slot=drawer-overlay],[data-slot=drawer-popup]');
 		let ms = 220;
 		if (sty.length) {
@@ -580,76 +582,6 @@
 		}
 	});
 
-	// ---------------------------------------------------------------- Pointer and scroll towards the landing
-	if (FRAMED) {
-		const fe = window.frameElement;
-		const send = (type, e) => {
-			if (!fe) return;
-			const r = fe.getBoundingClientRect();
-			const s = r.width / fe.clientWidth;
-			const o = { bubbles: true, cancelable: false, composed: true, clientX: r.left + e.clientX * s, clientY: r.top + e.clientY * s, pointerType: e.pointerType || 'mouse', pointerId: e.pointerId || 1, isPrimary: true, buttons: e.buttons, button: e.button };
-			fe.dispatchEvent(new (window.parent.PointerEvent || PointerEvent)(type, o));
-		};
-		// Mouse and pen are reported by Phone.tsx (marked as direct); only touch here, otherwise every click would reach the stage twice
-		for (const t of ['pointermove', 'pointerdown', 'pointerup', 'pointercancel']) addEventListener(t, (e) => { if (e.pointerType === 'touch') send(t, e); }, { passive: true, capture: true });
-		document.addEventListener('pointerleave', (e) => send('pointerleave', e));
-		root.addEventListener('mouseleave', (e) => send('pointerleave', e));
-		// Wheel: after the first click into the app the app scrolls first (the list under the pointer or the screen),
-		// at its edge and before the click the landing page does. When the pointer leaves the phone the page scrolls again.
-		// While the page glides (html.lenis) the wheel goes to the landing as a wheel event so that it runs as smoothly as outside.
-		let bedient = false;
-		addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') bedient = true; }, { capture: true, passive: true });
-		root.addEventListener('mouseleave', () => { bedient = false; });
-		const scroller = (t) => {
-			for (let el = t instanceof Element ? t : null; el && el !== document.body; el = el.parentElement) {
-				const oy = getComputedStyle(el).overflowY;
-				if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return el;
-			}
-			return document.scrollingElement;
-		};
-		addEventListener('wheel', (e) => {
-			e.preventDefault();
-			const el = scroller(e.target);
-			const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-			const max = el.scrollHeight - el.clientHeight;
-			if (bedient && !e.ctrlKey && (dy > 0 ? el.scrollTop < max - 0.5 : el.scrollTop > 0.5)) {
-				el.scrollBy({ top: dy, behavior: Math.abs(dy) >= 50 ? 'smooth' : 'instant' });
-				return;
-			}
-			const P = window.parent;
-			if (P.document.documentElement.classList.contains('lenis')) P.dispatchEvent(new P.WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, ctrlKey: e.ctrlKey, cancelable: true, bubbles: true }));
-			else P.scrollBy({ left: e.deltaX, top: e.deltaY, behavior: 'instant' });
-		}, { passive: false });
-		// Swipe: the screen of the app does not scroll, so a vertical swipe scrolls the landing page (with momentum)
-		let ty = 0;
-		let v = 0;
-		let raf = 0;
-		const fscale = () => (fe ? fe.getBoundingClientRect().width / fe.clientWidth : 1);
-		addEventListener('touchstart', (e) => {
-			cancelAnimationFrame(raf);
-			ty = e.touches[0].clientY;
-			v = 0;
-		}, { passive: true });
-		addEventListener('touchmove', (e) => {
-			const y = e.touches[0].clientY;
-			const dy = (ty - y) * fscale();
-			ty = y;
-			v = dy;
-			window.parent.scrollBy({ top: dy, behavior: 'instant' });
-			if (e.cancelable) e.preventDefault();
-		}, { passive: false });
-		addEventListener('touchend', () => {
-			const step = () => {
-				v *= 0.95;
-				if (Math.abs(v) < 0.4) return;
-				window.parent.scrollBy({ top: v, behavior: 'instant' });
-				raf = window.parent.requestAnimationFrame(step);
-			};
-			raf = window.parent.requestAnimationFrame(step);
-		}, { passive: true });
-		root.classList.add('framed');
-	}
-
 	/**
 	 * Build pages invisibly (one per idle pause): the first build of a page costs the style and layout caches
 	 * of the browser, while the landing scrolled that was the stutter on the first tab change. Afterwards it is discarded.
@@ -678,7 +610,8 @@
 
 	// ---------------------------------------------------------------- Start
 	const start = () => {
-		root.style.setProperty('--sai-top', REF ? '0px' : '47px');
+		// The phone on the page has round corners and no status bar
+		root.style.setProperty('--sai-top', REF ? '0px' : '22px');
 		root.style.setProperty('--sai-bottom', REF ? '0px' : '34px');
 		const ns = Q.get('state');
 		let w = '-';
