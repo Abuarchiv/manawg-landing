@@ -230,11 +230,11 @@ export function Film() {
 				<Head i={0} />
 				<div className={`${s.scene} ${s.cut}`} data-p="" style={scene(57, 63, 1.5)}>
 					<Art name="nike" w={27} x={72} y={-22} flip wide />
-					<Art name="cloud" w={22} x={80} y={0} />
-					<Art name="wind" w={44} x={-3} y={0} />
-					<Art name="wave-1" w={104} x={-2} y={43.5} />
-					<Art name="ship" w={64} x={22} y={10} to={[36, 10]} span={[0.12, 0.62]} />
-					<Art name="wave-2" w={104} x={-2} y={46.5} />
+					<Art name="cloud" w={22} x={80} y={0} narrow={1.5} />
+					<Art name="wind" w={44} x={-3} y={0} narrow={1.5} />
+					<Art name="wave-1" w={104} x={-2} y={43.5} narrow={1.5} />
+					<Art name="ship" w={64} x={22} y={10} to={[36, 10]} span={[0.12, 0.62]} narrow={1.5} />
+					<Art name="wave-2" w={104} x={-2} y={46.5} narrow={1.5} />
 				</div>
 			</section>
 
@@ -243,7 +243,16 @@ export function Film() {
 				<Head i={1} />
 				<div className={s.scene} data-p="" style={scene(37.1, 50, 2.3)}>
 					<Art name="lamp" w={18} x={82.5} y={-31} wide night />
-					<Art name="frieze" w={130} x={-1} y={0} to={[-29, 0]} span={[0.05, 0.9]} night />
+					<Art
+						name="frieze"
+						w={130}
+						x={-1}
+						y={0}
+						to={[-29, 0]}
+						span={[0.05, 0.9]}
+						night
+						narrow={2.3}
+					/>
 				</div>
 			</section>
 
@@ -268,8 +277,8 @@ export function Film() {
 				<Head i={4} />
 				<div className={s.scene} data-p="" style={scene(110, 50, 1.3)}>
 					<Art name="olympus" w={31} x={74} y={-12} wide />
-					<Art name="helios" w={62} x={-10} y={-2} to={[14, -2]} span={[0.1, 0.62]} />
-					<Art name="banquet" w={104} x={-2} y={40} />
+					<Art name="helios" w={62} x={-10} y={-2} to={[14, -2]} span={[0.1, 0.62]} narrow={1.3} />
+					<Art name="banquet" w={104} x={-2} y={40} narrow={1.3} />
 				</div>
 				<p className={`${s.say} ${s.aside}`} data-p="0.06 0.34">
 					<Words text={film.olympus} />

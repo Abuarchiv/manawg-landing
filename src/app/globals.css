@@ -205,6 +205,21 @@ a:hover {
 	opacity: 0.4;
 	cursor: default;
 }
+/* High contrast keeps no backgrounds: the button gets a border, and the mark its colour */
+@media (forced-colors: active) {
+	.btn {
+		border: 2px solid ButtonText;
+		background: ButtonFace;
+	}
+	.btn::before,
+	.btn::after {
+		display: none;
+	}
+	.mark {
+		forced-color-adjust: none;
+		background: CanvasText;
+	}
+}
 /* Topic pages: no preflight, so set the box model and the hairline here */
 .topic-page,
 .topic-page *,

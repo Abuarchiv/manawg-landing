@@ -8,7 +8,7 @@ import { type FullLocale, LANGUAGES, localiseHref, PATHS, toGermanSlug } from '@
 import { pageMetadata } from '@/lib/page-metadata';
 import { schemaIds } from '@/lib/schema-ids';
 import DaySplit from './DaySplit';
-import { artOf, gutter, mono, TopicCta, TopicFooter, TopicHead, title } from './frame';
+import { artOf, gutter, mono, TextPage, TopicCta, title } from './frame';
 import { glue, glueNumber } from './glue-number';
 import RentCalculator from './RentCalculator';
 import RotaGenerator from './RotaGenerator';
@@ -122,7 +122,7 @@ function Table({ t }: { t: TableData }) {
 	const short = t.header.length <= 5 ? 'md:whitespace-nowrap' : 'xl:whitespace-nowrap';
 	const id = `tabelle-${anchorId(t.title)}`;
 	return (
-		<section aria-labelledby={id} className="divider pt-10 pb-10 md:pt-14 md:pb-14">
+		<div className="divider pt-10 pb-10 md:pt-14 md:pb-14">
 			<h2 id={id} className={`${mono} m-0 mb-8 font-normal`}>
 				{t.title}
 			</h2>
@@ -168,7 +168,7 @@ function Table({ t }: { t: TableData }) {
 				</table>
 			</div>
 			{t.note && <p className={`${mono} mt-4 mb-0`}>{t.note}</p>}
-		</section>
+		</div>
 	);
 }
 
@@ -359,43 +359,45 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 	};
 
 	return (
-		<main
-			id="main"
-			tabIndex={-1}
-			className="topic-page min-h-screen flex flex-col bg-(--paper) text-(--text) focus:outline-hidden"
+		<TextPage
+			locale={locale}
+			art={artOf(deSlug)}
+			path={path}
+			active={topicSlug}
+			head={
+				<>
+					<nav
+						aria-label={txt.breadcrumbLabel}
+						className={`${gutter} ${mono} pb-8 md:pb-12 relative`}
+					>
+						<ol className="flex flex-wrap gap-x-2 m-0 p-0 list-none">
+							<li>
+								<Link href={localiseHref(locale, '/')} prefetch={false}>
+									ManaWG
+								</Link>
+							</li>
+							{parentCrumb && (
+								<li>
+									/{' '}
+									<Link href={parentCrumb[1]} prefetch={false}>
+										{parentCrumb[0]}
+									</Link>
+								</li>
+							)}
+							<li aria-current="page">/ {t.link}</li>
+						</ol>
+					</nav>
+					<div className={`${gutter} relative`}>
+						<h1 className={`${title} ${locale === 'de' ? 'hyphens-auto' : 'hyphens-manual'}`}>
+							{glue(t.h1)}
+						</h1>
+					</div>
+				</>
+			}
 		>
 			<JsonLd data={breadcrumb} />
 			<JsonLd data={article} />
 			{faqSchema && <JsonLd data={faqSchema} />}
-
-			<TopicHead locale={locale} art={artOf(deSlug)}>
-				<nav
-					aria-label={txt.breadcrumbLabel}
-					className={`${gutter} ${mono} pb-8 md:pb-12 relative`}
-				>
-					<ol className="flex flex-wrap gap-x-2 m-0 p-0 list-none">
-						<li>
-							<Link href={localiseHref(locale, '/')} prefetch={false}>
-								ManaWG
-							</Link>
-						</li>
-						{parentCrumb && (
-							<li>
-								/{' '}
-								<Link href={parentCrumb[1]} prefetch={false}>
-									{parentCrumb[0]}
-								</Link>
-							</li>
-						)}
-						<li aria-current="page">/ {t.link}</li>
-					</ol>
-				</nav>
-				<div className={`${gutter} relative`}>
-					<h1 className={`${title} ${locale === 'de' ? 'hyphens-auto' : 'hyphens-manual'}`}>
-						{glue(t.h1)}
-					</h1>
-				</div>
-			</TopicHead>
 
 			<div className={`${gutter} flex-1`}>
 				<TopicCta locale={locale} />
@@ -551,8 +553,6 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					</ul>
 				</nav>
 			</div>
-
-			<TopicFooter locale={locale} active={topicSlug} path={path} />
-		</main>
+		</TextPage>
 	);
 }

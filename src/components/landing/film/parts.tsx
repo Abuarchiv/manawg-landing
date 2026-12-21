@@ -22,7 +22,7 @@ export const plate = (name: Plate, cut = '') => `/film/${name}${cut}.avif?v=${PL
  * to, turn and span make it a flyer: it travels to [x, y] while it turns from one angle to the other, within
  * the part [from, length] of the pass. flip mirrors it; wide shows it in wide windows only, where the margins
  * it stands in exist. night is a plate on a block of ink, printed the other way round. soon is fetched ahead of
- * its use.
+ * its use. narrow is how many times larger its scene is set in a narrow window (Film.tsx, scene).
  */
 export function Art({
 	name,
@@ -37,6 +37,7 @@ export function Art({
 	flip,
 	wide,
 	night,
+	narrow = 1.75,
 }: {
 	name: Plate;
 	w: number;
@@ -50,6 +51,7 @@ export function Art({
 	flip?: boolean;
 	wide?: boolean;
 	night?: boolean;
+	narrow?: number;
 }) {
 	const [pw, ph] = PLATES[name];
 	const cut = night ? '-n' : '';
@@ -57,7 +59,7 @@ export function Art({
 		<img
 			src={plate(name, cut)}
 			srcSet={`${plate(name, `${cut}-s`)} ${Math.round(pw / 2)}w, ${plate(name, cut)} ${pw}w`}
-			sizes={`(max-aspect-ratio: 4/5) ${Math.round(w * 1.75)}vw, ${Math.round(w)}vw`}
+			sizes={`(max-aspect-ratio: 4/5) ${Math.round(w * narrow)}vw, ${Math.round(w)}vw`}
 			width={pw}
 			height={ph}
 			alt=""

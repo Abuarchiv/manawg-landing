@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { FullLocale } from '@/lib/locale';
 import { LEGAL_PAGES, type LegalPageId } from '@/lib/page-metadata';
-import { gutter, TopicFooter, TopicHead, title as titleCls } from '@/topics/frame';
+import { gutter, TextPage, title as titleCls } from '@/topics/frame';
 
 /** Frame of the legal pages: head and foot of the text pages around one column of text. */
 export function LegalPage({
@@ -19,16 +19,16 @@ export function LegalPage({
 	children: ReactNode;
 }) {
 	return (
-		<main
-			id="main"
-			tabIndex={-1}
-			className="topic-page min-h-screen flex flex-col bg-(--paper) text-(--text) focus:outline-hidden"
-		>
-			<TopicHead locale={locale} art="scales">
+		<TextPage
+			locale={locale}
+			art="scales"
+			path={LEGAL_PAGES[page][locale].path}
+			head={
 				<div className={`${gutter} relative pt-4 md:pt-10`}>
 					<h1 className={`${titleCls} hyphens-auto`}>{title}</h1>
 				</div>
-			</TopicHead>
+			}
+		>
 			<div className={`${gutter} flex-1 pt-14 md:pt-24`}>
 				<div className="max-w-[68ch] md:ml-[calc((100%+2rem)*5/12)]">
 					{intro}
@@ -37,7 +37,6 @@ export function LegalPage({
 					</div>
 				</div>
 			</div>
-			<TopicFooter locale={locale} path={LEGAL_PAGES[page][locale].path} />
-		</main>
+		</TextPage>
 	);
 }
