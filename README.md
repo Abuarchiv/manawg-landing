@@ -94,7 +94,8 @@ The CSP allows only the configured endpoints.
   `scene.ts` is the way down it as one function of the scroll, `stations.ts` says what the phone and
   the pieces of the app do at each station, `stage.ts` how they are placed, and `sheets.ts` where they
   lie on their sheets. Without WebGL, and with reduced motion, one still picture stands in its place.
-- `house/`, `install/` and `closing/` are the house that goes dark room by room, the way onto a phone,
+- `house/`, `install/` and `closing/` are the house that goes dark room by room, where the visitor
+  carries an oil lamp that shows the day (`lamp.ts` draws it in WebGL, `lantern.ts` moves it), the way onto a phone,
   and the questions, the night scene and the footer with the language menu. `shell/` is the header.
 - `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
   [Lenis](https://lenis.darkroom.engineering), touch stays native, and with reduced motion Lenis is
