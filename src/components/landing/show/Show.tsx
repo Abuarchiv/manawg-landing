@@ -146,7 +146,7 @@ export function Show() {
 			});
 		};
 		const near = new IntersectionObserver(([entry]) => entry?.isIntersecting && begin(), {
-			rootMargin: '250% 0px',
+			rootMargin: '100% 0px',
 		});
 		cv.addEventListener('ahead', begin);
 		near.observe(root);

@@ -23,7 +23,7 @@
   <a href="https://manawg.com/en"><img src=".github/readme/home.jpg" alt="Home page: the title The flat app that counts and the button Create a flat, between green line engravings of a house, a winged horse, a ship and a procession on white"></a>
 </p>
 <p align="center">
-  <img src=".github/readme/column.jpg" alt="The engraved column of the home page with real pieces of the app, the balance, the cleaning rota and the shopping list, flying round it">
+  <img src=".github/readme/column.jpg" alt="The noticeboard of the app: three cards float over a phone in front of the engraved column of the home page">
 </p>
 
 The home page is an art page: green line engravings on white with black type. It opens on engraved
@@ -88,9 +88,10 @@ The CSP allows only the configured endpoints.
 - `film/` holds the opening and the plates. `drive.ts` gives every element marked `data-p` one number,
   `--p`, for how far it has travelled through the window, and the style sheet turns that into
   everything that moves. Nothing plays on its own: when the page stands, the picture stands.
-- `show/` is the engraved column. `gl.ts` draws it in WebGL, `scene.ts` is the way down it as one
-  function of the scroll, `sheets.ts` places the pieces of the app on their sheets. Without WebGL,
-  and with reduced motion, one still picture stands in its place.
+- `show/` is the engraved column with the phone that shows the app. `gl.ts` draws it in WebGL,
+  `scene.ts` is the way down it as one function of the scroll, `stations.ts` says what the phone and
+  the pieces of the app do at each station, `stage.ts` how they are placed, and `sheets.ts` where they
+  lie on their sheets. Without WebGL, and with reduced motion, one still picture stands in its place.
 - `house/`, `install/` and `closing/` are the house that goes dark room by room, the way onto a phone,
   and the questions, the night scene and the footer with the language menu. `shell/` is the header.
 - `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
