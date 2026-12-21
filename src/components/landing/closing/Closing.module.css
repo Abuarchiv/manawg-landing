@@ -27,7 +27,7 @@
 }
 .title {
 	max-width: calc(60 * var(--u));
-	font-size: calc(3.9 * var(--u));
+	font-size: max(26px, calc(3.9 * var(--u)));
 	line-height: 1;
 	word-spacing: 0.07em;
 }
@@ -206,7 +206,7 @@
 }
 .columns {
 	display: grid;
-	grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr));
+	grid-template-columns: minmax(0, 4fr) repeat(2, minmax(0, 2fr)) minmax(0, 3fr);
 	gap: var(--sp-40);
 }
 .brand {
@@ -242,8 +242,14 @@
 .languages > :is(a:hover, a:focus-visible, [aria-current]) {
 	background-size: 100% 1px;
 }
+/* On a very wide window the foot of the page grows along with the title above it */
 .column {
-	font-size: var(--t-17);
+	font-size: clamp(var(--t-17), calc(0.95 * var(--u)), 26px);
+}
+.finale :global(.btn--big) {
+	height: clamp(60px, calc(3.2 * var(--u)), 84px);
+	padding-inline: clamp(34px, calc(1.8 * var(--u)), 48px);
+	font-size: clamp(17px, calc(0.9 * var(--u)), 24px);
 }
 .base {
 	display: flex;
@@ -252,7 +258,7 @@
 	gap: var(--sp-16) var(--sp-40);
 	margin-top: var(--sp-72);
 	padding-bottom: var(--sp-32);
-	font-size: 15px;
+	font-size: clamp(15px, calc(0.8 * var(--u)), 22px);
 }
 .base > :first-child {
 	margin-right: auto;
@@ -268,7 +274,7 @@
 		margin-bottom: calc(4 * var(--u));
 	}
 	.title {
-		font-size: min(calc(4.4 * var(--u)), 56px);
+		font-size: clamp(24px, calc(4.4 * var(--u)), 56px);
 	}
 	.sphinx {
 		display: none;

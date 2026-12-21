@@ -34,6 +34,10 @@
 	width: calc(100 * var(--u));
 	aspect-ratio: 1100 / 1037;
 }
+/* A wide window has the vine in this corner by day, a narrow one a cloud */
+.day {
+	display: none;
+}
 /* The house stands on the foot of the window; its measures are hundredths of its own width */
 .house {
 	--u: calc(var(--wide) / 100);
@@ -63,6 +67,9 @@
 		top: 13svh;
 		right: 8vw;
 	}
+	.day {
+		display: block;
+	}
 	.house {
 		left: 0;
 		transform: translate3d(calc((1 - var(--q)) * (100vw - var(--wide))), 0, 0);
@@ -75,5 +82,16 @@
 	}
 	.stage {
 		position: relative;
+	}
+}
+/* and without that walk a narrow window shows the whole house at once */
+@media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 4 / 5) {
+	.stage {
+		--wide: 96vw;
+		height: calc(64vw + 30svh);
+	}
+	.house {
+		left: 2vw;
+		transform: none;
 	}
 }

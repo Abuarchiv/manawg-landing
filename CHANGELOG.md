@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Set the opening of the home page in under a second, and let no waiting picture show as a broken one. The arrow comes from behind the button instead of across the words.
+- Redraw the bead moulding of the column and the Greek key of the footer band exactly. Cards of the app stay whole and readable while their words stand, and the words roll as fast as the page scrolls.
+- With reduced motion a phone shows the whole house and the column runs out into the white. Headings keep a readable size when the page is zoomed, and the QR code keeps its light ground in forced colours.
+- Keep the title of the column in two rows in every language but Turkish, write iPhone and Android without Turkish capitals, and correct a Polish preposition.
+- Give the form fields of the calculators a visible border, the lists of the privacy policy the size of its text, and the skip link its own ground.
+
 - Carve the plain stone of the column: a Greek key, hanging leaves and a row of flowers on the capital, the key and the leaves again on its foot. The words beside the column stay as long as the cards they describe, and nothing falls across a title. The calendar keeps clear of the edges of the window, and the closing phone fits on a tablet.
 - Let the calendar card turn over and grow evenly until it is the green ground of the next scene instead of bursting within a few pixels, and let the night spread over the house for as long as the scroll that drives it.
 - Light the bath in the night house round the woman who scrubs its floor instead of cutting through her, and keep "Settle Up" on one line.

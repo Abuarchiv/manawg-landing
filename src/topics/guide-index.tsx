@@ -176,7 +176,7 @@ export function GuideIndex({ locale }: { locale: FullLocale }) {
 									width={PLATES[art][0] / 2}
 									height={PLATES[art][1] / 2}
 									loading="lazy"
-									className="pointer-events-none block h-auto w-[calc(100%+2.5rem)] max-w-none -ml-5 mt-4 md:w-[calc(100%+4rem)] md:-ml-16 md:mt-6"
+									className="pointer-events-none block h-auto w-[calc(100%+2.5rem)] max-w-none -ml-5 mt-4 md:w-[calc(100%+2rem)] md:-ml-8 lg:w-[calc(100%+4rem)] lg:-ml-16 md:mt-6"
 								/>
 							</div>
 							<ul className="list-none m-0 p-0 md:col-start-7 md:col-span-6 flex flex-col">

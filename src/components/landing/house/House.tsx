@@ -84,11 +84,13 @@ export function House() {
 					<Type text={line} />
 				</h2>
 			)}
-			{dark && (
-				<div className={s.sky}>
+			<div className={`${s.sky} ${dark ? '' : s.day}`}>
+				{dark ? (
 					<Art name="twins" w={100} x={0} y={0} night />
-				</div>
-			)}
+				) : (
+					<Art name="cloud" w={118} x={-14} y={8} />
+				)}
+			</div>
 			<div className={s.house}>
 				{!dark && <Art name="vine" w={26} x={77} y={-20} flip wide />}
 				<div className={s.plate}>

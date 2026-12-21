@@ -95,7 +95,7 @@ function Head({ i }: { i: number }) {
 	const note = film.notes[i];
 	return (
 		<div className={s.head}>
-			<h2 className={`display ${s.line}`} data-p="0.04 0.3" aria-label={line}>
+			<h2 className={`display ${s.line}`} style={fit(23, line)} data-p="0.04 0.3" aria-label={line}>
 				<Type text={line} />
 			</h2>
 			{note && <p className={s.note}>{note}</p>}
@@ -250,8 +250,8 @@ export function Film() {
 			<section id="bild-1" tabIndex={-1} className={s.act}>
 				<Head i={0} />
 				<div className={`${s.scene} ${s.cut}`} data-p="" style={scene(57, 63, 1.5)}>
-					<Art held={released < 1} name="nike" w={27} x={72} y={-22} flip wide />
-					<Art held={released < 1} name="cloud" w={22} x={80} y={0} narrow={1.5} />
+					<Art held={released < 1} name="nike" w={27} x={72} y={-18} flip wide />
+					<Art held={released < 1} name="cloud" w={22} x={80} y={3} narrow={1.5} />
 					<Art held={released < 1} name="wind" w={44} x={-3} y={0} narrow={1.5} />
 					<Art held={released < 1} name="wave-1" w={104} x={-2} y={43.5} narrow={1.5} />
 					<Art

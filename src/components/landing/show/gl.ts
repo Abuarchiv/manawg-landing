@@ -190,11 +190,14 @@ void main(){
 		art=clamp((art-.5)*max(1.,.8/(length(vec2(gx.x,gy.x))*float(textureSize(uBand,0).x)))+.5,0.,1.); // from close by the edges stay cut, not blurred
 		tone=mix(.13+.17*lit,.82*lit+.36,art.g);
 		draw=mix(1.,art.r,art.g);
-		// the border between two turns: a row of beads between two raised lines
-		float e=min(yy,uPitch-yy), rule=line(e-.182,.014,py);
-		float along=L*TAU*uRadius, bead=length(vec2((fract(along*2.4)-.5)/2.4,(yy<.5*uPitch?yy:yy-uPitch)));
-		float pb=max(px,py);
-		tone=mix(tone,1.1*lit,clamp(rule+(1.-smoothstep(.135-pb,.135+pb,bead)),0.,1.));
+		// the border between two turns: beads and reels between two raised lines. A whole number of them goes round,
+		// so the lower half of a bead, which lies on the next turn of the band, meets its upper half
+		float e=min(yy,uPitch-yy), rule=line(e-.182,.014,py), pb=max(px,py), one=TAU*uRadius/20.;
+		vec2 b=vec2((fract(vL.x*20.)-.5)*one,yy<.5*uPitch?-yy:uPitch-yy);
+		float bead=length(b)-.13, reel=max(abs(abs(b.x)-.5*one+.026)-.014,abs(b.y)-.1);
+		float ball=clamp(.62+(b.y*3.2-b.x*2.6)*1.1,.12,1.1)*lit; // lit from the upper left, like everything
+		tone=mix(tone,1.1*lit,clamp(rule+inside(reel,pb),0.,1.));
+		tone=mix(tone,ball,inside(bead,pb));
 	} else if(vKind<1.5){
 		float f=fract(vL.x*28.)-.5; // flutes: every one a hollow with a lit and a dark side
 		tone=(.34+.66*smoothstep(.5,-.42,f))*lit*1.1*(1.-.8*smoothstep(.40,.5,abs(f)));
@@ -262,7 +265,7 @@ void main(){
 		float a=t.g;
 float bare=uFade.y>uFade.x?smoothstep(uFade.x,uFade.y,gl_FragCoord.y):0.;
 		bare=max(bare,uBare);
-		if(uRoom>0.){ vec2 q=abs(gl_FragCoord.xy-uWords.xy)/uWords.zw; bare=max(bare,uRoom*(1.-smoothstep(1.,1.75,pow(dot(q*q,q*q),.25)))); }
+		if(uRoom>0.){ vec2 q=abs(gl_FragCoord.xy-uWords.xy)/uWords.zw; bare=max(bare,uRoom*(1.-smoothstep(1.,1.75,length(q)))); }
 		if(bare>0.) a*=smoothstep(-.25,.25,abs(fract(gl_FragCoord.y/6.)-.5)*2.-bare*1.5+.25); // engraved: the lines part until nothing is left
 		o=vec4(mix(INK,PAPER,clamp(t.r/max(t.g,.01),0.,1.))*a,a); return;
 	}

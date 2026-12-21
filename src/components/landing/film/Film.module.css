@@ -25,6 +25,10 @@
 	height: auto;
 	user-select: none;
 }
+/* A picture that waits for its turn has no address yet, and Chrome would draw a broken picture in its place */
+.art:not([src]) {
+	visibility: hidden;
+}
 /* Lags behind the page (or runs ahead of it) by --k over the whole pass */
 .drift {
 	transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * var(--k) * var(--u)), 0);
@@ -102,8 +106,8 @@
 	height: auto;
 	user-select: none;
 	transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * var(--k) * var(--v)), 0);
-	animation: appear 1.5s cubic-bezier(0.4, 0, 0.2, 1) both;
-	animation-delay: calc(var(--i) * 110ms);
+	animation: appear 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+	animation-delay: calc(var(--i) * 40ms);
 }
 /* A window nearly as high as wide: a smaller title leaves room for the motifs that stand beside it */
 @media (max-aspect-ratio: 23 / 20) {
@@ -130,7 +134,7 @@
 /* The upright plate of a narrow window */
 .garden {
 	display: none;
-	animation: appear 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+	animation: appear 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 .garden img {
 	display: block;
@@ -184,8 +188,8 @@
 }
 .title .letter {
 	opacity: 1;
-	animation: appear 0.7s both;
-	animation-delay: calc(var(--i) * 42ms + 450ms);
+	animation: appear 0.3s both;
+	animation-delay: calc(var(--i) * 16ms);
 }
 /* The one sentence */
 .lead {
@@ -198,15 +202,12 @@
 .lead span {
 	display: block;
 }
-.lead,
-.go {
-	animation: appear 0.7s 0.8s both;
-}
 /* In a wide window the button is measured like the plate around it, so it stays inside the clearing */
 @media (min-aspect-ratio: 4 / 5) {
 	.go {
-		height: clamp(44px, calc(4.3 * var(--u)), 62px);
-		padding-inline: clamp(18px, calc(2.1 * var(--u)), 30px);
+		height: clamp(44px, calc(4.3 * var(--u)), 84px);
+		padding-inline: clamp(18px, calc(2.1 * var(--u)), 44px);
+		font-size: clamp(17px, calc(1.05 * var(--u)), 24px);
 	}
 }
 /* Not from zero: a browser does not count what starts fully transparent as painted */
@@ -220,6 +221,8 @@
 .down {
 	margin-top: calc(1.5 * var(--u));
 	padding-inline: 16px;
+	/* The arrow comes from behind the button, not across the words above it */
+	clip-path: inset(-14px -100vw -300vh);
 }
 .down img {
 	display: block;
@@ -285,7 +288,7 @@
 }
 .line {
 	max-width: calc(70 * var(--u));
-	font-size: calc(3.9 * var(--u));
+	font-size: max(26px, calc(3.9 * var(--u))); /* the floor is for a page zoomed in */
 	line-height: 1;
 }
 /* The sentence of fact under a line: small, so that the line stays the only large thing beside the plate */
@@ -305,12 +308,19 @@
 /* and stops short of the spear */
 .sky .line {
 	max-width: calc(36 * var(--u));
+	font-size: max(26px, calc(3.9 * var(--u) * var(--fit)));
 }
 .panel .head {
 	padding-top: calc(6 * var(--u));
 	padding-bottom: calc(6 * var(--u));
 }
 
+/* A page zoomed in has no margins for the figures either */
+@media (max-width: 480px) {
+	.wide {
+		display: none;
+	}
+}
 @media (max-aspect-ratio: 4 / 5) {
 	.scene {
 		--f: var(--focus);
@@ -318,7 +328,12 @@
 	}
 	/* The same three steps as in the show and the questions: title, chapter or answer, text */
 	.line {
-		font-size: min(calc(4.4 * var(--u)), 56px);
+		font-size: clamp(24px, calc(4.4 * var(--u)), 56px);
+	}
+	/* where the statue stands far below the title */
+	.sky .line {
+		max-width: none;
+		font-size: clamp(24px, calc(4.4 * var(--u)), 56px);
 	}
 	/* Figures of the margins: a narrow window has no margins */
 	.wide {
