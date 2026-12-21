@@ -71,7 +71,7 @@ const TEXT: Record<
 	},
 };
 const fieldCls =
-	'min-h-[44px] px-3 rounded border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[16px]';
+	'min-h-[44px] px-3 rounded border border-(--ink) bg-transparent text-(--text) text-[16px]';
 const cellCls = 'px-3 py-2 border-b border-[rgb(var(--ink-rgb)/0.1)]';
 const mono = 'text-[12px] tracking-[0.01em] tabular-nums text-(--text)';
 

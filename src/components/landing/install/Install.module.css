@@ -26,7 +26,7 @@
 	margin: 0;
 }
 .name {
-	font-size: calc(1.7 * var(--u));
+	font-size: max(18px, calc(1.7 * var(--u)));
 	line-height: 1;
 	letter-spacing: 0;
 }
@@ -55,9 +55,17 @@
 	height: auto;
 	image-rendering: pixelated;
 }
+/* The code stays dark on light whatever colours the system forces, or no camera reads it */
+@media (forced-colors: active) {
+	.code img {
+		forced-color-adjust: none;
+		padding: 6px;
+		background: #fcfcfc;
+	}
+}
 .code p {
 	margin: 0;
-	font-size: 15px;
+	font-size: clamp(15px, calc(0.9 * var(--u)), 26px);
 }
 .plate {
 	position: absolute;

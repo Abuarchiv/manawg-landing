@@ -63,7 +63,7 @@ export const fr: HomeCopy = {
 			},
 		],
 		end: {
-			name: 'Tout dans une seule appli',
+			name: 'Tout en une appli',
 			text: 'ManaWG tourne dans le navigateur de tous les téléphones, gratuitement et sans pub. L’appli elle-même n’existe qu’en anglais, en allemand et en espagnol.',
 		},
 	},

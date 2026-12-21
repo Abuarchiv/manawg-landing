@@ -68,6 +68,7 @@ export function Show() {
 			let seen = '';
 			let size = '';
 			let head = 0;
+			let last = { q: 0, time: 0 };
 			stop();
 			stop = onFrame(() => {
 				const box = root.getBoundingClientRect();
@@ -94,18 +95,24 @@ export function Show() {
 				}
 				const shot = at(q, W / H, head);
 				frame.classList.toggle('night', shot.night);
+				// The faster the scroll, the faster the words roll: they are gone before the column stands in their place
+				const time = performance.now();
+				const speed = (Math.abs(q - last.q) / Math.max(1, time - last.time)) * 1000;
+				last = { q, time };
+				const pace = `${Math.min(0.7, Math.max(0.12, 0.14 / speed)).toFixed(2)}s`;
 				words.forEach((word, i) => {
 					// a word rolls up into its place, stands, and rolls on: in one go, so it never rests cut in half.
 					// The last one waits for the coins and stays
-					const last = i === words.length - 1;
+					const end = i === words.length - 1;
 					const t = q - i;
-					const roll = t < (last ? -0.14 : -0.42) ? '1' : t > 0.42 && !last ? '-1' : '0';
+					const roll = t < (end ? -0.14 : -0.42) ? '1' : t > 0.34 && !end ? '-1' : '0';
 					if (roll === word.style.getPropertyValue('--roll')) return;
 					// A word that was scrolled past in one leap changes sides without crossing the others
 					word.toggleAttribute(
 						'data-leap',
 						roll !== '0' && word.style.getPropertyValue('--roll') !== '0',
 					);
+					word.style.setProperty('--pace', pace);
 					word.style.setProperty('--roll', roll);
 				});
 				draw.draw(shot);

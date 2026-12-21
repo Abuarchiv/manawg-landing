@@ -8,7 +8,7 @@ import { euro, rentShares } from './rent-calculator';
 import { parseCents } from './settle-up';
 
 const fieldCls =
-	'min-h-[44px] px-3 rounded border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[16px] aria-invalid:border-(--ink) aria-invalid:border-2';
+	'min-h-[44px] px-3 rounded border border-(--ink) bg-transparent text-(--text) text-[16px] aria-invalid:border-(--ink) aria-invalid:border-2';
 const cellCls = 'px-2 sm:px-3 py-2 border-b border-[rgb(var(--ink-rgb)/0.1)]';
 const mono = 'text-[12px] tracking-[0.01em] tabular-nums text-(--text)';
 

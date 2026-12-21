@@ -23,7 +23,13 @@ export function Install() {
 				<dl className={s.ways}>
 					{install.ways.map((way) => (
 						<div key={way.name}>
-							<dt className={`display ${s.name}`}>{way.name}</dt>
+							{/* Turkish capitals would put a dot on the I of these two names */}
+							<dt
+								className={`display ${s.name}`}
+								lang={/^(iPhone|Android)$/.test(way.name) ? 'en' : undefined}
+							>
+								{way.name}
+							</dt>
 							<dd className={s.steps}>{way.steps}</dd>
 						</div>
 					))}

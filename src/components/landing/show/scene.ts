@@ -124,7 +124,7 @@ const WIDE: readonly Key[] = [
 	{ q: 0, eye: [4.3, 0.6, 0.35, -0.72, -0.05, 0.36, -0.2, 0.86] },
 	{ q: 1, eye: [6.4, -0.8, -0.4, 1.02, 0.1, -0.36, 0.1, 0.9] },
 	{ q: 2, eye: [7.6, 0, 0.25, -0.4, -0.16, 0.45, 0, 0.88] },
-	{ q: 3, eye: [3.05, 0, 0, 0.02, -0.07, -0.47, 0, 0.8] },
+	{ q: 3, eye: [3.05, 0, 0, 0.02, -0.07, -0.51, 0, 0.8] },
 	{ q: 4, eye: [8.5, 0, 0.3, -0.12, 0, 0.36, 0, 0.62] },
 	{ q: 5, eye: [6.4, 0, -0.2, 0.1, 0.62, -0.4, 0, 0.74] },
 	{ q: 6, eye: [6.6, 0.4, 0.3, -0.3, 0, 0.36, -0.3, 0.8] },
@@ -312,7 +312,7 @@ const expenses: Station = (t, out, s) => {
 			s,
 			'geld-wein',
 			0.86,
-			[mix(2.4, -0.26, bill) + (s.narrow ? 2.6 * go : 0), 0.76 + (s.narrow ? 0 : 2.4 * go), 1.8],
+			[mix(2.4, -0.26, bill) + (s.narrow ? 2.6 * go : 0), 0.76 + (s.narrow ? 0 : 2.4 * go), 0.95], // before the coin that falls past it
 			{
 				ry: -1.2 * (1 - bill) - 0.16,
 				rz: 0.02,
@@ -348,9 +348,9 @@ const shopping: Station = (t, out, s) => {
 	});
 	const falls = [
 		['amphore', 1.5, -0.62, -2.9, 0.9],
-		['granatapfel', 1.7, -0.52, 0.3, 2.1],
+		['granatapfel', 1.7, -0.52, -0.5, 2.1],
 		['trauben', 1.9, -0.38, -3.3, -0.4],
-		['brot', 1.7, -0.27, 0.7, 1.5],
+		['brot', 1.7, -0.27, -0.1, 1.5],
 		['fisch', 2.1, -0.15, -2.8, 1.1],
 		['feigen', 2.4, -0.05, 0, 0.9],
 		['trauben', 1.7, 0.07, -3, 0.5],
@@ -374,13 +374,13 @@ const chores: Station = (t, out, s) => {
 	const r = s.narrow ? 2.4 : 2.6;
 	const step = ease(-0.22, -0.04, t) + ease(0.05, 0.23, t);
 	const come = settle(-0.62, -0.22, t);
-	const go = ease(0.27, 0.62, t);
+	const go = ease(0.3, 0.6, t);
 	const names = ['putz-altglas', 'putz-kueche', 'putz-bad', 'putz-muell', 'putz-flur'] as const;
 	for (let i = 0; i < 5; i++) {
 		const name = names[i % 5] as Name;
 		const a = ((i - 1) * TAU) / 5 - (TAU / 5) * step + 2.6 * (1 - come) - 1.6 * go + 0.25;
 		const w = 352.8 * PX;
-		const wide = r * (1 + 1.4 * (1 - come) + 1.2 * go);
+		const wide = r * (1 + 1.4 * (1 - come)); // it leaves by rising: a wider ring would cross the words
 		out.push({
 			kind: 'slab',
 			w,
@@ -416,7 +416,7 @@ const board: Station = (t, out, s) => {
 	}
 	const go = ease(0.27, 0.6, t);
 	(['pin-paket', 'pin-symposion', 'pin-schluessel'] as const).forEach((name, i) => {
-		const start = -0.2 + i * 0.06;
+		const start = -0.25 + i * 0.05;
 		const fly = settle(start, start + 0.18, t);
 		if (fly <= 0) return;
 		const [x, y] = [
@@ -491,8 +491,8 @@ const calendar: Station = (t, out, s) => {
 				kind: 'slab',
 				w: unit * 0.965,
 				h: (y1 - y0) * H * 0.955,
-				r: 0.05,
-				d: 0.05,
+				r: unit * 0.12,
+				d: unit * 0.12,
 				front: picture,
 				back: picture,
 				...pose,
@@ -518,7 +518,7 @@ const calendar: Station = (t, out, s) => {
 					: {}),
 				w: grow(mix(day.w, cardW * 0.72, wide)),
 				h: grow(mix(day.h, (cardW * 0.72) / UI.termin[4], wide)),
-				r: mix(mix(0.05, 0.09, wide), 0.3, over),
+				r: mix(unit * mix(0.12, 0.22, wide), 0.3, over),
 				front: over > 0 ? 'ink' : day.front,
 				back: face('termin'),
 				shade: 0,
@@ -530,11 +530,11 @@ const calendar: Station = (t, out, s) => {
 /** Everything owed comes in out of the dark, and the four coins are one again. */
 const settling: Station = (t, out, s) => {
 	const come = settle(-0.54, -0.26, t);
-	const together = ease(-0.06, 0.16, t);
+	const together = ease(0.06, 0.24, t); // once the sum has been read
 	const go = ease(0.3, 0.62, t);
-	const away = ease(-0.06, 0.12, t);
+	const away = ease(0.06, 0.2, t);
 	out.push(
-		card(s, 'saldo', 0.62, [mix(-2.4, 0.1, come) - 3 * away, 0.1, 1.9], {
+		card(s, 'saldo', 0.62, [mix(-2.4, 0.1, come) - 3 * away, 0.1, 1.6], {
 			ry: 1 * (1 - come) + 1 * away + 0.12,
 			rz: -0.04,
 		}),
@@ -563,7 +563,7 @@ const settling: Station = (t, out, s) => {
 			),
 		);
 	});
-	const paid = settle(0.1, 0.26, t);
+	const paid = settle(0.18, 0.32, t);
 	if (paid > 0)
 		out.push(
 			card(s, 'ausgeglichen', 0.92, [0, mix(-1.7, -0.72, paid) - 2.6 * go, 1.5], {
@@ -597,7 +597,7 @@ const arrival: Station = (t, out, s) => {
 	(
 		['geld-wein', 'kauf-honig-ok', 'putz-bad', 'pin-symposion', 'termin', 'ausgeglichen'] as const
 	).forEach((name, i) => {
-		const e = ease(-0.36 + i * 0.05, -0.04 + i * 0.05, t);
+		const e = ease(-0.4 + i * 0.035, -0.12 + i * 0.035, t); // all in before the words have been read
 		if (e <= 0 || e >= 1) return;
 		const a = 1.5 - i * 0.56; // from everywhere but the side of the words
 		const far = (1 - e) * 1.7;
@@ -609,7 +609,7 @@ const arrival: Station = (t, out, s) => {
 				[
 					x + Math.cos(a) * far,
 					y + Math.sin(a) * far * 0.9,
-					depth - 0.5 * Math.sin(Math.PI * e) - 0.12,
+					depth - 0.5 * Math.sin(Math.PI * e) - 0.12 + 0.5 * ease(0.5, 0.75, e), // small only behind the phone
 				],
 				{
 					ry: 0.7 * (1 - e),
@@ -659,7 +659,8 @@ const SKY: readonly (readonly [Figure, number, number, number, number, number])[
 	['bank', 11, 5, 5.6, -4.4, -5],
 	['wolke', 11, 6, -7.4, 0.4, -7],
 	['wolke', 10, 6, 7.2, 0.6, -6],
-	['bank', 10, 6, -1.4, -1.7, 1.9],
+	['bank', 6, 6, -2.9, -1.75, 1.5],
+	['bank', 5, 6, 2.6, -1.9, 1.7],
 ];
 
 /** head is the share of a narrow window that the words above the column take: the more, the lower the column. */
@@ -698,7 +699,7 @@ export function at(q: number, aspect: number, head = 0): Shot {
 		dawn: night ? settle(4 + FLOOD, 4.6, q) : 1,
 		words: narrow
 			? [0.5, 0.84 - low / 2, 0.46, 0.12 + low / 2, there]
-			: [0.5 - 0.335 * side, 0.5, 0.14, 0.17, there],
+			: [0.5 - 0.335 * side, 0.5, 0.17, 0.22, there],
 	};
 	const things: Thing[] = [];
 	const { frame } = gaze(shot);

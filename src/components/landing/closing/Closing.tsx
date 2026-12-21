@@ -32,7 +32,7 @@ function SitePage({ href, children }: { href: string; children: string }) {
 	return (
 		<a href={href} hrefLang={foreign ? LANGUAGES.en.lang : undefined}>
 			{children}
-			{foreign && ' (EN)'}
+			{foreign && '\u00a0(EN)'}
 		</a>
 	);
 }

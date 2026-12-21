@@ -2,7 +2,7 @@
 // name-s.avif is half that, name-n.avif is printed for a block of ink), and a hash of its files for its address.
 export const PLATES = {
 	bath: [1920, 1280, 'fab66d84'],
-	band: [2880, 489, '379d1b52'],
+	band: [2880, 489, '21e9786e'],
 	banquet: [2880, 1920, '0908af70'],
 	messenger: [2200, 1467, '56f74911'],
 	garden: [1365, 2048, '813b1657'],

@@ -57,7 +57,7 @@ export function TextPage({
 		<div className="topic-page relative min-h-screen flex flex-col bg-(--paper) text-(--text)">
 			<a
 				href="#content"
-				className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-5 focus-visible:top-20 focus-visible:z-20 focus-visible:bg-(--ink) focus-visible:px-4 focus-visible:py-3 focus-visible:text-[14px] focus-visible:text-(--paper)"
+				className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-5 focus-visible:top-3 focus-visible:z-20 focus-visible:bg-(--paper) focus-visible:px-4 focus-visible:py-3 focus-visible:text-[14px] focus-visible:text-(--ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--paper)"
 			>
 				{ui(locale).skip}
 			</a>
