@@ -71,7 +71,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Model 1: split everything equally',
-				'Everyone pays the same share. It is simple and suits rooms of similar size. Example: internet costs €36 a month, so four people pay €9 each. When an amount does not divide evenly, a few cents are left over. They should not always fall on the same person but move on from one entry to the next.',
+				'Everyone pays the same share. It is simple and suits rooms of similar size. Example: internet costs €36 a month, so four people pay €9 each. When an amount does not divide evenly, a few cents are left over. They should not always fall on the same person but move on from one entry to the next. If someone moves in or out during the billing period, you can agree to split the bill by days and use the [split by days calculator](/split-bill-by-days-calculator).',
 			],
 			[
 				'Model 2: rent by room size, the rest equally',
