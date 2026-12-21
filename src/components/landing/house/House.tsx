@@ -25,16 +25,21 @@ const ROOMS = [
 	[10.2, 44, 28, 74], // kitchen
 ] as const;
 
+/** The woman who scrubs the floor of the bath kneels half in front of the pillar: the light goes round her back. */
+const BACK =
+	'85.2% 71%, 85.7% 71.5%, 86.5% 72.5%, 86.9% 73.5%, 87.2% 74.4%, 87.4% 75.6%, 87.4% 76.8%, 87.9% 77.9%, 88.9% 79.3%, 88.8% 79.7%, ';
+
 /** One polygon round all rooms from the given one on: from the corner of the plate round each room and back. */
 const lit = (from: number) =>
 	`polygon(${ROOMS.slice(from)
 		.map(
-			([l, t, r, b]) => `0 0, ${l}% ${t}%, ${r}% ${t}%, ${r}% ${b}%, ${l}% ${b}%, ${l}% ${t}%, 0 0`,
+			([l, t, r, b], i) =>
+				`0 0, ${l}% ${t}%, ${r}% ${t}%, ${from + i ? '' : BACK}${r}% ${b}%, ${l}% ${b}%, ${l}% ${t}%, 0 0`,
 		)
 		.join(', ')})`;
 
 /** The way in parts: the night falls between the first two, the lights go out between the last two. */
-const [DUSK, NIGHT, FIRST, LAST] = [0.06, 0.4, 0.42, 0.92];
+const [DUSK, NIGHT, FIRST, LAST] = [0.05, 0.46, 0.49, 0.93];
 
 export function House() {
 	const { film } = useDict();

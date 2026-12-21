@@ -75,7 +75,14 @@ export interface Shot {
 	things: Thing[];
 }
 
-/** The stone: pitch of the band, its radius, and the turned profile above and below as [height, radius]. */
+/** What a course of the stone carries. The number is what the shader calls it; 0 is the band of figures. */
+const COURSE = { flutes: 1, plain: 2, key: 3, leaves: 4, flowers: 5 } as const;
+/** How wide one piece of an ornament is, measured by the height of its course. */
+const PIECE: Record<number, number> = { 3: 6 / 11, 4: 0.6, 5: 1.02 };
+/** A point of the turned profile: height, radius, and the ornament from here down to the next point. */
+type Point = readonly [number, number, (keyof typeof COURSE)?];
+
+/** The stone: pitch of the band, its radius, and the turned profile above and below. */
 export interface Stone {
 	pitch: number;
 	radius: number;
@@ -83,8 +90,8 @@ export interface Stone {
 	per: number;
 	top: number;
 	foot: number;
-	above: readonly (readonly [number, number])[];
-	below: readonly (readonly [number, number])[];
+	above: readonly Point[];
+	below: readonly Point[];
 }
 
 const INK = '0.0392,0.4118,0.2196';
@@ -104,22 +111,23 @@ uniform float uNight;
 `;
 
 const COLUMN_VS = `${HEAD}
-layout(location=0) in vec4 aAt; // share of a turn, height, radius, kind of stone (0 band, 1 fluted, 2 plain)
+layout(location=0) in vec4 aAt; // share of a turn, height, radius, what the course carries (COURSE)
 layout(location=1) in vec3 aSlope; // normal in the plane of the profile: outwards, up; way along the profile
+layout(location=2) in vec3 aRun; // way from the upper edge of the course and to its lower edge; pieces of ornament to one turn
 uniform float uTurn, uPitch;
-out vec3 vP, vN; out vec2 vL; out float vKind, vWay;
+out vec3 vP, vN; out vec2 vL; out vec3 vRun; out float vKind, vWay, vR;
 void main(){
 	float f=TAU*(aAt.x-uTurn);
 	vP=vec3(aAt.z*sin(f),aAt.y+uPitch*uTurn,aAt.z*cos(f));
 	vN=vec3(aSlope.x*sin(f),aSlope.y,aSlope.x*cos(f));
-	vL=aAt.xy; vKind=aAt.w; vWay=aSlope.z;
+	vL=aAt.xy; vKind=aAt.w; vWay=aSlope.z; vRun=aRun; vR=aAt.z;
 	gl_Position=uCam*vec4(vP,1.);
 }`;
 
 // The band runs down the column, one step for every turn. Along it stand the friezes, one after the other: red is the drawing,
 // green the room its figures fill. Behind the figures the stone is dark, as on a painted vase.
 const COLUMN_FS = `${HEAD}
-in vec3 vP, vN; in vec2 vL; in float vKind, vWay;
+in vec3 vP, vN; in vec2 vL; in vec3 vRun; in float vKind, vWay, vR;
 uniform sampler2DArray uBand;
 uniform float uPitch, uRadius, uLayers, uLine, uPer, uDawn;
 uniform vec2 uFade; // from here up to there (pixels from below) the engraving runs out
@@ -129,6 +137,34 @@ uniform mat3 uRot[${SHADOWS}];
 uniform vec4 uBox[${SHADOWS}]; // half width, half height, radius of the corners, bend
 out vec4 o;
 float line(float d,float w,float px){ return 1.-smoothstep(w-px,w+px,abs(d)); }
+float inside(float d,float px){ return 1.-smoothstep(-px,px,d); }
+float bar(vec2 p,vec2 a,vec2 b){ vec2 q=abs(p-.5*(a+b))-.5*abs(b-a)-.5; return max(q.x,q.y); } // one stroke wide
+float tongue(vec2 p,float r){ return p.y>r?abs(p.x)-r:length(p-vec2(0.,r))-r; }
+// Carved courses, white on ink like the friezes: x is what stands out, y the drawing on it
+vec2 carve(){
+	float high=vRun.x+vRun.y, up=vRun.y, a=vL.x*vRun.z, w=TAU*vR/vRun.z, px=max(fwidth(vRun.x),fwidth(vL.x)*TAU*vR)*.75;
+	if(vKind<3.5){ // a Greek key between two rails, eleven strokes high
+		float k=high/11.; vec2 p=vec2(fract(a)*6.-1.,up/k-3.5); px/=k;
+		float d=bar(p,vec2(-2.,0.),vec2(6.,0.));
+		d=min(d,min(bar(p,vec2(0.),vec2(0.,4.)),bar(p,vec2(0.,4.),vec2(4.,4.))));
+		d=min(d,min(bar(p,vec2(4.,4.),vec2(4.,2.)),bar(p,vec2(4.,2.),vec2(2.,2.))));
+		d=min(d,min(abs(p.y+2.5),abs(p.y-6.5))-.55);
+		return vec2(inside(d,px),1.);
+	}
+	if(vKind<4.5){ // hanging leaves, and the tips of a second row between them
+		float top=high*.93;
+		vec2 p=vec2((fract(a)-.5)*w,up-.13*high), b=vec2((fract(a+.5)-.5)*w,up-.03*high);
+		float d=tongue(p,.38*w), e=tongue(b,.075*w), front=inside(d,px);
+		float ribs=max(line(p.x,.022*w,px)*step(.2*w,p.y),line(d+.11*w,.02*w,px));
+		front*=1.-.5*smoothstep(.1*w,.36*w,abs(p.x)); // a leaf is round
+		return vec2(max(max(front,.8*inside(e,px)),inside(top-up,px)),1.-max(inside(d,px)*ribs,line(up-top,.02*w,px)));
+	}
+	// flowers, eight petals each
+	vec2 p=vec2((fract(a)-.5)*w,up-.5*high);
+	float r=length(p)/high, b=atan(p.y,p.x); px/=high;
+	float petals=r-.40*(.62+.38*sqrt(abs(cos(4.*b)))), rail=min(up,high-up)/high-.05;
+	return vec2(max(inside(petals,px),inside(rail,px)),1.-max(line(r-.13,.022,px),line(sin(8.*b)*r*.12,.006,px)*step(.13,r)*step(r,.27)*step(0.,cos(8.*b))));
+}
 void main(){
 	vec3 n=normalize(vN);
 	float light=max(dot(n,LIGHT),0.);
@@ -162,12 +198,21 @@ void main(){
 	} else if(vKind<1.5){
 		float f=fract(vL.x*28.)-.5; // flutes: every one a hollow with a lit and a dark side
 		tone=(.34+.66*smoothstep(.5,-.42,f))*lit*1.1*(1.-.8*smoothstep(.40,.5,abs(f)));
-	} else tone=1.12*lit;
+	} else if(vKind<2.5) tone=1.3*lit;
+	else {
+		vec2 art=carve();
+		tone=mix(.13+.17*lit,.82*lit+.36,art.x);
+		draw=art.y;
+	}
+	if(vKind>1.5){ // every course ends in a line of ink
+		float edge=min(vRun.x,vRun.y);
+		draw*=1.-line(edge,.012,fwidth(edge));
+	}
 	// Engraved light: lines across the stone, as wide as the shade is deep
 	// and always about as far apart on the screen: coming closer, a new line grows between every two
 	float per=1./clamp(length(vec2(dFdx(vWay),dFdy(vWay))),1e-4,1.), level=clamp(log2(per/uLine),0.,7.), many=exp2(floor(level)), more=smoothstep(0.,1.,fract(level));
 	float q=vWay*many, near=many*(1.+more)/per, g=mix(abs(fract(q)-.5),abs(fract(q*2.)-.5),more)*2.;
-	float open=clamp(tone,0.,1.)*uDawn;
+	float open=clamp(tone,0.,1.3)*uDawn;
 	float cut=smoothstep(-near*1.6,near*1.6,open*1.12-.06-g);
 	cut=mix(cut,open,smoothstep(.35,.9,near));
 	float lum=min(cut,draw);
@@ -382,32 +427,59 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		let way = 0;
 		const data: number[] = [];
 		const index: number[] = [];
-		const wall = (h0: number, r0: number, h1: number, r1: number, kind: number) => {
-			const l = Math.hypot(h0 - h1, r1 - r0) || 1;
-			const out = (h0 - h1) / l;
-			const up = (r1 - r0) / l;
-			const base = data.length / 7;
-			const far = way + Math.hypot(h0 - h1, r1 - r0);
-			for (let i = 0; i <= N; i++) {
-				data.push(i / N, h0, r0, kind, out, up, way, i / N, h1, r1, kind, out, up, far);
-				if (i < N) {
-					const a = base + 2 * i;
-					index.push(a, a + 1, a + 2, a + 2, a + 1, a + 3);
+		/** A course: walls that carry the same and bend softly into each other, rounded and edged as one. */
+		const course = (points: readonly Point[], from: number, kind: number) => {
+			const slopes = points.slice(1).map(([h1, r1], i) => {
+				const [h0, r0] = points[i] as Point;
+				const l = Math.hypot(h0 - h1, r1 - r0) || 1;
+				return [(h0 - h1) / l, (r1 - r0) / l, l] as const;
+			});
+			const high = slopes.reduce((sum, [, , l]) => sum + l, 0);
+			const mean = points.reduce((sum, [, r]) => sum + r, 0) / points.length;
+			const pieces = Math.round((2 * Math.PI * mean) / (high * (PIECE[kind] ?? 1)));
+			let done = 0;
+			points.forEach(([h, r], j) => {
+				const [x0, y0] = slopes[Math.max(0, j - 1)] as (typeof slopes)[number];
+				const [x1, y1, l] = slopes[Math.min(j, slopes.length - 1)] as (typeof slopes)[number];
+				const n = Math.hypot(x0 + x1, y0 + y1);
+				const base = data.length / 10;
+				for (let i = 0; i <= N; i++) {
+					data.push(i / N, from + h, r, kind, (x0 + x1) / n, (y0 + y1) / n, way + done);
+					data.push(done, high - done, pieces);
+					if (i === N || j === points.length - 1) continue;
+					const a = base + i;
+					const b = a + N + 1;
+					index.push(a, b, a + 1, a + 1, b, b + 1);
 				}
-			}
-			way = far;
+				if (j < slopes.length) done += l;
+			});
+			way += high;
 		};
-		const run = (p: readonly (readonly [number, number])[], from: number) => {
-			for (let i = 0; i + 1 < p.length; i++) {
-				const [h0, r0] = p[i] as readonly [number, number];
-				const [h1, r1] = p[i + 1] as readonly [number, number];
-				wall(from + h0, r0, from + h1, r1, h0 - h1 > 0.9 ? 1 : 2);
+		const run = (p: readonly Point[], from: number) => {
+			let start = 0;
+			for (let i = 1; i < p.length; i++) {
+				const [[h0, r0, now], [h1, r1, next], [h2, r2]] = [
+					p[i - 1],
+					p[i],
+					p[i + 1] ?? p[i],
+				] as Point[] as [Point, Point, Point];
+				const bend = Math.abs(Math.atan2(r1 - r0, h0 - h1) - Math.atan2(r2 - r1, h1 - h2));
+				if (i < p.length - 1 && now === next && bend < 0.9) continue;
+				course(p.slice(start, i + 1), from, COURSE[now ?? 'plain']);
+				start = i;
 			}
 		};
 		run(stone.above, stone.top);
-		wall(stone.top, stone.radius, stone.foot, stone.radius, 0);
+		course(
+			[
+				[stone.top, stone.radius],
+				[stone.foot, stone.radius],
+			],
+			0,
+			0,
+		);
 		run(stone.below, stone.foot);
-		return mesh(data, [4, 3], index);
+		return mesh(data, [4, 3, 3], index);
 	})();
 
 	// ---- one sheet for every card: a front, a back and an edge ----

@@ -6,7 +6,7 @@
 	display: grid;
 	grid-template: "home action" auto "words words" auto "app app" minmax(300px, 1fr) / 1fr auto;
 	box-sizing: border-box;
-	height: 100dvh;
+	min-height: 100dvh;
 	overflow: hidden;
 	padding-top: max(8px, env(safe-area-inset-top));
 }
@@ -81,8 +81,6 @@
 		--edge: max(clamp(24px, 4.4vw, 80px), var(--spare));
 		grid-template: "home app" auto "words app" auto "action app" 1fr / 1fr auto;
 		column-gap: clamp(24px, 5vw, 96px);
-		height: auto;
-		min-height: 100dvh;
 		--right: max(clamp(24px, 9vw, 180px), var(--spare));
 		padding: 24px var(--right) 24px 0;
 	}

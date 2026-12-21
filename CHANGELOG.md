@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Carve the plain stone of the column: a Greek key, hanging leaves and a row of flowers on the capital, the key and the leaves again on its foot. The words beside the column stay as long as the cards they describe, and nothing falls across a title. The calendar keeps clear of the edges of the window, and the closing phone fits on a tablet.
+- Let the calendar card turn over and grow evenly until it is the green ground of the next scene instead of bursting within a few pixels, and let the night spread over the house for as long as the scroll that drives it.
+- Light the bath in the night house round the woman who scrubs its floor instead of cutting through her, and keep "Settle Up" on one line.
+- Let the demo page scroll when the window is low or zoomed in, and keep the green ground when the home page is printed.
 - Set the demo page on the green of the site, with the engraved house beside the phone, and let its sample calendar follow the current week and month instead of standing still in October 2026.
 - Let the app in the demo scroll by wheel and by touch, show the pointer over it and return the keyboard to the button that opened a sheet.
 - Load the plates of the home page in the size a phone shows, after the opening has arrived. Text pages have header, main and footer as landmarks; the home page reads at 400 percent zoom, and buttons keep their outline in high contrast.
