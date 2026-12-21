@@ -27,7 +27,7 @@ export const nl: HomeCopy = {
 			'Zo komt ManaWG op de telefoon',
 		],
 		notes: [
-			'ManaWG leest uitgaven uit Splitwise, Splid en Settle Up in als CSV.',
+			'ManaWG leest uitgaven uit Splitwise, Splid en Settle Up in als CSV.',
 			'Uitgaven verdelen jullie in gelijke delen, naar aandeel of op bedrag. Een taak gaat naar wie op dat moment het minst te doen heeft.',
 		],
 		statement:

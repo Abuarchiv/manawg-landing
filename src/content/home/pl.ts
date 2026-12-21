@@ -27,7 +27,7 @@ export const pl: HomeCopy = {
 			'Tak ManaWG trafia na telefon',
 		],
 		notes: [
-			'ManaWG wczytuje wydatki z Splitwise, Splid i Settle Up jako pliki CSV.',
+			'ManaWG wczytuje wydatki z Splitwise, Splid i Settle Up jako pliki CSV.',
 			'Wydatki dzielicie po równo, według udziałów albo ustalonych kwot. Obowiązki dostaje ten, kto ma teraz najmniej na głowie.',
 		],
 		statement:

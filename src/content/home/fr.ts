@@ -27,7 +27,7 @@ export const fr: HomeCopy = {
 			'ManaWG arrive sur votre téléphone',
 		],
 		notes: [
-			'ManaWG importe les dépenses de Splitwise, Splid et Settle Up au format CSV.',
+			'ManaWG importe les dépenses de Splitwise, Splid et Settle Up au format CSV.',
 			'Vous répartissez les dépenses à parts égales, au prorata ou au montant. La prochaine tâche va à la personne qui en a le moins sur les bras.',
 		],
 		statement:

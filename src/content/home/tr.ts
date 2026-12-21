@@ -27,7 +27,7 @@ export const tr: HomeCopy = {
 			'ManaWG telefona böyle yüklenir',
 		],
 		notes: [
-			'Splitwise, Splid ve Settle Up’taki giderlerinizi CSV dosyasıyla ManaWG’ye aktarırsınız.',
+			'Splitwise, Splid ve Settle Up’taki giderlerinizi CSV dosyasıyla ManaWG’ye aktarırsınız.',
 			'Giderleri eşit, paya göre ya da tutara göre bölüştürürsünüz. Sıradaki görevi o anda en az işi olan üstlenir.',
 		],
 		statement:

@@ -48,21 +48,24 @@ export const STONE: Stone = {
 	foot: -(6.02 * DOWN),
 	above: [
 		[1.87, 0],
-		[1.87, 1.02],
+		[1.87, 1.02, 'leaves'],
 		[1.61, 1.02],
 		[1.61, 1.16],
 		[1.47, 1.16],
-		[1.47, 1.98],
+		[1.47, 1.98, 'key'],
 		[1.19, 1.98],
-		[1.15, 1.9],
-		[0.97, 1.86],
-		[0.81, 1.74],
+		[1.15, 1.9, 'leaves'],
+		[1.06, 1.89, 'leaves'],
+		[0.97, 1.86, 'leaves'],
+		[0.88, 1.8, 'leaves'],
+		[0.81, 1.73, 'leaves'],
+		[0.74, 1.64, 'leaves'],
 		[0.69, 1.56],
 		[0.65, 1.44],
 		[0.57, 1.44],
 		[0.55, 1.5],
 		[0.47, 1.5],
-		[0.45, 1.34],
+		[0.45, 1.34, 'flowers'],
 		[0.1, 1.34],
 		[0.08, 1.46],
 		[0.0, 1.46],
@@ -71,19 +74,19 @@ export const STONE: Stone = {
 		[0, 1.46],
 		[-0.08, 1.5],
 		[-0.16, 1.44],
-		[-0.3, 1.46],
-		[-0.42, 1.62],
-		[-0.56, 1.72],
-		[-0.7, 1.7],
+		[-0.3, 1.46, 'flowers'],
+		[-0.42, 1.62, 'flowers'],
+		[-0.56, 1.72, 'flowers'],
+		[-0.7, 1.7, 'flowers'],
 		[-0.78, 1.6],
-		[-0.86, 1.6],
-		[-0.94, 1.8],
-		[-1.1, 1.92],
-		[-1.26, 1.9],
+		[-0.86, 1.6, 'leaves'],
+		[-0.94, 1.8, 'leaves'],
+		[-1.1, 1.92, 'leaves'],
+		[-1.26, 1.9, 'leaves'],
 		[-1.34, 1.84],
-		[-1.34, 2.1],
+		[-1.34, 2.1, 'key'],
 		[-1.72, 2.1],
-		[-1.72, 2.42],
+		[-1.72, 2.42, 'flutes'],
 		[-6, 2.42],
 	],
 };
@@ -170,6 +173,8 @@ function flight(keys: readonly Key[], q: number): number[] {
 /** The window as the things see it: the part of it that the words leave free, and the way from there into the room. */
 interface Stage {
 	narrow: boolean;
+	/** Half the free width, measured by half the height of the window. */
+	wide: number;
 	/** A pose at x, y (-1 to 1 within the free part) and so far from the eye, facing it. */
 	put: (x: number, y: number, depth: number, pose?: Omit<Pose, 'at' | 'frame'>) => Pose;
 	/** How large something this wide has to be drawn at that depth to take this share of the free width. */
@@ -200,6 +205,7 @@ function stage(shot: Omit<Shot, 'things'>, aspect: number, side: number, low: nu
 	const wide = Math.min(w * aspect, h * 1.1);
 	return {
 		narrow,
+		wide,
 		over,
 		put: (x, y, depth, pose) => {
 			// beyond the free part it is the window that counts: what waits outside has to be out of a very wide one too
@@ -346,7 +352,7 @@ const shopping: Station = (t, out, s) => {
 		['trauben', 1.9, -0.38, -3.3, -0.4],
 		['brot', 1.7, -0.27, 0.7, 1.5],
 		['fisch', 2.1, -0.15, -2.8, 1.1],
-		['feigen', 2.4, -0.05, 1.5, 0.9],
+		['feigen', 2.4, -0.05, 0, 0.9],
 		['trauben', 1.7, 0.07, -3, 0.5],
 		['amphore', 1.4, 0.16, -2.2, 1.8],
 	] as const;
@@ -439,12 +445,13 @@ const board: Station = (t, out, s) => {
 };
 
 /** The days come out of the sky and stand in line as a month; Saturday turns over and becomes everything. */
-const FLOOD = 0.35;
+const FLOOD = 0.37;
 const calendar: Station = (t, out, s) => {
 	const [left, top, width, height] = UI.monat;
 	const rows = [0, 0.128, 0.3024, 0.4768, 0.6512, 0.8256, 1];
 	const depth = 5;
-	const W = s.fit(1.08, 1, depth);
+	const share = 0.96; // clear of the edges of the window
+	const W = s.fit(share, 1, depth);
 	const H = W / UI.monat[4];
 	const unit = W / 7;
 	const high = s.put(0, 1, depth).at;
@@ -460,7 +467,7 @@ const calendar: Station = (t, out, s) => {
 			const wait = luck * 0.12 + c * 0.012;
 			const e = settle(-0.6 + wait, -0.2 + wait, t);
 			const gone = saturday ? 0 : ease(0.2 + luck * 0.08, 0.5 + luck * 0.08, t);
-			const x = ((c - 3) * 2.16) / 7;
+			const x = ((c - 3) * 2 * share) / 7;
 			const y = ((0.5 - (y0 + y1) / 2) * H) / tall;
 			const off = 1 - e;
 			const wave = Math.sin(Math.PI * e);
@@ -497,7 +504,8 @@ const calendar: Station = (t, out, s) => {
 			}
 			// Saturday: out of the month, over to its other side, and then over the whole window
 			const step = ease(-0.1, 0.12, t);
-			const over = ease(0.24, 0.42, t);
+			const over = ease(0.12, 0.62, t);
+			const grow = (size: number) => size * (75 / size) ** over; // by the same factor at every step, so nothing bursts
 			const wide = clamp(step * 2 - 1);
 			const cardW = W * 0.98;
 			const near = mix(depth, 3.4, step);
@@ -508,8 +516,8 @@ const calendar: Station = (t, out, s) => {
 							ry: Math.PI * step + Math.PI * ease(0, 0.36, over),
 						})
 					: {}),
-				w: mix(mix(day.w, cardW * 0.72, wide), 40, over ** 2.2),
-				h: mix(mix(day.h, (cardW * 0.72) / UI.termin[4], wide), 40, over ** 2.2),
+				w: grow(mix(day.w, cardW * 0.72, wide)),
+				h: grow(mix(day.h, (cardW * 0.72) / UI.termin[4], wide)),
 				r: mix(mix(0.05, 0.09, wide), 0.3, over),
 				front: over > 0 ? 'ink' : day.front,
 				back: face('termin'),
@@ -521,7 +529,7 @@ const calendar: Station = (t, out, s) => {
 
 /** Everything owed comes in out of the dark, and the four coins are one again. */
 const settling: Station = (t, out, s) => {
-	const come = settle(-0.44, -0.16, t);
+	const come = settle(-0.54, -0.26, t);
 	const together = ease(-0.06, 0.16, t);
 	const go = ease(0.3, 0.62, t);
 	const away = ease(-0.06, 0.12, t);
@@ -570,7 +578,7 @@ const arrival: Station = (t, out, s) => {
 	const up = settle(-0.44, 0.02, t);
 	const depth = mix(3.6, 2, ease(0.35, 0.8, t)); // out of the way of the drum that comes up while the window leaves
 	const w = 390 * PX;
-	const share = s.narrow ? 0.5 : 0.45;
+	const share = s.narrow ? Math.min(0.5, 0.26 / s.wide) : 0.45; // on a tablet its height is the limit
 	const x = 0.02;
 	const y = mix(-2.6, s.narrow ? -0.12 : -0.02, up);
 	out.push({
@@ -589,7 +597,7 @@ const arrival: Station = (t, out, s) => {
 	(
 		['geld-wein', 'kauf-honig-ok', 'putz-bad', 'pin-symposion', 'termin', 'ausgeglichen'] as const
 	).forEach((name, i) => {
-		const e = ease(-0.36 + i * 0.05, 0.02 + i * 0.05, t);
+		const e = ease(-0.36 + i * 0.05, -0.04 + i * 0.05, t);
 		if (e <= 0 || e >= 1) return;
 		const a = 1.5 - i * 0.56; // from everywhere but the side of the words
 		const far = (1 - e) * 1.7;
@@ -597,7 +605,7 @@ const arrival: Station = (t, out, s) => {
 			card(
 				s,
 				name,
-				0.62 * (1 - e ** 4),
+				0.62 * (1 - e ** 2),
 				[
 					x + Math.cos(a) * far,
 					y + Math.sin(a) * far * 0.9,
@@ -673,7 +681,7 @@ export function at(q: number, aspect: number, head = 0): Shot {
 	const night = q >= 4 + FLOOD;
 	const next = Math.min(6, Math.max(0, Math.round(q)));
 	const side = SIDES[next] as number;
-	const there = 1 - ease(0.32, 0.44, next === 6 ? Math.max(0, 6 - q) : Math.abs(q - next));
+	const there = 1 - ease(0.42, 0.5, next === 6 ? Math.max(0, 6 - q) : Math.abs(q - next));
 	const shot: Omit<Shot, 'things'> = {
 		turn,
 		dist: narrow ? dist : dist * Math.max(1, 1.6 / aspect), // as wide beside the words in every window
@@ -687,7 +695,7 @@ export function at(q: number, aspect: number, head = 0): Shot {
 			? [0.6 - low + (0.5 + low) * (1 - reach), 0.7 - low + (0.5 + low) * (1 - reach)]
 			: [0, 0],
 		night,
-		dawn: night ? settle(4 + FLOOD, 4.55, q) : 1,
+		dawn: night ? settle(4 + FLOOD, 4.6, q) : 1,
 		words: narrow
 			? [0.5, 0.84 - low / 2, 0.46, 0.12 + low / 2, there]
 			: [0.5 - 0.335 * side, 0.5, 0.14, 0.17, there],
