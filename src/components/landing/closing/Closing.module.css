@@ -154,13 +154,15 @@
 	overflow: clip;
 }
 .finale {
+	position: relative;
+	isolation: isolate;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	padding-top: calc(6 * var(--u));
+	padding: calc(8 * var(--u)) 0 calc(4 * var(--u));
 	text-align: center;
 }
-.finale > :first-child {
+.stage {
 	align-self: flex-start;
 }
 .finale:focus {
@@ -194,7 +196,7 @@
 }
 
 .foot {
-	padding: calc(10 * var(--u)) var(--margin) 0;
+	padding: calc(7 * var(--u)) var(--margin) 0;
 	overflow: clip;
 }
 /* The page ends on a band of ornament */
@@ -278,6 +280,10 @@
 	}
 	.sphinx {
 		display: none;
+	}
+	/* A narrow window has no margins beside the rider: the constellations stand in the sky over her */
+	.finale {
+		padding-top: 44vw;
 	}
 	.answer > div {
 		margin-right: 0;

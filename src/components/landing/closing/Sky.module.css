@@ -1,0 +1,12 @@
+/* The star chart lies behind everything in the finale; a constellation may hang a little below it */
+.sky {
+	position: absolute;
+	inset: 0 0 -7vw;
+	z-index: -1;
+	overflow: clip;
+	pointer-events: none;
+}
+.sky canvas {
+	position: absolute;
+	will-change: transform;
+}

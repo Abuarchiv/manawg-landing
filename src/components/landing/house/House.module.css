@@ -7,6 +7,8 @@
 }
 .stage {
 	--wide: min(96vw, 1.5 * (100svh - 7vw));
+	/* a finger drawn sideways moves the lamp, up and down it scrolls */
+	touch-action: pan-y;
 	position: sticky;
 	top: 0;
 	height: 100svh;
@@ -27,6 +29,7 @@
 }
 /* The twins, where the night comes from */
 .sky {
+	z-index: 1;
 	--u: 0.13vw;
 	position: absolute;
 	top: 3.4vw;
@@ -55,6 +58,11 @@
 /* Without a light the house is only an outline in the night */
 .night .plate {
 	opacity: 0.55;
+}
+/* The canvas with the lamp draws the dark house and its rooms itself (lantern.ts) */
+.way[data-lit] .night .plate,
+.way[data-lit] .rooms {
+	visibility: hidden;
 }
 
 /* A narrow window is lower than the house is wide: it looks at a part of it and walks along it, from the bath to the kitchen */

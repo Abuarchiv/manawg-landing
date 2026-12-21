@@ -85,15 +85,22 @@ The CSP allows only the configured endpoints.
 
 ### The home page
 
-- `film/` holds the opening and the plates. `drive.ts` gives every element marked `data-p` one number,
+- `film/` holds the opening, which is printed line by line (`opening.ts` gives it depth at the pointer),
+  and the plates. `drive.ts` gives every element marked `data-p` one number,
   `--p`, for how far it has travelled through the window, and the style sheet turns that into
-  everything that moves. Nothing plays on its own: when the page stands, the picture stands.
+  everything that travels or appears. `live.ts` draws the plates of a scene marked `data-live` a second
+  time in WebGL, on a net that the wind bends: cloaks, wings and sails stir, the sea rolls, and the scroll
+  and the pointer decide how hard it blows. Its `LIFE` table says what is cloth or water in which plate.
 - `show/` is the engraved column with the phone that shows the app. `gl.ts` draws it in WebGL,
   `scene.ts` is the way down it as one function of the scroll, `stations.ts` says what the phone and
   the pieces of the app do at each station, `stage.ts` how they are placed, and `sheets.ts` where they
   lie on their sheets. Without WebGL, and with reduced motion, one still picture stands in its place.
-- `house/`, `install/` and `closing/` are the house that goes dark room by room, the way onto a phone,
+- `house/`, `install/` and `closing/` are the house that goes dark room by room, where the visitor
+  carries an oil lamp that shows the day (`lamp.ts` draws it in WebGL, `lantern.ts` moves it), the way onto a phone,
   and the questions, the night scene and the footer with the language menu. `shell/` is the header.
+- Behind the rider of the night scene lies an engraved star chart (`closing/Sky.tsx`, `closing/sky/`):
+  drawn in code on canvas, turned round its pole by the scroll, with constellations of a shared home
+  whose lines the scroll draws from star to star. The pointer makes a constellation draw them again.
 - `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
   [Lenis](https://lenis.darkroom.engineering), touch stays native, and with reduced motion Lenis is
   off.
