@@ -9,6 +9,7 @@ import { Show } from '../show/Show';
 import { drive } from './drive';
 import s from './Film.module.css';
 import { live } from './live';
+import { open } from './opening';
 import { Art, BLANK, fit, plate, Type, Words } from './parts';
 import { PLATES, type Plate } from './plates';
 
@@ -25,21 +26,23 @@ declare global {
 }
 
 /** One motif of the opening: its number (the picture is opening-<number>), left edge, top edge and width in
- *  hundredths of the drawing's width, and how far it lags behind the page (negative: runs ahead of it) while the
- *  opening leaves the window. The drawing is 100 wide and 66.7 high. */
-const MOTIFS: readonly (readonly [number, number, number, number, number])[] = [
-	[1, 0, 0, 19.53, 0],
-	[2, 2.15, 43.75, 37.5, 3],
-	[3, 15.63, 19.92, 16.99, -3],
-	[4, 15.82, 33.79, 13.87, -3],
-	[5, 16.21, 0, 26.17, -5],
-	[6, 41.21, -3, 33.59, 5],
-	[7, 39.1, 44.81, 29, 2],
-	[8, 69.34, 13.67, 20.31, -6],
-	[9, 70.51, 0, 29.49, -6],
-	[10, 68.36, 39.65, 31.64, 3],
-	[11, 72.46, 16.02, 26.76, -2],
-	[12, 72.85, 19.73, 27.15, 0],
+ *  hundredths of the drawing's width. The drawing is 100 wide and 66.7 high. The last three say how it answers:
+ *  how many pixels it shifts after the pointer (the nearer it is meant to be, the more), and where it has gone
+ *  when the opening has left the window, sideways in hundredths of the window's width and against the way of the
+ *  page in hundredths of its height (negative: ahead of the page). */
+const MOTIFS: readonly (readonly [number, number, number, number, number, number, number])[] = [
+	[1, 0, 0, 19.53, 7, -24, 14], // the house
+	[2, 2.15, 43.75, 37.5, 15, -50, 4], // the procession
+	[3, 15.63, 19.92, 16.99, 4, -42, -18], // the sun
+	[4, 15.82, 33.79, 13.87, 9, -52, -4], // the shrub under it
+	[5, 16.21, 0, 26.17, 11, -46, -30], // the victory
+	[6, 41.21, -3, 33.59, 17, 0, -34], // the garland
+	[7, 39.1, 44.81, 29, 13, 0, 2], // the lemon tree
+	[8, 69.34, 13.67, 20.31, 8, 46, -24], // the ground under the horse
+	[9, 70.51, 0, 29.49, 11, 44, -32], // the winged horse
+	[10, 68.36, 39.65, 31.64, 16, 52, 4], // the ship
+	[11, 72.46, 16.02, 26.76, 12, 48, -14], // the eagle
+	[12, 72.85, 19.73, 27.15, 5, 34, 0], // the temple
 ];
 /** How far the axis of the title lies right of the middle of the drawing. */
 const AXIS = 2;
@@ -52,7 +55,7 @@ const { pieces, clear } = (() => {
 	const v = (n: number) => `calc(${+n.toFixed(2)} * var(--v))`;
 	let top = 0;
 	let foot = 0;
-	const pieces = MOTIFS.map(([n, x, y, w, k], i) => {
+	const pieces = MOTIFS.map(([n, x, y, w, d, ox, oy]) => {
 		const name = `opening-${n}` as Plate;
 		const h = (w * PLATES[name][1]) / PLATES[name][0];
 		const [cx, cy] = [x + w / 2, y + h / 2];
@@ -63,19 +66,22 @@ const { pieces, clear } = (() => {
 			y + h > 65.7 || (cy > 44 && y >= 1) ? 'bottom' : y < 1 || cy < 22 ? 'top' : 'middle';
 		if (side === 'middle' && level === 'top') top = Math.max(top, y + h);
 		if (side === 'middle' && level === 'bottom') foot = Math.max(foot, 66.7 - y);
+		// A motif cut by an edge of the drawing stands as far outside the window as it can shift, so it never shows the cut
+		const out = (cut: boolean, to: number) => (cut ? `calc(${v(to)} - ${d}px)` : v(to));
 		const at: Record<string, string | number> = {
 			'--w': w,
-			'--k': k,
-			'--i': i,
+			'--d': d,
+			'--ox': ox,
+			'--oy': oy,
 			...(side === 'left'
-				? { left: v(x) }
+				? { left: out(x < 1, x) }
 				: side === 'right'
-					? { right: v(100 - x - w) }
+					? { right: out(x + w > 99, 100 - x - w) }
 					: { left: `calc(50% + ${+(x - 50).toFixed(2)} * var(--v))` }),
 			...(level === 'top'
-				? { top: v(y) }
+				? { top: out(y < 1, y) }
 				: level === 'bottom'
-					? { bottom: v(66.7 - y - h) }
+					? { bottom: out(y + h > 65.7, 66.7 - y - h) }
 					: { top: `calc(50% + ${+(y - 33.35).toFixed(2)} * var(--v))` }),
 		};
 		return { name, w, at: at as CSSProperties };
@@ -83,6 +89,20 @@ const { pieces, clear } = (() => {
 	const clear = { '--ax': AXIS, '--ct': +top.toFixed(2), '--cb': +foot.toFixed(2) };
 	return { pieces, clear: clear as CSSProperties };
 })();
+
+/** The screen the opening is printed through: full ink behind, then lines that get finer towards the front, down to
+ *  a hairline, and bare paper ahead. --q is the front, moved one line at a time, so the lines stay where they are
+ *  and swell. */
+const SCREEN = (() => {
+	const lines = 40;
+	const at = (k: number, w = 0) => `calc(var(--q) + ${+(k + w).toFixed(3)} * var(--line))`;
+	const stops = Array.from({ length: lines }, (_, k) => {
+		const w = (1 - k / lines) ** 1.4;
+		return `#000 ${at(k)} ${at(k, w)}, #0000 ${at(k, w)} ${at(k + 1)}`;
+	});
+	return `radial-gradient(circle at var(--from), #000 var(--q), ${stops.join(', ')})`;
+})();
+const screen = { '--screen': SCREEN } as CSSProperties;
 
 /** Height of a scene in hundredths of its width; the part of it a narrow window looks at, and how many
  *  hundredths of the window width one hundredth of the scene measures there. */
@@ -130,12 +150,14 @@ export function Film() {
 	const root = useRef<HTMLDivElement>(null);
 	useEffect(() => {
 		const page = root.current?.closest('#final') as HTMLElement;
-		const stop = drive(page);
-		const still = live(page);
+		const stops = [
+			drive(page),
+			live(page),
+			open(page.querySelector(`.${s.wreath}`) as HTMLElement),
+		];
 		if (new URLSearchParams(location.search).get('qa') === '1') window.__landing = { ready: true };
 		return () => {
-			stop();
-			still();
+			for (const stop of stops) stop();
 			window.__landing = undefined;
 		};
 	}, []);
@@ -163,19 +185,17 @@ export function Film() {
 		const late = setTimeout(next, 3000);
 		return () => clearTimeout(late);
 	}, [released]);
-	const first = (hero.title[0] as string).replace(/ /g, '').length;
-	const letters = hero.title.join('').replace(/ /g, '').length;
 	// One sentence to a line
 	const sentences = hero.sub.match(/[^.]+\.\s*/g) ?? [hero.sub];
 
 	return (
 		<div ref={root} className={`day ${s.film}`}>
 			{/* The opening: the motifs of one drawing stand along the edges of the window, the title in the white
-			    between them. They come out of the white as the page opens and part a little as it is scrolled.
-			    A narrow window shows one upright plate under the title instead. */}
+			    between them. They are printed outwards from the title as the page opens, shift after the pointer and
+			    part like a curtain as the page is scrolled. A narrow window shows one upright plate instead. */}
 			<section id="film" data-sec="film" tabIndex={-1} className={s.hero}>
 				<div className={s.scene} data-p="" style={{ ...scene(66.7), ...clear }}>
-					<div className={s.wreath} data-live="late">
+					<div className={s.wreath} style={screen} data-live="late">
 						{pieces.map(({ name, w, at }) => (
 							<picture key={name}>
 								<source media="(max-aspect-ratio: 4/5)" srcSet={BLANK} />
@@ -195,7 +215,7 @@ export function Film() {
 							</picture>
 						))}
 					</div>
-					<picture className={s.garden} data-live="late">
+					<picture className={s.garden} style={screen} data-live="late">
 						<source media="(min-aspect-ratio: 4/5)" srcSet={BLANK} />
 						<img
 							src={plate('garden')}
@@ -220,9 +240,9 @@ export function Film() {
 							style={fit(12, ...hero.title)}
 							aria-label={`ManaWG. ${hero.title.join('')}`}
 						>
-							{hero.title.map((row, r) => (
+							{hero.title.map((row) => (
 								<span key={row} className={s.titleRow}>
-									<Type text={row} from={r ? first : 0} of={letters} />
+									{row.trim()}
 								</span>
 							))}
 						</h1>
