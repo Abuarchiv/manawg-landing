@@ -285,6 +285,64 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 	// Provider comparison: notice from the provider, above the content.
 	const isComparison = groupId === 'compare';
 
+	// A calculator that opens its page stands above the table of contents: it is what people come for
+	const toolFirst = t.widget !== undefined && t.widget.after === t.sections[0]?.[0];
+	const contents = t.sections.length >= 4 && (
+		<nav
+			aria-labelledby="contents"
+			className={`divider pt-10 md:pt-14 md:grid md:grid-cols-12 md:gap-8 ${toolFirst ? 'pb-10 md:pb-14' : t.tables?.some((tab) => tab.after === 'intro') ? '' : 'mt-20 md:mt-32'}`}
+		>
+			<h2 id="contents" className={sectionTitle}>
+				{txt.contents}
+			</h2>
+			<ol className="list-none m-0 p-0 md:col-start-6 md:col-span-6 text-[17px]">
+				{[
+					...t.sections.slice(toolFirst ? 1 : 0).map(([heading]) => heading),
+					...(t.faq ? [faqHeading] : []),
+				].map((heading) => (
+					<li key={heading} className="py-1.5">
+						<a href={`#${heading === faqHeading ? 'fragen' : anchorId(heading)}`}>{heading}</a>
+					</li>
+				))}
+			</ol>
+		</nav>
+	);
+	const section = ([heading, text]: Topic['sections'][number]) => {
+		// Only lines that all start with "1. " form a numbered list; otherwise it is a bullet list.
+		const lines = text.split('\n');
+		const numbered = lines.length > 1 && lines.every((z) => /^\d+\.\s/.test(z));
+		const ListTag = numbered ? 'ol' : 'ul';
+		return (
+			<Fragment key={heading}>
+				<section
+					id={anchorId(heading)}
+					className="divider py-10 md:py-14 md:grid md:grid-cols-12 md:gap-8 scroll-mt-6"
+				>
+					<h2 className={sectionTitle}>{heading}</h2>
+					{lines.length > 1 ? (
+						<ListTag
+							className={`m-0 pl-5 md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere] text-[17px] md:text-[18px] leading-[1.65] text-(--text) flex flex-col gap-2 ${numbered ? '' : 'list-disc'}`}
+						>
+							{lines.map((line) => (
+								<li key={line}>{withLinks(line.replace(/^\d+\.\s*/, ''), locale, t.guest?.url)}</li>
+							))}
+						</ListTag>
+					) : (
+						<p className="m-0 md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere] text-[17px] md:text-[18px] leading-[1.65] text-(--text)">
+							{withLinks(text, locale, t.guest?.url)}
+						</p>
+					)}
+				</section>
+				{t.tables
+					?.filter((tab) => tab.after === heading)
+					.map((tab) => (
+						<Table key={tab.title} t={tab} />
+					))}
+				{t.widget?.after === heading && widgetOf(t.widget.kind, locale)}
+			</Fragment>
+		);
+	};
+
 	return (
 		<main
 			id="main"
@@ -375,66 +433,11 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 						</div>
 					))}
 
-				{t.sections.length >= 4 && (
-					<nav
-						aria-labelledby="contents"
-						className={`divider pt-10 md:pt-14 md:grid md:grid-cols-12 md:gap-8 ${t.tables?.some((tab) => tab.after === 'intro') ? '' : 'mt-20 md:mt-32'}`}
-					>
-						<h2 id="contents" className={sectionTitle}>
-							{txt.contents}
-						</h2>
-						<ol className="list-none m-0 p-0 md:col-start-6 md:col-span-6 text-[17px]">
-							{[...t.sections.map(([heading]) => heading), ...(t.faq ? [faqHeading] : [])].map(
-								(heading) => (
-									<li key={heading} className="py-1.5">
-										<a href={`#${heading === faqHeading ? 'fragen' : anchorId(heading)}`}>
-											{heading}
-										</a>
-									</li>
-								),
-							)}
-						</ol>
-					</nav>
-				)}
-
-				<div className={t.sections.length >= 4 ? 'mt-10 md:mt-16' : 'mt-20 md:mt-32'}>
-					{t.sections.map(([heading, text]) => {
-						// Only lines that all start with "1. " form a numbered list; otherwise it is a bullet list.
-						const lines = text.split('\n');
-						const numbered = lines.length > 1 && lines.every((z) => /^\d+\.\s/.test(z));
-						const ListTag = numbered ? 'ol' : 'ul';
-						return (
-							<Fragment key={heading}>
-								<section
-									id={anchorId(heading)}
-									className="divider py-10 md:py-14 md:grid md:grid-cols-12 md:gap-8 scroll-mt-6"
-								>
-									<h2 className={sectionTitle}>{heading}</h2>
-									{lines.length > 1 ? (
-										<ListTag
-											className={`m-0 pl-5 md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere] text-[17px] md:text-[18px] leading-[1.65] text-(--text) flex flex-col gap-2 ${numbered ? '' : 'list-disc'}`}
-										>
-											{lines.map((line) => (
-												<li key={line}>
-													{withLinks(line.replace(/^\d+\.\s*/, ''), locale, t.guest?.url)}
-												</li>
-											))}
-										</ListTag>
-									) : (
-										<p className="m-0 md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere] text-[17px] md:text-[18px] leading-[1.65] text-(--text)">
-											{withLinks(text, locale, t.guest?.url)}
-										</p>
-									)}
-								</section>
-								{t.tables
-									?.filter((tab) => tab.after === heading)
-									.map((tab) => (
-										<Table key={tab.title} t={tab} />
-									))}
-								{t.widget?.after === heading && widgetOf(t.widget.kind, locale)}
-							</Fragment>
-						);
-					})}
+				{!toolFirst && contents}
+				<div className={toolFirst || t.sections.length >= 4 ? 'mt-10 md:mt-16' : 'mt-20 md:mt-32'}>
+					{t.sections.slice(0, 1).map(section)}
+					{toolFirst && contents}
+					{t.sections.slice(1).map(section)}
 				</div>
 
 				{t.faq && (
