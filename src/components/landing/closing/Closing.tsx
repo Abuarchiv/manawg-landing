@@ -107,9 +107,7 @@ export function Closing() {
 									<div>
 										<div className={s.reply}>
 											<p className={s.rest}>
-												{(answer.startsWith(short) ? answer.slice(short.length).trim() : answer)
-													// A word joiner keeps "E-Mail" on one line
-													.replaceAll('E-Mail', 'E-\u2060Mail')}
+												{answer.startsWith(short) ? answer.slice(short.length).trim() : answer}
 											</p>
 											<div className={`${f.scene} ${s.plate}`} style={scene(PLATE / 1.5, 50, 1.5)}>
 												<Art
