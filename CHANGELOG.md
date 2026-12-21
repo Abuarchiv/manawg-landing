@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Bring the engravings of the home page to life. Cloaks, hair, wings and sails stir in the wind, the sea rolls under the ship, the ladder of Olympus swings and the wheel of the sun's chariot turns. Scrolling makes a gust, the pointer pushes the lines aside, and when nobody stirs the wind lies down. The pictures stay as they were without WebGL and with reduced motion.
+- Print the opening of the home page outwards from its title, line by line like a plate coming off the press. The motifs shift after the pointer, the near ones more than the far ones, and part like a curtain when the page is scrolled.
+- Carry an oil lamp through the night house. It is lit as the first room goes dark, follows the pointer or a finger, walks by itself where there is neither, and ends in the kitchen fire.
+- Draw an engraved star chart behind the rider of the night scene. It turns with the scroll, which also draws the constellations of a shared home from star to star.
 - Stage the app as a film that the scroll plays. One phone falls past the statue and stays in the picture down the whole column: its screens change, cards, chat bubbles and the days of the calendar leave the display and return to it, the cleaning rota goes round the column from phone to phone, and eleven phones close the scene. Twelve screens of the app appear in German, English and Spanish, among them fixed costs, supplies, the chat and the settled balance.
 - Move the column up to directly after the procession, so the app is on stage four screens into the page instead of nine, and mention fixed costs and the chat in its words.
 - Set the opening of the home page in under a second, and let no waiting picture show as a broken one. The arrow comes from behind the button instead of across the words.

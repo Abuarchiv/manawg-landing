@@ -29,6 +29,10 @@
 .art:not([src]) {
 	visibility: hidden;
 }
+/* The net draws them now (live.ts); they keep their place and tell it where they are */
+:global([data-net]) :is(img, canvas[data-under]) {
+	visibility: hidden;
+}
 /* Lags behind the page (or runs ahead of it) by --k over the whole pass */
 .drift {
 	transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * var(--k) * var(--u)), 0);
@@ -97,17 +101,59 @@
 	position: absolute;
 	inset: 0;
 }
-/* A motif comes out of the white as the page opens, one after the other; while the opening leaves the
-   window it lags behind the page or runs ahead of it by --k */
+/* The plate is printed: the ink spreads from the title outwards, in engraved lines that swell to full weight.
+   One animation moves --r, a second one takes the mask away once the plate is full, so a finished print costs
+   nothing. The mask stands in the rule and not in the keyframes: there it would not follow --r. */
+@property --r {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+/* The front runs on the scene and the pictures inherit it: Safari does not work out a mask again for the element
+   whose own property is animated */
+.hero .scene {
+	--end: calc(62vmax + 300px);
+	animation: print 2.6s 0.1s cubic-bezier(0.42, 0.1, 0.4, 1) both;
+}
+.wreath,
+.garden {
+	--line: clamp(5px, 0.38vw, 9px);
+	--q: calc(round(down, var(--r), var(--line)) - 40 * var(--line));
+	mask-image: var(--screen);
+	animation: printed 0s 2.7s forwards;
+}
+/* --end: far enough for the hairlines to have left the farthest corner */
+.wreath {
+	--from: 50% 36%;
+}
+@keyframes print {
+	from {
+		--r: 26vmax;
+	}
+	to {
+		--r: var(--end);
+	}
+}
+@keyframes printed {
+	to {
+		mask-image: none;
+	}
+}
+/* A motif answers twice. It shifts after the pointer (--mx, --my from opening.ts), and while the opening leaves
+   the window it goes its own arc out of the way: first up or down with the page, then more and more aside. */
 .piece {
+	--q: clamp(0, var(--p, 0.5) * 2 - 1, 1);
 	position: absolute;
 	width: calc(var(--w) * var(--v));
 	max-width: none;
 	height: auto;
 	user-select: none;
-	transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * var(--k) * var(--v)), 0);
-	animation: appear 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
-	animation-delay: calc(var(--i) * 40ms);
+	translate: calc(var(--mx, 0) * var(--d) * 1px) calc(var(--my, 0) * var(--d) * 1px);
+	transform: translate3d(
+		calc(var(--q) * (0.5 + 0.5 * var(--q)) * var(--ox) * 1vw),
+		calc(var(--q) * var(--oy) * 1svh),
+		0
+	);
 }
 /* A window nearly as high as wide: a smaller title leaves room for the motifs that stand beside it */
 @media (max-aspect-ratio: 23 / 20) {
@@ -133,8 +179,8 @@
 }
 /* The upright plate of a narrow window */
 .garden {
+	--from: 50% 0%;
 	display: none;
-	animation: appear 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 .garden img {
 	display: block;
@@ -186,11 +232,6 @@
 	display: block;
 	white-space: nowrap;
 }
-.title .letter {
-	opacity: 1;
-	animation: appear 0.3s both;
-	animation-delay: calc(var(--i) * 16ms);
-}
 /* The one sentence */
 .lead {
 	max-width: 23em;
@@ -208,12 +249,6 @@
 		height: clamp(44px, calc(4.3 * var(--u)), 84px);
 		padding-inline: clamp(18px, calc(2.1 * var(--u)), 44px);
 		font-size: clamp(17px, calc(1.05 * var(--u)), 24px);
-	}
-}
-/* Not from zero: a browser does not count what starts fully transparent as painted */
-@keyframes appear {
-	from {
-		opacity: 0.01;
 	}
 }
 /* Under the button an engraved arrow points on to the first plate. As the page opens it comes flying from
@@ -238,13 +273,10 @@
 .down:is(:hover, :focus-visible) img {
 	transform: translateY(-10px);
 }
+/* It starts above the edge of its own window on the page, so it is not seen before it flies */
 @keyframes strike {
 	from {
-		opacity: 0;
-		translate: 0 -75svh;
-	}
-	30% {
-		opacity: 1;
+		translate: 0 calc(-100% - 40px);
 	}
 }
 @keyframes quiver {
@@ -371,6 +403,9 @@
 		margin: 5vw 0 6vw;
 		font-size: clamp(15px, 4vw, 26px);
 	}
+	.hero .scene {
+		--end: calc(125vw + 360px);
+	}
 	/* The upper edge of the upright plate is cut off with the two small pieces in its sky: nothing stands
 	   beside the button, and the roof follows it closely */
 	.garden {
@@ -378,10 +413,14 @@
 		display: block;
 		width: 100vw;
 		margin-top: 2vw;
-		overflow: clip;
+		/* Only the upper edge cuts: the plate may hang below its place */
+		clip-path: inset(0 0 -40vw 0);
 	}
+	/* As the page is scrolled the plate is heavier than the page: it stays behind, and its sky comes into view */
 	.garden img {
+		--q: clamp(0, var(--p, 0.5) * 2 - 1, 1);
 		margin-top: -37vw;
+		transform: translate3d(0, calc(var(--q) * 8vw), 0);
 	}
 	.aside {
 		max-width: none;
@@ -405,12 +444,13 @@
 	:global([data-closing]) .scene[data-p] {
 		--p: 0.5 !important;
 	}
-	.title .letter,
-	.lead,
-	.go,
 	.down img,
-	.piece,
+	.wreath,
 	.garden {
+		mask-image: none;
 		animation: none;
+	}
+	.piece {
+		translate: none;
 	}
 }

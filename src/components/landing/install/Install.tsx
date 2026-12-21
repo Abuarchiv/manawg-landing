@@ -52,6 +52,7 @@ export function Install() {
 			</div>
 			<div
 				className={`${f.scene} ${s.plate}`}
+				data-live=""
 				style={
 					{ '--h': PLATE / 1.5, '--focus': 43 + PLATE / 2, '--narrow': 96 / PLATE } as CSSProperties
 				}
