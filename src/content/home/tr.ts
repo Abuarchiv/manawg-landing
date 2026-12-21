@@ -21,8 +21,8 @@ export const tr: HomeCopy = {
 		lines: [
 			'Eski listeleriniz de taşınır',
 			'Herkes payına düşeni yapar',
-			'Herkes için bir ev',
 			'Dört tanrı uygulamayı gösteriyor',
+			'Herkes için bir ev',
 			'Tanrılar da mutfağı paylaşır',
 			'ManaWG telefona böyle yüklenir',
 		],
@@ -39,7 +39,7 @@ export const tr: HomeCopy = {
 		facts: [
 			{
 				name: 'Giderler',
-				text: 'Parayı ödeyen gideri kaydeder. Kimin kime ne kadar borcu olduğunu ManaWG hesaplar.',
+				text: 'Parayı ödeyen gideri kaydeder. Kimin kime ne kadar borcu olduğunu ManaWG hesaplar, kira gibi sabit giderleri de her ay kendisi kaydeder.',
 			},
 			{
 				name: 'Alışveriş listesi',
@@ -51,7 +51,7 @@ export const tr: HomeCopy = {
 			},
 			{
 				name: 'Pano',
-				text: 'İstekler, sorular ve duyurular burada toplanır. Halledilen panodan kalkar.',
+				text: 'İstekler, sorular ve duyurular halledilene kadar burada durur. Geri kalan her şey için sohbet var.',
 			},
 			{
 				name: 'Takvim',

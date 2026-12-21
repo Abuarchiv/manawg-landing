@@ -21,8 +21,8 @@ export const nl: HomeCopy = {
 		lines: [
 			'Jullie oude lijsten gaan mee',
 			'Iedereen draagt zijn deel',
-			'Een huis voor iedereen',
 			'Vier goden laten de app zien',
+			'Een huis voor iedereen',
 			'Ook goden delen de keuken',
 			'Zo komt ManaWG op de telefoon',
 		],
@@ -39,7 +39,7 @@ export const nl: HomeCopy = {
 		facts: [
 			{
 				name: 'De uitgaven',
-				text: 'Wie betaald heeft, voert het in. ManaWG rekent uit wie wie hoeveel schuldig is.',
+				text: 'Wie betaald heeft, voert het in. ManaWG rekent uit wie wie hoeveel schuldig is en boekt vaste lasten zoals de huur elke maand zelf.',
 			},
 			{
 				name: 'De boodschappenlijst',
@@ -51,7 +51,7 @@ export const nl: HomeCopy = {
 			},
 			{
 				name: 'Het prikbord',
-				text: 'Hier staan verzoeken, vragen en mededelingen. Wat geregeld is, verdwijnt.',
+				text: 'Hier staan verzoeken, vragen en mededelingen tot ze geregeld zijn. Voor al het andere is er de chat.',
 			},
 			{
 				name: 'De agenda',

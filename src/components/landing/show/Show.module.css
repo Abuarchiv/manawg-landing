@@ -1,6 +1,6 @@
 /* The way down the column: a tall stretch of page with one window standing in it. */
 .way {
-	height: 960svh;
+	height: 1120svh;
 	contain: layout;
 }
 .stage {
@@ -71,7 +71,7 @@
 
 @media (max-aspect-ratio: 9 / 10) {
 	.way {
-		height: 860svh;
+		height: 1000svh;
 	}
 	.fact,
 	.fact[data-fact="right"] {
