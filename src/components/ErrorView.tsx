@@ -1,29 +1,20 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import type { Locale } from '@/lib/locale';
+import { SYSTEM } from '@/content/system';
+import { localeOfPath } from '@/lib/locale';
 import { reportError } from '@/lib/telemetry';
 
-const TEXT: Record<Locale, { title: string; hint: string; retry: string }> = {
-	de: {
-		title: 'Die Seite konnte nicht angezeigt werden.',
-		hint: 'Bitte versuche es erneut.',
-		retry: 'Erneut versuchen',
-	},
-	en: { title: 'This page could not be shown.', hint: 'Please try again.', retry: 'Try again' },
-};
-
-/** Error boundary content of a language's root layout. */
-export function ErrorView({
-	locale,
+/** Error boundary of the root layouts, in the language of the address. */
+export default function ErrorView({
 	error,
 	reset,
 }: {
-	locale: Locale;
 	error: Error & { digest?: string };
 	reset: () => void;
 }) {
-	const t = TEXT[locale];
+	const t = SYSTEM[localeOfPath(usePathname())].error;
 	useEffect(() => {
 		console.error('[error]', error, { boundary: 'root' });
 		reportError(error);
@@ -31,18 +22,16 @@ export function ErrorView({
 
 	return (
 		<div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
-			<h2 className="text-2xl font-semibold text-(--text-1)">{t.title}</h2>
-			<p className="mt-2 text-(--text-2)">{t.hint}</p>
+			<h2 className="font-display font-normal text-[34px] leading-[1.08] tracking-[-0.015em] text-(--text)">
+				{t.title}
+			</h2>
+			<p className="mt-2 text-(--text)">{t.text}</p>
 
 			{process.env.NODE_ENV === 'development' && (
-				<pre className="mt-4 text-xs text-(--text-3) max-w-2xl overflow-auto">{error.message}</pre>
+				<pre className="mt-4 text-xs text-(--text) max-w-2xl overflow-auto">{error.message}</pre>
 			)}
 
-			<button
-				type="button"
-				onClick={() => reset()}
-				className="mt-6 min-h-[44px] rounded-lg border border-current px-4 py-2 text-(--text-1) transition-colors hover:bg-[rgb(var(--ink-rgb)/0.04)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--accent)"
-			>
+			<button type="button" onClick={() => reset()} className="btn btn--line mt-6">
 				{t.retry}
 			</button>
 		</div>

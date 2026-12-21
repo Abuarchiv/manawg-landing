@@ -10,7 +10,7 @@ export const GUEST_POSTS_DE: Record<string, Topic> = {
 		title: 'Sachen einlagern fürs Auslandssemester: Zimmer auf Pause | ManaWG',
 		description:
 			'Zimmer auf Pause zwischen den Semestern oder vor dem Auslandssemester: sortieren, Möbel abbauen, Kartons beschriften, Transport und Einlagerung planen. Mit Checkliste.',
-		h1: 'Zimmer auf Pause: So lagerst du deine Sachen zwischen den Semestern oder vor dem Auslandssemester',
+		h1: 'Zimmer auf Pause: Sachen einlagern fürs Auslandssemester',
 		guest: {
 			name: 'SaveSpace',
 			url: 'https://www.savespace.eu/de/',
@@ -29,7 +29,7 @@ export const GUEST_POSTS_DE: Record<string, Topic> = {
 			],
 			[
 				'Schritt 3: Beschrifte Kartons wie ein kleines Archiv',
-				'Nummeriere jeden Karton und führe eine kurze Liste in deinem Handy.\nSchreibe nicht nur „Bücher“, sondern „Bücher 3. Semester, Statistik“.\nPacke schwere Dinge in kleine Kartons und leichte in große.\nLege Wichtiges wie Zeugnisse oder Verträge nicht ins Lager, sondern zu den Sachen, die mitreisen oder zu Hause bleiben.',
+				'Nummeriere jeden Karton und führe eine kurze Liste auf deinem Handy.\nSchreibe nicht nur „Bücher“, sondern „Bücher 3. Semester, Statistik“.\nPacke schwere Dinge in kleine Kartons und leichte in große.\nLege Wichtiges wie Zeugnisse oder Verträge nicht ins Lager, sondern zu den Sachen, die mitreisen oder zu Hause bleiben.',
 			],
 			[
 				'Schritt 4: Plane den Transport, bevor die Zeit knapp wird',
@@ -41,10 +41,10 @@ export const GUEST_POSTS_DE: Record<string, Topic> = {
 			],
 			[
 				'Während du weg bist: die WG-Kasse',
-				'Ergänzung der ManaWG-Redaktion: Zieht für die Zeit eine Zwischenmieterin oder ein Zwischenmieter ein, tritt die Person eurer WG in [ManaWG](/wg-app) per Einladungslink bei und verlässt sie am Ende wieder selbst. Einkäufe und gemeinsame Kosten teilt die WG in dieser Zeit in der [WG-Kasse](/wg-kasse) mit ihr statt mit dir. Gleicht vor deiner Abreise offene Beträge aus, damit dein Saldo bei null steht.',
+				'Ergänzung der ManaWG-Redaktion: Zieht für die Zeit eine Zwischenmieterin oder ein Zwischenmieter ein, tritt die Person eurer WG in [ManaWG](/wg-app) per Einladungslink bei und verlässt sie am Ende wieder selbst. Einkäufe und gemeinsame Kosten teilt die WG in dieser Zeit in der [WG-Kasse](/wg-kasse) mit ihr statt mit dir. Gleiche vor deiner Abreise offene Beträge aus, damit dein Saldo bei null steht.',
 			],
 			[
-				'Eine kleine Checkliste zum Abhaken',
+				'Eine kleine Checkliste',
 				'Mietende und Rückkehrdatum notieren\n[Zwischenmiete](/wg-zwischenmiete) klären oder [Zimmer kündigen](/wg-zimmer-kuendigen)\nMöbel fotografieren und abbauen\nKartons nummerieren, Inhaltsliste anlegen\nAbholtermin buchen, mit etwas Puffer vor der Schlüsselübergabe\nNach der Rückkehr Rücklieferung zum Wunschtermin planen',
 			],
 			[

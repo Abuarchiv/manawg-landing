@@ -1,19 +1,21 @@
 'use client';
 
 import { useState } from 'react';
-import type { Locale } from '@/lib/locale';
-import { INTL_LOCALE } from '@/lib/locale';
-import { euro, parseAmount, rentShares } from './rent-calculator';
+import type { FullLocale } from '@/lib/locale';
+import { LANGUAGES } from '@/lib/locale';
+import { glueNumber } from './glue-number';
+import { euro, rentShares } from './rent-calculator';
+import { parseCents } from './settle-up';
 
 const fieldCls =
-	'min-h-[44px] px-3 rounded border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--ink)';
+	'min-h-[44px] px-3 rounded border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[16px] aria-invalid:border-(--ink) aria-invalid:border-2';
 const buttonCls =
-	'inline-flex items-center justify-center min-h-[44px] px-6 rounded-full border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--ink) cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40';
-const cellCls = 'px-3 py-2 border-b border-[rgb(var(--ink-rgb)/0.1)]';
-const mono = 'font-mono text-[12px] tracking-[0.02em] text-(--text-3)';
+	'inline-flex items-center justify-center min-h-[44px] px-6 border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[14px] cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40';
+const cellCls = 'px-2 sm:px-3 py-2 border-b border-[rgb(var(--ink-rgb)/0.1)]';
+const mono = 'text-[12px] tracking-[0.01em] tabular-nums text-(--text)';
 
 const TEXT: Record<
-	Locale,
+	FullLocale,
 	{
 		rent: string;
 		common: string;
@@ -27,6 +29,7 @@ const TEXT: Record<
 		share: string;
 		total: string;
 		hint: string;
+		invalid: string;
 	}
 > = {
 	de: {
@@ -41,7 +44,9 @@ const TEXT: Record<
 		area: 'Fläche',
 		share: 'Miete im Monat',
 		total: 'Summe',
-		hint: 'Tragt die Miete und für jedes Zimmer eine Fläche größer als 0 ein.',
+		hint: 'Tragt die Miete und mindestens zwei Zimmer ein.',
+		invalid:
+			'Mindestens ein Feld ist keine gültige Zahl oder größer als 1.000.000. Es ist markiert.',
 	},
 	en: {
 		rent: 'Monthly rent in euros',
@@ -55,43 +60,60 @@ const TEXT: Record<
 		area: 'Area',
 		share: 'Monthly rent',
 		total: 'Total',
-		hint: 'Enter the rent and an area above 0 for each room.',
+		hint: 'Enter the rent and at least two rooms.',
+		invalid: 'At least one field is not a valid number or above 1,000,000. It is marked.',
 	},
 };
 
 // No storage and no account: inputs and result live in the browser only.
-export default function RentCalculator({ locale }: { locale: Locale }) {
+export default function RentCalculator({ locale }: { locale: FullLocale }) {
 	const t = TEXT[locale];
 	const [rent, setRent] = useState('900');
 	const [areas, setAreas] = useState(['12', '18', '24']);
 	const [shared, setShared] = useState('18');
 
-	const rooms = areas.map((f) => parseAmount(f, locale)).filter((m) => m > 0);
-	const rentCent = Math.round(parseAmount(rent, locale) * 100);
-	const ok = rentCent > 0 && rooms.length >= 2 && rooms.length === areas.length;
-	const shares = ok ? rentShares(rentCent, rooms, parseAmount(shared, locale)) : [];
+	const rentCent = parseCents(rent, locale);
+	const sharedArea = parseCents(shared, locale);
+	const sizes = areas.map((area) => parseCents(area, locale));
+	const valid = rentCent !== null && sharedArea !== null && !sizes.includes(null);
+	// A room without an area does not count yet.
+	const rooms = sizes.flatMap((size, i) => (size ? [{ n: i + 1, area: size / 100 }] : []));
+	const shares =
+		valid && rentCent > 0 && rooms.length >= 2
+			? rentShares(
+					rentCent,
+					rooms.map((room) => room.area),
+					sharedArea / 100,
+				)
+			: null;
+	const bad = (value: number | null) => (value === null ? true : undefined);
+	// The button that has just reached its limit is disabled: focus moves to the other one.
+	const other = (button: HTMLButtonElement) =>
+		((button.nextElementSibling ?? button.previousElementSibling) as HTMLElement).focus();
 
 	return (
 		<div className="pb-10 md:pb-14 md:grid md:grid-cols-12 md:gap-8">
 			<div className="md:col-start-6 md:col-span-6 min-w-0">
 				<div className="mb-6 grid grid-cols-2 gap-3">
-					<label className="flex flex-col gap-2">
+					<label className="flex flex-col justify-end gap-2">
 						<span className={mono}>{t.rent}</span>
 						<input
 							className={fieldCls}
 							type="text"
 							inputMode="decimal"
 							value={rent}
+							aria-invalid={bad(rentCent)}
 							onChange={(e) => setRent(e.target.value)}
 						/>
 					</label>
-					<label className="flex flex-col gap-2">
+					<label className="flex flex-col justify-end gap-2">
 						<span className={mono}>{t.common}</span>
 						<input
 							className={fieldCls}
 							type="text"
 							inputMode="decimal"
 							value={shared}
+							aria-invalid={bad(sharedArea)}
 							onChange={(e) => setShared(e.target.value)}
 						/>
 					</label>
@@ -106,6 +128,7 @@ export default function RentCalculator({ locale }: { locale: Locale }) {
 								type="text"
 								inputMode="decimal"
 								value={f}
+								aria-invalid={sizes[i] === null ? true : undefined}
 								aria-label={t.roomLabel(i + 1)}
 								onChange={(e) => setAreas(areas.map((x, j) => (j === i ? e.target.value : x)))}
 							/>
@@ -116,7 +139,10 @@ export default function RentCalculator({ locale }: { locale: Locale }) {
 							type="button"
 							className={buttonCls}
 							disabled={areas.length >= 8}
-							onClick={() => setAreas([...areas, ''])}
+							onClick={(e) => {
+								if (areas.length === 7) other(e.currentTarget);
+								setAreas([...areas, '']);
+							}}
 						>
 							{t.add}
 						</button>
@@ -124,16 +150,22 @@ export default function RentCalculator({ locale }: { locale: Locale }) {
 							type="button"
 							className={buttonCls}
 							disabled={areas.length <= 2}
-							onClick={() => setAreas(areas.slice(0, -1))}
+							onClick={(e) => {
+								if (areas.length === 3) other(e.currentTarget);
+								setAreas(areas.slice(0, -1));
+							}}
 						>
 							{t.remove}
 						</button>
 					</div>
 				</fieldset>
+				<p role="status" className={`${mono} m-0`}>
+					{shares ? '' : valid ? t.hint : t.invalid}
+				</p>
 			</div>
 
-			<div className="md:col-span-12 min-w-0" aria-live="polite">
-				{ok ? (
+			<div className="md:col-span-12 min-w-0">
+				{shares && (
 					// biome-ignore lint/a11y/useSemanticElements: scrollable table needs a labelled region
 					<div
 						className="overflow-x-auto"
@@ -142,7 +174,7 @@ export default function RentCalculator({ locale }: { locale: Locale }) {
 						// biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be reachable by keyboard
 						tabIndex={0}
 					>
-						<table className="w-full min-w-[540px] border-collapse text-left">
+						<table className="w-full border-collapse text-left">
 							<caption className="sr-only">{t.caption}</caption>
 							<thead>
 								<tr>
@@ -158,13 +190,17 @@ export default function RentCalculator({ locale }: { locale: Locale }) {
 								</tr>
 							</thead>
 							<tbody>
-								{rooms.map((m, i) => (
-									<tr key={i}>
+								{rooms.map((room, i) => (
+									<tr key={room.n}>
 										<th scope="row" className={`${cellCls} text-left font-normal`}>
-											{t.room} {i + 1}
+											{glueNumber(`${t.room} ${room.n}`)}
 										</th>
-										<td className={cellCls}>{m.toLocaleString(INTL_LOCALE[locale])} m²</td>
-										<td className={cellCls}>{euro(shares[i] ?? 0, locale)}</td>
+										<td className={`${cellCls} whitespace-nowrap`}>
+											{room.area.toLocaleString(LANGUAGES[locale].tag)} m²
+										</td>
+										<td className={`${cellCls} whitespace-nowrap`}>
+											{euro(shares[i] ?? 0, locale)}
+										</td>
 									</tr>
 								))}
 								<tr>
@@ -172,13 +208,11 @@ export default function RentCalculator({ locale }: { locale: Locale }) {
 										{t.total}
 									</th>
 									<td className={cellCls} />
-									<td className={cellCls}>{euro(rentCent, locale)}</td>
+									<td className={`${cellCls} whitespace-nowrap`}>{euro(rentCent ?? 0, locale)}</td>
 								</tr>
 							</tbody>
 						</table>
 					</div>
-				) : (
-					<p className={`${mono} m-0`}>{t.hint}</p>
 				)}
 			</div>
 		</div>

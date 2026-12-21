@@ -36,7 +36,8 @@ const COPY = {
 		footer: 'Vorlage von ManaWG · manawg.com/putzplan-vorlage · kostenlos, ohne Konto',
 		xlsxHelp: [
 			'Tragt in die gelben Felder eure Namen ein, der Plan übernimmt sie.',
-			'Ohne Namen zeigt er die Buchstaben A, B, C. Das Datum jeder Woche tragt ihr selbst ein.',
+			(letters: string) =>
+				`Ohne Namen zeigt er die Buchstaben ${letters}. Das Datum jeder Woche tragt ihr selbst ein.`,
 		],
 		xlsxNames: 'Eure Namen',
 		xlsxPlaceholder: 'Platzhalter',
@@ -65,7 +66,8 @@ const COPY = {
 		footer: 'Template by ManaWG · manawg.com/en/cleaning-rota-template · free, no account',
 		xlsxHelp: [
 			'Enter your names in the yellow cells and the plan picks them up.',
-			'Without names it shows the letters A, B, C. You fill in the date of each week yourself.',
+			(letters: string) =>
+				`Without names it shows the letters ${letters}. You fill in the date of each week yourself.`,
 		],
 		xlsxNames: 'Your names',
 		xlsxPlaceholder: 'Placeholder',
@@ -380,7 +382,7 @@ function buildXlsx(lang: Lang, plan: Plan): Uint8Array {
 
 	put(1, 0, { style: S.title, text: t.title(plan.people) });
 	put(2, 0, { style: S.note, text: t.xlsxHelp[0] });
-	put(3, 0, { style: S.note, text: t.xlsxHelp[1] });
+	put(3, 0, { style: S.note, text: t.xlsxHelp[1](plan.letters.join(', ')) });
 
 	// Names block: placeholder letters in A, the yellow input cells in B.
 	const namesTop = 5;

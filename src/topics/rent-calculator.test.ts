@@ -1,7 +1,7 @@
 // Run with: pnpm test (node test runner, no framework)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { euro, parseAmount, rentShares } from './rent-calculator.ts';
+import { euro, rentShares } from './rent-calculator.ts';
 
 test('900 euro for 12, 18 and 24 m² without shared area', () => {
 	assert.deepEqual(rentShares(90000, [12, 18, 24], 0), [20000, 30000, 40000]);
@@ -31,26 +31,8 @@ test('German euro format with comma and non-breaking space', () => {
 	assert.equal(euro(33334), '333,34 €');
 });
 
-test('German input with thousands point and comma', () => {
-	assert.equal(parseAmount('1.200'), 1200);
-	assert.equal(parseAmount('1.200,50'), 1200.5);
-	assert.equal(parseAmount('900,5'), 900.5);
-	assert.equal(parseAmount('12.5'), 12.5);
-	assert.equal(parseAmount('1.234.567'), 1234567);
-	assert.equal(parseAmount('abc'), 0);
-});
-
 test('English euro format: symbol first, point as decimal separator, comma as thousands separator', () => {
 	assert.equal(euro(22500, 'en'), '€225.00');
 	assert.equal(euro(123456, 'en'), '€1,234.56');
 	assert.equal(euro(22500), euro(22500, 'de'));
-});
-
-test('English input: comma = thousands, point = decimal, single comma with 1-2 digits = decimal', () => {
-	assert.equal(parseAmount('1,200', 'en'), 1200);
-	assert.equal(parseAmount('1,200.50', 'en'), 1200.5);
-	assert.equal(parseAmount('12.5', 'en'), 12.5);
-	assert.equal(parseAmount('900,5', 'en'), 900.5);
-	assert.equal(parseAmount('1,234,567', 'en'), 1234567);
-	assert.equal(parseAmount('abc', 'en'), 0);
 });

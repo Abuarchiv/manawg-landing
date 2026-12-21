@@ -1,12 +1,12 @@
 // Scroll core: section measures, holding the position on resize and rotation,
 // jump links. Native document scroll; mouse wheel and trackpad glide through Lenis.
-// Lenis has no rAF loop of its own, it runs on the page's frame clock (onFrame first, before the scenes).
+// Lenis has no rAF loop of its own, it runs on the page's frame clock (onFrame, first).
 // Touch stays native (syncTouch off); with reduced motion there is no Lenis.
 // Mark custom scroll areas with data-lenis-prevent.
 
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import { loop, onFrame, qa } from './loop';
+import { onFrame } from './loop';
 
 const SEC = '[data-sec]';
 
@@ -45,14 +45,6 @@ function anchorOf(m: SectionMeasure[], y: number): Anchor | null {
 	return a ? { i, p: (y - a.top) / Math.max(1, a.h) } : null;
 }
 
-/** Section by id: { top, height } in document coordinates. */
-export function sectionBox(id: string): { top: number; height: number } | null {
-	const el = document.getElementById(id);
-	if (!el) return null;
-	const r = el.getBoundingClientRect();
-	return { top: r.top + window.scrollY, height: r.height };
-}
-
 function targetY(el: Element): number {
 	const smt = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
 	return Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - smt));
@@ -77,19 +69,17 @@ export function initScroll(root: HTMLElement): () => void {
 			smoothWheel: true,
 			syncTouch: false,
 		});
-		qa.lenis = lenis;
-		stopFrame = onFrame((_t, _dt, now) => lenis?.raf(now * 1000), true);
+		stopFrame = onFrame((now) => lenis?.raf(now), true);
 	};
 	const disableLenis = () => {
 		stopFrame();
 		lenis?.destroy();
 		lenis = null;
-		qa.lenis = undefined;
 	};
 	const onReduced = () => (mqRed.matches ? disableLenis() : enableLenis());
 	mqRed.addEventListener('change', onReduced);
 	enableLenis();
-	/** Jump to a position immediately (holding the position, jump behind the veil). */
+	/** Jump to a position immediately (holding the position, or behind the veil). */
 	const setY = (y: number) => {
 		if (lenis) {
 			lenis.resize();
@@ -182,7 +172,7 @@ export function initScroll(root: HTMLElement): () => void {
 		e.preventDefault();
 		const y = targetY(target);
 		const d = Math.abs(y - window.scrollY);
-		if (loop.reduced) setY(y);
+		if (mqRed.matches) setY(y);
 		else if (d > 3 * innerHeight) jump(y);
 		else if (lenis)
 			lenis.scrollTo(y, { duration: 1.1 + 0.35 * Math.min(3, d / innerHeight), easing: expoOut });

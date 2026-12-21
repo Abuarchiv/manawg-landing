@@ -5,9 +5,7 @@
 @import "tailwindcss/utilities" source("..");
 
 @theme {
-	--font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
-	--font-display: "Inter Tight", "Inter Tight Fallback", sans-serif;
-	--font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+	--font-display: "Newsreader", "Newsreader Fallback", "Times New Roman", serif;
 }
 
 @font-face {
@@ -16,17 +14,34 @@
 	font-weight: 100 900;
 	font-display: swap;
 }
+/* The face of the titles: a roman cut like the lettering under a plate */
 @font-face {
-	font-family: "Inter Tight";
-	src: url("/fonts/inter-tight-latin.woff2") format("woff2");
-	font-weight: 100 900;
+	font-family: "Newsreader";
+	src: url("/fonts/newsreader-latin.woff2") format("woff2");
+	font-weight: 200 800;
 	font-display: swap;
 }
+/* Letters beyond Western Europe (Polish, Turkish), fetched only by pages that use them */
 @font-face {
-	font-family: "JetBrains Mono";
-	src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+	font-family: "Newsreader";
+	src: url("@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-normal.woff2")
+		format("woff2");
+	font-weight: 200 800;
+	font-display: swap;
+	unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+	font-family: "Inter";
+	src: url("@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2");
 	font-weight: 100 900;
 	font-display: swap;
+	unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
+}
+/* Until the titles' face has loaded: Times, widened to the same measure, so the lines break alike */
+@font-face {
+	font-family: "Newsreader Fallback";
+	src: local("Times New Roman");
+	size-adjust: 104.5%;
 }
 @font-face {
 	font-family: "Inter Fallback";
@@ -36,28 +51,11 @@
 	descent-override: 22.5%;
 	line-gap-override: 0%;
 }
-@font-face {
-	font-family: "Inter Tight Fallback";
-	src: local("Arial Bold");
-	font-weight: 600;
-	size-adjust: 93.3%;
-	ascent-override: 103.8%;
-	descent-override: 25.9%;
-	line-gap-override: 0%;
-}
-@font-face {
-	font-family: "JetBrains Mono Fallback";
-	src: local("Courier New");
-	size-adjust: 100%;
-	ascent-override: 102%;
-	descent-override: 30%;
-	line-gap-override: 0%;
-}
 html,
 body {
 	margin: 0;
 	background: var(--paper);
-	color: var(--ink);
+	color: var(--text);
 	font-family: Inter, "Inter Fallback", system-ui, sans-serif;
 	-webkit-font-smoothing: antialiased;
 }
@@ -89,38 +87,123 @@ a {
 a:hover {
 	text-decoration: none;
 }
-/* Theme: ink on paper. Dark is the default; html[data-theme="light"] (set before the first paint by
-   THEME_SCRIPT in lib/theme.ts) swaps both. The light values are the exact inverse of the dark ones, so the
-   art canvases, inverted by a filter, meet the CSS surfaces without a seam. */
+/* One sheet for the whole site: black text on white paper, and one green ink for the plates, the blocks,
+   the buttons and whatever the pointer is on. */
 :root {
-	--paper: #0a0a0a;
-	--ink: #fafafa;
-	--paper-rgb: 10 10 10;
-	--ink-rgb: 250 250 250;
-	--text-1: var(--ink);
-	--text-2: rgb(var(--ink-rgb) / 0.72);
-	--text-3: #a3a3a3;
-	--accent: var(--ink);
-	--bg-base: var(--paper);
-	color-scheme: dark;
-}
-:root[data-theme="light"] {
-	--paper: #f5f5f5;
-	--ink: #050505;
-	--paper-rgb: 245 245 245;
-	--ink-rgb: 5 5 5;
-	--text-3: #5c5c5c;
+	--paper: #fcfcfc;
+	--ink: #0a6938;
+	--text: #0a0a0a;
+	--ink-rgb: 10 105 56;
 	color-scheme: light;
 }
-/* Theme-specific images (app stills): only the one of the current theme is shown and loaded */
-:root:not([data-theme="light"]) [data-only="light"],
-:root[data-theme="light"] [data-only="dark"] {
-	display: none;
+/* A block of ink: green, with white on it */
+.night {
+	--paper: #0a6938;
+	--ink: #fcfcfc;
+	--text: #fcfcfc;
+	--ink-rgb: 252 252 252;
+	background: var(--paper);
+	color: var(--text);
 }
-/* Monochrome art (WebGL and 2D canvases, white mark) inverted: ink on paper */
-:root[data-theme="light"] #final canvas,
-:root[data-theme="light"] [data-invert] {
-	filter: invert(1);
+/* The mark, cut out of the ink; its size is the height the element is given */
+.mark {
+	display: inline-block;
+	aspect-ratio: 416 / 346;
+	background: var(--ink);
+	mask: url("/manawg-mark-white-240.webp") center / contain no-repeat;
+}
+/* Button: an engraved label, a block of ink with scooped corners; the quiet one is paper with a line of ink
+   around it. The shape is drawn behind the words, so the focus ring is not cut. */
+:where(.btn) {
+	position: relative;
+}
+.btn {
+	--scoop: 9px;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	isolation: isolate;
+	height: 50px;
+	padding: 0 26px;
+	border: 0;
+	background: none;
+	color: var(--paper);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: -0.008em;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: color 140ms;
+}
+.btn::before,
+.btn::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+}
+/* One gradient whose tile is shifted by its radius cuts all four corners */
+.btn::before {
+	inset: 0;
+	background: var(--ink);
+	mask: radial-gradient(var(--scoop) at var(--scoop) var(--scoop), #0000 97%, #000)
+		calc(-1 * var(--scoop)) calc(-1 * var(--scoop));
+}
+/* The paper inside the line: the same corners, a pixel further in */
+.btn::after {
+	--r: calc(var(--scoop) + 1px);
+	inset: 1px;
+	background: var(--paper);
+	mask:
+		radial-gradient(var(--r) at var(--r) var(--r), #0000 97%, #000) calc(-1px - var(--r))
+		calc(-1px - var(--r)) / calc(100% + 2px) calc(100% + 2px);
+	opacity: 0;
+	transition: opacity 140ms;
+}
+.btn--line {
+	color: var(--ink);
+}
+.btn--line::after {
+	opacity: 1;
+}
+.btn--big {
+	--scoop: 11px;
+	height: 60px;
+	padding: 0 34px;
+	font-size: 17px;
+}
+.btn--small {
+	--scoop: 7px;
+	height: 38px;
+	padding: 0 18px;
+	font-size: 14px;
+}
+.btn:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 3px;
+}
+.btn:active {
+	translate: 0 1px;
+}
+@media (hover: hover) {
+	.btn:hover {
+		color: var(--ink);
+	}
+	.btn:hover::after {
+		opacity: 1;
+	}
+	.btn--line:hover {
+		color: var(--paper);
+	}
+	.btn--line:hover::after {
+		opacity: 0;
+	}
+}
+.btn:disabled {
+	opacity: 0.4;
+	cursor: default;
 }
 /* Topic pages: no preflight, so set the box model and the hairline here */
 .topic-page,
@@ -132,6 +215,66 @@ a:hover {
 .topic-page .divider {
 	border: 0 solid rgb(var(--ink-rgb) / 0.14);
 	border-top-width: 1px;
+}
+/* Headings break evenly and paragraphs avoid a lone last word */
+.topic-page :is(h1, h2, h3) {
+	text-wrap: balance;
+}
+@media (min-width: 768px) {
+	.topic-page :is(p, li) {
+		text-wrap: pretty;
+	}
+}
+/* Browsers give form controls their own typeface; check boxes, radio buttons and the like take the green */
+.topic-page :is(input, select, textarea, button) {
+	font-family: inherit;
+	accent-color: var(--ink);
+}
+/* Tables wider than the column scroll sideways; a soft edge shows on the side that still has content.
+   The paper-coloured covers (local) hide the shadows (scroll) once the end is reached. */
+.topic-page .table-scroll {
+	overflow-x: auto;
+	background:
+		linear-gradient(to right, var(--paper) 30%, transparent) left center / 28px 100% no-repeat local,
+		linear-gradient(to left, var(--paper) 30%, transparent) right center / 28px 100% no-repeat local,
+		linear-gradient(to right, rgb(var(--ink-rgb) / 0.22), transparent) left center / 14px 100%
+		no-repeat scroll,
+		linear-gradient(to left, rgb(var(--ink-rgb) / 0.22), transparent) right center / 14px 100%
+		no-repeat scroll;
+}
+
+/* A table that fits a phone: smaller type, tight cells, and long words break */
+@media (max-width: 767px) {
+	.topic-page .table-scroll table.fits {
+		font-size: 14px;
+		line-height: 1.45;
+		hyphens: auto;
+		hyphenate-limit-chars: 11 4 4;
+		overflow-wrap: break-word;
+	}
+	.topic-page .table-scroll table.fits :is(th, td) {
+		padding: 8px 10px 8px 0;
+		vertical-align: top;
+	}
+}
+
+/* A wider table scrolls; its first column stays, so every value keeps its name */
+@media (max-width: 1023px) {
+	.topic-page .table-scroll table:not(.fits) {
+		font-size: 14px;
+		line-height: 1.45;
+	}
+	.topic-page .table-scroll table:not(.fits) :is(th, td) {
+		padding: 8px 8px 8px 4px;
+		vertical-align: top;
+	}
+	.topic-page .table-scroll table:not(.fits) :is(th, td):first-child {
+		position: sticky;
+		left: 0;
+		min-width: 112px;
+		padding-left: 0;
+		background: var(--paper);
+	}
 }
 
 /* Printing the topic pages: A4 landscape, black on white, without header, footer, navigation and buttons */
@@ -163,6 +306,11 @@ a:hover {
 	}
 	.topic-page :is(th, td) {
 		border-color: #000 !important;
+	}
+	/* Long names wrap instead of pushing columns off the sheet */
+	.plan-print table {
+		table-layout: fixed;
+		overflow-wrap: anywhere;
 	}
 	/* After clicking "Print" only the generated plan remains. */
 	body.plan-printing .topic-page *:not(.plan-print, .plan-print *, :has(.plan-print)) {

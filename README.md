@@ -16,21 +16,21 @@
 <p align="center">
   <a href="https://github.com/Abuarchiv/manawg-landing/actions/workflows/ci.yml"><img src="https://github.com/Abuarchiv/manawg-landing/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License: Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/languages-English%20%C2%B7%20German-555" alt="Languages: English and German">
+  <img src="https://img.shields.io/badge/languages-9-555" alt="Languages: nine">
 </p>
 
 <p align="center">
-  <a href="https://manawg.com/en"><img src=".github/readme/home.jpg" alt="Home page intro: an engraved mountain range, the headline The flat app for your flat and a phone playing the demo film of the app with its chapters"></a>
+  <a href="https://manawg.com/en"><img src=".github/readme/home.jpg" alt="Home page: the title The flat app that counts and the button Create a flat, between green line engravings of a house, a winged horse, a ship and a procession on white"></a>
 </p>
 <p align="center">
-  <img src=".github/readme/flat.jpg" width="49%" alt="Scroll scene: a shared flat drawn in ASCII characters, with flatmates moving between the rooms">
-  <img src=".github/readme/how-it-works.jpg" width="49%" alt="How it works: the digits 01 to 03 drawn in ASCII characters above three short steps">
+  <img src=".github/readme/column.jpg" alt="The engraved column of the home page with real pieces of the app, the balance, the cleaning rota and the shopping list, flying round it">
 </p>
 
-The home page opens on a phone that plays a short film of the real app on sample data: installing it,
-then splitting costs, the cleaning rota, shopping and chat. Below it runs one scroll-driven stage of canvas
-scenes drawn in halftone and ASCII. Around it sit topic pages and guides for shared flats, the legal
-pages, and machine-readable files, all in English and German.
+The home page is an art page: green line engravings on white with black type. It opens on engraved
+motifs, runs six plates driven by the scroll, shows the app on an engraved column drawn in WebGL, and
+ends with the way onto a phone, the questions answered by a sphinx and a night scene with the footer.
+The site speaks nine languages. German and English have every page: topic pages, guides, calculators,
+the demo and the legal pages. The other seven have the home page.
 
 The app itself lives in [Abuarchiv/manawg](https://github.com/Abuarchiv/manawg). This repository
 contains only the website.
@@ -48,75 +48,105 @@ pnpm dev          # http://localhost:3100
 | Script           | What it does                                                                   |
 | ---------------- | ------------------------------------------------------------------------------ |
 | `pnpm dev`       | Dev server on port 3100                                                        |
+| `pnpm build`     | Production build                                                               |
+| `pnpm start`     | Serves the production build                                                    |
 | `pnpm lint`      | Biome check                                                                    |
+| `pnpm format`    | Biome format, writing the files                                                |
 | `pnpm typecheck` | `tsc --noEmit`                                                                 |
 | `pnpm test`      | Unit tests (`src/**/*.test.ts`)                                                |
-| `pnpm build`     | Production build                                                               |
 | `pnpm test:e2e`  | Smoke test of the production build in Chromium, desktop and phone (`e2e/`)     |
 | `pnpm templates` | Rebuilds the printable cleaning rota PDFs and XLSX files in `public/vorlagen/` |
 
-Before opening a pull request, run
-`pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e`. The smoke test serves
-the build from `.next` and needs Chromium once: `pnpm exec playwright install chromium`. If a dev
-server is already running, check a build in a separate folder with
-`NEXT_DIST_DIR=.next-check pnpm build` and delete it afterwards.
+Configuration is optional and read from environment variables:
 
-`NEXT_PUBLIC_APP_URL` sets the public origin used for canonical links, the sitemap and structured
-data. Leave it unset for local work.
+| Variable                  | Effect                                                                                       |
+| ------------------------- | -------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_APP_URL`     | Public origin for canonical links, the sitemap and structured data. Leave it unset locally.  |
+| `NEXT_PUBLIC_POSTHOG_KEY` | Sends cookieless page views and app-link clicks to PostHog Cloud EU, without the PostHog SDK |
+| `NEXT_PUBLIC_SENTRY_DSN`  | Loads the Sentry browser SDK when the first error happens                                    |
+| `NEXT_DIST_DIR`           | Build folder instead of `.next`, for a check beside a running dev server                     |
 
-Page views and errors are optional (`src/lib/telemetry.ts`). `NEXT_PUBLIC_POSTHOG_KEY` sends
-cookieless page views and app-link clicks to PostHog Cloud EU without loading the PostHog SDK;
-`NEXT_PUBLIC_SENTRY_DSN` loads the Sentry browser SDK only when the first error happens. Without them, and on
-localhost, nothing is sent. The CSP allows only the configured endpoints.
-
-## How the home page works
-
-- **One frame loop.** `src/components/landing/core/loop.ts` runs a single `requestAnimationFrame`
-  loop for the whole page. Each scene registers when it mounts and only gets frames while it is
-  visible; the loop pauses while the tab is hidden.
-- **One coordinate space.** Every canvas follows its CSS box and draws into a 1280 × 800 reference
-  box that is fitted into the screen (`core/canvas.ts`), so a scene looks the same on a phone and
-  on a wide monitor.
-- **Native scroll.** Sections are measured in `core/scroll.ts`. Mouse wheel and trackpad glide
-  through [Lenis](https://lenis.darkroom.engineering), driven by the same frame clock; touch
-  scrolling stays native, and with reduced motion Lenis is off.
-- **Scenes** live in `scenes/`, one folder each. The demo film on the hero (`scenes/intro/HeroDemo.tsx`)
-  is one video per language and theme in `public/hero-demo/`.
-
-## Routes
-
-| Language | Home  | Topic pages  | Guides       | Legal pages                                    |
-| -------- | ----- | ------------ | ------------ | ---------------------------------------------- |
-| German   | `/`   | `/<slug>`    | `/ratgeber`  | `/impressum`, `/datenschutz`, `/agb`           |
-| English  | `/en` | `/en/<slug>` | `/en/guides` | `/en/legal-notice`, `/en/privacy`, `/en/terms` |
-
-- German lives at the site root and English under `/en`, each with its own slugs. The slug map is
-  in `src/lib/locale.ts`.
-- Every page that exists in both languages declares `hreflang` alternates and links to its
-  counterpart.
-- The English legal pages are convenience translations. The German versions are the legally
-  binding ones.
-- Machine-readable files: `/llms.txt` and `/en/llms.txt`, `/llms-full.txt` and
-  `/en/llms-full.txt`, `/feed.xml` and `/en/feed.xml`, plus `sitemap.xml` and `robots.txt`.
+Without the PostHog key and the Sentry DSN, and on localhost, nothing is sent (`src/lib/telemetry.ts`).
+The CSP allows only the configured endpoints.
 
 ## Project layout
 
-| Path                      | Contents                                                                                                                                                |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app/`                | Routes, split into `(de)` and `(en)` route groups with one root layout each, plus `robots`, `sitemap` and the 404 and error pages                       |
-| `src/components/`         | Shared parts: frame of the legal pages, error view, JSON-LD block, language link, theme switch                                                          |
-| `src/components/landing/` | The home page: frame loop, canvas and scroll code in `core/`, one folder per scene in `scenes/`, header, loader and hints in `shell/`                   |
-| `src/content/`            | Home page copy per language                                                                                                                             |
-| `src/topics/`             | Topic and guide pages: German data in `de/`, English data in `en/`, shared renderers, UI strings, and the feeds and `llms-full.txt` built from the data |
-| `src/lib/`                | Locale helpers, slug map and shared paths, app and site URLs, page metadata and legal page paths, security headers, shared text link style              |
-| `public/`                 | Fonts, image sequences, the demo film of the hero (`hero-demo/`, per language and theme), `llms.txt` files                                              |
+| Path                      | Contents                                                                                                                                                  |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/`                | Routes: `(de)`, `(en)` and `(intl)` route groups, `robots`, `sitemap`, the feeds, `llms-full.txt` and the 404 and error pages                             |
+| `src/proxy.ts`            | Content-Security-Policy and the language of the arrival                                                                                                   |
+| `src/components/landing/` | The home page, see below                                                                                                                                  |
+| `src/components/`         | Shared parts: language menu and offer, frame of the legal pages, error view, JSON-LD block, telemetry                                                     |
+| `src/content/`            | Copy of the home page per language (`home/<locale>.ts`) and the texts of errors and offers (`system.ts`)                                                  |
+| `src/topics/`             | Topic pages and guides: German data in `de/`, English data in `en/`, shared renderers, calculators, and the feeds and `llms-full.txt` built from the data |
+| `src/lib/`                | The language register and detection, slug map, app and site URLs, page metadata, security headers, telemetry                                              |
+| `public/`                 | Engraved plates (`film/`), textures of the column (`show/`), fonts, recorded app demos, printable templates, `llms.txt` files                             |
+| `e2e/`                    | Smoke test                                                                                                                                                |
 
-## Stack
+### The home page
 
-[Next.js](https://nextjs.org) 16 (App Router, statically prerendered), React 19,
-[Tailwind CSS](https://tailwindcss.com) 4, [Lenis](https://lenis.darkroom.engineering),
-TypeScript 7, [Biome](https://biomejs.dev) 2 and `node --test`. The scenes call the Canvas 2D and
-WebGL APIs directly, without an animation or 3D library.
+- `film/` holds the opening and the plates. `drive.ts` gives every element marked `data-p` one number,
+  `--p`, for how far it has travelled through the window, and the style sheet turns that into
+  everything that moves. Nothing plays on its own: when the page stands, the picture stands.
+- `show/` is the engraved column. `gl.ts` draws it in WebGL, `scene.ts` is the way down it as one
+  function of the scroll, `sheets.ts` places the pieces of the app on their sheets. Without WebGL,
+  and with reduced motion, one still picture stands in its place.
+- `house/`, `install/` and `closing/` are the house that goes dark room by room, the way onto a phone,
+  and the questions, the night scene and the footer with the language menu. `shell/` is the header.
+- `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
+  [Lenis](https://lenis.darkroom.engineering), touch stays native, and with reduced motion Lenis is
+  off.
+
+## Languages
+
+`src/lib/locale.ts` is the only register of languages: addresses, `hreflang`, the sitemap, metadata
+and the language menu all read it.
+
+- German is the default and has no prefix (`/`); every other language has its home page at
+  `/<locale>` (`/en`, `/es`, `/fr`, ...). German and English pages have their own slugs, mapped in the
+  same file. The English legal pages are convenience translations; the German ones are binding.
+- Seven languages have the home page only. `src/app/(intl)/home/[locale]` renders it behind a rewrite
+  in `next.config.ts`; their footer links to guides and legal pages lead to the English ones and say so.
+- `src/lib/language.ts` decides who sees which language and `src/proxy.ts` applies it. A visitor who
+  arrives from outside on a German address with a system in another language is sent to that
+  language once, and to English when the site does not offer theirs. Crawlers and navigation inside
+  the site are never redirected. The language menu in the footer stores the choice in the cookie
+  `manawg_locale`, and it beats the system from then on.
+- On any other address `src/components/LanguageHint.tsx` offers the page in the visitor's language
+  instead of redirecting.
+- The app itself is available in German, English and Spanish.
+
+To add a language, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Machine-readable files: `/llms.txt` and `/en/llms.txt` (`public/`), `/llms-full.txt` and
+`/en/llms-full.txt`, `/feed.xml` and `/en/feed.xml`, plus `sitemap.xml` and `robots.txt`.
+
+## Tests and CI
+
+- `pnpm test` runs the unit tests with `node --test`: the language rules and the copy of every
+  language (`src/lib/language.test.ts`, `src/content/home/home.test.ts`), the calculators, the topic
+  data and the privacy statements.
+- `pnpm test:e2e` is a smoke test of the production build, run in Chromium as a desktop and as a phone
+  (`playwright.config.ts`). It checks every language of the home page, the language redirect, the
+  menu and the offer, a scroll through the whole home page without console errors or failed requests,
+  reduced motion, the keyboard skip link, the guides, calculators and the demo. It starts
+  `pnpm start --port 3200`, so build first, and it reuses a server that already runs on that port.
+  It needs Chromium once: `pnpm exec playwright install chromium`. To check a build beside a running
+  dev server, set `NEXT_DIST_DIR=.next-check` for both `pnpm build` and `pnpm test:e2e`, and delete
+  the folder afterwards.
+- [CI](.github/workflows/ci.yml) runs on every pull request and on `main`: audit, a check that the
+  rota templates are up to date, lint, typecheck, unit tests, build and the smoke test.
+
+Before opening a pull request, run
+`pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e`.
+
+## Deployment
+
+The site is a Next.js 16 app (App Router, statically prerendered) with no database and no API
+routes. `vercel.json` selects the Next.js framework preset, and `next.config.ts` sends the
+Strict-Transport-Security header only when `VERCEL` is set, so a local production start over http
+stays reachable. The app runs on its own origin, `app.manawg.com`; old app paths on this site
+redirect there.
 
 ## Contributing
 
@@ -132,6 +162,6 @@ Problems with the app itself belong in the
 ## License
 
 The website is open source under the [Apache License 2.0](LICENSE), like
-[the app](https://github.com/Abuarchiv/manawg). The fonts keep their own licences, see
+[the app](https://github.com/Abuarchiv/manawg). The fonts and Lenis keep their own licences, see
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The licence does not grant rights to the name
 ManaWG or its logo; forks that publish a site of their own use their own name and logo.

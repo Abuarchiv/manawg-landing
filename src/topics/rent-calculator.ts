@@ -1,4 +1,4 @@
-import { INTL_LOCALE, type Locale } from '../lib/locale.ts';
+import { type FullLocale, LANGUAGES } from '../lib/locale.ts';
 
 /**
  * Rent share per room in cents: rent × (room + shared / n) / (Σ rooms + shared).
@@ -20,26 +20,12 @@ export function rentShares(rentCent: number, rooms: number[], shared: number): n
 }
 
 /** Cents as euro text, e.g. 22500 becomes "225,00 €" (de) or "€225.00" (en). */
-export const euro = (cent: number, locale: Locale = 'de'): string => {
+export const euro = (cent: number, locale: FullLocale = 'de'): string => {
 	if (locale === 'de') {
 		return `${new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2 }).format(cent / 100)} €`;
 	}
-	const amount = new Intl.NumberFormat(INTL_LOCALE[locale], { minimumFractionDigits: 2 }).format(
+	const amount = new Intl.NumberFormat(LANGUAGES[locale].tag, { minimumFractionDigits: 2 }).format(
 		Math.abs(cent) / 100,
 	);
 	return `${cent < 0 ? '-' : ''}€${amount}`;
 };
-
-/**
- * Number in German notation: points before three digits are thousands separators ("1.200" is 1200),
- * a comma is the decimal separator. Empty or invalid input yields 0.
- */
-export function parseAmount(s: string, locale: Locale = 'de'): number {
-	const t = s.trim();
-	// English: comma = thousands, point = decimal; one comma followed by 1-2 digits is a decimal comma.
-	const english = /^\d*,\d{1,2}$/.test(t) ? t.replace(',', '.') : t.replace(/,/g, '');
-	const german = /,|^\d{1,3}(\.\d{3})+$/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t;
-	const normalised = locale === 'en' ? english : german;
-	const x = Number.parseFloat(normalised);
-	return Number.isFinite(x) && x > 0 ? x : 0;
-}

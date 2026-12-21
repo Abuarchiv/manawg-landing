@@ -37,6 +37,7 @@ export interface Topic {
 export interface TopicUi {
 	/** Frame (header and footer). */
 	homeLabel: string;
+	skip: string;
 	openApp: string;
 	footerNote: string;
 	legal: { notice: string; privacy: string; terms: string };
@@ -53,7 +54,6 @@ export interface TopicUi {
 	/** Text before the contact address; the address and a closing full stop follow. */
 	guideNote: string;
 	ctaTagline: string;
-	ctaButton: string;
 	ctaNote: string;
 	/** Compact call to action above the fold: primary button and the demo link. */
 	ctaTopCreate: string;

@@ -3,6 +3,7 @@ import type { TopicUi } from '../types.ts';
 // English topic frame strings. German terms stay out of the frame; pages explain them once.
 export const UI_EN: TopicUi = {
 	homeLabel: 'ManaWG home page',
+	skip: 'Skip to content',
 	openApp: 'Open the app',
 	footerNote: 'ManaWG, 2026',
 	legal: { notice: 'Legal notice', privacy: 'Privacy policy', terms: 'Terms' },
@@ -18,9 +19,8 @@ export const UI_EN: TopicUi = {
 	guideNoteLabel: 'About this guide',
 	guideNote:
 		'Written by the person who runs ManaWG. This page is reviewed whenever the law or the app changes. Spotted a mistake? Email',
-	ctaTagline: 'Your flat, in one place.',
-	ctaButton: 'Create a flat for free',
-	ctaNote: 'Free, no ads, in the browser.',
+	ctaTagline: 'Expenses, shopping and the cleaning rota in one app',
+	ctaNote: 'Free and without ads. Runs in the browser.',
 	ctaTopCreate: 'Create your flat',
 	ctaTopDemo: 'See the demo',
 	readNext: 'Read next',
@@ -39,7 +39,7 @@ export const UI_EN: TopicUi = {
 		compare: ['Best flat-share app', '/en/best-flat-share-app'],
 		features: ['Flat-share app', '/en/flat-share-app'],
 	},
-	ogSubtitle: 'Free flat-share app · manawg.com',
+	ogSubtitle: 'Free flat-share app, manawg.com',
 	ogFallback: 'The app for everyday flat life',
 	guideIndex: {
 		title: 'Shared flat guides for Germany: money, rota, moving | ManaWG',

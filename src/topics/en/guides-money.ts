@@ -1,6 +1,6 @@
 // English guides on money, shopping and finding flatmates. Keys are English slugs; the German
 // counterparts live in ../de/guides-money.ts. Links are prefix-free.
-import type { Locale } from '../../lib/locale.ts';
+import type { FullLocale } from '../../lib/locale.ts';
 import {
 	dayShares,
 	EXAMPLE_BILL_CENT,
@@ -38,7 +38,7 @@ const SETTLE_NAMES = EXAMPLE_NAMES;
 const SETTLE_TOTAL = EXAMPLE_PAID_CENT.reduce((a, b) => a + b, 0);
 const SETTLE_BALANCE = balances(EXAMPLE_PAID_CENT);
 const SETTLE_TRANSFERS = settle(SETTLE_BALANCE);
-const signed = (cent: number, locale: Locale = 'de') =>
+const signed = (cent: number, locale: FullLocale = 'de') =>
 	`${cent > 0 ? '+' : ''}${euro(cent, locale)}`;
 const list = (items: string[], and: string) =>
 	items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`;

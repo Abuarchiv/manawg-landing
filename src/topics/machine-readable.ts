@@ -1,7 +1,7 @@
 // The topic pages as machine-readable files per language: Atom feed (feed.xml) and full Markdown text (llms-full.txt).
 import { appUrl } from '@/lib/app-origin';
 import { getAppUrl } from '@/lib/app-url';
-import { type Locale, localiseHref, PATHS } from '@/lib/locale';
+import { type FullLocale, localiseHref, PATHS } from '@/lib/locale';
 import { groupOf, newestUpdate, topics, ui } from '@/topics/registry';
 import type { Topic } from '@/topics/types';
 
@@ -25,7 +25,7 @@ const TEXT = {
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Atom feed of all topic and guide pages of a language, so aggregators and crawlers find new pages. */
-export function atomFeed(locale: Locale): Response {
+export function atomFeed(locale: FullLocale): Response {
 	const base = getAppUrl();
 	const home = `${base}${localiseHref(locale, '/')}`;
 	const all = topics(locale);
@@ -53,7 +53,7 @@ function markdownTable({ title, header, rows, note }: NonNullable<Topic['tables'
 }
 
 /** All topic and guide pages of a language as one Markdown text, so AI systems can read the content without crawling. */
-export function llmsFull(locale: Locale): Response {
+export function llmsFull(locale: FullLocale): Response {
 	const base = getAppUrl();
 	const prefix = locale === 'de' ? '' : '/en';
 	const txt = TEXT[locale];

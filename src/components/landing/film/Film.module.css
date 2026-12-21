@@ -1,0 +1,386 @@
+/* The plates of the home page. Every measure of a picture is a hundredth of its scene's width (--u), so a
+   composition keeps its proportions in every window; a narrow window looks at a part of it, enlarged. */
+.film {
+	position: relative;
+}
+
+.scene {
+	--f: 50;
+	position: relative;
+	width: calc(100 * var(--u));
+	height: calc(var(--h) * var(--u));
+	margin-left: calc(50% - var(--f) * var(--u));
+	pointer-events: none;
+}
+/* Ends flush on the edge of the block that follows */
+.cut {
+	clip-path: inset(-100vh -100vw 0 -100vw);
+}
+.art {
+	position: absolute;
+	left: calc(var(--x) * var(--u));
+	top: calc(var(--y) * var(--u));
+	width: calc(var(--w) * var(--u));
+	max-width: none;
+	height: auto;
+	user-select: none;
+}
+/* Lags behind the page (or runs ahead of it) by --k over the whole pass */
+.drift {
+	transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * var(--k) * var(--u)), 0);
+}
+/* Travels from its place to another one during a part of the pass */
+.fly {
+	--q: clamp(0, (var(--p, 0.5) - var(--a)) / var(--d), 1);
+	transform: translate3d(
+		calc(var(--q) * var(--dx) * var(--u)),
+		calc(var(--q) * var(--dy) * var(--u)),
+		0
+	);
+}
+
+/* Mirrored */
+.flip {
+	scale: -1 1;
+}
+/* Type that the scroll writes: letters and words only ever change their opacity, they never move */
+.word {
+	display: inline-block;
+	white-space: pre;
+}
+.letter {
+	opacity: clamp(0, (var(--p, 1) * (var(--n) + 3) - var(--i)) / 3, 1);
+}
+/* A paragraph appears word by word */
+.ink {
+	opacity: clamp(0, (var(--p, 1) * (var(--n) + 5) - var(--i)) / 5, 1);
+}
+.say {
+	max-width: calc(66 * var(--u));
+	margin: 0;
+	padding: calc(3 * var(--u)) var(--margin) calc(5 * var(--u));
+	font-family: var(--font-display);
+	font-size: clamp(22px, calc(2.3 * var(--u)), 46px);
+	font-weight: 400;
+	line-height: 1.16;
+	letter-spacing: -0.012em;
+	text-wrap: pretty;
+}
+/* Under the banquet, beside the foot of its ladder */
+.aside {
+	max-width: calc(50 * var(--u));
+	padding-top: calc(2 * var(--u));
+	padding-bottom: calc(4 * var(--u));
+}
+
+/* The opening. One drawing, cut into its motifs: each stands at its own edge of the window, so the
+   wreath fits every wide window without a cut and the white between them holds the name, the title, the
+   sentence, the button and the arrow. --v is a hundredth of the drawing's width (the drawing is 66.7 high),
+   --u the measure of the type. */
+.hero {
+	position: relative;
+	isolation: isolate;
+	overflow-x: clip;
+}
+.hero .scene {
+	--v: min(1vw, 1.5 * max(1svh, 5.6px));
+	--u: min(max(1vw, 1.5svh), 1.25vw, 1.6 * max(1svh, 5.6px));
+	width: 100%;
+	height: max(100svh, 560px);
+	margin-left: 0;
+}
+.wreath {
+	position: absolute;
+	inset: 0;
+}
+/* A motif comes out of the white as the page opens, one after the other; while the opening leaves the
+   window it lags behind the page or runs ahead of it by --k */
+.piece {
+	position: absolute;
+	width: calc(var(--w) * var(--v));
+	max-width: none;
+	height: auto;
+	user-select: none;
+	transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * var(--k) * var(--v)), 0);
+	animation: appear 1.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+	animation-delay: calc(var(--i) * 110ms);
+}
+/* A window nearly as high as wide: a smaller title leaves room for the motifs that stand beside it */
+@media (max-aspect-ratio: 23 / 20) {
+	.hero .scene {
+		--u: 1.05vw;
+	}
+}
+/* A phone on its side: the sentence keeps its readable size, so the title gives way */
+@media (max-height: 480px) {
+	.hero .scene {
+		--u: 0.84vw;
+	}
+	.hero .lead {
+		margin-inline: -3vw;
+	}
+	.hero .down img {
+		height: 68px;
+	}
+}
+/* The upright plate of a narrow window */
+.garden {
+	display: none;
+	animation: appear 1.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.garden img {
+	display: block;
+	width: 100%;
+	height: auto;
+	user-select: none;
+}
+/* In the white of the drawing: under its garland, above the motif at its foot */
+.opening {
+	position: absolute;
+	top: calc((var(--ct) + 0.5) * var(--v));
+	bottom: calc((var(--cb) + 1.2) * var(--v));
+	left: calc(50% + var(--ax) * var(--v));
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: calc(34 * var(--u));
+	translate: -50% 0;
+	text-align: center;
+	pointer-events: auto;
+}
+.opening > * {
+	flex-shrink: 0;
+}
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 0.45em;
+	margin: 0 0 calc(1.2 * var(--u));
+	font-size: clamp(16px, calc(1.3 * var(--u)), 26px);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	color: var(--ink);
+}
+/* The mark is a stencil: the ink of the page shows through it */
+.mark {
+	width: 1.2em;
+	height: 1em;
+	background: currentColor;
+	mask: url(/manawg-mark-white-240.webp) center / contain no-repeat;
+}
+.title {
+	font-size: calc(4.5 * var(--u) * var(--fit));
+	line-height: 1;
+	color: var(--ink);
+}
+.titleRow {
+	display: block;
+	white-space: nowrap;
+}
+.title .letter {
+	opacity: 1;
+	animation: appear 0.7s both;
+	animation-delay: calc(var(--i) * 42ms + 450ms);
+}
+/* The one sentence */
+.lead {
+	max-width: 23em;
+	margin: calc(1.1 * var(--u)) 0 calc(1.4 * var(--u));
+	font-size: clamp(15px, calc(1.2 * var(--u)), 24px);
+	line-height: 1.38;
+	text-wrap: balance;
+}
+.lead span {
+	display: block;
+}
+.lead,
+.go {
+	animation: appear 0.7s 0.8s both;
+}
+/* In a wide window the button is measured like the plate around it, so it stays inside the clearing */
+@media (min-aspect-ratio: 4 / 5) {
+	.go {
+		height: clamp(44px, calc(4.3 * var(--u)), 62px);
+		padding-inline: clamp(18px, calc(2.1 * var(--u)), 30px);
+	}
+}
+@keyframes appear {
+	from {
+		opacity: 0;
+	}
+}
+/* Under the button an engraved arrow points on to the first plate. As the page opens it comes flying from
+   above, strikes and quivers out around its tip; under the pointer it is drawn back a little. */
+.down {
+	margin-top: calc(1.5 * var(--u));
+	padding-inline: 16px;
+}
+.down img {
+	display: block;
+	width: auto;
+	height: clamp(88px, calc(8.8 * var(--u)), 160px);
+	user-select: none;
+	transform-origin: 50% 100%;
+	transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+	animation:
+		strike 0.42s 1.3s cubic-bezier(0.5, 0, 0.9, 0.7) both,
+		quiver 1.1s 1.72s linear;
+}
+.down:is(:hover, :focus-visible) img {
+	transform: translateY(-10px);
+}
+@keyframes strike {
+	from {
+		opacity: 0;
+		translate: 0 -75svh;
+	}
+	30% {
+		opacity: 1;
+	}
+}
+@keyframes quiver {
+	8% {
+		rotate: 7deg;
+	}
+	22% {
+		rotate: -5.4deg;
+	}
+	36% {
+		rotate: 3.9deg;
+	}
+	50% {
+		rotate: -2.6deg;
+	}
+	64% {
+		rotate: 1.6deg;
+	}
+	80% {
+		rotate: -0.7deg;
+	}
+}
+
+/* A picture: its title on the left margin, the plate under it */
+.act,
+.panel {
+	position: relative;
+}
+.panel {
+	overflow: clip;
+}
+.head {
+	display: flex;
+	flex-direction: column;
+	gap: calc(1.7 * var(--u));
+	padding: calc(6.5 * var(--u)) var(--margin) calc(3.4 * var(--u));
+}
+.line,
+.title {
+	word-spacing: 0.07em;
+}
+.line {
+	max-width: calc(70 * var(--u));
+	font-size: calc(3.9 * var(--u));
+	line-height: 1;
+}
+/* The sentence of fact under a line: small, so that the line stays the only large thing beside the plate */
+.note {
+	max-width: 27em;
+	margin: 0;
+	font-size: clamp(15px, calc(1.2 * var(--u)), 22px);
+	line-height: 1.4;
+	text-wrap: pretty;
+}
+.panel .head {
+	padding-top: calc(6 * var(--u));
+	padding-bottom: calc(6 * var(--u));
+}
+
+@media (max-aspect-ratio: 4 / 5) {
+	.scene {
+		--f: var(--focus);
+		--u: calc(var(--narrow) * 1vw);
+	}
+	/* The same three steps as in the show and the questions: title, chapter or answer, text */
+	.line {
+		font-size: min(calc(4.4 * var(--u)), 56px);
+	}
+	/* Figures of the margins: a narrow window has no margins */
+	.wide {
+		display: none;
+	}
+	/* The opening in a narrow window: name, title, sentence and button, then the upright plate; its empty sky
+	   lies behind the button */
+	.hero .scene {
+		--u: 1vw;
+		display: flex;
+		flex-direction: column;
+		height: auto;
+	}
+	.wreath {
+		display: none;
+	}
+	.opening {
+		position: static;
+		order: -1;
+		display: flex;
+		width: auto;
+		padding: calc(var(--header-top) + 6px) var(--margin) 0;
+		translate: none;
+	}
+	.brand {
+		margin-bottom: 7vw;
+		font-size: clamp(16px, 4.2vw, 28px);
+	}
+	.title {
+		/* The longer row of the title measures 7.5 em: it has to fit between the margins */
+		font-size: calc(min(11.6vw, 68px, (100vw - 2 * var(--margin)) / 7.6) * var(--fit));
+		word-spacing: normal;
+	}
+	.lead {
+		margin: 5vw 0 6vw;
+		font-size: clamp(15px, 4vw, 26px);
+	}
+	/* The upper edge of the upright plate is cut off with the two small pieces in its sky: nothing stands
+	   beside the button, and the roof follows it closely */
+	.garden {
+		position: relative;
+		display: block;
+		width: 100vw;
+		margin-top: 2vw;
+		overflow: clip;
+	}
+	.garden img {
+		margin-top: -37vw;
+	}
+	.aside {
+		max-width: none;
+	}
+	.down {
+		margin-top: 4vw;
+	}
+}
+.hero:focus,
+.act:focus,
+.panel:focus {
+	outline: none;
+}
+/* Reduced motion: the type stands, the pictures rest in the middle of their way */
+@media (prefers-reduced-motion: reduce) {
+	.film [data-p],
+	:global([data-closing]) [data-p] {
+		--p: 1 !important;
+	}
+	.film .scene[data-p],
+	:global([data-closing]) .scene[data-p] {
+		--p: 0.5 !important;
+	}
+	.title .letter,
+	.lead,
+	.go,
+	.down img,
+	.piece,
+	.garden {
+		animation: none;
+	}
+}

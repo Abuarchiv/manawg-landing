@@ -951,7 +951,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'The invite link has expired. How do I get a new one?',
-				'An invite link is valid for 14 days. Any member of the flat creates a new one under Settings → Access → Invitations with “New invitation”. While the welcome card shows on the flat’s start page, “Invite flatmates” works too. The list under Invitations also lets you revoke links that are still valid.',
+				'An invite link is valid for 14 days. Any member of the flat creates a new one under Settings › Access › Invitations with “New invitation”. While the welcome card shows on the flat’s start page, “Invite flatmates” works too. The list under Invitations also lets you revoke links that are still valid.',
 			],
 			[
 				'How are expenses split?',
@@ -975,7 +975,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'How do I sign in?',
-				'With Google or with an 8-digit code that you get by email: when you sign up, you give your name and email address, and no password is needed. You can set one later under Settings → Access. You join through an invite link or an email invitation from a flatmate.',
+				'With Google or with an 8-digit code that you get by email: when you sign up, you give your name and email address, and no password is needed. You can set one later under Settings › Access. You join through an invite link or an email invitation from a flatmate.',
 			],
 			[
 				'The code does not arrive. What can I do?',

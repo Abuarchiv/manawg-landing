@@ -1,14 +1,44 @@
-// Languages of the site, the German-English path pairs and helpers built on them.
-// German keeps its current URLs; English lives under /en with English slugs.
+// The one register of languages. Detection (language.ts), addresses, hreflang, sitemap, metadata and the language
+// menu all read it. To add a language: one entry in LANGUAGES, its copy in src/content/home and
+// src/content/system.ts, and its preview picture public/og-<locale>.jpg.
 
-export type Locale = 'de' | 'en';
+/** name: in the language itself. lang: <html lang>. tag: full BCP 47 tag for Intl and JSON-LD. og: og:locale. */
+export const LANGUAGES = {
+	de: { name: 'Deutsch', lang: 'de', tag: 'de-DE', og: 'de_DE' },
+	en: { name: 'English', lang: 'en-GB', tag: 'en-GB', og: 'en_GB' },
+	es: { name: 'Español', lang: 'es', tag: 'es-ES', og: 'es_ES' },
+	fr: { name: 'Français', lang: 'fr', tag: 'fr-FR', og: 'fr_FR' },
+	it: { name: 'Italiano', lang: 'it', tag: 'it-IT', og: 'it_IT' },
+	nl: { name: 'Nederlands', lang: 'nl', tag: 'nl-NL', og: 'nl_NL' },
+	pl: { name: 'Polski', lang: 'pl', tag: 'pl-PL', og: 'pl_PL' },
+	pt: { name: 'Português', lang: 'pt-PT', tag: 'pt-PT', og: 'pt_PT' },
+	tr: { name: 'Türkçe', lang: 'tr', tag: 'tr-TR', og: 'tr_TR' },
+} as const;
 
-export const HTML_LANG: Record<Locale, string> = { de: 'de', en: 'en-GB' };
-export const IN_LANGUAGE = { de: 'de-DE', en: 'en-GB' } as const;
-/** Interface languages of the app (de, en, es), for the SoftwareApplication JSON-LD. The site itself has no Spanish pages. */
-export const APP_LANGUAGES = ['de-DE', 'en-GB', 'es-ES'] as const;
-export const OG_LOCALE = { de: 'de_DE', en: 'en_GB' } as const;
-export const INTL_LOCALE = { de: 'de-DE', en: 'en-GB' } as const;
+export type Locale = keyof typeof LANGUAGES;
+export const LOCALES = Object.keys(LANGUAGES) as Locale[];
+export const isLocale = (value: unknown): value is Locale =>
+	typeof value === 'string' && Object.hasOwn(LANGUAGES, value);
+
+/** Languages with guides, calculators, demo and legal pages. The others have the home page and link to English for the rest. */
+export type FullLocale = 'de' | 'en';
+/** The language of everything beyond the home page. */
+export const fullLocale = (locale: Locale): FullLocale => (locale === 'de' ? 'de' : 'en');
+
+/** Languages that have the home page only; it is rendered by app/(intl). */
+export const HOME_ONLY = LOCALES.filter((l) => l !== 'de' && l !== 'en');
+
+/** Interface languages of the app itself. */
+export const APP_LOCALES: readonly Locale[] = ['de', 'en', 'es'];
+
+/** German is the site's default and has no prefix. */
+export const homePath = (locale: Locale): string => (locale === 'de' ? '/' : `/${locale}`);
+
+/** Language of an address: its first segment if that names one, else German. */
+export function localeOfPath(path: string): Locale {
+	const first = path.split('/')[1];
+	return isLocale(first) ? first : 'de';
+}
 
 /** Paths linked from several places. `signup` is a path in the app, for appUrl(). */
 export const PATHS = {
@@ -26,9 +56,8 @@ export const PATHS = {
 	},
 } as const;
 
-/** Pages that exist once per language outside the topic system, as [German path, English path]. */
+/** Pages besides the home page and the topics, as [German path, English path]. */
 export const STATIC_PAIRS: ReadonlyArray<readonly [de: string, en: string]> = [
-	['/', '/en'],
 	['/demo', '/en/demo'],
 	['/ratgeber', '/en/guides'],
 	['/impressum', '/en/legal-notice'],
@@ -94,32 +123,25 @@ export const toEnglishSlug = (de: string): string | undefined => TOPIC_SLUG_EN[d
 export const toGermanSlug = (en: string): string | undefined => EN_TO_DE[en];
 
 /** Prefix an internal data link: de unchanged, en '/' -> '/en', '/x' -> '/en/x'. */
-export function localiseHref(locale: Locale, href: string): string {
+export function localiseHref(locale: FullLocale, href: string): string {
 	if (locale === 'de') return href;
 	return href === '/' ? '/en' : `/en${href}`;
 }
 
-/** Counterpart path of a site path, or null if none. */
-export function counterpartPath(path: string): string | null {
-	for (const [de, en] of STATIC_PAIRS) {
-		if (path === de) return en;
-		if (path === en) return de;
-	}
-	const german = path.slice(1);
-	const english = toEnglishSlug(german);
-	if (path.startsWith('/') && english) return `/en/${english}`;
-	if (path.startsWith('/en/')) {
-		const back = toGermanSlug(path.slice(4));
-		if (back) return `/${back}`;
-	}
-	return null;
+/** The same page in every language it exists in, keyed by language; empty for an unknown path. */
+export function pageLanguages(path: string): Partial<Record<Locale, string>> {
+	if (LOCALES.some((l) => homePath(l) === path))
+		return Object.fromEntries(LOCALES.map((l) => [l, homePath(l)]));
+	const pair = STATIC_PAIRS.find((p) => p.includes(path));
+	if (pair) return { de: pair[0], en: pair[1] };
+	const de = path.startsWith('/en/') ? toGermanSlug(path.slice(4)) : path.slice(1);
+	const en = de && toEnglishSlug(de);
+	return en ? { de: `/${de}`, en: `/en/${en}` } : {};
 }
 
-/** alternates.languages for a pair; undefined if a side is missing. */
-export function languageAlternates(
-	dePath: string,
-	enPath: string | null | undefined,
-): { de: string; en: string; 'x-default': string } | undefined {
-	if (!enPath) return undefined;
-	return { de: dePath, en: enPath, 'x-default': dePath };
+/** alternates.languages (hreflang) of a page; undefined if it exists in one language only. The default is the
+ *  German address, which sends a visitor on to their own language. */
+export function languageAlternates(path: string): Record<string, string> | undefined {
+	const pages = pageLanguages(path);
+	return pages.de && pages.en ? { ...pages, 'x-default': pages.de } : undefined;
 }
