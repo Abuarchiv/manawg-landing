@@ -26,7 +26,7 @@ export const pt: HomeCopy = {
 			'Como pôr o ManaWG no telemóvel',
 		],
 		notes: [
-			'O ManaWG importa despesas do Splitwise, do Splid e do Settle Up em CSV.',
+			'O ManaWG importa despesas do Splitwise, do Splid e do Settle Up em CSV.',
 			'Dividem as despesas em partes iguais, proporcionalmente ou por valor. A próxima tarefa vai para quem tiver menos para fazer.',
 		],
 		statement:

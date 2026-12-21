@@ -27,7 +27,7 @@ export const de: HomeCopy = {
 			'So kommt ManaWG aufs Handy',
 		],
 		notes: [
-			'ManaWG liest Ausgaben aus Splitwise, Splid und Settle Up als CSV ein.',
+			'ManaWG liest Ausgaben aus Splitwise, Splid und Settle Up als CSV ein.',
 			'Ausgaben teilt ihr gleichmäßig, nach Anteilen oder nach Betrag. Aufgaben bekommt, wer gerade am wenigsten zu tun hat.',
 		],
 		statement:
@@ -38,7 +38,7 @@ export const de: HomeCopy = {
 	show: {
 		facts: [
 			{
-				name: 'Ausgaben',
+				name: 'Die Ausgaben',
 				text: 'trägt ein, wer bezahlt hat. ManaWG rechnet aus, wer wem wie viel schuldet.',
 			},
 			{

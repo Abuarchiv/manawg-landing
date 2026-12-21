@@ -93,3 +93,12 @@
 #content:focus {
 	outline: none;
 }
+/* On paper the ink keeps its ground, or its white words would be gone; the fixed button would stand on every sheet */
+@media print {
+	.night {
+		print-color-adjust: exact;
+	}
+	[data-header] {
+		display: none !important;
+	}
+}

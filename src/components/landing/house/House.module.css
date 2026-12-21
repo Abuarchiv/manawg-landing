@@ -12,12 +12,12 @@
 	height: 100svh;
 	overflow: clip;
 }
-/* Above the day, title and all */
+/* Above the day, title and all; at 124.5% the circle reaches the far corner of any window, and no further */
 .night {
 	position: absolute;
 	z-index: 2;
 	inset: 0;
-	clip-path: circle(calc(var(--night) * 130vmax) at 86% 12%);
+	clip-path: circle(calc(var(--night) * 124.5%) at 86% 12%);
 }
 .title {
 	position: absolute;
