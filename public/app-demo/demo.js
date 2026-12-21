@@ -1,11 +1,10 @@
 // ManaWG demo: a framework-free state machine over the recorded states of the real app.
-// All states (pages and overlays) sit as <script type="text/plain"> in index.html (raw text, no DOM built on load), the graph (click chains, worlds) in
-// <script id="model">. Every element comes from a recording of the app (landing-konzept/werkzeuge/app-demo). Built by
+// All states (pages and overlays) and the graph (click chains, worlds) are data in screens.json next to the page. Every element comes from a recording of the app (landing-konzept/werkzeuge/app-demo). Built by
 // landing-konzept/werkzeuge/app-demo/build-demo.mjs. Nothing here invents content: demo.js swaps recordings and animates
 // the transitions with the durations and curves of the app through the app's own CSS (data-open, data-ending-style).
-(() => {
+(async () => {
 	'use strict';
-	const M = JSON.parse(document.getElementById('model').textContent);
+	const { model: M, screens: SCREENS } = await (await fetch('screens.json')).json();
 	const Q = new URLSearchParams(location.search);
 	const REF = Q.get('ref') === '1';
 	const root = document.documentElement;
@@ -130,9 +129,9 @@
 
 	// ---------------------------------------------------------------- Templates
 	const tpl = (id) => {
-		const t = document.getElementById(`t-${id}`);
+		const t = SCREENS[id];
 		if (!t) return '';
-		return TOK(t.textContent.replace(/<x-s i="(\d+)"><\/x-s>/g, (_, i) => M.s[i]).replace(/ class="~(\d+)"/g, (_, i) => ` class="${M.c[i]}"`));
+		return TOK(t.replace(/<x-s i="(\d+)"><\/x-s>/g, (_, i) => M.s[i]).replace(/ class="~(\d+)"/g, (_, i) => ` class="${M.c[i]}"`));
 	};
 
 	// ---------------------------------------------------------------- State
