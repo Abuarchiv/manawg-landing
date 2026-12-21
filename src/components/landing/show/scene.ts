@@ -505,11 +505,11 @@ const calendar: Station = (t, out, s) => {
 				...day,
 				...(step > 0
 					? s.put(mix(x, 0, step), mix(y, -0.02, step), near, {
-							ry: Math.PI * step + Math.PI * ease(0, 0.55, over),
+							ry: Math.PI * step + Math.PI * ease(0, 0.36, over),
 						})
 					: {}),
-				w: mix(mix(day.w, cardW * 0.72, wide), 40, over ** 3),
-				h: mix(mix(day.h, (cardW * 0.72) / UI.termin[4], wide), 40, over ** 3),
+				w: mix(mix(day.w, cardW * 0.72, wide), 40, over ** 2.2),
+				h: mix(mix(day.h, (cardW * 0.72) / UI.termin[4], wide), 40, over ** 2.2),
 				r: mix(mix(0.05, 0.09, wide), 0.3, over),
 				front: over > 0 ? 'ink' : day.front,
 				back: face('termin'),

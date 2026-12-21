@@ -48,6 +48,7 @@
 	transition-delay: 0.05s;
 }
 /* The card that turns the ground green takes the words of the day along */
+.fact[data-leap] span,
 .stage:global(.night) .fact:nth-child(-n + 5) span {
 	transition: none;
 }

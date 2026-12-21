@@ -58,7 +58,7 @@ export const en: HomeCopy = {
 				text: 'shows events and chores, reminds you the day before and reaches your phone through iCal.',
 			},
 			{
-				name: 'The statement',
+				name: 'The monthly statement',
 				text: 'arrives when the month ends, by email too. You pay in cash or by transfer, and the app records it.',
 			},
 		],
