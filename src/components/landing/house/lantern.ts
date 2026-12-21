@@ -129,8 +129,13 @@ export function carry(root: HTMLElement, lights: HTMLElement) {
 	const load = async () => {
 		asked = true;
 		try {
-			await Promise.all(images.map((img) => img.decode()));
-			const [day, night] = await Promise.all(images.map((img) => createImageBitmap(img)));
+			// From the file and not from the picture, so they are unpacked beside the main thread
+			const [day, night] = await Promise.all(
+				images.map(async (img) => {
+					const reply = await fetch(img.currentSrc, { cache: 'force-cache' });
+					return createImageBitmap(await reply.blob());
+				}),
+			);
 			if (gone || !day || !night) return;
 			const made = await createLamp(canvas, day, night);
 			day.close();
