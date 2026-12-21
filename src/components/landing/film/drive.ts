@@ -26,7 +26,9 @@ function loadAhead(root: HTMLElement, signal: AbortSignal) {
 			for (let el = queue.shift(); el && !signal.aborted; el = queue.shift()) {
 				if (!(el instanceof HTMLImageElement)) el.dispatchEvent(new Event('ahead'));
 				// A plate that is not shown at this width has no box and is not fetched
-				else if (!el.complete && el.getClientRects().length > 0) {
+				else if (el.getClientRects().length > 0) {
+					while (!el.src && !signal.aborted) await new Promise((done) => setTimeout(done, 50));
+					if (el.complete) continue;
 					el.loading = 'eager';
 					await el.decode().catch(() => {});
 				}
@@ -44,10 +46,11 @@ function loadAhead(root: HTMLElement, signal: AbortSignal) {
 		if (document.readyState === 'complete') done(null);
 		else addEventListener('load', done, { once: true, signal });
 	});
-	// A moment later the plates that were held back for the opening (Film.tsx) have their addresses
+	// The plates of the first scenes get their addresses one scene after the other (Film.tsx), the rest follows them
+	const held = all.filter((el) => el instanceof HTMLImageElement && !el.src);
 	const first = Promise.race([opened, scrolled])
-		.then(() => new Promise((done) => setTimeout(done, 100)))
-		.then(() => load(all));
+		.then(() => load(held))
+		.then(() => load(all.filter((el) => !held.includes(el))));
 	void Promise.all([first, scrolled]).then(() => load(later));
 }
 
