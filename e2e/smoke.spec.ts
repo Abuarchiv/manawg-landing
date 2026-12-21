@@ -575,6 +575,30 @@ for (const [path, locale] of [
 	});
 }
 
+// The app in the demo page scrolls by itself: it used to hand every wheel and swipe to the page around it.
+test('the demo app scrolls', async ({ page }) => {
+	await page.goto('/demo');
+	const app = page.frameLocator('iframe').locator('html[data-ready]');
+	await expect(app).toBeAttached();
+	await page.locator('iframe').hover();
+	await page.mouse.wheel(0, 300);
+	await expect.poll(() => app.evaluate((html) => html.scrollTop)).toBeGreaterThan(50);
+});
+
+// Areas count in tenths of a square metre: a room below that has no share, instead of "NaN €".
+test.describe('rent calculator', () => {
+	test.use({ locale: 'de-DE' });
+
+	test('leaves out rooms that round to nothing', async ({ page }) => {
+		await page.goto('/wg-miete-rechner');
+		await page.getByLabel('Gemeinschaftsfläche in m²').fill('0');
+		const rooms = page.locator('fieldset input');
+		for (const i of [0, 1, 2]) await rooms.nth(i).fill('0,04');
+		await expect(page.getByText('Tragt die Miete und mindestens zwei Zimmer ein.')).toBeVisible();
+		await expect(page.getByText(/NaN/)).toHaveCount(0);
+	});
+});
+
 // The settle-up calculator answers with the fewest transfers and never scrolls sideways on a phone.
 for (const [path, locale, three, amountField] of [
 	['/wer-schuldet-wem-rechner', 'de-DE', '3 Überweisungen', 'Bezahlt von Jonas in Euro'],
@@ -609,7 +633,7 @@ for (const [path, locale, caption, share, billField, personField] of [
 		'Anteil je Person nach Tagen',
 		'255,37 €',
 		'Betrag der Rechnung in Euro',
-		'Ben: letzter Tag',
+		'Bis, Ben: letzter Tag',
 	],
 	[
 		'/en/split-bill-by-days-calculator',
@@ -617,7 +641,7 @@ for (const [path, locale, caption, share, billField, personField] of [
 		'Share per person by days',
 		'€255.37',
 		'Bill amount in euros',
-		'Ben: last day',
+		'To, Ben: last day',
 	],
 ] as const) {
 	test.describe(`by-days calculator on ${path}`, () => {

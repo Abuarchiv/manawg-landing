@@ -188,22 +188,37 @@ a:hover {
 	translate: 0 1px;
 }
 @media (hover: hover) {
-	.btn:hover {
+	.btn:not(:disabled):hover {
 		color: var(--ink);
 	}
-	.btn:hover::after {
+	.btn:not(:disabled):hover::after {
 		opacity: 1;
 	}
-	.btn--line:hover {
+	.btn--line:not(:disabled):hover {
 		color: var(--paper);
 	}
-	.btn--line:hover::after {
+	.btn--line:not(:disabled):hover::after {
 		opacity: 0;
 	}
 }
 .btn:disabled {
 	opacity: 0.4;
 	cursor: default;
+}
+/* High contrast keeps no backgrounds: the button gets a border, and the mark its colour */
+@media (forced-colors: active) {
+	.btn {
+		border: 2px solid ButtonText;
+		background: ButtonFace;
+	}
+	.btn::before,
+	.btn::after {
+		display: none;
+	}
+	.mark {
+		forced-color-adjust: none;
+		background: CanvasText;
+	}
 }
 /* Topic pages: no preflight, so set the box model and the hairline here */
 .topic-page,
@@ -255,6 +270,11 @@ a:hover {
 	.topic-page .table-scroll table.fits :is(th, td) {
 		padding: 8px 10px 8px 0;
 		vertical-align: top;
+	}
+	.topic-page .table-scroll table.fits :is(th, td):first-child {
+		position: sticky;
+		left: 0;
+		background: var(--paper);
 	}
 }
 

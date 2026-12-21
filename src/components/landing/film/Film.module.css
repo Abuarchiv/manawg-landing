@@ -116,6 +116,10 @@
 	.hero .scene {
 		--u: 0.84vw;
 	}
+	/* Zoomed to 400 percent it is narrow too, and the title must not end up as the smallest text */
+	.hero .title {
+		font-size: max(calc(4.5 * var(--u) * var(--fit)), min(22px * var(--fit), 11vw));
+	}
 	.hero .lead {
 		margin-inline: -3vw;
 	}
@@ -126,7 +130,7 @@
 /* The upright plate of a narrow window */
 .garden {
 	display: none;
-	animation: appear 1.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+	animation: appear 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 .garden img {
 	display: block;
@@ -205,9 +209,10 @@
 		padding-inline: clamp(18px, calc(2.1 * var(--u)), 30px);
 	}
 }
+/* Not from zero: a browser does not count what starts fully transparent as painted */
 @keyframes appear {
 	from {
-		opacity: 0;
+		opacity: 0.01;
 	}
 }
 /* Under the button an engraved arrow points on to the first plate. As the page opens it comes flying from

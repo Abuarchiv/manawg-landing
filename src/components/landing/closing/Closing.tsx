@@ -76,7 +76,7 @@ export function Closing() {
 						<Type text={questions.title} />
 					</h2>
 					<div className={`${f.scene} ${s.sphinx}`} style={scene(45, 50, 1)}>
-						<Art name="sphinx" w={30} x={0} y={0} />
+						<Art name="sphinx" w={30} x={0} y={0} narrow={1} />
 					</div>
 				</div>
 				<div ref={list} className={s.list}>
@@ -107,9 +107,7 @@ export function Closing() {
 									<div>
 										<div className={s.reply}>
 											<p className={s.rest}>
-												{(answer.startsWith(short) ? answer.slice(short.length).trim() : answer)
-													// A word joiner keeps "E-Mail" on one line
-													.replaceAll('E-Mail', 'E-\u2060Mail')}
+												{answer.startsWith(short) ? answer.slice(short.length).trim() : answer}
 											</p>
 											<div className={`${f.scene} ${s.plate}`} style={scene(PLATE / 1.5, 50, 1.5)}>
 												<Art
@@ -118,6 +116,7 @@ export function Closing() {
 													x={0}
 													y={0}
 													soon={near}
+													narrow={1.5}
 													flip={TURNED.includes(PLATES[i] as Plate)}
 												/>
 											</div>
@@ -137,7 +136,16 @@ export function Closing() {
 						<Art name="comet" w={20} x={82} y={7} wide night />
 						<Art name="laurel" w={19} x={-8} y={50} flip wide night />
 						<Art name="olive" w={19} x={89} y={49.5} wide night />
-						<Art name="selene" w={80} x={24} y={0} to={[10, 0]} span={[0.08, 0.55]} night />
+						<Art
+							name="selene"
+							w={80}
+							x={24}
+							y={0}
+							to={[10, 0]}
+							span={[0.08, 0.55]}
+							night
+							narrow={1.6}
+						/>
 					</div>
 					<h2 className={`display ${s.invite}`} data-p="0.04 0.3" aria-label={title}>
 						<Type text={title} />
@@ -191,7 +199,7 @@ export function Closing() {
 					</div>
 				</footer>
 				<div className={`${f.scene} ${s.band}`} style={scene(22, 50, 2.6)}>
-					<Art name="band" w={130} x={-15} y={0} night />
+					<Art name="band" w={130} x={-15} y={0} night narrow={2.6} />
 				</div>
 			</div>
 		</div>

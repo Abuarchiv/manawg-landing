@@ -127,6 +127,7 @@ test('amount input in whole cents, invalid input is null', () => {
 	assert.equal(parseCents('1 200'), 120000);
 	assert.equal(parseCents('1 234 567,8'), null);
 	assert.equal(parseCents('1 200,50 €'), 120050);
+	assert.equal(parseCents('€225.00', 'en'), 22500);
 	assert.equal(parseCents('12 34'), null);
 	assert.equal(parseCents('1e3'), null);
 });

@@ -40,7 +40,8 @@ export function Show() {
 		const frame = stage.current;
 		const cv = canvas.current;
 		if (!root || !frame || !cv || still) return;
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		// A window this low (a page zoomed to 400 percent) has no room for the words above the column
+		if (matchMedia('(prefers-reduced-motion: reduce), (max-height: 300px)').matches) {
 			setStill(true);
 			return;
 		}
