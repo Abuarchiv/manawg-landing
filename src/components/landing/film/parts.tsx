@@ -62,7 +62,7 @@ export function Art({
 	const cut = night ? '-n' : '';
 	return (
 		<img
-			src={held ? BLANK : plate(name, cut)}
+			src={held ? undefined : plate(name, cut)}
 			srcSet={
 				held
 					? undefined
