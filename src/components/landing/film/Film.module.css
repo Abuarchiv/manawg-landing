@@ -292,7 +292,7 @@
 	text-wrap: pretty;
 }
 /* The title lies over the top of the stage below it and leaves with the page while the stage stands */
-.sky .head {
+.sky:where(:not(:has([data-still]))) .head {
 	position: absolute;
 	z-index: 1;
 	inset: 0 0 auto;
