@@ -71,20 +71,26 @@ export default function RentCalculator({ locale }: { locale: FullLocale }) {
 	const [shared, setShared] = useState('18');
 
 	const rentCent = parseCents(rent, locale);
-	const sharedArea = parseCents(shared, locale);
-	const sizes = areas.map((area) => parseCents(area, locale));
+	// Areas count in tenths of a square metre, like the table shows them
+	const tenths = (area: string) => {
+		const value = parseCents(area, locale);
+		return value === null ? null : Math.round(value / 10);
+	};
+	const sharedArea = tenths(shared);
+	const sizes = areas.map(tenths);
 	const valid = rentCent !== null && sharedArea !== null && !sizes.includes(null);
 	// A room without an area does not count yet.
-	const rooms = sizes.flatMap((size, i) => (size ? [{ n: i + 1, area: size / 100 }] : []));
+	const rooms = sizes.flatMap((size, i) => (size ? [{ n: i + 1, area: size / 10 }] : []));
 	const shares =
 		valid && rentCent > 0 && rooms.length >= 2
 			? rentShares(
 					rentCent,
 					rooms.map((room) => room.area),
-					sharedArea / 100,
+					sharedArea / 10,
 				)
 			: null;
 	const bad = (value: number | null) => (value === null ? true : undefined);
+	const describe = (value: number | null) => (value === null ? 'rent-status' : undefined);
 	// The button that has just reached its limit is disabled: focus moves to the other one.
 	const other = (button: HTMLButtonElement) =>
 		((button.nextElementSibling ?? button.previousElementSibling) as HTMLElement).focus();
@@ -101,6 +107,7 @@ export default function RentCalculator({ locale }: { locale: FullLocale }) {
 							inputMode="decimal"
 							value={rent}
 							aria-invalid={bad(rentCent)}
+							aria-describedby={describe(rentCent)}
 							onChange={(e) => setRent(e.target.value)}
 						/>
 					</label>
@@ -112,6 +119,7 @@ export default function RentCalculator({ locale }: { locale: FullLocale }) {
 							inputMode="decimal"
 							value={shared}
 							aria-invalid={bad(sharedArea)}
+							aria-describedby={describe(sharedArea)}
 							onChange={(e) => setShared(e.target.value)}
 						/>
 					</label>
@@ -126,7 +134,8 @@ export default function RentCalculator({ locale }: { locale: FullLocale }) {
 								type="text"
 								inputMode="decimal"
 								value={f}
-								aria-invalid={sizes[i] === null ? true : undefined}
+								aria-invalid={bad(sizes[i] ?? null)}
+								aria-describedby={describe(sizes[i] ?? null)}
 								aria-label={t.roomLabel(i + 1)}
 								onChange={(e) => setAreas(areas.map((x, j) => (j === i ? e.target.value : x)))}
 							/>
@@ -157,12 +166,12 @@ export default function RentCalculator({ locale }: { locale: FullLocale }) {
 						</button>
 					</div>
 				</fieldset>
-				<p role="status" className={`${mono} m-0`}>
+				<p id="rent-status" role="status" className={`${mono} m-0`}>
 					{shares ? '' : valid ? t.hint : t.invalid}
 				</p>
 			</div>
 
-			<div className="md:col-start-6 md:col-span-6 min-w-0">
+			<div className="md:col-start-6 md:col-span-6 min-w-0" aria-live="polite">
 				{shares && (
 					// biome-ignore lint/a11y/useSemanticElements: scrollable table needs a labelled region
 					<div

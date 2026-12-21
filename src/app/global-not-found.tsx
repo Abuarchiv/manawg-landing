@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 // One static page serves every language: it holds the text in all of them and shows one. Before the first paint
 // the script picks the language of the address, or without one in it the language of the system.
 const LANG = Object.fromEntries(LOCALES.map((l) => [l, LANGUAGES[l].lang]));
-const PICK = `(function(L){L=Object.assign(Object.create(null),L);var p=location.pathname.split('/')[1],n=(navigator.languages||[]).map(function(t){return t.slice(0,2)}).find(function(t){return L[t]});document.documentElement.lang=L[p]||L[n]||L.de})(${JSON.stringify(LANG)})`;
+const PICK = `(function(L){L=Object.assign(Object.create(null),L);var p=location.pathname.split('/')[1],n=(navigator.languages||[]).map(function(t){return t.slice(0,2)}).find(function(t){return L[t]});document.documentElement.lang=L[p]||L[n]||L.de})(${JSON.stringify(LANG).replace(/</g, '\\u003c')})`;
 const SHOW_ONE = LOCALES.map(
 	(l) => `html:not([lang="${LANGUAGES[l].lang}"]) [data-not-found="${l}"]`,
 ).join(',');

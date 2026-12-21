@@ -50,7 +50,7 @@ export function Install() {
 					{ '--h': PLATE / 1.5, '--focus': 43 + PLATE / 2, '--narrow': 96 / PLATE } as CSSProperties
 				}
 			>
-				<Art name="sandal" w={PLATE} x={43} y={0} />
+				<Art name="sandal" w={PLATE} x={43} y={0} narrow={96 / PLATE} />
 			</div>
 		</div>
 	);

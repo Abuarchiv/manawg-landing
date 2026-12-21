@@ -171,6 +171,12 @@
 	font-size: calc(8 * var(--u));
 	line-height: 0.94;
 }
+/* A wide window has a sprig at either side: a long title takes two rows between them */
+@media (min-aspect-ratio: 4 / 5) {
+	.invite {
+		max-width: calc(80 * var(--u));
+	}
+}
 .go {
 	display: flex;
 	flex-direction: column;

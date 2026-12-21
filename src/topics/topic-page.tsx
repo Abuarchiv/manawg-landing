@@ -8,7 +8,7 @@ import { type FullLocale, LANGUAGES, localiseHref, PATHS, toGermanSlug } from '@
 import { pageMetadata } from '@/lib/page-metadata';
 import { schemaIds } from '@/lib/schema-ids';
 import DaySplit from './DaySplit';
-import { artOf, gutter, mono, TopicCta, TopicFooter, TopicHead, title } from './frame';
+import { artOf, gutter, mono, TextPage, TopicCta, title } from './frame';
 import { glue, glueNumber } from './glue-number';
 import RentCalculator from './RentCalculator';
 import RotaGenerator from './RotaGenerator';
@@ -31,9 +31,9 @@ const anchorId = (s: string) =>
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-|-$/g, '');
 
-// Reduce markdown links back to the link word for machine text (schema).
+// Reduce markdown links back to the link word, and `code` to its text, for machine text (schema).
 const stripLinks = (text: string) =>
-	text.replace(/\[([^\]]+)\]\((?:\/[a-z0-9-]*|https:\/\/[^)\s]+)\)/g, '$1');
+	text.replace(/\[([^\]]+)\]\((?:\/[a-z0-9-]*|https:\/\/[^)\s]+)\)/g, '$1').replaceAll('`', '');
 
 // Links in running text as [word](/path): guides point at each other in the text, not only via the list at the end.
 // Data links are written without the /en prefix; localiseHref adds it for English. [word](https://...) is an external link;
@@ -41,7 +41,7 @@ const stripLinks = (text: string) =>
 const withLinks = (text: string, locale: FullLocale, sponsored?: string) =>
 	text.split(/(\[[^\]]+\]\((?:\/[a-z0-9-]*|https:\/\/[^)\s]+)\))/).map((part, i) => {
 		const m = /^\[([^\]]+)\]\((\/[a-z0-9-]*|https:\/\/[^)\s]+)\)$/.exec(part);
-		if (!m?.[1] || !m[2]) return markGerman(glue(part), locale);
+		if (!m?.[1] || !m[2]) return markCode(part, locale);
 		if (m[2].startsWith('https://')) {
 			return (
 				<a
@@ -65,6 +65,21 @@ const withLinks = (text: string, locale: FullLocale, sponsored?: string) =>
 			</Link>
 		);
 	});
+
+// `Commands` and addresses to type stand out and never break inside a word.
+const markCode = (part: string, locale: FullLocale) =>
+	part.split('`').map((piece, i) =>
+		i % 2 === 1 ? (
+			<code
+				key={i}
+				className="inline-block max-w-full rounded-[4px] text-[0.9em] bg-[rgb(var(--ink-rgb)/0.07)] px-[0.35em] font-[inherit] leading-[1.45] hyphens-none"
+			>
+				{piece}
+			</code>
+		) : (
+			<Fragment key={i}>{markGerman(glue(piece), locale)}</Fragment>
+		),
+	);
 
 // German form names and model sentences quoted inside English prose, marked lang="de" for screen readers.
 const GERMAN_QUOTES =
@@ -107,7 +122,7 @@ function Table({ t }: { t: TableData }) {
 	const short = t.header.length <= 5 ? 'md:whitespace-nowrap' : 'xl:whitespace-nowrap';
 	const id = `tabelle-${anchorId(t.title)}`;
 	return (
-		<section aria-labelledby={id} className="divider pt-10 pb-10 md:pt-14 md:pb-14">
+		<div className="divider pt-10 pb-10 md:pt-14 md:pb-14">
 			<h2 id={id} className={`${mono} m-0 mb-8 font-normal`}>
 				{t.title}
 			</h2>
@@ -153,7 +168,7 @@ function Table({ t }: { t: TableData }) {
 				</table>
 			</div>
 			{t.note && <p className={`${mono} mt-4 mb-0`}>{t.note}</p>}
-		</section>
+		</div>
 	);
 }
 
@@ -285,44 +300,104 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 	// Provider comparison: notice from the provider, above the content.
 	const isComparison = groupId === 'compare';
 
+	// A calculator that opens its page stands above the table of contents: it is what people come for
+	const toolFirst = t.widget !== undefined && t.widget.after === t.sections[0]?.[0];
+	const contents = t.sections.length >= 4 && (
+		<nav
+			aria-labelledby="contents"
+			className={`divider pt-10 md:pt-14 md:grid md:grid-cols-12 md:gap-8 ${toolFirst ? 'pb-10 md:pb-14' : t.tables?.some((tab) => tab.after === 'intro') ? '' : 'mt-20 md:mt-32'}`}
+		>
+			<h2 id="contents" className={sectionTitle}>
+				{txt.contents}
+			</h2>
+			<ol className="list-none m-0 p-0 md:col-start-6 md:col-span-6 text-[17px]">
+				{[
+					...t.sections.slice(toolFirst ? 1 : 0).map(([heading]) => heading),
+					...(t.faq ? [faqHeading] : []),
+				].map((heading) => (
+					<li key={heading} className="py-1.5">
+						<a href={`#${heading === faqHeading ? 'fragen' : anchorId(heading)}`}>{heading}</a>
+					</li>
+				))}
+			</ol>
+		</nav>
+	);
+	const section = ([heading, text]: Topic['sections'][number]) => {
+		// Only lines that all start with "1. " form a numbered list; otherwise it is a bullet list.
+		const lines = text.split('\n');
+		const numbered = lines.length > 1 && lines.every((z) => /^\d+\.\s/.test(z));
+		const ListTag = numbered ? 'ol' : 'ul';
+		return (
+			<Fragment key={heading}>
+				<section
+					id={anchorId(heading)}
+					className="divider py-10 md:py-14 md:grid md:grid-cols-12 md:gap-8 scroll-mt-6"
+				>
+					<h2 className={sectionTitle}>{heading}</h2>
+					{lines.length > 1 ? (
+						<ListTag
+							className={`m-0 pl-5 md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere] text-[17px] md:text-[18px] leading-[1.65] text-(--text) flex flex-col gap-2 ${numbered ? '' : 'list-disc'}`}
+						>
+							{lines.map((line) => (
+								<li key={line}>{withLinks(line.replace(/^\d+\.\s*/, ''), locale, t.guest?.url)}</li>
+							))}
+						</ListTag>
+					) : (
+						<p className="m-0 md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere] text-[17px] md:text-[18px] leading-[1.65] text-(--text)">
+							{withLinks(text, locale, t.guest?.url)}
+						</p>
+					)}
+				</section>
+				{t.tables
+					?.filter((tab) => tab.after === heading)
+					.map((tab) => (
+						<Table key={tab.title} t={tab} />
+					))}
+				{t.widget?.after === heading && widgetOf(t.widget.kind, locale)}
+			</Fragment>
+		);
+	};
+
 	return (
-		<main
-			id="main"
-			tabIndex={-1}
-			className="topic-page min-h-screen flex flex-col bg-(--paper) text-(--text) focus:outline-hidden"
+		<TextPage
+			locale={locale}
+			art={artOf(deSlug)}
+			path={path}
+			active={topicSlug}
+			head={
+				<>
+					<nav
+						aria-label={txt.breadcrumbLabel}
+						className={`${gutter} ${mono} pb-8 md:pb-12 relative`}
+					>
+						<ol className="flex flex-wrap gap-x-2 m-0 p-0 list-none">
+							<li>
+								<Link href={localiseHref(locale, '/')} prefetch={false}>
+									ManaWG
+								</Link>
+							</li>
+							{parentCrumb && (
+								<li>
+									/{' '}
+									<Link href={parentCrumb[1]} prefetch={false}>
+										{parentCrumb[0]}
+									</Link>
+								</li>
+							)}
+							<li aria-current="page">/ {t.link}</li>
+						</ol>
+					</nav>
+					<div className={`${gutter} relative`}>
+						<h1 className={`${title} ${locale === 'de' ? 'hyphens-auto' : 'hyphens-manual'}`}>
+							{glue(t.h1)}
+						</h1>
+					</div>
+				</>
+			}
 		>
 			<JsonLd data={breadcrumb} />
 			<JsonLd data={article} />
 			{faqSchema && <JsonLd data={faqSchema} />}
-
-			<TopicHead locale={locale} art={artOf(deSlug)}>
-				<nav
-					aria-label={txt.breadcrumbLabel}
-					className={`${gutter} ${mono} pb-8 md:pb-12 relative`}
-				>
-					<ol className="flex flex-wrap gap-x-2 m-0 p-0 list-none">
-						<li>
-							<Link href={localiseHref(locale, '/')} prefetch={false}>
-								ManaWG
-							</Link>
-						</li>
-						{parentCrumb && (
-							<li>
-								/{' '}
-								<Link href={parentCrumb[1]} prefetch={false}>
-									{parentCrumb[0]}
-								</Link>
-							</li>
-						)}
-						<li aria-current="page">/ {t.link}</li>
-					</ol>
-				</nav>
-				<div className={`${gutter} relative`}>
-					<h1 className={`${title} ${locale === 'de' ? 'hyphens-auto' : 'hyphens-manual'}`}>
-						{glue(t.h1)}
-					</h1>
-				</div>
-			</TopicHead>
 
 			<div className={`${gutter} flex-1`}>
 				<TopicCta locale={locale} />
@@ -375,66 +450,11 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 						</div>
 					))}
 
-				{t.sections.length >= 4 && (
-					<nav
-						aria-labelledby="contents"
-						className={`divider pt-10 md:pt-14 md:grid md:grid-cols-12 md:gap-8 ${t.tables?.some((tab) => tab.after === 'intro') ? '' : 'mt-20 md:mt-32'}`}
-					>
-						<h2 id="contents" className={sectionTitle}>
-							{txt.contents}
-						</h2>
-						<ol className="list-none m-0 p-0 md:col-start-6 md:col-span-6 text-[17px]">
-							{[...t.sections.map(([heading]) => heading), ...(t.faq ? [faqHeading] : [])].map(
-								(heading) => (
-									<li key={heading} className="py-1.5">
-										<a href={`#${heading === faqHeading ? 'fragen' : anchorId(heading)}`}>
-											{heading}
-										</a>
-									</li>
-								),
-							)}
-						</ol>
-					</nav>
-				)}
-
-				<div className={t.sections.length >= 4 ? 'mt-10 md:mt-16' : 'mt-20 md:mt-32'}>
-					{t.sections.map(([heading, text]) => {
-						// Only lines that all start with "1. " form a numbered list; otherwise it is a bullet list.
-						const lines = text.split('\n');
-						const numbered = lines.length > 1 && lines.every((z) => /^\d+\.\s/.test(z));
-						const ListTag = numbered ? 'ol' : 'ul';
-						return (
-							<Fragment key={heading}>
-								<section
-									id={anchorId(heading)}
-									className="divider py-10 md:py-14 md:grid md:grid-cols-12 md:gap-8 scroll-mt-6"
-								>
-									<h2 className={sectionTitle}>{heading}</h2>
-									{lines.length > 1 ? (
-										<ListTag
-											className={`m-0 pl-5 md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere] text-[17px] md:text-[18px] leading-[1.65] text-(--text) flex flex-col gap-2 ${numbered ? '' : 'list-disc'}`}
-										>
-											{lines.map((line) => (
-												<li key={line}>
-													{withLinks(line.replace(/^\d+\.\s*/, ''), locale, t.guest?.url)}
-												</li>
-											))}
-										</ListTag>
-									) : (
-										<p className="m-0 md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere] text-[17px] md:text-[18px] leading-[1.65] text-(--text)">
-											{withLinks(text, locale, t.guest?.url)}
-										</p>
-									)}
-								</section>
-								{t.tables
-									?.filter((tab) => tab.after === heading)
-									.map((tab) => (
-										<Table key={tab.title} t={tab} />
-									))}
-								{t.widget?.after === heading && widgetOf(t.widget.kind, locale)}
-							</Fragment>
-						);
-					})}
+				{!toolFirst && contents}
+				<div className={toolFirst || t.sections.length >= 4 ? 'mt-10 md:mt-16' : 'mt-20 md:mt-32'}>
+					{t.sections.slice(0, 1).map(section)}
+					{toolFirst && contents}
+					{t.sections.slice(1).map(section)}
 				</div>
 
 				{t.faq && (
@@ -533,8 +553,6 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					</ul>
 				</nav>
 			</div>
-
-			<TopicFooter locale={locale} active={topicSlug} path={path} />
-		</main>
+		</TextPage>
 	);
 }

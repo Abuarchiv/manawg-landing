@@ -5,7 +5,7 @@ import { PLATES, type Plate } from '@/components/landing/film/plates';
 import { type FullLocale, LANGUAGES, localiseHref, PATHS, toEnglishSlug } from '@/lib/locale';
 import { pageMetadata } from '@/lib/page-metadata';
 import { schemaIds } from '@/lib/schema-ids';
-import { gutter, mono, TopicCta, TopicFooter, TopicHead, title } from './frame';
+import { gutter, mono, TextPage, TopicCta, title } from './frame';
 import { GROUPS } from './groups';
 import { topics, ui } from './registry';
 
@@ -126,34 +126,35 @@ export function GuideIndex({ locale }: { locale: FullLocale }) {
 	};
 
 	return (
-		<main
-			id="main"
-			tabIndex={-1}
-			className="topic-page min-h-screen flex flex-col bg-(--paper) text-(--text) focus:outline-hidden"
+		<TextPage
+			locale={locale}
+			art="labyrinth"
+			path={path}
+			head={
+				<>
+					<nav
+						aria-label={ui(locale).breadcrumbLabel}
+						className={`${gutter} ${mono} pb-8 md:pb-12 relative`}
+					>
+						<ol className="flex flex-wrap gap-x-2 m-0 p-0 list-none">
+							<li>
+								<Link href={localiseHref(locale, '/')} prefetch={false}>
+									ManaWG
+								</Link>
+							</li>
+							<li aria-current="page">/ {txt.crumb}</li>
+						</ol>
+					</nav>
+					<div className={`${gutter} relative`}>
+						<h1 className={`${title} ${locale === 'de' ? 'hyphens-auto' : 'hyphens-manual'}`}>
+							{txt.h1}
+						</h1>
+					</div>
+				</>
+			}
 		>
 			<JsonLd data={breadcrumb} />
 			<JsonLd data={collection} />
-
-			<TopicHead locale={locale} art="labyrinth">
-				<nav
-					aria-label={ui(locale).breadcrumbLabel}
-					className={`${gutter} ${mono} pb-8 md:pb-12 relative`}
-				>
-					<ol className="flex flex-wrap gap-x-2 m-0 p-0 list-none">
-						<li>
-							<Link href={localiseHref(locale, '/')} prefetch={false}>
-								ManaWG
-							</Link>
-						</li>
-						<li aria-current="page">/ {txt.crumb}</li>
-					</ol>
-				</nav>
-				<div className={`${gutter} relative`}>
-					<h1 className={`${title} ${locale === 'de' ? 'hyphens-auto' : 'hyphens-manual'}`}>
-						{txt.h1}
-					</h1>
-				</div>
-			</TopicHead>
 
 			<div className={`${gutter} flex-1`}>
 				<TopicCta locale={locale} />
@@ -202,8 +203,6 @@ export function GuideIndex({ locale }: { locale: FullLocale }) {
 					))}
 				</div>
 			</div>
-
-			<TopicFooter locale={locale} path={path} />
-		</main>
+		</TextPage>
 	);
 }

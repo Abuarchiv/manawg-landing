@@ -44,11 +44,11 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Host it yourself: the steps',
-				'1. Clone the repository with git clone https://github.com/Abuarchiv/manawg.git and go into the manawg folder.\n2. Run ./docker/setup.sh. It creates a .env file with fresh secrets.\n3. Run docker compose up -d. The first start pulls the published app image and sets up the database. Only if there is no image for your version is it built from your checkout, which takes about ten minutes and about 3 GB once.\n4. Open http://localhost and create an account. Every email, including the sign-in code, lands in Mailpit at http://localhost:8025.\n5. Check with docker compose ps -a that the setup service has exited with code 0 and the others are running.',
+				'1. Clone the repository with `git clone https://github.com/Abuarchiv/manawg.git` and go into the manawg folder.\n2. Run `./docker/setup.sh`. It creates a `.env` file with fresh secrets.\n3. Run `docker compose up -d`. The first start pulls the published app image and sets up the database. Only if there is no image for your version is it built from your checkout, which takes about ten minutes and about 3 GB once.\n4. Open `http://localhost` and create an account. Every email, including the sign-in code, lands in Mailpit at `http://localhost:8025`.\n5. Check with `docker compose ps -a` that the setup service has exited with code 0 and the others are running.',
 			],
 			[
 				'An instance for more than your own flat',
-				'For an instance that people reach over the internet you need a server with Docker, a domain whose DNS record points at it and ports 80 and 443 open. The gateway then fetches a Let’s Encrypt certificate. Sign-in needs email, so an SMTP account is required, and many providers have a free tier that is enough for a household. Registration is open to anyone who can reach the address, so for a household-only instance restrict access at a proxy, for example with a VPN. If you offer an instance to people outside your household, you need your own legal notice and privacy policy. Backups and updates are yours too: the repository has backup and restore scripts, and for an update you take a backup, set MANAWG_VERSION in .env to the new version and run docker compose pull and docker compose up -d. The full guide on GitHub covers all of this, plus a second route with Vercel and Supabase on their free tiers.',
+				'For an instance that people reach over the internet you need a server with Docker, a domain whose DNS record points at it and ports 80 and 443 open. The gateway then fetches a Let’s Encrypt certificate. Sign-in needs email, so an SMTP account is required, and many providers have a free tier that is enough for a household. Registration is open to anyone who can reach the address, so for a household-only instance restrict access at a proxy, for example with a VPN. If you offer an instance to people outside your household, you need your own legal notice and privacy policy. Backups and updates are yours too: the repository has backup and restore scripts, and for an update you take a backup, set `MANAWG_VERSION` in `.env` to the new version and run `docker compose pull` and `docker compose up -d`. The full guide on GitHub covers all of this, plus a second route with Vercel and Supabase on their free tiers.',
 			],
 			[
 				'Moving from Splitwise, Splid, Tricount or Settle Up',
@@ -259,7 +259,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Set it up in three steps',
-				'1. Clone the repository with git clone https://github.com/Abuarchiv/manawg.git, go into the manawg folder and run ./docker/setup.sh. It writes a .env file with fresh secrets.\n2. Run docker compose up -d. The first start gets the images and sets up the database.\n3. Open http://localhost, create an account and a flat, and add your chores. Every email, including the sign-in code, lands in Mailpit at http://localhost:8025.',
+				'1. Clone the repository with `git clone https://github.com/Abuarchiv/manawg.git`, go into the manawg folder and run `./docker/setup.sh`. It writes a `.env` file with fresh secrets.\n2. Run `docker compose up -d`. The first start gets the images and sets up the database.\n3. Open `http://localhost`, create an account and a flat, and add your chores. Every email, including the sign-in code, lands in Mailpit at `http://localhost:8025`.',
 			],
 			[
 				'What runs on your machine',
@@ -310,7 +310,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 		faq: [
 			[
 				'Can I self-host a chore tracker for my flat share?',
-				'Yes. ManaWG is open source under the Apache License 2.0 and starts with git, ./docker/setup.sh and docker compose up -d. The chore tracker is one part of a flat-share app, next to expenses, shopping list, calendar and chat.',
+				'Yes. ManaWG is open source under the Apache License 2.0 and starts with git, `./docker/setup.sh` and `docker compose up -d`. The chore tracker is one part of a flat-share app, next to expenses, shopping list, calendar and chat.',
 			],
 			[
 				'What does it take to self-host ManaWG?',

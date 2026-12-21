@@ -30,21 +30,31 @@ const ART: Array<[RegExp, Plate]> = [
 export const artOf = (slug: string): Plate => ART.find(([re]) => re.test(slug))?.[1] ?? 'loom';
 
 /**
- * The head of a text page, as on the reference: a block of ink with the header, the breadcrumb and the title in
- * white, and one plate at its right edge. On a phone the plate stands under the title.
+ * The frame of a text page. Its head is a block of ink with the header, the breadcrumb and the title in white,
+ * and one plate at its right edge; on a phone the plate stands under the title. The header lies on that block
+ * but outside main, so that header, main and footer are landmarks of their own.
  */
-export function TopicHead({
+export function TextPage({
 	locale,
 	art,
+	path,
+	active,
+	head,
 	children,
 }: {
 	locale: FullLocale;
 	art: Plate;
+	/** Address of the page, for the link to it in the other language. */
+	path: string;
+	/** Slug of the page in the footer's list. */
+	active?: string;
+	/** Breadcrumb and title. */
+	head: React.ReactNode;
 	children: React.ReactNode;
 }) {
 	const [w, h, v] = PLATES[art];
 	return (
-		<div className="night relative overflow-hidden md:pb-14">
+		<div className="topic-page relative min-h-screen flex flex-col bg-(--paper) text-(--text)">
 			<a
 				href="#content"
 				className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-5 focus-visible:top-20 focus-visible:z-20 focus-visible:bg-(--ink) focus-visible:px-4 focus-visible:py-3 focus-visible:text-[14px] focus-visible:text-(--paper)"
@@ -52,17 +62,21 @@ export function TopicHead({
 				{ui(locale).skip}
 			</a>
 			<TopicHeader locale={locale} />
-			<div id="content" tabIndex={-1} className="focus:outline-hidden">
+			<main id="content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-hidden">
+				<div className="night relative overflow-hidden pt-[calc(max(1.25rem,env(safe-area-inset-top))+68px)] md:pb-14">
+					{head}
+					<img
+						src={`/film/${art}-n-s.avif?v=${v}`}
+						alt=""
+						width={w / 2}
+						height={h / 2}
+						fetchPriority="high"
+						className="pointer-events-none block h-auto w-[84vw] max-w-none ml-auto -mr-[10vw] -mb-[9vw] mt-4 md:absolute md:m-0 md:-right-[3vw] md:-bottom-[4vw] md:w-[min(40vw,580px)]"
+					/>
+				</div>
 				{children}
-			</div>
-			<img
-				src={`/film/${art}-n-s.avif?v=${v}`}
-				alt=""
-				width={w / 2}
-				height={h / 2}
-				fetchPriority="high"
-				className="pointer-events-none block h-auto w-[84vw] max-w-none ml-auto -mr-[10vw] -mb-[9vw] mt-4 md:absolute md:m-0 md:-right-[3vw] md:-bottom-[4vw] md:w-[min(40vw,580px)]"
-			/>
+			</main>
+			<TopicFooter locale={locale} active={active} path={path} />
 		</div>
 	);
 }
@@ -71,7 +85,7 @@ function TopicHeader({ locale }: { locale: FullLocale }) {
 	const t = ui(locale);
 	return (
 		<header
-			className={`${gutter} relative z-10 flex items-center justify-between pt-[max(1.25rem,env(safe-area-inset-top))] pb-6`}
+			className={`night bg-transparent! ${gutter} absolute inset-x-0 top-0 z-10 flex items-center justify-between pt-[max(1.25rem,env(safe-area-inset-top))] pb-6`}
 		>
 			{/* No prefetch: the home page brings ~100 KB of scene JS that text pages should not preload. */}
 			<Link
@@ -116,13 +130,13 @@ export function TopicCta({ locale }: { locale: FullLocale }) {
 
 /** Footer: a block of ink that ends on the frieze, like the home page. path is the address of the page, for the link
  *  to it in the other language. */
-export function TopicFooter({
+function TopicFooter({
 	locale,
 	active,
 	path,
 }: {
 	locale: FullLocale;
-	active?: string;
+	active: string | undefined;
 	path: string;
 }) {
 	const t = ui(locale);

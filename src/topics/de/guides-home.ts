@@ -347,7 +347,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			},
 			{
 				after: 'Aufgaben mit Rhythmus',
-				title: 'Aufgaben mit Rhythmus',
+				title: 'Welche Aufgabe wie oft',
 				header: ['Aufgabe', 'Rhythmus', 'Was dazugehört'],
 				rows: [
 					['Bad', 'wöchentlich', 'Waschbecken, Dusche, WC, Boden'],

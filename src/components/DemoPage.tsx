@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { LanguageLinks } from '@/components/LanguageLinks';
+import { PLATES } from '@/components/landing/film/plates';
 import { appUrl } from '@/lib/app-origin';
 import { type FullLocale, localiseHref } from '@/lib/locale';
+import s from './DemoPage.module.css';
 
 const TEXT = {
 	de: {
@@ -25,46 +27,45 @@ const TEXT = {
 	},
 } as const;
 
-const LINK =
-	'inline-flex min-h-[44px] items-center whitespace-nowrap px-2 text-[12px] text-(--text) hover:text-(--text)';
-
-/** The app on sample data, without an account: the recorded app in public/app-demo, in a phone-sized frame. */
+/** The app on sample data, without an account: the recorded app in public/app-demo, in a phone beside the house. */
 export function DemoPage({ locale }: { locale: FullLocale }) {
 	const t = TEXT[locale];
+	const [w, h, v] = PLATES.house;
 	return (
-		<main id="main" className="flex h-dvh flex-col items-center">
-			<header className="box-border flex w-full max-w-[430px] flex-none items-center justify-between gap-2 pl-2 pr-4 pt-[max(0.5rem,env(safe-area-inset-top))]">
-				<Link
-					href={t.home}
-					prefetch={false}
-					className="inline-flex min-h-[44px] items-center gap-2.5 px-2 text-[16px] font-semibold tracking-[-0.02em] text-(--ink) no-underline"
-				>
+		<div className={`night ${s.page}`}>
+			<header className={s.home}>
+				<Link href={t.home} prefetch={false} className={s.brand}>
 					<span className="mark h-5" />
 					ManaWG
 				</Link>
-				<LanguageLinks path={localiseHref(locale, '/demo')} className={LINK} />
+				<LanguageLinks path={localiseHref(locale, '/demo')} className="text-[12px]" />
+			</header>
+			<main className="contents">
+				<section className={s.words}>
+					<h1>{t.heading}</h1>
+					<p>{t.example}</p>
+					<p className={s.start}>{t.start}</p>
+				</section>
 				{/* The one primary action of the page */}
 				<a
 					href={appUrl('/signup?action=create')}
 					data-cta="demo_create"
-					className="btn btn--small flex-none"
+					className={`btn ${s.action}`}
 				>
 					{t.cta}
 				</a>
-			</header>
-			<section className="box-border w-full max-w-[430px] flex-none px-4 py-2">
-				<h1 className="mb-2 font-display font-normal text-[26px] leading-[1.1] tracking-[-0.012em] text-(--text)">
-					{t.heading}
-				</h1>
-				<p className="text-[13px] leading-snug text-(--text)">{t.example}</p>
-				{/* On a phone the app needs the room more than this sentence does */}
-				<p className="mt-1 text-[13px] leading-snug text-(--text) max-md:hidden">{t.start}</p>
-			</section>
-			<iframe
-				src={t.frame}
-				title={t.frameTitle}
-				className="box-border min-h-[300px] w-full max-w-[430px] flex-1 border-0 border-t border-t-[rgb(var(--ink-rgb)/0.14)] md:mb-4 md:rounded-[28px] md:border md:border-(--text)"
-			/>
-		</main>
+				<img
+					src={`/film/house-n-s.avif?v=${v}`}
+					srcSet={`/film/house-n-s.avif?v=${v} ${w / 2}w, /film/house-n.avif?v=${v} ${w}w`}
+					sizes="74vw"
+					alt=""
+					width={w}
+					height={h}
+					loading="lazy"
+					className={s.house}
+				/>
+				<iframe src={t.frame} title={t.frameTitle} className={s.app} />
+			</main>
+		</div>
 	);
 }
