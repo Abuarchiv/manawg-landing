@@ -20,8 +20,8 @@ export const pt: HomeCopy = {
 		lines: [
 			'As listas antigas vêm junto',
 			'Cada um leva a sua parte',
-			'Uma casa para todos',
 			'Quatro deuses mostram a app',
+			'Uma casa para todos',
 			'Até os deuses dividem a cozinha',
 			'Como pôr o ManaWG no telemóvel',
 		],
@@ -38,7 +38,7 @@ export const pt: HomeCopy = {
 		facts: [
 			{
 				name: 'As despesas',
-				text: 'são anotadas por quem pagou. O ManaWG calcula quem deve quanto a quem.',
+				text: 'são anotadas por quem pagou. O ManaWG calcula quem deve quanto a quem e lança todos os meses as despesas fixas, como a renda.',
 			},
 			{
 				name: 'A lista de compras',
@@ -50,7 +50,7 @@ export const pt: HomeCopy = {
 			},
 			{
 				name: 'O quadro de avisos',
-				text: 'reúne pedidos, perguntas e anúncios. O que fica resolvido sai do quadro.',
+				text: 'reúne pedidos, perguntas e anúncios até ficarem resolvidos. Para tudo o resto há o chat.',
 			},
 			{
 				name: 'O calendário',

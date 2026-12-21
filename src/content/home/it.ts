@@ -21,8 +21,8 @@ export const it: HomeCopy = {
 		lines: [
 			'Le vecchie liste vengono con voi',
 			'Ognuno porta la sua parte',
-			'Una casa per tutti',
 			'Quattro dèi mostrano l’app',
+			'Una casa per tutti',
 			'Anche gli dèi dividono la cucina',
 			'Come portare ManaWG sul telefono',
 		],
@@ -39,7 +39,7 @@ export const it: HomeCopy = {
 		facts: [
 			{
 				name: 'Le spese',
-				text: 'le inserisce chi ha pagato. ManaWG calcola chi deve quanto a chi.',
+				text: 'le inserisce chi ha pagato. ManaWG calcola chi deve quanto a chi e registra ogni mese le spese fisse come l’affitto.',
 			},
 			{
 				name: 'La lista della spesa',
@@ -51,7 +51,7 @@ export const it: HomeCopy = {
 			},
 			{
 				name: 'La bacheca',
-				text: 'raccoglie richieste, domande e avvisi. Quello che è risolto sparisce.',
+				text: 'raccoglie richieste, domande e avvisi finché non sono risolti. Per tutto il resto c’è la chat.',
 			},
 			{
 				name: 'Il calendario',

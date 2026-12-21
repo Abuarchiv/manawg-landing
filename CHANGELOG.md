@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Stage the app as a film that the scroll plays. One phone falls past the statue and stays in the picture down the whole column: its screens change, cards, chat bubbles and the days of the calendar leave the display and return to it, the cleaning rota goes round the column from phone to phone, and eleven phones close the scene. Twelve screens of the app appear in German, English and Spanish, among them fixed costs, supplies, the chat and the settled balance.
+- Move the column up to directly after the procession, so the app is on stage four screens into the page instead of nine, and mention fixed costs and the chat in its words.
 - Set the opening of the home page in under a second, and let no waiting picture show as a broken one. The arrow comes from behind the button instead of across the words.
 - Redraw the bead moulding of the column and the Greek key of the footer band exactly. Cards of the app stay whole and readable while their words stand, and the words roll as fast as the page scrolls.
 - With reduced motion a phone shows the whole house and the column runs out into the white. Headings keep a readable size when the page is zoomed, and the QR code keeps its light ground in forced colours.

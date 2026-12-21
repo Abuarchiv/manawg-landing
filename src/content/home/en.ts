@@ -21,8 +21,8 @@ export const en: HomeCopy = {
 		lines: [
 			'Your old lists come along',
 			'Everyone carries a share',
-			'One house for all',
 			'Four gods show you the app',
+			'One house for all',
 			'Even gods share a kitchen',
 			'How to get ManaWG on your phone',
 		],
@@ -39,7 +39,7 @@ export const en: HomeCopy = {
 		facts: [
 			{
 				name: 'Expenses',
-				text: 'are entered by whoever paid. ManaWG works out who owes whom how much.',
+				text: 'are entered by whoever paid. ManaWG works out who owes whom how much, and books fixed costs such as the rent every month.',
 			},
 			{
 				name: 'The shopping list',
@@ -51,7 +51,7 @@ export const en: HomeCopy = {
 			},
 			{
 				name: 'The noticeboard',
-				text: 'collects requests, questions and notices. What is dealt with leaves the board.',
+				text: 'collects requests, questions and notices until they are dealt with. For everything else there is the chat.',
 			},
 			{
 				name: 'The calendar',

@@ -21,8 +21,8 @@ export const pl: HomeCopy = {
 		lines: [
 			'Wasze stare listy jadą z wami',
 			'Każdy dźwiga swoją część',
-			'Dom dla wszystkich',
 			'Czterej bogowie pokazują aplikację',
+			'Dom dla wszystkich',
 			'Nawet bogowie dzielą kuchnię',
 			'Tak ManaWG trafia na telefon',
 		],
@@ -39,7 +39,7 @@ export const pl: HomeCopy = {
 		facts: [
 			{
 				name: 'Wydatki',
-				text: 'wpisuje ten, kto zapłacił. ManaWG liczy, kto komu ile wisi.',
+				text: 'wpisuje ten, kto zapłacił. ManaWG liczy, kto komu ile wisi, i co miesiąc sam księguje stałe koszty, na przykład czynsz.',
 			},
 			{
 				name: 'Lista zakupów',
@@ -51,7 +51,7 @@ export const pl: HomeCopy = {
 			},
 			{
 				name: 'Tablica ogłoszeń',
-				text: 'zbiera prośby, pytania i komunikaty. Co załatwione, znika.',
+				text: 'zbiera prośby, pytania i komunikaty, dopóki nie są załatwione. Na wszystko inne jest czat.',
 			},
 			{
 				name: 'Kalendarz',
