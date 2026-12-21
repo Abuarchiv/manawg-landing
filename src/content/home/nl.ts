@@ -109,7 +109,7 @@ export const nl: HomeCopy = {
 		],
 		[
 			'Hoe rekenen we af?',
-			'Met zo min mogelijk betalingen. Jullie noteren gezamenlijke uitgaven in euros en verdelen ze over de betrokkenen. ManaWG laat zien wie wie hoeveel schuldig is en stelt voor hoe jullie het vereffenen. Betalen gebeurt buiten de app.',
+			'Met zo min mogelijk betalingen. Jullie noteren gezamenlijke uitgaven in euro en verdelen ze over de betrokkenen. ManaWG laat zien wie wie hoeveel schuldig is en stelt voor hoe jullie het verrekenen. Betalen gebeurt buiten de app.',
 		],
 	],
 	questions: {
@@ -135,7 +135,7 @@ export const nl: HomeCopy = {
 		legal: 'Juridisch',
 		legalNotice: 'Colofon',
 		privacy: 'Privacyverklaring',
-		terms: 'Voorwaarden',
+		terms: 'Algemene voorwaarden',
 	},
 	schema: {
 		description:

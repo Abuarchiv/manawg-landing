@@ -31,7 +31,7 @@ export const en: HomeCopy = {
 			'You split expenses evenly, by shares or by amount. The next chore goes to whoever has the least on their plate.',
 		],
 		statement:
-			'ManaWG is the app for your flat. It keeps track of who pays, who shops and who cleans. There is a calendar, a pinboard and a chat too. The source code is open.',
+			'ManaWG is the app for your flat. It keeps track of who pays, who shops and who cleans. There is a calendar, a noticeboard and a chat too. The source code is open.',
 		olympus:
 			'Zeus pays for the olive oil, Hera buys the cheese, Dionysus forgets the bottle bank. You still have to enter things yourselves. At the end of the month it is clear who owes whom what.',
 	},
@@ -50,7 +50,7 @@ export const en: HomeCopy = {
 				text: 'weighs the effort and passes every task on by itself. Anyone marked as away is skipped.',
 			},
 			{
-				name: 'The pinboard',
+				name: 'The noticeboard',
 				text: 'collects requests, questions and notices. What is dealt with leaves the board.',
 			},
 			{
@@ -59,7 +59,7 @@ export const en: HomeCopy = {
 			},
 			{
 				name: 'The statement',
-				text: 'comes after each month, by email too. You pay in cash or by transfer, and the app records it.',
+				text: 'arrives when the month ends, by email too. You pay in cash or by transfer, and the app records it.',
 			},
 		],
 		end: {
@@ -73,17 +73,17 @@ export const en: HomeCopy = {
 			{
 				name: 'iPhone',
 				steps:
-					'Open app.manawg.com in Safari. In the page menu tap "Share", then "View More" and "Add to Home Screen".',
+					'Open app.manawg.com in Safari. In the page menu tap “Share”, then “View More” and “Add to Home Screen”.',
 			},
 			{
 				name: 'Android',
 				steps:
-					'Open app.manawg.com in Chrome. In the menu tap "Install and create shortcut" and confirm with "Install".',
+					'Open app.manawg.com in Chrome. In the menu tap “Install and create shortcut” and confirm with “Install”.',
 			},
 			{
 				name: 'Computer',
 				steps:
-					'In Chrome and Edge, click "Install" in the address bar. In Safari, choose "File" and "Add to Dock".',
+					'In Chrome and Edge, click “Install” in the address bar. In Safari, choose “File” and “Add to Dock”.',
 			},
 		],
 		open: 'Open ManaWG',

@@ -8,7 +8,8 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { onFrame } from './loop';
 
-const SEC = '[data-sec]';
+// What the position is held by: the blocks one can jump to, and every scene after the opening
+const SEC = '[data-sec], #film ~ section';
 
 /** Measured section in document coordinates. */
 interface SectionMeasure {

@@ -20,14 +20,14 @@ export const tr: HomeCopy = {
 	film: {
 		lines: [
 			'Eski listeleriniz de taşınır',
-			'Herkes payına düşeni taşır',
+			'Herkes payına düşeni yapar',
 			'Herkes için bir ev',
 			'Dört tanrı uygulamayı gösteriyor',
 			'Tanrılar da mutfağı paylaşır',
 			'ManaWG telefona böyle yüklenir',
 		],
 		notes: [
-			'ManaWG, Splitwise, Splid ve Settle Up’taki giderleri CSV olarak içe aktarır.',
+			'Splitwise, Splid ve Settle Up’taki giderlerinizi CSV dosyasıyla ManaWG’ye aktarırsınız.',
 			'Giderleri eşit, paya göre ya da tutara göre bölüştürürsünüz. Sıradaki görevi o anda en az işi olan üstlenir.',
 		],
 		statement:
@@ -39,7 +39,7 @@ export const tr: HomeCopy = {
 		facts: [
 			{
 				name: 'Giderler',
-				text: 'Parayı ödeyen girer. Kimin kime ne kadar borcu olduğunu ManaWG hesaplar.',
+				text: 'Parayı ödeyen gideri kaydeder. Kimin kime ne kadar borcu olduğunu ManaWG hesaplar.',
 			},
 			{
 				name: 'Alışveriş listesi',
@@ -47,7 +47,7 @@ export const tr: HomeCopy = {
 			},
 			{
 				name: 'Temizlik çizelgesi',
-				text: 'İşin yükü de hesaba katılır, her görev kendiliğinden sıradakine geçer. Evde olmayan atlanır.',
+				text: 'İşin yükü de hesaba katılır, her görev kendiliğinden sıradakine geçer. Uzakta olarak işaretlenen atlanır.',
 			},
 			{
 				name: 'Pano',
@@ -108,7 +108,7 @@ export const tr: HomeCopy = {
 			'En az işi olan. ManaWG işin yüküne göre hesaplar. Evde olmadığını işaretleyen atlanır. Sabit bir sıra yoktur.',
 		],
 		[
-			'Hesabı nasıl kapatırız?',
+			'Borçları nasıl kapatırız?',
 			'En az sayıda ödemeyle. Ortak giderleri euro cinsinden girer ve katılanlar arasında bölüştürürsünüz. ManaWG kimin kime ne kadar borcu olduğunu gösterir ve nasıl kapatacağınızı önerir. Ödeme uygulamanın dışında yapılır.',
 		],
 	],

@@ -23,7 +23,7 @@ export const pt: HomeCopy = {
 			'Uma casa para todos',
 			'Quatro deuses mostram a app',
 			'Até os deuses dividem a cozinha',
-			'Como pôr o ManaWG no telefone',
+			'Como pôr o ManaWG no telemóvel',
 		],
 		notes: [
 			'O ManaWG importa despesas do Splitwise, do Splid e do Settle Up em CSV.',
@@ -54,7 +54,7 @@ export const pt: HomeCopy = {
 			},
 			{
 				name: 'O calendário',
-				text: 'mostra eventos e tarefas, avisa na véspera e entra por iCal no calendário do telefone.',
+				text: 'mostra eventos e tarefas, avisa na véspera e entra por iCal no calendário do telemóvel.',
 			},
 			{
 				name: 'O acerto de contas',
@@ -63,7 +63,7 @@ export const pt: HomeCopy = {
 		],
 		end: {
 			name: 'Tudo numa só app',
-			text: 'O ManaWG corre no navegador de qualquer telefone. É grátis e sem anúncios. A app só está em inglês, alemão e espanhol.',
+			text: 'O ManaWG corre no navegador de qualquer telemóvel. É grátis e sem anúncios. A app só está em inglês, alemão e espanhol.',
 		},
 	},
 	install: {
@@ -86,7 +86,7 @@ export const pt: HomeCopy = {
 			},
 		],
 		open: 'Abrir o ManaWG',
-		scan: 'Ou leiam com o telefone',
+		scan: 'Ou leiam com o telemóvel',
 		codeAlt: 'Código QR: app.manawg.com',
 	},
 	faq: [

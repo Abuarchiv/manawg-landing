@@ -178,7 +178,7 @@ interface Stage {
 	over: (x: number, y: number, depth: number, pose?: Omit<Pose, 'at' | 'frame'>) => Pose;
 	fill: (share: number, width: number, depth: number) => number;
 }
-function stage(shot: Omit<Shot, 'things'>, aspect: number, side: number): Stage {
+function stage(shot: Omit<Shot, 'things'>, aspect: number, side: number, low: number): Stage {
 	const narrow = aspect < 0.9;
 	const { frame, eye } = gaze(shot);
 	const half = Math.tan(shot.fov / 2);
@@ -196,7 +196,7 @@ function stage(shot: Omit<Shot, 'things'>, aspect: number, side: number): Stage 
 		) as Vec3;
 		return { ...pose, at, frame };
 	};
-	const [cx, cy, w, h] = narrow ? [0, -0.3, 0.92, 0.64] : [0.36 * side, 0, 0.58, 0.86];
+	const [cx, cy, w, h] = narrow ? [0, -0.3 - low, 0.92, 0.64 - low] : [0.36 * side, 0, 0.58, 0.86];
 	const wide = Math.min(w * aspect, h * 1.1);
 	return {
 		narrow,
@@ -439,7 +439,7 @@ const board: Station = (t, out, s) => {
 };
 
 /** The days come out of the sky and stand in line as a month; Saturday turns over and becomes everything. */
-const FLOOD = 0.42;
+const FLOOD = 0.35;
 const calendar: Station = (t, out, s) => {
 	const [left, top, width, height] = UI.monat;
 	const rows = [0, 0.128, 0.3024, 0.4768, 0.6512, 0.8256, 1];
@@ -497,7 +497,7 @@ const calendar: Station = (t, out, s) => {
 			}
 			// Saturday: out of the month, over to its other side, and then over the whole window
 			const step = ease(-0.1, 0.12, t);
-			const over = ease(0.24, FLOOD, t);
+			const over = ease(0.24, 0.42, t);
 			const wide = clamp(step * 2 - 1);
 			const cardW = W * 0.98;
 			const near = mix(depth, 3.4, step);
@@ -627,13 +627,13 @@ export const SIDES = [1, -1, 1, -1, 1, -1, 1] as const;
 
 /** The sky: figure, width, station at whose height it hangs, place across, height, depth. */
 const SKY: readonly (readonly [Figure, number, number, number, number, number])[] = [
-	['wolke', 9, -1, -5, -0.9, -4],
+	['wolke', 9, -1, -5.4, -2.7, -4],
 	['wolke', 10, -1, 5.6, -0.5, -5],
 	['bank', 9, -1, -2.8, -0.9, -2.4],
 	['flocke', 2.4, -1, -3.4, 3.7, -3],
 	['flocke', 2, -1, 3, 4.2, -3.4],
 	['wolke', 9, 0, 7, 4.5, -8],
-	['flocke', 3.4, 0, -4.4, 7.4, -5],
+	['flocke', 3.4, 0, -4.4, 5.2, -5],
 	['bank', 11, 0, 5, 1.4, -6],
 	['wolke', 13, 1, -5, -13, 4],
 	['wolke', 12, 1, 5.5, -14, 5.5],
@@ -654,8 +654,11 @@ const SKY: readonly (readonly [Figure, number, number, number, number, number])[
 	['bank', 10, 6, -1.4, -1.7, 1.9],
 ];
 
-export function at(q: number, aspect: number): Shot {
+/** head is the share of a narrow window that the words above the column take: the more, the lower the column. */
+export function at(q: number, aspect: number, head = 0): Shot {
 	const narrow = aspect < 0.9;
+	const low = narrow ? Math.max(0, head - 0.28) : 0;
+	const reach = ease(-0.8, -0.28, q); // before the first words the statue has the window to itself
 	const [dist, look, yaw, pitch, roll, x, y, fov] = flight(narrow ? TALL : WIDE, q) as [
 		number,
 		number,
@@ -670,22 +673,24 @@ export function at(q: number, aspect: number): Shot {
 	const night = q >= 4 + FLOOD;
 	const next = Math.min(6, Math.max(0, Math.round(q)));
 	const side = SIDES[next] as number;
-	const there = 1 - ease(0.4, 0.5, next === 6 ? Math.max(0, 6 - q) : Math.abs(q - next));
+	const there = 1 - ease(0.32, 0.44, next === 6 ? Math.max(0, 6 - q) : Math.abs(q - next));
 	const shot: Omit<Shot, 'things'> = {
 		turn,
-		dist,
+		dist: narrow ? dist : dist * Math.max(1, 1.6 / aspect), // as wide beside the words in every window
 		fov,
 		yaw,
 		pitch,
 		roll,
 		look: [0, look, 0],
-		shift: [x, y],
+		shift: [x, y - 2 * low * reach],
 		fade: narrow
-			? [0.6 + 0.5 * (1 - ease(-1, -0.3, q)), 0.7 + 0.5 * (1 - ease(-1, -0.3, q))]
+			? [0.6 - low + (0.5 + low) * (1 - reach), 0.7 - low + (0.5 + low) * (1 - reach)]
 			: [0, 0],
 		night,
-		dawn: night ? ease(4 + FLOOD, 4.62, q) : 1,
-		words: narrow ? [0.5, 0.84, 0.46, 0.12, there] : [0.5 - 0.335 * side, 0.5, 0.14, 0.17, there],
+		dawn: night ? settle(4 + FLOOD, 4.55, q) : 1,
+		words: narrow
+			? [0.5, 0.84 - low / 2, 0.46, 0.12 + low / 2, there]
+			: [0.5 - 0.335 * side, 0.5, 0.14, 0.17, there],
 	};
 	const things: Thing[] = [];
 	const { frame } = gaze(shot);
@@ -706,7 +711,7 @@ export function at(q: number, aspect: number): Shot {
 		const t = q - i;
 		if (Math.abs(t) > 0.82 && !(i === 6 && t > 0)) return;
 		if (night !== i > 4) return;
-		station(t, things, stage(shot, aspect, SIDES[i] as number));
+		station(t, things, stage(shot, aspect, SIDES[i] as number, low));
 	});
 	return { ...shot, things };
 }

@@ -19,7 +19,7 @@ export const fr: HomeCopy = {
 	},
 	film: {
 		lines: [
-			'Vos anciennes listes suivent',
+			'Vos anciennes listes vous suivent',
 			'Chacun porte sa part',
 			'Une maison pour tous',
 			'Quatre dieux montrent l’appli',
@@ -28,7 +28,7 @@ export const fr: HomeCopy = {
 		],
 		notes: [
 			'ManaWG importe les dépenses de Splitwise, Splid et Settle Up au format CSV.',
-			'Vous répartissez les dépenses à parts égales, selon des parts ou au montant. La prochaine tâche va à la personne qui en a le moins sur les bras.',
+			'Vous répartissez les dépenses à parts égales, au prorata ou au montant. La prochaine tâche va à la personne qui en a le moins sur les bras.',
 		],
 		statement:
 			'ManaWG est l’appli de votre coloc. Elle retient qui paie, qui fait les courses et qui fait le ménage. Il y a aussi un calendrier, un tableau d’affichage et un chat. Le code source est ouvert.',
@@ -47,7 +47,7 @@ export const fr: HomeCopy = {
 			},
 			{
 				name: 'Le planning ménage',
-				text: 'tient compte de l’effort et fait tourner chaque tâche tout seul. Les absents sont sautés.',
+				text: 'tient compte de l’effort et fait tourner chaque tâche tout seul. Les absents passent leur tour.',
 			},
 			{
 				name: 'Le tableau d’affichage',
@@ -59,7 +59,7 @@ export const fr: HomeCopy = {
 			},
 			{
 				name: 'Le bilan du mois',
-				text: 'tombe à la fin de chaque mois, aussi par e-mail. Vous payez en espèces ou par virement, et l’appli enregistre le règlement.',
+				text: 'arrive à la fin de chaque mois, aussi par e-mail. Vous payez en espèces ou par virement, et l’appli enregistre le règlement.',
 			},
 		],
 		end: {
@@ -105,7 +105,7 @@ export const fr: HomeCopy = {
 		],
 		[
 			'Qui fait le ménage ensuite ?',
-			'La personne qui a le moins à faire. ManaWG tient compte de l’effort. Les absents sont sautés. Il n’y a pas d’ordre fixe.',
+			'La personne qui a le moins à faire. ManaWG tient compte de l’effort. Les absents passent leur tour. Il n’y a pas d’ordre fixe.',
 		],
 		[
 			'Comment faire les comptes ?',

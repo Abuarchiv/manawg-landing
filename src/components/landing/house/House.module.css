@@ -3,7 +3,7 @@
 .way {
 	--q: 0;
 	--night: 0;
-	height: 420svh;
+	height: 340svh;
 }
 .stage {
 	--wide: min(96vw, 1.5 * (100svh - 7vw));

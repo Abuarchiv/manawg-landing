@@ -65,6 +65,8 @@ export function Show() {
 				return;
 			}
 			let seen = '';
+			let size = '';
+			let head = 0;
 			stop();
 			stop = onFrame(() => {
 				const box = root.getBoundingClientRect();
@@ -85,16 +87,21 @@ export function Show() {
 					cv.width = w;
 					cv.height = h;
 				}
-				const shot = at(q, W / H);
+				if (size !== `${W} ${H}`) {
+					size = `${W} ${H}`;
+					head = Math.max(...words.map((word) => word.offsetTop + word.offsetHeight)) / H;
+				}
+				const shot = at(q, W / H, head);
 				frame.classList.toggle('night', shot.night);
 				words.forEach((word, i) => {
-					// a word rolls up into its place, stands, and rolls on; the last one waits for the coins and stays
+					// a word rolls up into its place, stands, and rolls on: in one go, so it never rests cut in half.
+					// The last one waits for the coins and stays
 					const last = i === words.length - 1;
-					const gone = shot.night && i === 4; // the card that turns the ground green takes it along
-					const t = gone ? 1 : last ? Math.min(q - i - 0.06, 0) : q - i;
-					const to = t < 0 ? Math.min(0, t + 0.26) : Math.max(0, t - 0.26);
-					const shift = Math.max(-1, Math.min(1, to / 0.15));
-					word.style.setProperty('--roll', String(Math.round(-shift * 1000) / 1000));
+					const t = q - i;
+					word.style.setProperty(
+						'--roll',
+						t < (last ? -0.14 : -0.32) ? '1' : t > 0.32 && !last ? '-1' : '0',
+					);
 				});
 				draw.draw(shot);
 			});

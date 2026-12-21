@@ -11,14 +11,14 @@
 @font-face {
 	font-family: "Inter";
 	src: url("/fonts/inter-latin.woff2") format("woff2");
-	font-weight: 100 900;
+	font-weight: 400 700;
 	font-display: swap;
 }
 /* The face of the titles: a roman cut like the lettering under a plate */
 @font-face {
 	font-family: "Newsreader";
 	src: url("/fonts/newsreader-latin.woff2") format("woff2");
-	font-weight: 200 800;
+	font-weight: 400;
 	font-display: swap;
 }
 /* Letters beyond Western Europe (Polish, Turkish), fetched only by pages that use them */
@@ -26,14 +26,14 @@
 	font-family: "Newsreader";
 	src: url("@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-normal.woff2")
 		format("woff2");
-	font-weight: 200 800;
+	font-weight: 400;
 	font-display: swap;
 	unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
 }
 @font-face {
 	font-family: "Inter";
 	src: url("@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2");
-	font-weight: 100 900;
+	font-weight: 400 700;
 	font-display: swap;
 	unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
 }
