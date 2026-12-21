@@ -34,7 +34,7 @@ const lit = (from: number) =>
 		.join(', ')})`;
 
 /** The way in parts: the night falls between the first two, the lights go out between the last two. */
-const [DUSK, NIGHT, FIRST, LAST] = [0.08, 0.42, 0.5, 0.92];
+const [DUSK, NIGHT, FIRST, LAST] = [0.06, 0.4, 0.42, 0.92];
 
 export function House() {
 	const { film } = useDict();
@@ -71,11 +71,11 @@ export function House() {
 	const layer = (dark: boolean) => (
 		<>
 			{dark ? (
-				<p aria-hidden="true" className={title}>
+				<p aria-hidden="true" className={title} data-p="0.04 0.3">
 					<Type text={line} />
 				</p>
 			) : (
-				<h2 className={title} aria-label={line}>
+				<h2 className={title} data-p="0.04 0.3" aria-label={line}>
 					<Type text={line} />
 				</h2>
 			)}

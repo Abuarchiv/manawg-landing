@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
+import { PLATES, type Plate } from '@/components/landing/film/plates';
 import { type FullLocale, LANGUAGES, localiseHref, PATHS, toEnglishSlug } from '@/lib/locale';
 import { pageMetadata } from '@/lib/page-metadata';
 import { schemaIds } from '@/lib/schema-ids';
@@ -47,21 +48,30 @@ const CLUSTERS: Array<[ClusterId, string[]]> = [
 		],
 	],
 ];
+/** The plate beside each group. */
+const CLUSTER_ART: Record<ClusterId, Plate> = {
+	money: 'scales',
+	household: 'bath',
+	together: 'banquet',
+	moving: 'ship',
+	more: 'messenger',
+};
 const allGuides = GROUPS.find((g) => g.id === 'guides')?.slugs ?? [];
 const assigned = CLUSTERS.flatMap(([, slugs]) => slugs);
 const unassigned = allGuides.filter((slug) => !assigned.includes(slug));
 const CLUSTERS_DE: Array<[ClusterId, string[]]> =
 	unassigned.length > 0 ? [...CLUSTERS, ['more', unassigned]] : CLUSTERS;
 
-/** Clusters of a language as [name, slugs of that language]; slugs without a page there are dropped. */
-function clustersOf(locale: FullLocale): Array<[string, string[]]> {
+/** Clusters of a language as [name, slugs of that language, plate]; slugs without a page there are dropped. */
+function clustersOf(locale: FullLocale): Array<[string, string[], Plate]> {
 	const txt = ui(locale).guideIndex;
 	const data = topics(locale);
-	return CLUSTERS_DE.map(([id, slugs]): [string, string[]] => [
+	return CLUSTERS_DE.map(([id, slugs]): [string, string[], Plate] => [
 		txt.clusters[id],
 		slugs
 			.map((s) => (locale === 'de' ? s : toEnglishSlug(s)))
 			.filter((s): s is string => !!s && s in data),
+		CLUSTER_ART[id],
 	]).filter(([, slugs]) => slugs.length > 0);
 }
 
@@ -152,12 +162,23 @@ export function GuideIndex({ locale }: { locale: FullLocale }) {
 				</p>
 
 				<div className="mt-20 md:mt-32">
-					{clusters.map(([name, list]) => (
+					{clusters.map(([name, list, art]) => (
 						<section key={name} className="divider py-10 md:py-14 md:grid md:grid-cols-12 md:gap-8">
-							<h2 className="font-display font-normal m-0 mb-4 md:mb-0 md:col-span-4 text-[27px] md:text-[25px] leading-[1.15] tracking-[-0.012em]">
-								{name}
-							</h2>
-							<ul className="list-none m-0 p-0 md:col-start-6 md:col-span-7 flex flex-col">
+							{/* The plate stays beside its group while the list runs past */}
+							<div className="mb-8 md:mb-0 md:col-span-5 md:sticky md:top-10 md:self-start">
+								<h2 className="font-display font-normal m-0 text-[clamp(30px,3.3vw,50px)] leading-[1.04] tracking-[-0.018em]">
+									{name}
+								</h2>
+								<img
+									src={`/film/${art}-s.avif?v=${PLATES[art][2]}`}
+									alt=""
+									width={PLATES[art][0] / 2}
+									height={PLATES[art][1] / 2}
+									loading="lazy"
+									className="pointer-events-none block h-auto w-[calc(100%+2.5rem)] max-w-none -ml-5 mt-4 md:w-[calc(100%+4rem)] md:-ml-16 md:mt-6"
+								/>
+							</div>
+							<ul className="list-none m-0 p-0 md:col-start-7 md:col-span-6 flex flex-col">
 								{list.map((slug) => {
 									const t = data[slug];
 									if (!t) return null;

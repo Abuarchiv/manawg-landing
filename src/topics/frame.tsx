@@ -19,10 +19,11 @@ export const title =
 const ART: Array<[RegExp, Plate]> = [
 	[/putz/, 'bath'],
 	[/einkauf/, 'kitchen'],
-	[/alternative|beste|kostenlos|wechseln/, 'scales'],
-	[/kosten|miete|kasse|schuld|kaution|rundfunk|rechner/, 'market'],
-	[/regeln|streit|abkuerz|casting|faq/, 'theatre'],
-	[/einzug|auszug|gruenden|vertrag|anmeldung|zwischen|kuendigen|finden|einlagern|urlaub/, 'ship'],
+	[/alternative|beste|kostenlos|wechseln|schuld|kasse/, 'scales'],
+	[/zwischen|auszug|kuendigen|einlagern|urlaub/, 'ship'],
+	[/einzug|gruenden|anmeldung|finden/, 'house'],
+	[/kosten|miete|kaution|rundfunk|rechner/, 'market'],
+	[/streit|casting/, 'theatre'],
 	[/app|assistent|open-source|hosten/, 'messenger'],
 	[/ueber/, 'lyre'],
 ];
@@ -113,7 +114,8 @@ export function TopicCta({ locale }: { locale: FullLocale }) {
 	);
 }
 
-/** Footer. path is the address of the page, for the link to it in the other language. */
+/** Footer: a block of ink that ends on the frieze, like the home page. path is the address of the page, for the link
+ *  to it in the other language. */
 export function TopicFooter({
 	locale,
 	active,
@@ -126,66 +128,77 @@ export function TopicFooter({
 	const t = ui(locale);
 	const data = topics(locale);
 	const localSlug = (slug: string) => (locale === 'de' ? slug : TOPIC_SLUG_EN[slug]);
+	const [w, h, v] = PLATES.frieze;
 	return (
-		<footer
-			className={`${gutter} divider mt-24 md:mt-32 pt-12 pb-[max(2rem,env(safe-area-inset-bottom))]`}
-		>
-			<div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-[auto_1fr] gap-x-6 gap-y-10">
-				{GROUPS.map((g) => {
-					// Slugs without data in this language are skipped; a group left empty is dropped.
-					const slugs = g.slugs.map(localSlug).filter((s): s is string => !!s && s in data);
-					if (slugs.length === 0) return null;
-					const name = groupName(locale, g.id);
-					return (
-						<nav
-							key={g.id}
-							aria-label={name}
-							// The guides are the long list: they run in two columns, across two of the grid
-							className={g.id === 'guides' ? 'max-md:order-last col-span-2 md:row-span-2' : ''}
-						>
-							<p className={`${mono} m-0 mb-4`}>
-								{g.id === 'guides' ? (
-									<Link href={PATHS[locale].guides} prefetch={false}>
-										{name}
-									</Link>
-								) : (
-									name
-								)}
-							</p>
-							<ul className={`list-none m-0 p-0 ${g.id === 'guides' ? 'columns-2 gap-x-6' : ''}`}>
-								{slugs.map((slug) => (
-									<li key={slug} className="break-inside-avoid">
-										<Link
-											href={localiseHref(locale, `/${slug}`)}
-											prefetch={false}
-											aria-current={slug === active ? 'page' : undefined}
-											className="inline-block py-[7px] text-[14px] text-(--text) no-underline underline-offset-4 hover:underline aria-[current=page]:underline"
-										>
-											{data[slug]?.link}
+		<footer className="night mt-24 md:mt-32 overflow-hidden">
+			<div className={`${gutter} pt-14 md:pt-20`}>
+				<div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-[auto_1fr] gap-x-6 gap-y-10">
+					{GROUPS.map((g) => {
+						// Slugs without data in this language are skipped; a group left empty is dropped.
+						const slugs = g.slugs.map(localSlug).filter((s): s is string => !!s && s in data);
+						if (slugs.length === 0) return null;
+						const name = groupName(locale, g.id);
+						return (
+							<nav
+								key={g.id}
+								aria-label={name}
+								// The guides are the long list: they run in two columns, across two of the grid
+								className={g.id === 'guides' ? 'max-md:order-last col-span-2 md:row-span-2' : ''}
+							>
+								<p className={`${mono} m-0 mb-4`}>
+									{g.id === 'guides' ? (
+										<Link href={PATHS[locale].guides} prefetch={false}>
+											{name}
 										</Link>
-									</li>
-								))}
-							</ul>
-						</nav>
-					);
-				})}
+									) : (
+										name
+									)}
+								</p>
+								<ul className={`list-none m-0 p-0 ${g.id === 'guides' ? 'columns-2 gap-x-6' : ''}`}>
+									{slugs.map((slug) => (
+										<li key={slug} className="break-inside-avoid">
+											<Link
+												href={localiseHref(locale, `/${slug}`)}
+												prefetch={false}
+												aria-current={slug === active ? 'page' : undefined}
+												className="inline-block py-[7px] text-[14px] text-(--text) no-underline underline-offset-4 hover:underline aria-[current=page]:underline"
+											>
+												{data[slug]?.link}
+											</Link>
+										</li>
+									))}
+								</ul>
+							</nav>
+						);
+					})}
+				</div>
+				{/* py-1 lifts each link to a 24 px target (WCAG 2.5.8); on a phone the row wraps and the lines would touch */}
+				<p
+					className={`${mono} mt-12 mb-0 flex flex-wrap items-center gap-x-5 [&_a]:inline-block [&_a]:py-1`}
+				>
+					<span>{t.footerNote}</span>
+					<Link href={LEGAL_PAGES.notice[locale].path} prefetch={false}>
+						{t.legal.notice}
+					</Link>
+					<Link href={LEGAL_PAGES.privacy[locale].path} prefetch={false}>
+						{t.legal.privacy}
+					</Link>
+					<Link href={LEGAL_PAGES.terms[locale].path} prefetch={false}>
+						{t.legal.terms}
+					</Link>
+					<LanguageLinks path={path} />
+				</p>
 			</div>
-			{/* py-1 lifts each link to a 24 px target (WCAG 2.5.8); on a phone the row wraps and the lines would touch */}
-			<p
-				className={`${mono} mt-12 mb-0 flex flex-wrap items-center gap-x-5 [&_a]:inline-block [&_a]:py-1`}
-			>
-				<span>{t.footerNote}</span>
-				<Link href={LEGAL_PAGES.notice[locale].path} prefetch={false}>
-					{t.legal.notice}
-				</Link>
-				<Link href={LEGAL_PAGES.privacy[locale].path} prefetch={false}>
-					{t.legal.privacy}
-				</Link>
-				<Link href={LEGAL_PAGES.terms[locale].path} prefetch={false}>
-					{t.legal.terms}
-				</Link>
-				<LanguageLinks path={path} />
-			</p>
+			<img
+				src={`/film/frieze-n-s.avif?v=${v}`}
+				srcSet={`/film/frieze-n-s.avif?v=${v} ${w / 2}w, /film/frieze-n.avif?v=${v} ${w}w`}
+				sizes="(min-width: 768px) 100vw, 200vw"
+				alt=""
+				width={w}
+				height={h}
+				loading="lazy"
+				className="block h-auto w-[200vw] max-w-none mt-10 md:mt-14 md:w-full"
+			/>
 		</footer>
 	);
 }

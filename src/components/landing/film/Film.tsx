@@ -257,8 +257,8 @@ export function Film() {
 				</div>
 			</section>
 
-			{/* The film of the app, from edge to edge */}
-			<section id="bild-4" tabIndex={-1} className={s.act}>
+			{/* The app on the column: the title stands in the sky over the statue */}
+			<section id="bild-4" tabIndex={-1} className={`${s.act} ${s.sky}`}>
 				<Head i={3} />
 				<Show />
 			</section>
@@ -266,11 +266,10 @@ export function Film() {
 			{/* Olympus: the sun's chariot crosses above the table; a rope ladder hangs down from the clouds */}
 			<section id="bild-5" tabIndex={-1} className={s.act}>
 				<Head i={4} />
-				<div className={s.scene} data-p="" style={scene(96, 50, 1.1)}>
-					<Art name="olympus" w={31} x={75} y={6} wide />
-					<Art name="lyre" w={26} x={-5} y={50} wide />
-					<Art name="helios" w={56} x={-4} y={0} to={[21, 0]} span={[0.1, 0.62]} />
-					<Art name="banquet" w={78} x={11} y={41} />
+				<div className={s.scene} data-p="" style={scene(110, 50, 1.3)}>
+					<Art name="olympus" w={31} x={74} y={-12} wide />
+					<Art name="helios" w={62} x={-10} y={-2} to={[14, -2]} span={[0.1, 0.62]} />
+					<Art name="banquet" w={104} x={-2} y={40} />
 				</div>
 				<p className={`${s.say} ${s.aside}`} data-p="0.06 0.34">
 					<Words text={film.olympus} />

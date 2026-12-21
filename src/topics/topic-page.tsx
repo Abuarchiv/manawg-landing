@@ -491,10 +491,10 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 				)}
 
 				<div className="divider mt-16 md:mt-24 pt-14 md:pt-20 lg:grid lg:grid-cols-12 lg:gap-8 items-end">
-					<p className="m-0 lg:col-span-7 font-display font-normal text-[clamp(28px,3.3vw,50px)] leading-[1.04] tracking-[-0.018em] text-balance">
+					<p className="m-0 lg:col-span-5 font-display font-normal text-[clamp(28px,3.3vw,50px)] leading-[1.04] tracking-[-0.018em] text-balance">
 						{txt.ctaTagline}
 					</p>
-					<div className="mt-8 lg:mt-0 lg:col-start-8 lg:col-span-5 xl:col-start-9 xl:col-span-4">
+					<div className="mt-8 lg:mt-0 lg:col-start-6 lg:col-span-6">
 						<a
 							href={appUrl(PATHS[locale].signup)}
 							data-cta="topic_bottom_create"
