@@ -220,7 +220,12 @@
 				btn.setAttribute('data-day-date', new Date(u - 14 * 3600000).toISOString());
 				if (num) num.textContent = String(new Date(u).getUTCDate());
 				btn.querySelector('span[aria-hidden]')?.remove();
-				if (suf && P) btn.insertAdjacentHTML('beforeend', P.dot);
+				if (suf && P) {
+					const dot = document.createElement('span');
+					dot.className = P.dot;
+					dot.setAttribute('aria-hidden', 'true');
+					btn.append(dot);
+				}
 				if (g.keys[i - shift]) btn.setAttribute('data-k', g.keys[i - shift]);
 				else btn.removeAttribute('data-k');
 			});
