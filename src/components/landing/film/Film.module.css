@@ -415,7 +415,7 @@
 	.garden img {
 		--q: clamp(0, var(--p, 0.5) * 2 - 1, 1);
 		margin-top: -37vw;
-		transform: translate3d(0, calc(var(--q) * 17vw), 0);
+		transform: translate3d(0, calc(var(--q) * 8vw), 0);
 	}
 	.aside {
 		max-width: none;
