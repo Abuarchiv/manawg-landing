@@ -25,6 +25,8 @@ interface Life {
 	sea?: readonly [roll: number, waves: number, pace: number, still: number, free: number];
 	/** Riding: how far it turns, in radians, round which point, and how far it rises. */
 	ride?: readonly [turn: number, x: number, y: number, rise: number, pace: number];
+	/** The wheel rolls, that many radians in a second. */
+	roll?: number;
 }
 
 const LIFE: Partial<Record<Plate, Life>> = {
@@ -138,6 +140,7 @@ const LIFE: Partial<Record<Plate, Life>> = {
 	},
 	cloud: { sea: [0.006, 1.6, 0.5, 1.1, 0.2] },
 	helios: {
+		roll: 1.3,
 		ride: [0.012, 0.45, 0.8, 0.007, 1.5],
 		cloth: [
 			[0.21, 0.32, -0.2, 0.16, 0.22, 0.024, 1.1, 2.4],
@@ -259,13 +262,25 @@ void main(){
 	gl_Position = vec4(q.x * 2. - 1., 1. - q.y * 2., 0., 1.);
 }`;
 const FRAGMENT = `#version 300 es
-precision mediump float;
+precision highp float;
 in vec2 uv;
 uniform sampler2D uPlate;
 uniform vec3 uInk, uPaper;
+uniform float uSpin, uShape;
 out vec4 color;
 void main(){
-	vec2 s = texture(uPlate, uv, -.6).ra;
+	vec2 at = uv;
+	if(uSpin > 0.){
+		// The wheel of the sun's chariot: fourteen spokes, all printed from the one that stands clear, turn between
+		// the hub and the rim and behind the cloud
+		vec2 r = (uv - vec2(.197, .7833)) * vec2(1., uShape), right = (uv - vec2(.2393, .9096)) * vec2(1., uShape), left = (uv - vec2(.167, .905)) * vec2(1., uShape);
+		float d = length(r), step = 6.28319 / 14.;
+		if(d > .0182 && d < .0735 && uv.y < .8905 && min(length(right / vec2(.0395, .0278)), length(left / vec2(.028, .0125))) > 1.){
+			float a = 2.258 + mod(atan(r.y, r.x) - uSpin - 2.258 + step * .5, step) - step * .5;
+			at = vec2(.197, .7833) + d * vec2(cos(a), sin(a) / uShape);
+		}
+	}
+	vec2 s = textureGrad(uPlate, at, dFdx(uv) * .66, dFdy(uv) * .66).ra;
 	color = vec4(mix(uInk, uPaper, clamp((s.x - .04) / .95, 0., 1.)) * s.y, s.y);
 }`;
 
@@ -490,6 +505,8 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 			);
 			gl.uniform1f(u('uRatio'), img.height / img.width);
 			gl.uniform1f(u('uFlip'), flip ? 1 : 0);
+			gl.uniform1f(u('uShape'), img.height / img.width);
+			gl.uniform1f(u('uSpin'), life.roll ? life.roll * time + 1e-4 : 0);
 			const [turn, rx, ry, rise, pace] = life.ride ?? [0, 0, 0, 0, 0];
 			gl.uniform4f(u('uRide'), turn, rx, ry, rise);
 			gl.uniform1f(u('uRidePace'), pace);
