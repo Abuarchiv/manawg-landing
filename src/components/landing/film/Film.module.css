@@ -106,22 +106,25 @@
    nothing. The mask stands in the rule and not in the keyframes: there it would not follow --r. */
 @property --r {
 	syntax: "<length>";
-	inherits: false;
+	inherits: true;
 	initial-value: 0px;
+}
+/* The front runs on the scene and the pictures inherit it: Safari does not work out a mask again for the element
+   whose own property is animated */
+.hero .scene {
+	--end: calc(62vmax + 300px);
+	animation: print 2.6s 0.1s cubic-bezier(0.42, 0.1, 0.4, 1) both;
 }
 .wreath,
 .garden {
 	--line: clamp(5px, 0.38vw, 9px);
 	--q: calc(round(down, var(--r), var(--line)) - 40 * var(--line));
 	mask-image: var(--screen);
-	animation:
-		print 2.6s 0.1s cubic-bezier(0.42, 0.1, 0.4, 1) both,
-		printed 0s 2.7s forwards;
+	animation: printed 0s 2.7s forwards;
 }
 /* --end: far enough for the hairlines to have left the farthest corner */
 .wreath {
 	--from: 50% 36%;
-	--end: calc(62vmax + 300px);
 }
 @keyframes print {
 	from {
@@ -177,7 +180,6 @@
 /* The upright plate of a narrow window */
 .garden {
 	--from: 50% 0%;
-	--end: calc(125vw + 360px);
 	display: none;
 }
 .garden img {
@@ -400,6 +402,9 @@
 	.lead {
 		margin: 5vw 0 6vw;
 		font-size: clamp(15px, 4vw, 26px);
+	}
+	.hero .scene {
+		--end: calc(125vw + 360px);
 	}
 	/* The upper edge of the upright plate is cut off with the two small pieces in its sky: nothing stands
 	   beside the button, and the roof follows it closely */
