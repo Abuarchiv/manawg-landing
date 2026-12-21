@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import type { Locale } from '@/lib/locale';
+import type { FullLocale } from '@/lib/locale';
 import {
 	dayShares,
 	EXAMPLE_BILL_CENT,
@@ -14,21 +14,19 @@ import {
 	personDays,
 } from './day-split';
 import { euro } from './rent-calculator';
-import { parseCents } from './settle-up';
+import { parseCents, uniqueLabels } from './settle-up';
 import { useRowFocus } from './use-row-focus';
 
 const fieldCls =
-	'min-h-[44px] min-w-0 w-full px-2 rounded border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--ink) text-[16px] aria-invalid:border-(--ink) aria-invalid:border-2';
-const buttonCls =
-	'inline-flex items-center justify-center min-h-[44px] px-6 rounded-full border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--ink) cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40 disabled:cursor-default';
+	'min-h-[44px] min-w-0 w-full px-2 rounded border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[16px] aria-invalid:border-(--ink) aria-invalid:border-2';
 const removeCls =
-	'inline-flex items-center justify-center size-[44px] rounded-full border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--ink) text-[20px] leading-none cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40 disabled:cursor-default';
+	'inline-flex items-center justify-center size-[44px] border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[20px] leading-none cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40 disabled:cursor-default';
 const cellCls =
 	'px-2 py-2 border-b border-[rgb(var(--ink-rgb)/0.1)] align-top [overflow-wrap:anywhere]';
-const mono = 'font-mono text-[12px] tracking-[0.02em] text-(--text-3)';
+const mono = 'text-[12px] tracking-[0.01em] tabular-nums text-(--text)';
 
 const TEXT: Record<
-	Locale,
+	FullLocale,
 	{
 		bill: string;
 		period: string;
@@ -70,8 +68,8 @@ const TEXT: Record<
 		person: 'Person',
 		from: 'Von',
 		to: 'Bis',
-		fromLabel: (name) => `${name}: erster Tag`,
-		toLabel: (name) => `${name}: letzter Tag`,
+		fromLabel: (name) => `Von, ${name}: erster Tag`,
+		toLabel: (name) => `Bis, ${name}: letzter Tag`,
 		removeLabel: (name) => `${name} entfernen`,
 		add: 'Person hinzufügen',
 		emptyHint: 'Leere Daten gelten für den ganzen Zeitraum. Beide Tage zählen mit.',
@@ -84,7 +82,7 @@ const TEXT: Record<
 		rest: 'Übrige Cent gehen an die größten Nachkommastellen, bei Gleichstand an die weiter oben stehende Person.',
 		noDays: (names) => `Ohne Tag im Zeitraum, ohne Anteil: ${names}.`,
 		hint: 'Tragt den Betrag der Rechnung ein.',
-		invalidBill: 'Der Betrag ist keine gültige Zahl. Er ist markiert.',
+		invalidBill: 'Der Betrag ist keine gültige Zahl oder größer als 1.000.000 €. Er ist markiert.',
 		invalidPeriod:
 			'Der Zeitraum ist nicht gültig: Beide Daten müssen echt sein, das Ende nicht vor dem Anfang.',
 		tooLong: `Der Zeitraum darf höchstens ${MAX_PERIOD_DAYS} Tage lang sein.`,
@@ -102,8 +100,8 @@ const TEXT: Record<
 		person: 'Person',
 		from: 'From',
 		to: 'To',
-		fromLabel: (name) => `${name}: first day`,
-		toLabel: (name) => `${name}: last day`,
+		fromLabel: (name) => `From, ${name}: first day`,
+		toLabel: (name) => `To, ${name}: last day`,
 		removeLabel: (name) => `Remove ${name}`,
 		add: 'Add a person',
 		emptyHint: 'An empty date means the whole period. Both days count.',
@@ -116,7 +114,7 @@ const TEXT: Record<
 		rest: 'Leftover cents go to the largest fractional parts; on a tie, to the person higher in the list.',
 		noDays: (names) => `No day in the period, so no share: ${names}.`,
 		hint: 'Enter the amount of the bill.',
-		invalidBill: 'The amount is not a valid number. It is marked.',
+		invalidBill: 'The amount is not a valid number or above €1,000,000. It is marked.',
 		invalidPeriod:
 			'The period is not valid: both dates must be real and the end not before the start.',
 		tooLong: `The period can be at most ${MAX_PERIOD_DAYS} days long.`,
@@ -134,7 +132,7 @@ interface Row {
 }
 
 // No storage and no account: inputs and result live in the browser only.
-export default function DaySplit({ locale }: { locale: Locale }) {
+export default function DaySplit({ locale }: { locale: FullLocale }) {
 	const t = TEXT[locale];
 	const nextId = useRef(EXAMPLE_PEOPLE.length);
 	const [bill, setBill] = useState(() => {
@@ -146,7 +144,7 @@ export default function DaySplit({ locale }: { locale: Locale }) {
 
 	const focus = useRowFocus(rows);
 
-	const label = (row: Row, i: number) => row.name.trim() || `${t.person} ${i + 1}`;
+	const labels = uniqueLabels(rows.map((r, i) => r.name.trim() || `${t.person} ${i + 1}`));
 	const update = (id: number, change: Partial<Row>) =>
 		setRows(rows.map((r) => (r.id === id ? { ...r, ...change } : r)));
 
@@ -157,7 +155,7 @@ export default function DaySplit({ locale }: { locale: Locale }) {
 	const daysOk = periodOk && days.every((d): d is number => d !== null);
 	const dayCounts = daysOk ? (days as number[]) : [];
 	const shares = billCent !== null && daysOk ? dayShares(billCent, dayCounts) : null;
-	const idle = rows.flatMap((r, i) => (dayCounts[i] === 0 ? [label(r, i)] : []));
+	const idle = labels.filter((_, i) => dayCounts[i] === 0);
 	const dateCls = (bad: boolean) => ({
 		className: fieldCls,
 		'aria-invalid': bad ? true : undefined,
@@ -183,20 +181,26 @@ export default function DaySplit({ locale }: { locale: Locale }) {
 					<fieldset className="m-0 p-0 border-0 min-w-0">
 						<legend className={`${mono} mb-1 p-0`}>{t.period}</legend>
 						<div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
-							<input
-								{...dateCls(!periodOk)}
-								type="date"
-								value={period.from}
-								aria-label={t.periodFrom}
-								onChange={(e) => setPeriod({ ...period, from: e.target.value })}
-							/>
-							<input
-								{...dateCls(!periodOk)}
-								type="date"
-								value={period.to}
-								aria-label={t.periodTo}
-								onChange={(e) => setPeriod({ ...period, to: e.target.value })}
-							/>
+							<label className="flex flex-col gap-1 min-w-0">
+								<span className={mono}>{t.from}</span>
+								<input
+									{...dateCls(!periodOk)}
+									type="date"
+									value={period.from}
+									aria-label={t.periodFrom}
+									onChange={(e) => setPeriod({ ...period, from: e.target.value })}
+								/>
+							</label>
+							<label className="flex flex-col gap-1 min-w-0">
+								<span className={mono}>{t.to}</span>
+								<input
+									{...dateCls(!periodOk)}
+									type="date"
+									value={period.to}
+									aria-label={t.periodTo}
+									onChange={(e) => setPeriod({ ...period, to: e.target.value })}
+								/>
+							</label>
 						</div>
 					</fieldset>
 				</div>
@@ -226,7 +230,7 @@ export default function DaySplit({ locale }: { locale: Locale }) {
 										type="button"
 										className={removeCls}
 										disabled={rows.length <= MIN_PEOPLE}
-										aria-label={t.removeLabel(label(row, i))}
+										aria-label={t.removeLabel(labels[i] ?? '')}
 										onClick={() => {
 											focus.beforeRemove(row.id);
 											setRows(rows.filter((r) => r.id !== row.id));
@@ -242,7 +246,7 @@ export default function DaySplit({ locale }: { locale: Locale }) {
 											{...dateCls(periodOk && days[i] === null)}
 											type="date"
 											value={row.from}
-											aria-label={t.fromLabel(label(row, i))}
+											aria-label={t.fromLabel(labels[i] ?? '')}
 											onChange={(e) => update(row.id, { from: e.target.value })}
 										/>
 									</label>
@@ -252,7 +256,7 @@ export default function DaySplit({ locale }: { locale: Locale }) {
 											{...dateCls(periodOk && days[i] === null)}
 											type="date"
 											value={row.to}
-											aria-label={t.toLabel(label(row, i))}
+											aria-label={t.toLabel(labels[i] ?? '')}
 											onChange={(e) => update(row.id, { to: e.target.value })}
 										/>
 									</label>
@@ -264,11 +268,13 @@ export default function DaySplit({ locale }: { locale: Locale }) {
 						<button
 							ref={focus.addButton}
 							type="button"
-							className={buttonCls}
+							className="btn btn--line"
 							disabled={rows.length >= MAX_PEOPLE}
-							onClick={() =>
-								setRows([...rows, { id: nextId.current++, name: '', from: '', to: '' }])
-							}
+							onClick={() => {
+								const id = nextId.current++;
+								if (rows.length === MAX_PEOPLE - 1) focus.beforeLast(id);
+								setRows([...rows, { id, name: '', from: '', to: '' }]);
+							}}
 						>
 							{t.add}
 						</button>
@@ -290,10 +296,10 @@ export default function DaySplit({ locale }: { locale: Locale }) {
 						<p className={`${mono} m-0`}>{t.nobody}</p>
 					) : (
 						<>
-							<p className={`${mono} m-0 mb-2`}>{t.periodDays(length)}</p>
-							<h3 className="font-display font-semibold m-0 mb-3 text-[20px] leading-[1.2] tracking-[-0.02em]">
+							<h3 className="font-display font-normal m-0 mb-1 text-[21px] leading-[1.2] tracking-[-0.01em]">
 								{t.result}
 							</h3>
+							<p className={`${mono} m-0 mb-3`}>{t.periodDays(length)}</p>
 							<table className="w-full table-fixed border-collapse text-left text-[14px]">
 								<caption className="sr-only">{t.caption}</caption>
 								<thead>
@@ -313,7 +319,7 @@ export default function DaySplit({ locale }: { locale: Locale }) {
 									{rows.map((row, i) => (
 										<tr key={row.id}>
 											<th scope="row" className={`${cellCls} text-left font-normal`}>
-												{label(row, i)}
+												{labels[i]}
 											</th>
 											<td className={cellCls}>{dayCounts[i]}</td>
 											<td className={`${cellCls} font-semibold`}>{euro(shares[i] ?? 0, locale)}</td>

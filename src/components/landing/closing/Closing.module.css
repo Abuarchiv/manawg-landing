@@ -1,0 +1,315 @@
+/* The end of the page: the questions in the colours of the page, then the night */
+.closing {
+	position: relative;
+}
+
+.faq {
+	padding: calc(7 * var(--u)) var(--margin) calc(9 * var(--u));
+	background: var(--paper);
+	overflow-x: clip;
+}
+/* A link to the questions lands with their title at the top of the window, not with the empty space above it */
+@media (min-aspect-ratio: 4 / 5) {
+	section.faq[data-sec] {
+		scroll-margin-top: calc(var(--anchor) - 16 * var(--u)) !important;
+	}
+}
+.faq:focus {
+	outline: none;
+}
+/* The title, and beside it the sphinx on her column: she rises out of the questions into the block above */
+.top {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: calc(4 * var(--u));
+	margin-bottom: calc(5 * var(--u));
+}
+.title {
+	max-width: calc(60 * var(--u));
+	font-size: calc(3.9 * var(--u));
+	line-height: 1;
+	word-spacing: 0.07em;
+}
+.sphinx {
+	flex: none;
+	width: calc(30 * var(--u));
+	margin: calc(-27 * var(--u)) calc(2 * var(--u)) calc(-2 * var(--u)) 0;
+}
+.item {
+	position: relative;
+	border-top: 1px solid rgb(var(--ink-rgb) / 0.35);
+}
+/* The rule of the open question, and of the one under the pointer, is drawn again, heavier, from the left */
+.item::before {
+	content: "";
+	position: absolute;
+	top: -1px;
+	left: 0;
+	width: 100%;
+	height: 2px;
+	background: var(--ink);
+	scale: 0 1;
+	transform-origin: 0 50%;
+	transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.item:has([aria-expanded="true"])::before {
+	scale: 1 1;
+}
+@media (hover: hover) {
+	.item:hover::before {
+		scale: 1 1;
+	}
+}
+/* The focus ring stands alone */
+.item:has(:focus-visible)::before {
+	scale: 0 1;
+}
+.heading {
+	margin: 0;
+	font: inherit;
+}
+.question {
+	all: unset;
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) calc(45 * var(--u) - var(--margin));
+	align-items: baseline;
+	gap: calc(3 * var(--u));
+	width: 100%;
+	padding: calc(1.9 * var(--u)) 0 calc(1.7 * var(--u));
+	cursor: pointer;
+	font-family: var(--font-display);
+	font-size: clamp(21px, calc(2.1 * var(--u)), 66px);
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: -0.012em;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+.question:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 3px;
+}
+/* The answer in a few words; its line says that there is more behind it */
+.short {
+	text-decoration: underline 1px;
+	text-underline-offset: 0.22em;
+}
+.question[aria-expanded="true"] .short {
+	text-decoration-color: transparent;
+}
+.answer {
+	display: grid;
+	grid-template-rows: 0fr;
+	visibility: hidden;
+	transition:
+		grid-template-rows 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+		visibility 0s linear 0.5s;
+}
+.answer[data-open="true"] {
+	grid-template-rows: 1fr;
+	visibility: visible;
+	transition-delay: 0s;
+}
+.answer > div {
+	min-height: 0;
+	/* Reaches to the edge of the window, where the plate is cut */
+	margin-right: calc(-1 * var(--margin));
+	overflow: hidden;
+}
+/* The answer in full under the question, its plate under the short answer, cut by the edge of the window */
+.reply {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) calc(45 * var(--u));
+	align-items: start;
+	gap: calc(3 * var(--u));
+	padding-bottom: calc(3 * var(--u));
+}
+.rest {
+	max-width: 27em;
+	margin: calc(1 * var(--u)) 0 0;
+	font-size: clamp(16px, calc(1.3 * var(--u)), 40px);
+	line-height: 1.36;
+	text-wrap: pretty;
+}
+/* The plate is wider than its column: its rim is cut by the edge of the window */
+.plate {
+	width: calc(54 * var(--u));
+	margin: 0;
+}
+/* The plate of an answer comes in from the edge as the row opens */
+.answer[data-open="true"] .plate > img {
+	animation: enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes enter {
+	from {
+		translate: calc(10 * var(--u)) 0;
+	}
+}
+
+/* The night: the rider over the title, the footer in the same block of ink */
+.night {
+	display: flow-root;
+	overflow: clip;
+}
+.finale {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-top: calc(6 * var(--u));
+	text-align: center;
+}
+.finale > :first-child {
+	align-self: flex-start;
+}
+.finale:focus {
+	outline: none;
+}
+.invite {
+	margin-top: calc(3 * var(--u));
+	font-size: calc(8 * var(--u));
+	line-height: 0.94;
+}
+/* A wide window has a sprig at either side: a long title takes two rows between them */
+@media (min-aspect-ratio: 4 / 5) {
+	.invite {
+		max-width: calc(80 * var(--u));
+	}
+}
+.go {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	margin-top: calc(4 * var(--u));
+}
+/* Whoever was invited needs a way in, not a second button */
+.join {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 17px;
+	text-underline-offset: 5px;
+}
+
+.foot {
+	padding: calc(10 * var(--u)) var(--margin) 0;
+	overflow: clip;
+}
+/* The page ends on a band of ornament */
+.band {
+	margin: calc(2 * var(--u)) 0 calc(2.4 * var(--u));
+}
+.foot:focus {
+	outline: none;
+}
+.columns {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr));
+	gap: var(--sp-40);
+}
+.brand {
+	display: flex;
+	align-items: center;
+	align-self: start;
+	gap: 0.4em;
+	margin: 0;
+	font-size: clamp(26px, calc(2.6 * var(--u)), 46px);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+.brand :global(.mark) {
+	height: 0.9em;
+}
+.column {
+	display: flex;
+	flex-direction: column;
+}
+.column a,
+.languages > * {
+	display: flex;
+	align-items: center;
+	width: fit-content;
+	min-height: 40px;
+	text-decoration: none;
+	background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 31px / 0 1px;
+	transition: background-size 0.3s ease;
+}
+.column a:hover,
+.column a:focus-visible,
+.languages > :is(a:hover, a:focus-visible, [aria-current]) {
+	background-size: 100% 1px;
+}
+.column {
+	font-size: var(--t-17);
+}
+.base {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sp-16) var(--sp-40);
+	margin-top: var(--sp-72);
+	padding-bottom: var(--sp-32);
+	font-size: 15px;
+}
+.base > :first-child {
+	margin-right: auto;
+}
+/* Every language of the page by its own name, so whoever reads none of the others still finds theirs */
+.languages {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: var(--sp-28);
+}
+@media (max-aspect-ratio: 4 / 5), (max-width: 760px) {
+	.top {
+		margin-bottom: calc(4 * var(--u));
+	}
+	.title {
+		font-size: min(calc(4.4 * var(--u)), 56px);
+	}
+	.sphinx {
+		display: none;
+	}
+	.answer > div {
+		margin-right: 0;
+	}
+	.reply {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.plate {
+		justify-self: center;
+	}
+	.question {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
+		padding-block: 20px;
+	}
+	.short {
+		font-family: Inter, "Inter Fallback", system-ui, sans-serif;
+		font-size: 16px;
+		letter-spacing: 0;
+	}
+	.columns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.brand {
+		grid-column: 1 / -1;
+	}
+	/* The legal links in one row under the two columns */
+	.column:last-child {
+		grid-column: 1 / -1;
+		flex-flow: row wrap;
+		column-gap: var(--sp-28);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.answer {
+		transition: none;
+	}
+	.answer[data-open="true"] .plate > img {
+		animation: none;
+	}
+}

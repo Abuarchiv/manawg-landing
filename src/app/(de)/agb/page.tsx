@@ -5,20 +5,20 @@ import { legalMetadata } from '@/lib/page-metadata';
 export const metadata = legalMetadata({
 	locale: 'de',
 	page: 'terms',
-	title: 'Nutzungsbedingungen von ManaWG',
+	title: 'Allgemeine Geschäftsbedingungen (AGB) von ManaWG',
 	description:
-		'Nutzungsbedingungen der kostenlosen WG-App ManaWG: Konto, Nutzung, Inhalte der WG, Haftung, Kündigung und Löschung der Daten.',
+		'AGB der kostenlosen WG-App ManaWG: Konto, Nutzung, Inhalte der WG, Haftung, Kündigung und Löschung der Daten.',
 });
 
 export default function TermsPage() {
 	return (
-		<LegalPage locale="de" page="terms" title="Nutzungsbedingungen">
+		<LegalPage locale="de" page="terms" title="Allgemeine Geschäftsbedingungen (AGB)">
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">1. Geltungsbereich</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">1. Geltungsbereich</h2>
 				<p>
 					Diese Bedingungen gelten für die Nutzung der Web-App ManaWG zur Organisation von
 					Wohngemeinschaften. Betreiber ist Abubakar Abditube. Du erreichst ihn unter{' '}
-					<a href="mailto:info@manawg.com" className="break-all">
+					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
 					.
@@ -26,7 +26,7 @@ export default function TermsPage() {
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">2. Leistungen</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">2. Leistungen</h2>
 				<p>
 					ManaWG bietet eine Ausgabenverwaltung, einen Putzplan, eine Einkaufsliste mit Vorräten,
 					einen Kalender, eine Pinnwand und einen Chat. Die Nutzung ist kostenlos. Eine durchgehende
@@ -40,7 +40,7 @@ export default function TermsPage() {
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">
+				<h2 className="text-lg font-semibold text-(--text) mb-2">
 					3. Mitgliedschaft und Pflichten
 				</h2>
 				<p>
@@ -53,7 +53,7 @@ export default function TermsPage() {
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">4. Foto-Uploads</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">4. Foto-Uploads</h2>
 				<p>
 					Lade nur Fotos hoch, an denen du die erforderlichen Rechte hast. Achte dabei auf die
 					Urheber- und Persönlichkeitsrechte anderer. Fotos speichern wir bei{' '}
@@ -64,7 +64,7 @@ export default function TermsPage() {
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">
+				<h2 className="text-lg font-semibold text-(--text) mb-2">
 					5. Nutzungsrechte an deinen Inhalten
 				</h2>
 				<p>
@@ -82,7 +82,7 @@ export default function TermsPage() {
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">
+				<h2 className="text-lg font-semibold text-(--text) mb-2">
 					6. Kostenlose Nutzung und gesetzliche Rechte
 				</h2>
 				<p>
@@ -93,7 +93,7 @@ export default function TermsPage() {
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">7. Haftung</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">7. Haftung</h2>
 				<p>
 					Bei Vorsatz und grober Fahrlässigkeit, bei Schäden an Leben, Körper oder Gesundheit sowie
 					nach dem Produkthaftungsgesetz haften wir unbeschränkt. Bei einfacher Fahrlässigkeit
@@ -105,7 +105,7 @@ export default function TermsPage() {
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">8. Lizenz / Quellcode</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">8. Lizenz / Quellcode</h2>
 				<p>
 					Der Quellcode von ManaWG ist als Open-Source-Software unter der Apache-Lizenz 2.0
 					veröffentlicht. Für Nutzung, Weitergabe und Änderung des Quellcodes gelten die Bedingungen
@@ -114,12 +114,12 @@ export default function TermsPage() {
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">
+				<h2 className="text-lg font-semibold text-(--text) mb-2">
 					9. Meldung rechtswidriger Inhalte (DSA Art. 16)
 				</h2>
 				<p>
 					Melde rechtswidrige Inhalte bitte an{' '}
-					<a href="mailto:info@manawg.com" className="break-all">
+					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
 					. Wir prüfen jede Meldung und entfernen rechtswidrige Inhalte unverzüglich.
@@ -127,22 +127,22 @@ export default function TermsPage() {
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">10. Kündigung</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">10. Kündigung</h2>
 				<p>
 					Du kannst deine Mitgliedschaft jederzeit über{' '}
-					<em>Einstellungen → Zugang → WG verlassen</em> beenden. Deine bisherigen Beiträge bleiben
-					für die WG erhalten; dazu findest du mehr in den Abschnitten{' '}
+					<em>Einstellungen → Zugang → „WG verlassen“</em> beenden. Deine bisherigen Beiträge
+					bleiben für die WG erhalten; dazu findest du mehr in den Abschnitten{' '}
 					<Link href="/datenschutz#4b">4b</Link> und{' '}
 					<Link href="/datenschutz#4d">4d der Datenschutzerklärung</Link>.
 				</p>
 				<p className="mt-2">
-					Du kannst dein Konto jederzeit über <em>Einstellungen → Zugang → Konto löschen</em>{' '}
+					Du kannst dein Konto jederzeit über <em>Einstellungen → Zugang → „Konto löschen“</em>{' '}
 					löschen. Was dabei mit deinen Daten geschieht, steht in Abschnitt{' '}
 					<Link href="/datenschutz#rechte">8 der Datenschutzerklärung</Link>.
 				</p>
 				<p className="mt-2">
 					Wer in der WG Admin ist, kann sie über{' '}
-					<em>Einstellungen → Zugang → WG dauerhaft löschen</em> unwiderruflich entfernen. Die
+					<em>Einstellungen → Zugang → „WG dauerhaft löschen“</em> unwiderruflich entfernen. Die
 					WG-Daten werden aus der aktiven Datenbank entfernt. Bilder sind sofort nicht mehr
 					abrufbar; zur anschließenden physischen Löschung siehe{' '}
 					<Link href="/datenschutz#4d">Abschnitt 4d der Datenschutzerklärung</Link>. Die Admin-Rolle
@@ -150,7 +150,7 @@ export default function TermsPage() {
 				</p>
 				<p className="mt-2">
 					Du kannst außerdem per E-Mail an{' '}
-					<a href="mailto:info@manawg.com" className="break-all">
+					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>{' '}
 					die Löschung von Daten beantragen, die dir zugeordnet werden können, etwa deiner
@@ -170,7 +170,7 @@ export default function TermsPage() {
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">11. Änderungen</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">11. Änderungen</h2>
 				<p>
 					Wir können diese Bedingungen aus einem sachlichen Grund ändern, etwa wenn sich Funktionen,
 					Hosting oder rechtliche Vorgaben ändern, und nur im gesetzlich zulässigen Rahmen. Über
@@ -183,12 +183,12 @@ export default function TermsPage() {
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">12. Geltendes Recht</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">12. Geltendes Recht</h2>
 				<p>Es gilt deutsches Recht; das UN-Kaufrecht ist ausgeschlossen.</p>
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">13. Verbraucherschlichtung</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">13. Verbraucherschlichtung</h2>
 				<p>
 					Wir sind weder verpflichtet noch bereit, an einem Streitbeilegungsverfahren vor einer
 					Verbraucherschlichtungsstelle teilzunehmen (§ 36 Abs. 1 Nr. 1 VSBG).
@@ -196,7 +196,7 @@ export default function TermsPage() {
 			</section>
 
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">14. Salvatorische Klausel</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">14. Salvatorische Klausel</h2>
 				<p>
 					Ist eine Bestimmung dieser Bedingungen unwirksam, bleiben die übrigen Bestimmungen
 					unberührt. An die Stelle der unwirksamen Bestimmung tritt die gesetzliche Regelung.

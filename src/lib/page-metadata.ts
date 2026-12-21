@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
-import { type Locale, languageAlternates, OG_LOCALE, PATHS } from '@/lib/locale';
-
-// Preview for shared links: a still of the home page hero (title and the demo phone), one per language
-const OG_IMAGE: Record<Locale, string> = { de: '/og.jpg', en: '/og-en.jpg' };
-const OG_ALT: Record<Locale, string> = {
-	de: 'Die WG-App für eure WG: Titel über einem gestochenen Bergpanorama, daneben ein Handy mit den Salden einer WG in ManaWG',
-	en: 'The flat app for your flat: the title over an engraved mountain range, beside it a phone showing the balances of a flat in ManaWG',
-};
+import { HOME_COPY } from '@/content/home';
+import {
+	type FullLocale,
+	fullLocale,
+	isLocale,
+	LANGUAGES,
+	type Locale,
+	languageAlternates,
+	PATHS,
+} from '@/lib/locale';
 
 /**
  * Title, description, alternates, Open Graph and Twitter card of a page. Next replaces these
@@ -18,34 +20,37 @@ export function pageMetadata({
 	path,
 	title,
 	description,
-	languages,
-	image = { url: OG_IMAGE[locale], alt: OG_ALT[locale] },
+	// A still of the opening of the home page in this language
+	image = { url: `/og-${locale}.jpg`, alt: HOME_COPY[locale].meta.imageAlt },
 	article,
 }: {
 	locale: Locale;
 	path: string;
 	title: string;
 	description: string;
-	languages?: ReturnType<typeof languageAlternates>;
 	image?: { url: string; alt: string };
 	/** Publication and update time; makes og:type "article". */
 	article?: { publishedTime: string; modifiedTime: string };
 }): Metadata {
+	const languages = languageAlternates(path);
 	return {
 		title,
 		description,
 		alternates: {
 			canonical: path,
 			...(languages ? { languages } : {}),
-			types: { 'application/atom+xml': PATHS[locale].feed },
+			types: { 'application/atom+xml': PATHS[fullLocale(locale)].feed },
 		},
 		openGraph: {
 			title,
 			description,
 			url: path,
 			siteName: 'ManaWG',
-			locale: OG_LOCALE[locale],
-			alternateLocale: OG_LOCALE[locale === 'de' ? 'en' : 'de'],
+			locale: LANGUAGES[locale].og,
+			alternateLocale: Object.keys(languages ?? {})
+				.filter(isLocale)
+				.filter((l) => l !== locale)
+				.map((l) => LANGUAGES[l].og),
 			...(article ? { type: 'article', ...article } : { type: 'website' }),
 			images: [{ url: image.url, width: 1200, height: 630, alt: image.alt }],
 		},
@@ -56,7 +61,10 @@ export function pageMetadata({
 export type LegalPageId = 'notice' | 'privacy' | 'terms';
 
 /** The three legal pages per language: path and short name (footer links). */
-export const LEGAL_PAGES: Record<LegalPageId, Record<Locale, { path: string; name: string }>> = {
+export const LEGAL_PAGES: Record<
+	LegalPageId,
+	Record<FullLocale, { path: string; name: string }>
+> = {
 	notice: {
 		de: { path: '/impressum', name: 'Impressum' },
 		en: { path: '/en/legal-notice', name: 'Legal notice' },
@@ -66,7 +74,7 @@ export const LEGAL_PAGES: Record<LegalPageId, Record<Locale, { path: string; nam
 		en: { path: '/en/privacy', name: 'Privacy policy' },
 	},
 	terms: {
-		de: { path: '/agb', name: 'Nutzungsbedingungen' },
+		de: { path: '/agb', name: 'AGB' },
 		en: { path: '/en/terms', name: 'Terms' },
 	},
 };
@@ -78,17 +86,16 @@ export function legalMetadata({
 	title,
 	description,
 }: {
-	locale: Locale;
+	locale: FullLocale;
 	page: LegalPageId;
 	title: string;
 	description: string;
 }): Metadata {
-	const paths = LEGAL_PAGES[page];
+	const { path } = LEGAL_PAGES[page][locale];
 	return pageMetadata({
 		locale,
-		path: paths[locale].path,
+		path,
 		title,
 		description,
-		languages: languageAlternates(paths.de.path, paths.en.path),
 	});
 }

@@ -1,0 +1,22 @@
+/* The header has no box of its own: its button is fixed to the window. */
+.header {
+	display: contents;
+}
+/* The button is a slip of paper with a line around it: it reads on paper and on ink without changing */
+.cta {
+	--paper: #fcfcfc;
+	--ink: #0a6938;
+	position: fixed;
+	z-index: 20;
+	top: calc(var(--header-top) + 1px);
+	right: calc(var(--margin) + env(safe-area-inset-right));
+}
+.cta {
+	transition:
+		opacity 0.25s,
+		visibility 0.25s;
+}
+.cta[data-rest] {
+	visibility: hidden;
+	opacity: 0;
+}

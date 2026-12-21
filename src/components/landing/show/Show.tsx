@@ -1,0 +1,168 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { APP_LOCALES } from '@/lib/locale';
+import { loop, onFrame } from '../core/loop';
+import { useDict } from '../dict';
+import { fit } from '../film/parts';
+import { renderer } from './gl';
+import s from './Show.module.css';
+import { at, FIRST, LAST, SIDES, STONE } from './scene';
+
+// The app on a column: an engraved column stands in the window, and the scroll walks down along it. Round it come
+// real pieces of the app, one station after the other (scene.ts says where everything is, gl.ts draws it). The words
+// stand behind the canvas, so that what passes in front of them does pass in front of them. Without WebGL, and for
+// whoever asked for less motion, one picture and the six facts stand there instead.
+
+/** Largest area the canvas draws in pixels: a 5K window gets a smaller density. */
+const MOST_PIXELS = 8e6;
+
+const load = async (name: string, small: boolean) => {
+	const reply = await fetch(`/show/${name}${small ? '-s' : ''}.avif`, {
+		priority: 'low', // the plates before the column come first
+	});
+	return createImageBitmap(await reply.blob(), {
+		premultiplyAlpha: 'none',
+		colorSpaceConversion: 'none',
+	});
+};
+
+export function Show() {
+	const { show, locale } = useDict();
+	const app = APP_LOCALES.includes(locale) ? locale : 'en'; // the cards show the app in a language it speaks
+	const way = useRef<HTMLDivElement>(null);
+	const stage = useRef<HTMLDivElement>(null);
+	const canvas = useRef<HTMLCanvasElement>(null);
+	const [still, setStill] = useState(false);
+
+	useEffect(() => {
+		const root = way.current;
+		const frame = stage.current;
+		const cv = canvas.current;
+		if (!root || !frame || !cv || still) return;
+		// A window this low (a page zoomed to 400 percent) has no room for the words above the column
+		if (matchMedia('(prefers-reduced-motion: reduce), (max-height: 300px)').matches) {
+			setStill(true);
+			return;
+		}
+		const words = [...frame.querySelectorAll<HTMLElement>('[data-fact]')];
+		let off = false;
+		let stop = () => {};
+		let draw: Awaited<ReturnType<typeof renderer>> = null;
+
+		const start = async () => {
+			const small = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) < 2000;
+			const [ui, art, ...bands] = await Promise.all(
+				[`app-${app}`, 'figures', ...Array.from({ length: 6 }, (_, i) => `band-${i}`)].map((n) =>
+					load(n, small),
+				),
+			);
+			if (off || !ui || !art) return;
+			draw = await renderer(cv, STONE, { ui, art, bands });
+			for (const picture of [ui, art, ...bands]) picture.close();
+			if (off) return draw?.dispose();
+			if (!draw) {
+				setStill(true);
+				return;
+			}
+			let seen = '';
+			let size = '';
+			let head = 0;
+			stop();
+			stop = onFrame(() => {
+				const box = root.getBoundingClientRect();
+				const W = frame.clientWidth;
+				const H = frame.clientHeight;
+				if (box.top > loop.vh * 1.1 || box.bottom < -loop.vh * 0.1) return;
+				const q = FIRST + (-box.top / (box.height - H)) * (LAST - FIRST);
+				const dpr = Math.max(
+					1,
+					Math.min(devicePixelRatio, 2, Math.sqrt(MOST_PIXELS / (W * H))) * loop.quality,
+				);
+				const now = `${q.toFixed(4)} ${W} ${H} ${dpr}`;
+				if (now === seen || !draw) return;
+				seen = now;
+				const w = Math.round(W * dpr);
+				const h = Math.round(H * dpr);
+				if (cv.width !== w || cv.height !== h) {
+					cv.width = w;
+					cv.height = h;
+				}
+				if (size !== `${W} ${H}`) {
+					size = `${W} ${H}`;
+					head = Math.max(...words.map((word) => word.offsetTop + word.offsetHeight)) / H;
+				}
+				const shot = at(q, W / H, head);
+				frame.classList.toggle('night', shot.night);
+				words.forEach((word, i) => {
+					// a word rolls up into its place, stands, and rolls on: in one go, so it never rests cut in half.
+					// The last one waits for the coins and stays
+					const last = i === words.length - 1;
+					const t = q - i;
+					const roll = t < (last ? -0.14 : -0.32) ? '1' : t > 0.32 && !last ? '-1' : '0';
+					if (roll === word.style.getPropertyValue('--roll')) return;
+					// A word that was scrolled past in one leap changes sides without crossing the others
+					word.toggleAttribute(
+						'data-leap',
+						roll !== '0' && word.style.getPropertyValue('--roll') !== '0',
+					);
+					word.style.setProperty('--roll', roll);
+				});
+				draw.draw(shot);
+			});
+		};
+		// Set up when its turn comes (film/drive.ts), or when it is near because someone jumped there
+		const begin = () => {
+			near.disconnect();
+			cv.removeEventListener('ahead', begin);
+			start().catch((error) => {
+				console.error(error);
+				setStill(true);
+			});
+		};
+		const near = new IntersectionObserver(([entry]) => entry?.isIntersecting && begin(), {
+			rootMargin: '250% 0px',
+		});
+		cv.addEventListener('ahead', begin);
+		near.observe(root);
+		// a phone may take the graphics away from a page in the background: everything is set up once more
+		const lost = (event: Event) => event.preventDefault();
+		const back = () => void start().catch(() => setStill(true));
+		cv.addEventListener('webglcontextlost', lost);
+		cv.addEventListener('webglcontextrestored', back);
+		return () => {
+			off = true;
+			near.disconnect();
+			cv.removeEventListener('ahead', begin);
+			cv.removeEventListener('webglcontextlost', lost);
+			cv.removeEventListener('webglcontextrestored', back);
+			stop();
+			draw?.dispose();
+		};
+	}, [still, app]);
+
+	return (
+		<div ref={way} className={s.way} data-still={still || undefined}>
+			<div ref={stage} className={s.stage}>
+				{[...show.facts, show.end].map(({ name, text }, i) => (
+					<div key={name} data-fact={SIDES[i] === 1 ? 'left' : 'right'} className={s.fact}>
+						<h3 style={fit(15.5, name)}>
+							<span>{name}</span>
+						</h3>
+						<p>
+							<span>{text}</span>
+						</p>
+					</div>
+				))}
+				{still ? (
+					<picture>
+						<source media="(max-aspect-ratio: 9/10)" srcSet={`/show/still-${app}-s.avif`} />
+						<img src={`/show/still-${app}.avif`} alt="" loading="lazy" draggable={false} />
+					</picture>
+				) : (
+					<canvas ref={canvas} aria-hidden="true" />
+				)}
+			</div>
+		</div>
+	);
+}

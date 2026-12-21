@@ -7,7 +7,7 @@ export const AI_ASSISTANT_EN: Record<string, Topic> = {
 		link: 'ManaWG with an AI assistant',
 		updated: '2026-12-11',
 		published: '2026-12-11',
-		title: 'Use a flat-share app with an AI assistant: Claude, ChatGPT, Cursor | ManaWG',
+		title: 'Flat-share app with AI: Claude, ChatGPT, Cursor | ManaWG',
 		description:
 			'Connect ManaWG to Claude, ChatGPT or Cursor: ask what is due, book an expense, add shopping items. Through MCP and OAuth, no key to copy, disconnect any time.',
 		h1: 'Use ManaWG with an AI assistant',

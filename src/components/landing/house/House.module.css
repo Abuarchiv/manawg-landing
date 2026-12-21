@@ -1,0 +1,79 @@
+/* A tall stretch of page with one window standing in it. --q is the way through it, --night how far the night
+   has spread (House.tsx). */
+.way {
+	--q: 0;
+	--night: 0;
+	height: 340svh;
+}
+.stage {
+	--wide: min(96vw, 1.5 * (100svh - 7vw));
+	position: sticky;
+	top: 0;
+	height: 100svh;
+	overflow: clip;
+}
+/* Above the day, title and all */
+.night {
+	position: absolute;
+	z-index: 2;
+	inset: 0;
+	clip-path: circle(calc(var(--night) * 130vmax) at 86% 12%);
+}
+.title {
+	position: absolute;
+	z-index: 1;
+	top: calc(3.6 * var(--u));
+	left: var(--margin);
+}
+/* The twins, where the night comes from */
+.sky {
+	--u: 0.13vw;
+	position: absolute;
+	top: 3.4vw;
+	right: 9vw;
+	width: calc(100 * var(--u));
+	aspect-ratio: 1100 / 1037;
+}
+/* The house stands on the foot of the window; its measures are hundredths of its own width */
+.house {
+	--u: calc(var(--wide) / 100);
+	position: absolute;
+	bottom: 0;
+	left: calc(50% - var(--wide) / 2);
+	width: var(--wide);
+	aspect-ratio: 3 / 2;
+}
+.plate,
+.rooms {
+	position: absolute;
+	inset: 0;
+}
+/* Without a light the house is only an outline in the night */
+.night .plate {
+	opacity: 0.55;
+}
+
+/* A narrow window is lower than the house is wide: it looks at a part of it and walks along it, from the bath to the kitchen */
+@media (max-aspect-ratio: 4 / 5) {
+	.stage {
+		--wide: calc(1.5 * 70svh);
+	}
+	.sky {
+		--u: min(0.44vw, 0.2svh);
+		top: 13svh;
+		right: 8vw;
+	}
+	.house {
+		left: 0;
+		transform: translate3d(calc((1 - var(--q)) * (100vw - var(--wide))), 0, 0);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.way {
+		--night: 1;
+		height: auto;
+	}
+	.stage {
+		position: relative;
+	}
+}

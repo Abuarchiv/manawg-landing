@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from 'next/server';
-import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, languageDecision } from '@/lib/language-redirect';
+import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, languageDecision } from '@/lib/language';
 import { contentSecurityPolicy } from '@/lib/security-headers';
 
 /**
@@ -9,8 +9,10 @@ import { contentSecurityPolicy } from '@/lib/security-headers';
  * these so this proxy never sets a landing-only CSP header on a
  * response that's about to leave this origin anyway.
  *
- * It also picks the language on arrival (src/lib/language-redirect.ts): a visitor from outside whose
- * system does not prefer German is sent to the English page, and the footer language link stores the choice.
+ * It also picks the language on arrival (src/lib/language.ts): a visitor from outside whose
+ * system prefers another language is sent to that language's page, and the language menu stores the choice.
+ * Next writes the Vary header of a prerendered page itself, so a shared cache in front of the site has to be
+ * told that the German addresses vary by Accept-Language and Cookie.
  */
 export function proxy(req: NextRequest): NextResponse {
 	const language =

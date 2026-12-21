@@ -1,6 +1,6 @@
 // English guides on money, shopping and finding flatmates. Keys are English slugs; the German
 // counterparts live in ../de/guides-money.ts. Links are prefix-free.
-import type { Locale } from '../../lib/locale.ts';
+import type { FullLocale } from '../../lib/locale.ts';
 import {
 	dayShares,
 	EXAMPLE_BILL_CENT,
@@ -38,7 +38,7 @@ const SETTLE_NAMES = EXAMPLE_NAMES;
 const SETTLE_TOTAL = EXAMPLE_PAID_CENT.reduce((a, b) => a + b, 0);
 const SETTLE_BALANCE = balances(EXAMPLE_PAID_CENT);
 const SETTLE_TRANSFERS = settle(SETTLE_BALANCE);
-const signed = (cent: number, locale: Locale = 'de') =>
+const signed = (cent: number, locale: FullLocale = 'de') =>
 	`${cent > 0 ? '+' : ''}${euro(cent, locale)}`;
 const list = (items: string[], and: string) =>
 	items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`;
@@ -71,7 +71,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Model 1: split everything equally',
-				'Everyone pays the same share. It is simple and suits rooms of similar size. Example: internet costs €36 a month, so four people pay €9 each. When an amount does not divide evenly, a few cents are left over. They should not always fall on the same person but move on from one entry to the next.',
+				'Everyone pays the same share. It is simple and suits rooms of similar size. Example: internet costs €36 a month, so four people pay €9 each. When an amount does not divide evenly, a few cents are left over. They should not always fall on the same person but move on from one entry to the next. If someone moves in or out during the billing period, you can agree to split the bill by days and use the [split by days calculator](/split-bill-by-days-calculator).',
 			],
 			[
 				'Model 2: rent by room size, the rest equally',
@@ -535,7 +535,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 		widget: { after: 'Calculator', kind: 'settle-up' },
 		updated: '2026-11-06',
 		published: '2026-11-06',
-		title: 'Who owes whom? Settle-up calculator for flatmates and friends | ManaWG',
+		title: 'Who owes whom? Settle-up calculator | ManaWG',
 		description:
 			'Free calculator, no sign-up: enter names and amounts and see who pays whom. The fewest transfers, exact to the cent.',
 		h1: 'Who owes whom? Settle shared costs',
@@ -596,7 +596,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 		widget: { after: 'Calculator', kind: 'day-split' },
 		updated: '2026-11-06',
 		published: '2026-11-06',
-		title: 'Split a bill by days: calculator for moving in, out and subletting | ManaWG',
+		title: 'Split a bill by days: move-in and move-out calculator | ManaWG',
 		description:
 			'Free calculator, no sign-up: split a bill by days between flatmates and subtenants, with move-in and move-out days, leap years and exact to the cent.',
 		h1: 'Split a bill by days',

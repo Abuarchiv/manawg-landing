@@ -1228,13 +1228,13 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 						'Due two weeks after moving in. Never offer or accept a sham registration',
 					],
 					[
-						'Wohnungsgeberbestätigung',
+						'Wohnungs\u00adgeber\u00adbestätigung',
 						'Form confirming that you moved in',
 						'Needed for the Anmeldung. With a sublease, the main tenant issues it',
 					],
 					[
 						'WBS',
-						'Wohnberechtigungsschein, proof for subsidised flats',
+						'Wohn\u00adberechtigungs\u00adschein, proof for subsidised flats',
 						'Rare in WG ads. Limits and levels change, ask your city',
 					],
 					[

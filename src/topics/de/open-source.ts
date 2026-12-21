@@ -44,11 +44,11 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Selbst hosten: die Schritte',
-				'1. Das Repository mit git clone https://github.com/Abuarchiv/manawg.git klonen und in den Ordner manawg wechseln.\n2. ./docker/setup.sh ausführen. Das Skript legt eine .env-Datei mit frischen Geheimnissen an.\n3. docker compose up -d ausführen. Beim ersten Start lädt Compose das veröffentlichte App-Image und richtet die Datenbank ein. Nur wenn es das Image für eure Version nicht gibt, wird es aus dem Checkout gebaut, das dauert etwa zehn Minuten und braucht einmalig etwa 3 GB.\n4. http://localhost öffnen und ein Konto anlegen. Jede Mail, auch der Anmeldecode, landet in Mailpit unter http://localhost:8025.\n5. Mit docker compose ps -a prüfen, dass der Dienst setup mit Code 0 beendet ist und die übrigen laufen.',
+				'1. Das Repository mit `git clone https://github.com/Abuarchiv/manawg.git` klonen und in den Ordner manawg wechseln.\n2. `./docker/setup.sh` ausführen. Das Skript legt eine `.env`-Datei mit frischen Geheimnissen an.\n3. `docker compose up -d` ausführen. Beim ersten Start lädt Compose das veröffentlichte App-Image und richtet die Datenbank ein. Nur wenn es das Image für eure Version nicht gibt, wird es aus dem Checkout gebaut, das dauert etwa zehn Minuten und braucht einmalig etwa 3 GB.\n4. `http://localhost` öffnen und ein Konto anlegen. Jede Mail, auch der Anmeldecode, landet in Mailpit unter `http://localhost:8025`.\n5. Mit `docker compose ps -a` prüfen, dass der Dienst setup mit Code 0 beendet ist und die übrigen laufen.',
 			],
 			[
 				'Eine Instanz für mehr als die eigene WG',
-				'Für eine Instanz, die Menschen über das Internet erreichen, braucht ihr einen Server mit Docker, eine Domain, deren DNS-Eintrag auf ihn zeigt, und offene Ports 80 und 443. Das Gateway holt sich dann ein Let’s-Encrypt-Zertifikat. Die Anmeldung braucht E-Mail, deshalb ist ein SMTP-Konto Pflicht; viele Anbieter haben ein kostenloses Kontingent, das für einen Haushalt reicht. Die Registrierung steht jedem offen, der die Adresse erreicht. Für eine reine Haushalts-Instanz beschränkt ihr den Zugriff deshalb an einem Proxy, etwa per VPN. Wer eine Instanz auch Menschen außerhalb des eigenen Haushalts anbietet, braucht ein eigenes Impressum und eine eigene Datenschutzerklärung. Auch Backups und Updates liegen bei euch: Das Repository enthält Skripte zum Sichern und Wiederherstellen, für ein Update setzt ihr nach einem Backup MANAWG_VERSION in der .env auf die neue Version und führt docker compose pull und docker compose up -d aus. Die vollständige Anleitung auf GitHub deckt das alles ab, dazu einen zweiten Weg mit Vercel und Supabase in deren kostenlosen Tarifen.',
+				'Für eine Instanz, die Menschen über das Internet erreichen, braucht ihr einen Server mit Docker, eine Domain, deren DNS-Eintrag auf ihn zeigt, und offene Ports 80 und 443. Das Gateway holt sich dann ein Let’s-Encrypt-Zertifikat. Die Anmeldung braucht E-Mail, deshalb ist ein SMTP-Konto Pflicht; viele Anbieter haben ein kostenloses Kontingent, das für einen Haushalt reicht. Die Registrierung steht jedem offen, der die Adresse erreicht. Für eine reine Haushalts-Instanz beschränkt ihr den Zugriff deshalb über einen Proxy oder ein VPN. Wer eine Instanz auch Menschen außerhalb des eigenen Haushalts anbietet, braucht ein eigenes Impressum und eine eigene Datenschutzerklärung. Auch Backups und Updates liegen bei euch: Das Repository enthält Skripte zum Sichern und Wiederherstellen, für ein Update setzt ihr nach einem Backup `MANAWG_VERSION` in der `.env` auf die neue Version und führt `docker compose pull` und `docker compose up -d` aus. Die vollständige Anleitung auf GitHub deckt das alles ab, dazu einen zweiten Weg mit Vercel und Supabase in deren kostenlosen Tarifen.',
 			],
 			[
 				'Von Splitwise, Splid, Tricount oder Settle Up umziehen',
@@ -275,7 +275,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'In drei Schritten einrichten',
-				'1. Das Repository mit git clone https://github.com/Abuarchiv/manawg.git klonen, in den Ordner manawg wechseln und ./docker/setup.sh ausführen. Das Skript schreibt eine .env-Datei mit frischen Geheimnissen.\n2. docker compose up -d ausführen. Beim ersten Start werden die Images geholt und die Datenbank eingerichtet.\n3. http://localhost öffnen, ein Konto und eine WG anlegen und die Aufgaben eintragen. Jede Mail, auch der Anmeldecode, landet in Mailpit unter http://localhost:8025.',
+				'1. Das Repository mit `git clone https://github.com/Abuarchiv/manawg.git` klonen, in den Ordner manawg wechseln und `./docker/setup.sh` ausführen. Das Skript schreibt eine `.env`-Datei mit frischen Geheimnissen.\n2. `docker compose up -d` ausführen. Beim ersten Start werden die Images geholt und die Datenbank eingerichtet.\n3. `http://localhost` öffnen, ein Konto und eine WG anlegen und die Aufgaben eintragen. Jede Mail, auch der Anmeldecode, landet in Mailpit unter `http://localhost:8025`.',
 			],
 			[
 				'Was auf der Maschine läuft',
@@ -283,11 +283,11 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Vom Handy erreichbar machen',
-				'Auf localhost ist die Instanz nur von dieser Maschine aus erreichbar. Für die Handys der WG oder für unterwegs braucht ihr eine Domain, die Ports 80 und 443 und ein SMTP-Konto für die Anmelde-Mails, das Gateway holt dann ein Let’s-Encrypt-Zertifikat. Jede Adresse außer localhost braucht HTTPS, weil das Installieren auf dem Home-Bildschirm und das Zurücksetzen des Passworts einen sicheren Kontext verlangen. Die Registrierung steht jedem offen, der die Adresse erreicht. Für eine reine WG-Instanz beschränkt ihr den Zugriff deshalb an einem Proxy, etwa per VPN.',
+				'Auf localhost ist die Instanz nur von dieser Maschine aus erreichbar. Für die Handys der WG oder für unterwegs braucht ihr eine Domain, die Ports 80 und 443 und ein SMTP-Konto für die Anmelde-Mails, das Gateway holt dann ein Let’s-Encrypt-Zertifikat. Jede Adresse außer localhost braucht HTTPS, weil das Installieren auf dem Home-Bildschirm und das Zurücksetzen des Passworts einen sicheren Kontext verlangen. Die Registrierung steht jedem offen, der die Adresse erreicht. Für eine reine WG-Instanz beschränkt ihr den Zugriff deshalb über einen Proxy oder ein VPN.',
 			],
 			[
 				'ManaWG, Donetick und Grocy im Vergleich',
-				'Zwei weitere Open-Source-Projekte passen zur selben Suche. Die Tabelle nennt nur, was ihre eigenen Repositories angeben, mit Stand 8. November 2026, und ist keine Rangliste. Donetick ist eine reine Aufgaben- und Putz-App und läuft im Docker-Beispiel als ein Container, ist also leichter zu betreiben, wenn ihr nur einen Putzplan wollt. ManaWG passt, wenn die WG auch Ausgaben, Einkaufsliste und Chat in einer App haben will. Grocys README beschreibt ein Werkzeug für Lebensmittel und Haushalt und verweist für die Funktionsliste auf die Website, prüft dort, ob es euren Plan abdeckt.',
+				'Zwei weitere Open-Source-Projekte passen zur selben Suche. Die Tabelle nennt nur, was ihre eigenen Repositories angeben, mit Stand 8. November 2026, und ist keine Rangliste. Donetick ist eine reine Aufgaben- und Putz-App und läuft im Docker-Beispiel als ein Container, ist also leichter zu betreiben, wenn ihr nur einen Putzplan wollt. ManaWG passt, wenn die WG auch Ausgaben, Einkaufsliste und Chat in einer App haben will. Grocys README beschreibt ein Werkzeug für Lebensmittel und Haushalt und verweist für die Funktionsliste auf die Website. Prüft dort, ob es euren Plan abdeckt.',
 			],
 			[
 				'Grenzen',
@@ -326,7 +326,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 		faq: [
 			[
 				'Kann ich einen Putzplan für die WG selbst hosten?',
-				'Ja. ManaWG ist Open Source unter der Apache-Lizenz 2.0 und startet mit git, ./docker/setup.sh und docker compose up -d. Der Putzplan ist ein Teil einer WG-App, neben Ausgaben, Einkaufsliste, Kalender und Chat.',
+				'Ja. ManaWG ist Open Source unter der Apache-Lizenz 2.0 und startet mit git, `./docker/setup.sh` und `docker compose up -d`. Der Putzplan ist ein Teil einer WG-App, neben Ausgaben, Einkaufsliste, Kalender und Chat.',
 			],
 			[
 				'Was brauche ich, um ManaWG selbst zu hosten?',

@@ -1,4 +1,4 @@
-import type { Locale } from '../lib/locale.ts';
+import type { FullLocale } from '../lib/locale.ts';
 
 export const MIN_PEOPLE = 2;
 /** Up to this many people the search for the fewest transfers is exhaustive. */
@@ -24,10 +24,14 @@ export interface Transfer {
  * the other way round; a single separator before 1 or 2 digits also counts as the decimal mark
  * ("12.5" and "12,5" on both pages). At most 2 decimals. Anything else (repeated or mixed
  * separators, "1,234.50" on the German page, "1.234,50" on the English page, a third decimal),
- * negative or too large yields null. The cents come from the digits, not from a float.
+ * negative or too large yields null. A space may stand between groups of three, a euro sign at
+ * either end. The cents come from the digits, not from a float.
  */
-export function parseCents(input: string, locale: Locale = 'de'): number | null {
-	const text = input.trim();
+export function parseCents(input: string, locale: FullLocale = 'de'): number | null {
+	const text = input
+		.trim()
+		.replace(/^€\s*|\s*€$/g, '')
+		.replace(/(\d)\s(?=\d{3}(?!\d))/g, '$1');
 	if (text === '') return 0;
 	const [group, decimal] = locale === 'en' ? [',', '.'] : ['.', ','];
 	const g = `\\${group}`;
@@ -54,6 +58,14 @@ export function equalShares(totalCent: number, people: number): number[] {
 	const rest = totalCent - base * people;
 	return Array.from({ length: people }, (_, i) => base + (i < rest ? 1 : 0));
 }
+
+/** Names as shown in a result: equal ones get a number, so that "Max pays Max" cannot happen. */
+export const uniqueLabels = (names: string[]): string[] =>
+	names.map((name, i) =>
+		names.indexOf(name) === names.lastIndexOf(name)
+			? name
+			: `${name} (${names.slice(0, i + 1).filter((other) => other === name).length})`,
+	);
 
 /** Balance per person in cents: paid minus share. Positive receives money, negative pays. */
 export function balances(paidCent: number[]): number[] {

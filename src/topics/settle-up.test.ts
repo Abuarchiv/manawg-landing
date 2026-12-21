@@ -124,6 +124,12 @@ test('amount input in whole cents, invalid input is null', () => {
 	assert.equal(parseCents('12abc'), null);
 	assert.equal(parseCents('-5'), null);
 	assert.equal(parseCents('99999999999'), null);
+	assert.equal(parseCents('1 200'), 120000);
+	assert.equal(parseCents('1 234 567,8'), null);
+	assert.equal(parseCents('1 200,50 €'), 120050);
+	assert.equal(parseCents('€225.00', 'en'), 22500);
+	assert.equal(parseCents('12 34'), null);
+	assert.equal(parseCents('1e3'), null);
 });
 
 test('amounts follow the notation of the page language, malformed ones are null', () => {

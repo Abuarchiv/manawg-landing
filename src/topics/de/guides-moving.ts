@@ -12,11 +12,11 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			'WG gründen Schritt für Schritt: Reihenfolge, Budget, Vertragsform, Kaution, WG-Vereinbarung und Anmeldung. Mit Checkliste zum Abhaken und Rechenbeispiel.',
 		h1: 'WG gründen: Ablauf und Checkliste',
 		intro:
-			'Eine WG zu gründen heißt vor allem, Reihenfolge und Zuständigkeiten zu klären: Wer zieht ein, was darf die Wohnung kosten, welche Vertragsform gilt und wer zahlt wann welchen Anteil? Sie ersetzt keine Rechtsberatung, besonders nicht bei Mietverträgen.',
+			'Eine WG zu gründen heißt vor allem, Reihenfolge und Zuständigkeiten zu klären: Wer zieht ein, was darf die Wohnung kosten, welche Vertragsform gilt und wer zahlt wann welchen Anteil? Diese Seite ersetzt keine Rechtsberatung, besonders nicht bei Mietverträgen.',
 		sections: [
 			[
 				'In welcher Reihenfolge eine WG entsteht',
-				'Wer eine WG neu gründet, sucht meist zuerst die Mitbewohner und dann die Wohnung: Als Gruppe bewerbt ihr euch geschlossen und kennt Budget und Erwartungen, bevor ihr besichtigt. Übernehmt ihr eine Wohnung, in der schon jemand wohnt, kehrt sich die Reihenfolge um. Die Tabelle zeigt, was in welcher Phase ansteht und in welchem Schritt dieser Seite es steht. Was ihr nach dem Einzug in den ersten Wochen erledigt, steht in der [Einzug-Checkliste](/wg-einzug-checkliste).',
+				'Wer eine WG neu gründet, sucht meist zuerst die Mitbewohner und dann die Wohnung: Als Gruppe bewerbt ihr euch geschlossen und kennt Budget und Erwartungen, bevor ihr besichtigt. Übernehmt ihr eine Wohnung, in der schon jemand wohnt, kehrt sich die Reihenfolge um. Die Tabelle zeigt, was in welcher Phase ansteht und in welchem Schritt dieser Seite es steht. Was ihr nach dem Einzug in den ersten Wochen erledigt, steht in der [Einzugs-Checkliste](/wg-einzug-checkliste).',
 			],
 			[
 				'1. Passende Mitbewohner finden',
@@ -48,7 +48,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Ausstiegsplan, bevor ihr unterschreibt',
-				'Sprecht den Auszug ab, solange alle sich gut verstehen. Haltet neben der Kündigungsfrist fest, ob alle bei der Wahl des Nachfolgers mitreden. Klärt auch die Kaution: Sie bleibt beim Vermieter, bis das Mietverhältnis endet. Oft zahlt der Nachfolger seinen Kautionsanteil direkt an die ausziehende Person, das notiert ihr in der Vereinbarung. Legt außerdem fest, was passiert, wenn jemand längere Zeit ausfällt, etwa nach einem Jobverlust oder bei einem Auslandssemester: Wer legt die Miete vor, und wie wird sie ausgeglichen? Wie ihr [Abwesenheiten](/wg-abwesenheit-urlaub) fair behandelt, steht in einem eigenen Ratgeber, die [Auszug-Checkliste](/wg-auszug-checkliste) zeigt, was beim Auszug ansteht.',
+				'Sprecht den Auszug ab, solange alle sich gut verstehen. Haltet neben der Kündigungsfrist fest, ob alle bei der Wahl des Nachfolgers mitreden. Klärt auch die Kaution: Sie bleibt beim Vermieter, bis das Mietverhältnis endet. Oft zahlt der Nachfolger seinen Kautionsanteil direkt an die ausziehende Person, das notiert ihr in der Vereinbarung. Legt außerdem fest, was passiert, wenn jemand längere Zeit ausfällt, etwa nach einem Jobverlust oder bei einem Auslandssemester: Wer legt die Miete vor, und wie wird sie ausgeglichen? Wie ihr [Abwesenheiten](/wg-abwesenheit-urlaub) fair behandelt, steht in einem eigenen Ratgeber. Die [Auszugs-Checkliste](/wg-auszug-checkliste) zeigt, was beim Auszug ansteht.',
 			],
 			[
 				'6. Anmelden und Verträge abschließen',
@@ -83,7 +83,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 				'Beim gemeinsamen Hauptmietvertrag haftet jede Person dem Vermieter gegenüber für die ganze Miete, und ausziehen kann jemand nur mit Zustimmung von Vermieter und Mitbewohnern (siehe Tabelle oben). Bei Untermiete trägt der Hauptmieter das Risiko, wenn ein Zimmer leer steht. Entsteht nach Vertragsschluss ein berechtigtes Interesse, einen Teil der Wohnung unterzuvermieten, kann der Mieter unter bestimmten Voraussetzungen die Erlaubnis verlangen (§ 553 Abs. 1 BGB). Zahlt jemand nicht, sprecht es früh an und klärt, wie ihr Beträge ausgleicht. Mehr dazu unter [Schulden unter Mitbewohnern](/schulden-mitbewohner), [Mitbewohner kündigen](/mitbewohner-kuendigen) und [Zwischenmiete in der WG](/wg-zwischenmiete).',
 			],
 			[
-				'Die Checkliste zum Abhaken',
+				'Die Checkliste Schritt für Schritt',
 				'1. Mitbewohner gefunden und Erwartungen besprochen\n2. Unterlagen für die Bewerbung je Person bereit\n3. Vertragsform gewählt und Mietvertrag unterschrieben\n4. Kaution gezahlt, Anteile notiert\n5. Übergabeprotokoll mit Fotos und Zählerständen\n6. WG-Vereinbarung aufgeschrieben und von allen bestätigt\n7. Alle innerhalb von zwei Wochen angemeldet\n8. Strom, Internet und Rundfunkbeitrag auf eine Person, Kosten geteilt\n9. Haftpflicht- und Hausratversicherung geprüft\n10. Mietaufteilung und Fixkosten festgelegt\n11. Erstausstattung abgesprochen\n12. Putzplan, Einkaufsliste und Regeln eingerichtet',
 			],
 		],
@@ -195,7 +195,11 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 						'Vertragsform, Zustimmung des Vermieters, Kaution und Anteile',
 						'3, 4',
 					],
-					['Am Einzugstag', 'Übergabeprotokoll mit Fotos, Zählerstände, Schlüssel', '4'],
+					[
+						'Am Einzugstag',
+						'Übergabeprotokoll mit Fotos, Zählerstände, Schlüssel, Erstausstattung',
+						'4, 8',
+					],
 					[
 						'In den ersten zwei Wochen',
 						'Anmeldung beim Bürgeramt, Strom, Internet, Rundfunkbeitrag',
@@ -287,7 +291,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Auszug aus der Mietgemeinschaft: So kommt ihr aus dem Vertrag',
-				'Zieht eine Person aus, endet ihre Pflicht gegenüber dem Vermieter nicht von selbst. Wer im Mietvertrag steht, haftet als Gesamtschuldner (§ 421 BGB) weiter, bis der Vertrag endet oder der Vermieter zustimmt und die Person ausdrücklich aus dem Vertrag entlässt. Eine Absprache nur unter Mitbewohnern bindet den Vermieter nicht. So geht ihr vor: Fragt den Vermieter schriftlich, ob die Person ausscheiden darf und wer eintritt. Stellt die Nachfolge vor, denn der Vermieter prüft meist, ob die Miete gesichert ist. Haltet den Wechsel dann in einem schriftlichen Vertrag fest, den alle Beteiligten unterschreiben. Klärt die [Kaution](/wg-kaution) untereinander (sie bleibt beim Vermieter) und rechnet offene Beträge in der WG ab, bevor die Person geht. Auszug, Ummeldung oder Schlüsselrückgabe ändern an der Haftung nichts. Mehr zum Ablauf: [WG-Auszug-Checkliste](/wg-auszug-checkliste).',
+				'Zieht eine Person aus, endet ihre Pflicht gegenüber dem Vermieter nicht von selbst. Wer im Mietvertrag steht, haftet als Gesamtschuldner (§ 421 BGB) weiter, bis der Vertrag endet oder der Vermieter zustimmt und die Person ausdrücklich aus dem Vertrag entlässt. Eine Absprache nur unter Mitbewohnern bindet den Vermieter nicht. So geht ihr vor: Fragt den Vermieter schriftlich, ob die Person ausscheiden darf und wer eintritt. Stellt die Nachfolge vor, denn der Vermieter prüft meist, ob die Miete gesichert ist. Haltet den Wechsel dann in einem schriftlichen Vertrag fest, den alle Beteiligten unterschreiben. Klärt die [Kaution](/wg-kaution) untereinander (sie bleibt beim Vermieter) und rechnet offene Beträge in der WG ab, bevor die Person geht. Auszug, Ummeldung oder Schlüsselrückgabe ändern an der Haftung nichts. Mehr zum Ablauf: [WG-Auszugs-Checkliste](/wg-auszug-checkliste).',
 			],
 			[
 				'Modell 2: Hauptmieter mit Untermietern',
@@ -489,7 +493,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Wie trete ich einer WG in ManaWG bei?',
-				'Über den Einladungslink oder einen Code, den euch ein Mitbewohner schickt. Vorher meldet ihr euch mit Google oder mit E-Mail an.',
+				'Über den Einladungslink, den euch ein Mitbewohner schickt. Vorher meldet ihr euch mit Google oder mit E-Mail an.',
 			],
 		],
 		sources: [
@@ -554,7 +558,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Nach der Anmeldung',
-				'Mit der Meldebescheinigung lassen sich Bankkonto, Rundfunkbeitrag und Verträge auf die neue Adresse umstellen. Den Rundfunkbeitrag zahlt die WG nur einmal, wie ihr ihn aufteilt, steht im Ratgeber zum [Rundfunkbeitrag in der WG](/rundfunkbeitrag-wg). Was in den ersten Tagen sonst wichtig ist, fasst die [Einzugs-Checkliste](/wg-einzug-checkliste) zusammen.',
+				'Mit der Meldebescheinigung lassen sich Bankkonto, Rundfunkbeitrag und Verträge auf die neue Adresse umstellen. Den Rundfunkbeitrag zahlt die WG nur einmal. Wie ihr ihn aufteilt, steht im Ratgeber zum [Rundfunkbeitrag in der WG](/rundfunkbeitrag-wg). Was in den ersten Tagen sonst wichtig ist, fasst die [Einzugs-Checkliste](/wg-einzug-checkliste) zusammen.',
 			],
 			[
 				'Die erste gemeinsame Ausgabe teilen',
@@ -943,7 +947,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 				'Räumt Zimmer und eure Fächer in Küche und Bad vollständig. Streicht das Zimmer, falls der Vertrag das vorsieht. Macht eine Übergabe mit Fotos und gebt alle Schlüssel zurück. Erledigt eure letzte Runde im Putzplan, bevor ihr geht. In ManaWG verlasst ihr die WG zum Schluss selbst über die Einstellungen.',
 			],
 			[
-				'Die Checkliste zum Abhaken',
+				'Die Checkliste Schritt für Schritt',
 				'1. Vertrag prüfen und fristgerecht schriftlich kündigen\n2. WG früh informieren und bei der Nachmietersuche helfen\n3. Strom, Internet und Rundfunkbeitrag umstellen, falls sie auf euch laufen\n4. Offene Beträge ausgleichen, bis der Saldo bei null steht\n5. Gemeinsame Anschaffungen aufteilen oder auszahlen lassen\n6. Absprache zur nächsten Nebenkostenabrechnung treffen\n7. Zimmer räumen, Übergabe mit Fotos, Schlüssel zurückgeben\n8. Innerhalb von zwei Wochen am neuen Wohnort anmelden, Nachsendeauftrag einrichten',
 			],
 		],

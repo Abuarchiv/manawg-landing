@@ -7,7 +7,7 @@ export const AI_ASSISTANT_DE: Record<string, Topic> = {
 		link: 'ManaWG mit KI-Assistent',
 		updated: '2026-12-11',
 		published: '2026-12-11',
-		title: 'WG-App mit KI-Assistent nutzen: Claude, ChatGPT, Cursor | ManaWG',
+		title: 'WG-App mit KI-Assistent: Claude, ChatGPT, Cursor | ManaWG',
 		description:
 			'ManaWG lässt sich mit Claude, ChatGPT oder Cursor verbinden: Fälliges abfragen, Ausgaben buchen, Einkauf ergänzen. Per MCP und OAuth, ohne Schlüssel, jederzeit trennbar.',
 		h1: 'ManaWG mit einem KI-Assistenten nutzen',
