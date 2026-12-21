@@ -15,19 +15,37 @@ interface Mark {
 	p: number;
 }
 
-/** Three at a time and in the order of the page: on a slow line the next plate is there before the one after it. */
-async function loadAhead(root: HTMLElement, signal: AbortSignal) {
-	// A plate that is not shown at this width has no box and is not fetched
-	const queue = [...root.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')].filter(
-		(img) => !img.complete && img.getClientRects().length > 0,
-	);
-	const next = async () => {
-		for (let img = queue.shift(); img && !signal.aborted; img = queue.shift()) {
-			img.loading = 'eager';
-			await img.decode().catch(() => {});
-		}
+/**
+ * Loads the plates ahead of the window, three at a time and in the order of the page, so that on a slow line the
+ * next one is there before the one after it. The way to the column is fetched while the visitor looks at the
+ * opening, the column (show/Show.tsx) and what follows it once they start to scroll.
+ */
+function loadAhead(root: HTMLElement, signal: AbortSignal) {
+	const load = async (queue: Element[]) => {
+		const next = async () => {
+			for (let el = queue.shift(); el && !signal.aborted; el = queue.shift()) {
+				if (!(el instanceof HTMLImageElement)) el.dispatchEvent(new Event('ahead'));
+				// A plate that is not shown at this width has no box and is not fetched
+				else if (!el.complete && el.getClientRects().length > 0) {
+					el.loading = 'eager';
+					await el.decode().catch(() => {});
+				}
+			}
+		};
+		await Promise.all([next(), next(), next()]);
 	};
-	await Promise.all([next(), next(), next()]);
+	const all = [...root.querySelectorAll('img[loading="lazy"], canvas')];
+	const column = all.findIndex((el) => el instanceof HTMLCanvasElement);
+	const later = all.splice(column < 0 ? all.length : column);
+	const scrolled = new Promise((done) =>
+		addEventListener('scroll', done, { once: true, passive: true, signal }),
+	);
+	const opened = new Promise<unknown>((done) => {
+		if (document.readyState === 'complete') done(null);
+		else addEventListener('load', done, { once: true, signal });
+	});
+	const first = Promise.race([opened, scrolled]).then(() => load(all));
+	void Promise.all([first, scrolled]).then(() => load(later));
 }
 
 export function drive(root: HTMLElement): () => void {
@@ -65,13 +83,8 @@ export function drive(root: HTMLElement): () => void {
 		queued = requestAnimationFrame(measure);
 	});
 	observer.observe(root);
-	// Whoever starts to scroll will see the rest: from then on the plates load ahead of the window
 	const gone = new AbortController();
-	addEventListener('scroll', () => void loadAhead(root, gone.signal), {
-		once: true,
-		passive: true,
-		signal: gone.signal,
-	});
+	loadAhead(root, gone.signal);
 	measure();
 	const stop = onFrame(frame);
 	return () => {

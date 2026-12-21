@@ -99,17 +99,19 @@ export function Show() {
 				draw.draw(shot);
 			});
 		};
-		const near = new IntersectionObserver(
-			([entry]) => {
-				if (!entry?.isIntersecting) return;
-				near.disconnect();
-				start().catch((error) => {
-					console.error(error);
-					setStill(true);
-				});
-			},
-			{ rootMargin: '250% 0px' },
-		);
+		// Set up when its turn comes (film/drive.ts), or when it is near because someone jumped there
+		const begin = () => {
+			near.disconnect();
+			cv.removeEventListener('ahead', begin);
+			start().catch((error) => {
+				console.error(error);
+				setStill(true);
+			});
+		};
+		const near = new IntersectionObserver(([entry]) => entry?.isIntersecting && begin(), {
+			rootMargin: '250% 0px',
+		});
+		cv.addEventListener('ahead', begin);
 		near.observe(root);
 		// a phone may take the graphics away from a page in the background: everything is set up once more
 		const lost = (event: Event) => event.preventDefault();
@@ -119,6 +121,7 @@ export function Show() {
 		return () => {
 			off = true;
 			near.disconnect();
+			cv.removeEventListener('ahead', begin);
 			cv.removeEventListener('webglcontextlost', lost);
 			cv.removeEventListener('webglcontextrestored', back);
 			stop();
