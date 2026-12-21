@@ -1,115 +1,68 @@
-// Every user-visible, aria and schema string of the home page, one dictionary per language.
-// German lives in de.ts (moved verbatim from the components), English in en.ts. Layout and motion
-// never depend on the language; only the copy changes.
+// Every string the home page reads, one file per language. Layout, motion and links (links.ts) never depend on
+// the language; only the copy changes.
 
-/** Text broken over lines with <br />. Keep a trailing space on a line when the original markup had one. */
+/** The rows of a title, set one under the other. */
 export type Lines = readonly string[];
 
-/** One of the four room cards of the flat scene. */
-interface RoomCard {
-	/** Counter, e.g. "01 / 04". */
-	number: string;
-	/** Mono label of the room, uppercase literal. */
-	room: string;
-	title: string;
-	text: string;
-	rowTitle: string;
-	rowSub: string;
-	/** Amount, empty when the card has none. */
-	amount: string;
-}
-
-interface Step {
-	number: string;
-	title: string;
-	text: string;
-}
-
-export interface HomeDict {
+export interface HomeCopy {
+	/** What search engines and shared links show. title: at most 62 characters, description: at most 165. imageAlt
+	 *  describes the preview picture: the title of the opening in a garden engraved in green. */
+	meta: { title: string; description: string; imageAlt: string };
 	/** Skip link, first tab stop. */
 	skip: string;
-	/** Aria labels of the landmarks. */
-	aria: {
-		intro: string;
-		flat: string;
-		features: string;
-	};
-	/** App routes (path only, joined with the app origin) and site routes behind the buttons and footer links. */
-	links: {
-		create: string;
-		/** Second button of the finale. */
-		invite: string;
-		/** "Accept an invitation" in the footer. */
-		inviteFooter: string;
-		login: string;
-		guides: string;
-		legalNotice: string;
-		privacy: string;
-		terms: string;
-		/** Counterpart of this page in the other language. */
-		other: string;
-		/** Install guide for iPhone, Android and desktop (section of the app topic page), second hero button. */
-		install: string;
-		/** Open source topic page, behind the trust line of the hero. */
-		openSource: string;
-	};
 	header: { cta: string };
-	loader: { label: string };
-	hints: {
-		scroll: string;
-	};
-	/** create: main button (app sign-up); trust: open source link text, then the plain facts after it. */
+	/** Opening: title lines, the one sentence about the product and the main button (app sign-up). */
 	hero: {
 		title: Lines;
 		sub: string;
 		create: string;
-		install: string;
-		trust: { openSource: string; rest: string };
+		/** Name of the arrow that leads on to the first plate. */
+		next: string;
 	};
-	/** Demo film on the hero (HeroDemo.tsx). */
-	heroDemo: {
-		aria: string;
-		/** Mono label above the chapters. */
-		label: string;
-		/** Chapter names, uppercase, in film order. */
-		chapters: readonly [string, string, string, string, string];
-		pause: string;
-		play: string;
+	/** The engraved plates of the home page. */
+	film: {
+		/** The titles of the six pictures after the opening. */
+		lines: readonly [string, string, string, string, string, string];
+		/** A sentence of fact under the line of the first two pictures. */
+		notes: readonly [string, string];
+		/** What the app is, in one paragraph under the house. */
+		statement: string;
+		/** The paragraph beside the banquet. */
+		olympus: string;
 	};
-	/** The four room cards. */
-	rooms: readonly [RoomCard, RoomCard, RoomCard, RoomCard];
-	/** Mono labels in the canvas, order of the floor plan: kitchen, bathroom, Jona, hallway, living room, Lea, Lina, Mika. */
-	canvasRooms: readonly [string, string, string, string, string, string, string, string];
-	/** Names of the flatmates walking through the plan, order of the avatars. */
-	people: readonly [string, string, string, string];
-	howItWorks: { prefix: string; title: string; steps: readonly [Step, Step, Step] };
-	depth: {
-		srHeading: string;
-		hint: string;
-		/** Counter prefix incl. trailing space. */
-		counter: string;
-		captions: readonly [
-			{ label: string; text: string },
-			{ label: string; text: string },
-			{ label: string; text: string },
-		];
+	/**
+	 * The way down the column (show/): a name and a sentence for each of its six stations, and the words at
+	 * its foot.
+	 */
+	show: {
+		facts: readonly { name: string; text: string }[];
+		end: { name: string; text: string };
 	};
-	/** Words flown through in the tunnel, uppercase, at most 13 characters. */
-	tunnelWords: readonly [string, string, string];
+	/**
+	 * On the phone: what it takes, the way onto a home screen on each kind of device in the words of its
+	 * own menus, the button that opens the app, and the caption and alternative text of the code.
+	 */
+	install: {
+		lead: string;
+		ways: readonly { name: string; steps: string }[];
+		open: string;
+		scan: string;
+		codeAlt: string;
+	};
+	/** Question and answer pairs; also the source of the FAQPage schema. */
 	faq: readonly (readonly [question: string, answer: string])[];
-	questions: { prefix: string; title: string };
+	/** Title of the questions and the answer to each in a few words, set beside the question. */
+	questions: { title: string; short: readonly string[] };
+	/** The end, by night: the title, the button and the link for whoever was invited. */
 	finale: { title: Lines; create: string; invite: string };
 	footer: {
-		tagline: string;
 		copyright: string;
-		language: string;
+		/** Name of the language menu, for screen readers. */
+		languages: string;
 		product: string;
-		features: string;
-		howItWorks: string;
 		questions: string;
 		guides: string;
 		account: string;
-		create: string;
 		invite: string;
 		login: string;
 		legal: string;
@@ -117,6 +70,7 @@ export interface HomeDict {
 		privacy: string;
 		terms: string;
 	};
+	/** JSON-LD of the SoftwareApplication. */
 	schema: {
 		description: string;
 		featureList: readonly string[];

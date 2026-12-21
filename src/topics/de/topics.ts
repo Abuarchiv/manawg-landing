@@ -49,7 +49,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'ManaWG installieren: iPhone, Android, Desktop',
-				'iPhone: In Safari ≡ antippen, dann „Teilen“ → „Mehr anzeigen“ → „Zum Home-Bildschirm“ → „Hinzufügen“. Danach ManaWG vom Home-Bildschirm öffnen und einmal anmelden.\nAndroid: In Chrome Menü ⋮ → „Installieren und Verknüpfung erstellen“ → „Installieren“.\nDesktop: Symbol „Installieren“ rechts in der Adressleiste klicken, dann im Dialog „App installieren“ auf „Installieren“.',
+				'iPhone: In Safari ≡ antippen, dann „Teilen“ › „Mehr anzeigen“ › „Zum Home-Bildschirm“ › „Hinzufügen“. Danach ManaWG vom Home-Bildschirm öffnen und einmal anmelden.\nAndroid: In Chrome Menü ⋮ › „Installieren und Verknüpfung erstellen“ › „Installieren“.\nDesktop: Symbol „Installieren“ rechts in der Adressleiste klicken, dann im Dialog „App installieren“ auf „Installieren“.',
 			],
 			[
 				'Auch ohne Netz',
@@ -141,13 +141,13 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 		],
 	},
 	putzplan: {
-		link: 'WG Putzplan App',
+		link: 'WG-Putzplan-App',
 		updated: '2026-11-09',
 		published: '2026-10-09',
-		title: 'WG Putzplan App: fair verteilt, kostenlos | ManaWG',
+		title: 'WG-Putzplan-App: fair verteilt, kostenlos | ManaWG',
 		description:
-			'Kostenlose WG Putzplan App: Aufgaben wiederholen sich im festen Rhythmus, die App verteilt fair, überspringt Abwesende und erinnert, wer dran ist.',
-		h1: 'WG Putzplan App: Aufgaben, faire Verteilung und Abwesenheit',
+			'Kostenlose WG-Putzplan-App: Aufgaben wiederholen sich im festen Rhythmus, die App verteilt fair, überspringt Abwesende und erinnert, wer dran ist.',
+		h1: 'WG-Putzplan-App: Aufgaben, faire Verteilung und Abwesenheit',
 		intro:
 			'Ihr legt die Aufgaben einmal an, ManaWG rechnet Termine, Zuständigkeit und Abwesenheit selbst aus. Kostenlos und im Browser, ohne Zettel am Kühlschrank, der schnell veraltet. Wer einen Plan zum Ausdrucken sucht, findet ihn in der [Putzplan-Vorlage](/putzplan-vorlage), die Schritte zum eigenen Plan stehen unter [Putzplan erstellen](/putzplan-erstellen). Die Kurzantwort mit App-Vergleich steht unter [Putzplan-App kostenlos](/putzplan-wg-app-kostenlos).',
 		sections: [
@@ -190,7 +190,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 				'Die Person trägt den Zeitraum als Abwesenheit ein. Bei der nächsten Zuweisung nach dem Erledigen einer Aufgabe wird sie übergangen. Schon zugewiesene Aufgaben bleiben bei ihr und sind als abwesend markiert. Die App zeigt an, wie viele Personen wegen Abwesenheit ausgelassen werden.',
 			],
 			[
-				'Kostet die WG Putzplan App etwas?',
+				'Kostet die WG-Putzplan-App etwas?',
 				'Nein. ManaWG ist kostenlos und zeigt keine Werbung. Die App gibt es auf Deutsch, Englisch und Spanisch, und eine WG kann höchstens 20 aktive Mitglieder haben.',
 			],
 			[
@@ -236,7 +236,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Fixkosten automatisch buchen',
-				'Miete, Strom, Internet oder Streaming legt ihr einmal als Fixkosten an. Das Intervall zählt in ganzen Monaten, zum Beispiel monatlich oder alle drei Monate. Fällige Vorlagen bucht die App täglich selbst als Ausgabe. Ein Termin am 31. rutscht im Februar auf den 28. und springt danach zurück. Eine Vorlage lässt sich pausieren. Wöchentliche Intervalle gibt es nicht. Wie ihr die Miete nach Zimmergröße verteilt, rechnet der [WG-Miete-Rechner](/wg-miete-rechner) vor. Strom, Internet und Nachzahlungen behandelt der Ratgeber [WG-Nebenkosten](/wg-nebenkosten), den Rundfunk die Seite [Rundfunkbeitrag in der WG](/rundfunkbeitrag-wg).',
+				'Miete, Strom, Internet oder Streaming legt ihr einmal als Fixkosten an. Das Intervall zählt in ganzen Monaten, zum Beispiel monatlich oder alle drei Monate. Fällige Vorlagen bucht die App täglich selbst als Ausgabe. Ein Termin am 31. rutscht im Februar auf den 28. und springt danach zurück. Eine Vorlage lässt sich pausieren. Wöchentliche Intervalle gibt es nicht. Wie ihr die Miete nach Zimmergröße verteilt, rechnet der [WG-Mietrechner](/wg-miete-rechner) vor. Strom, Internet und Nachzahlungen behandelt der Ratgeber [WG-Nebenkosten](/wg-nebenkosten), den Rundfunk die Seite [Rundfunkbeitrag in der WG](/rundfunkbeitrag-wg).',
 			],
 			[
 				'Die Monatsabrechnung',
@@ -244,7 +244,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Erinnern ohne Streit',
-				'Auf der Seite Erinnerungen löst ein Mitglied per Erinnern-Button eine Zahlungserinnerung aus. Eine Abkühlzeit begrenzt, wie oft das hintereinander möglich ist, und ein Rate-Limit bremst zu viele Anfragen. Der Saldo bleibt für alle jederzeit einsehbar, etwa in der Monatsabrechnung. Wie ihr offene Beträge ohne Streit ansprecht, steht unter [Schulden unter Mitbewohnern](/schulden-mitbewohner).',
+				'Auf der Seite Erinnerungen löst ein Mitglied per Erinnern-Button eine Zahlungserinnerung aus. Eine Abkühlzeit begrenzt, wie oft das hintereinander möglich ist, und zu viele Anfragen in kurzer Zeit werden gebremst. Der Saldo bleibt für alle jederzeit einsehbar, etwa in der Monatsabrechnung. Wie ihr offene Beträge ohne Streit ansprecht, steht unter [Schulden unter Mitbewohnern](/schulden-mitbewohner).',
 			],
 			[
 				'Umzug aus Splitwise, Splid, Tricount oder Settle Up',
@@ -510,6 +510,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			'Splitwise teilt Ausgaben zuverlässig und bietet mit Splitwise Pro laut Anbieter unter anderem unbegrenzte Ausgaben, keine Werbung, Belegscan und Währungsumrechnung. Was die kostenlose Version umfasst, steht unter [Splitwise kostenlos](/splitwise-kostenlos). ManaWG kostet nichts, zeigt keine Werbung und kennt keine Bezahlstufe. Dazu kommen Putzplan, Einkaufsliste und Kalender.',
 		sources: [
 			['Splitwise Pro', 'https://www.splitwise.com/pro'],
+			['Splitwise-Hilfe', 'https://kb.splitwise.com/pro/what-is-splitwise-pro'],
 			['ManaWG WG-App', 'https://manawg.com/wg-app'],
 		],
 		tables: [
@@ -522,7 +523,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 					NOT_CHECKED,
 					NOT_CHECKED,
 					'Umrechnung im Pro-Tarif laut Anbieter',
-					'Pro-Tarif laut Anbieter; Umfang der kostenlosen Version nicht geprüft',
+					'kostenlos vier Ausgaben pro Tag, unbegrenzt im Pro-Tarif, laut Anbieter',
 				],
 				'Angaben zu Splitwise laut Pro-Seite des Anbieters, Stand 14. Oktober 2026. Was die Quellen nicht belegen, steht als „nicht geprüft“ da.',
 			),
@@ -530,7 +531,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 		sections: [
 			[
 				'Was Splitwise Pro laut Anbieter enthält',
-				'Die Pro-Seite von Splitwise nennt unter anderem unbegrenzte Ausgaben, keine Werbung, das Scannen von Belegen und die Umrechnung von Währungen. Aus Pro lassen sich keine genauen Grenzen der kostenlosen Version ableiten; Details zur kostenlosen Version haben wir hier nicht verifiziert, prüft das bei Splitwise selbst. Tarife ändern sich, verlasst euch deshalb auf die Anbieter-Seite mit Stand 14. Oktober 2026.',
+				'Die Pro-Seite von Splitwise nennt unter anderem unbegrenzte Ausgaben, keine Werbung, das Scannen von Belegen und die Umrechnung von Währungen. Kostenlos sind laut Splitwise-Hilfe vier Ausgaben pro Tag möglich, Details unter [Splitwise kostenlos](/splitwise-kostenlos). Tarife ändern sich, schaut deshalb vor der Entscheidung beim Anbieter nach.',
 			],
 			[
 				'Keine Bezahlstufe, keine Werbung',
@@ -550,7 +551,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Mehr als eine Kasse',
-				'Ihr teilt gleichmäßig oder mit eigenen Beträgen, legt Fixkosten wie Miete an und bekommt Überweisungsvorschläge. Dazu gibt es Monatsabrechnung, Putzplan mit fairer Rotation, Einkaufsliste mit Übernahme als Ausgabe, Kalender-Abo, Pinnwand und Chat. Das Geld überweist ihr selbst, in ManaWG markiert ihr einzelne Anteile oder alles auf einmal als bezahlt. Eine Bankanbindung gibt es nicht. Die Kasse im Detail beschreibt die Seite [WG-Kasse](/wg-kasse), den Putzplan die Seite [WG Putzplan App](/putzplan). Splitwise, Splid, Tricount und Flatastic nebeneinander seht ihr unter [alle WG-Apps im Vergleich](/beste-wg-app).',
+				'Ihr teilt gleichmäßig oder mit eigenen Beträgen, legt Fixkosten wie Miete an und bekommt Überweisungsvorschläge. Dazu gibt es Monatsabrechnung, Putzplan mit fairer Rotation, Einkaufsliste mit Übernahme als Ausgabe, Kalender-Abo, Pinnwand und Chat. Das Geld überweist ihr selbst, in ManaWG markiert ihr einzelne Anteile oder alles auf einmal als bezahlt. Eine Bankanbindung gibt es nicht. Die Kasse im Detail beschreibt die Seite [WG-Kasse](/wg-kasse), den Putzplan die Seite [WG-Putzplan-App](/putzplan). Splitwise, Splid, Tricount und Flatastic nebeneinander seht ihr unter [alle WG-Apps im Vergleich](/beste-wg-app).',
 			],
 		],
 		faq: [
@@ -580,10 +581,10 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 		link: 'Splid-Alternative',
 		updated: '2026-11-09',
 		published: '2026-10-10',
-		title: 'Splid Alternative mit Putzplan und Einkaufsliste | ManaWG',
+		title: 'Splid-Alternative mit Putzplan und Einkaufsliste | ManaWG',
 		description:
-			'ManaWG ist eine kostenlose Splid Alternative für WGs: Ausgaben teilen plus Putzplan, Einkaufsliste, Fixkosten und Monatsabrechnung, ohne Werbung.',
-		h1: 'Eine Splid Alternative mit Putzplan und Einkaufsliste',
+			'ManaWG ist eine kostenlose Splid-Alternative für WGs: Ausgaben teilen plus Putzplan, Einkaufsliste, Fixkosten und Monatsabrechnung, ohne Werbung.',
+		h1: 'Eine Splid-Alternative mit Putzplan und Einkaufsliste',
 		intro:
 			'Splid teilt Ausgaben in Gruppen und nennt auf seiner deutschen Seite unter anderem über 150 Währungen, Offline-Nutzung sowie PDF- und Excel-Exporte. Für eine WG reicht eine reine Kasse oft nicht lange, denn der Haushalt besteht aus mehr als Rechnungen. ManaWG verbindet die Kasse mit dem Rest.',
 		sources: [
@@ -612,7 +613,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Kasse plus Haushalt in einer App',
-				'ManaWG verbindet die Kasse mit dem Rest: Aufgaben wiederholen sich in Tagen oder Monaten und gehen fair an die Person mit der geringsten Auslastung, die Einkaufsliste sieht jeder auf dem Handy, und Fixkosten werden automatisch als Ausgabe gebucht. Zusätzlich gibt es Vorräte, Kalender, Pinnwand und Chat, falls ihr sie braucht. Wie die Kasse arbeitet, zeigt die Seite [WG Kasse App](/wg-kasse). Wie der Putzplan Aufgaben verteilt, steht bei der [WG Putzplan App](/putzplan).',
+				'ManaWG verbindet die Kasse mit dem Rest: Aufgaben wiederholen sich in Tagen oder Monaten und gehen fair an die Person mit der geringsten Auslastung, die Einkaufsliste sieht jeder auf dem Handy, und Fixkosten werden automatisch als Ausgabe gebucht. Zusätzlich gibt es Vorräte, Kalender, Pinnwand und Chat, falls ihr sie braucht. Wie die Kasse arbeitet, zeigt die Seite [WG-Kasse](/wg-kasse). Wie der Putzplan Aufgaben verteilt, steht bei der [WG-Putzplan-App](/putzplan).',
 			],
 			[
 				'Fixkosten und Monatsabrechnung',
@@ -720,11 +721,11 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Putzplan mit fairer Rotation',
-				'Aufgaben wiederholen sich im Rhythmus von Tagen oder Monaten. Beim Erledigen bestimmt ManaWG nach Auslastung, wer als Nächstes zuständig ist. Wer abwesend ist, wird dabei übergangen, und die App nennt, wie viele Personen deshalb ausgelassen werden. Monatsintervalle bleiben kalendertreu, gerechnet wird nach Berliner Zeit. Erledigte Aufgaben landen in der Historie. Mehr dazu steht auf der Seite [WG Putzplan App](/putzplan).',
+				'Aufgaben wiederholen sich im Rhythmus von Tagen oder Monaten. Beim Erledigen bestimmt ManaWG nach Auslastung, wer als Nächstes zuständig ist. Wer abwesend ist, wird dabei übergangen, und die App nennt, wie viele Personen deshalb ausgelassen werden. Monatsintervalle bleiben kalendertreu, gerechnet wird nach Berliner Zeit. Erledigte Aufgaben landen in der Historie. Mehr dazu steht auf der Seite [WG-Putzplan-App](/putzplan).',
 			],
 			[
 				'WG-Kasse und Umstieg',
-				'Ausgaben teilt ihr gleichmäßig oder mit eigenen Beträgen, auf den Cent genau. ManaWG zeigt Salden und schlägt Ausgleiche mit wenigen Überweisungen vor. Dazu kommen Fixkosten und eine Monatsabrechnung. Falls eure Ausgaben aus Splitwise, Splid, Tricount oder Settle Up als CSV-Datei vorliegen, lassen sie sich mit Vorschau importieren, siehe [Umstieg](/splitwise-splid-wechseln). Einen Flatastic-Import gibt es nicht, Altdaten legt ihr bei Bedarf von Hand neu an. Die Kasse im Überblick beschreibt die Seite [WG Kasse App](/wg-kasse).',
+				'Ausgaben teilt ihr gleichmäßig oder mit eigenen Beträgen, auf den Cent genau. ManaWG zeigt Salden und schlägt Ausgleiche mit wenigen Überweisungen vor. Dazu kommen Fixkosten und eine Monatsabrechnung. Falls eure Ausgaben aus Splitwise, Splid, Tricount oder Settle Up als CSV-Datei vorliegen, lassen sie sich mit Vorschau importieren, siehe [Umstieg](/splitwise-splid-wechseln). Einen Flatastic-Import gibt es nicht, Altdaten legt ihr bei Bedarf von Hand neu an. Die Kasse im Überblick beschreibt die Seite [WG-Kasse](/wg-kasse).',
 			],
 			[
 				'Einkauf, Pinnwand und Chat',
@@ -762,7 +763,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Hat Flatastic ein Punktesystem fürs Putzen?',
-				'Laut Startseite des Anbieters ja, ein Punktesystem soll alle bei der Stange halten (abgerufen am 27. Oktober 2026). In ManaWG gibt es keine Punkte: Der Putzplan verteilt Aufgaben nach Auslastung und zeigt vorab, wer als Nächstes dran ist. Mehr auf der Seite [WG Putzplan App](/putzplan).',
+				'Laut Startseite des Anbieters ja, ein Punktesystem soll alle bei der Stange halten (abgerufen am 27. Oktober 2026). In ManaWG gibt es keine Punkte: Der Putzplan verteilt Aufgaben nach Auslastung und zeigt vorab, wer als Nächstes dran ist. Mehr auf der Seite [WG-Putzplan-App](/putzplan).',
 			],
 		],
 	},
@@ -875,7 +876,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 		sections: [
 			[
 				'Fairness statt Punkte',
-				'Wenn jemand eine Aufgabe erledigt, schaut ManaWG, wer gerade am wenigsten ausgelastet ist, und weist diese Person zu. Gezählt werden zugewiesene und überfällige Aufgaben, Überfälliges zählt stärker. Wer schon viel zu tun hat, bekommt nicht noch mehr dazu. In der App steht unter „Danach“, wer dran ist. Wer verreist ist, trägt eine Abwesenheit ein und wird bei der nächsten Zuweisung übergangen. Schon zugewiesene Aufgaben bleiben bei der Person. Ein Belohnungssystem gibt es nicht. Die Funktion im Detail steht auf der Seite [WG Putzplan App](/putzplan).',
+				'Wenn jemand eine Aufgabe erledigt, schaut ManaWG, wer gerade am wenigsten ausgelastet ist, und weist diese Person zu. Gezählt werden zugewiesene und überfällige Aufgaben, Überfälliges zählt stärker. Wer schon viel zu tun hat, bekommt nicht noch mehr dazu. In der App steht unter „Danach“, wer dran ist. Wer verreist ist, trägt eine Abwesenheit ein und wird bei der nächsten Zuweisung übergangen. Schon zugewiesene Aufgaben bleiben bei der Person. Ein Belohnungssystem gibt es nicht. Die Funktion im Detail steht auf der Seite [WG-Putzplan-App](/putzplan).',
 			],
 			[
 				'Putzplan mit festem Rhythmus',
@@ -947,7 +948,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Der Einladungslink ist abgelaufen. Wie bekomme ich einen neuen?',
-				'Ein Einladungslink gilt 14 Tage. Einen neuen erstellt jedes Mitglied der WG unter Einstellungen → Zugang → Einladungen mit „Neue Einladung“. Solange die Willkommenskarte auf der Startseite der WG zu sehen ist, geht es auch mit „Mitbewohner einladen“. In der Liste unter Einladungen lassen sich noch gültige Links widerrufen.',
+				'Ein Einladungslink gilt 14 Tage. Einen neuen erstellt jedes Mitglied der WG unter Einstellungen › Zugang › Einladungen mit „Neue Einladung“. Solange die Willkommenskarte auf der Startseite der WG zu sehen ist, geht es auch mit „Mitbewohner einladen“. In der Liste unter Einladungen lassen sich noch gültige Links widerrufen.',
 			],
 			[
 				'Wie werden Ausgaben aufgeteilt?',
@@ -971,7 +972,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Wie melde ich mich an?',
-				'Mit Google oder mit einem 8-stelligen Code, den ihr per E-Mail bekommt: Bei der Registrierung gebt ihr Name und E-Mail an, ein Passwort ist nicht nötig. Es lässt sich später unter Einstellungen → Zugang festlegen. Beitreten geht per Einladungslink, den euch ein Mitbewohner schickt.',
+				'Mit Google oder mit einem 8-stelligen Code, den ihr per E-Mail bekommt: Bei der Registrierung gebt ihr Name und E-Mail an, ein Passwort ist nicht nötig. Es lässt sich später unter Einstellungen › Zugang festlegen. Beitreten geht per Einladungslink, den euch ein Mitbewohner schickt.',
 			],
 			[
 				'Der Code kommt nicht an. Was kann ich tun?',
@@ -1011,11 +1012,11 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Wie installiere ich ManaWG auf dem iPhone?',
-				'In Safari app.manawg.com öffnen, ≡ antippen, dann „Teilen“ → „Mehr anzeigen“ → „Zum Home-Bildschirm“ → „Hinzufügen“. Danach ManaWG vom Home-Bildschirm öffnen und einmal anmelden.',
+				'In Safari app.manawg.com öffnen, ≡ antippen, dann „Teilen“ › „Mehr anzeigen“ › „Zum Home-Bildschirm“ › „Hinzufügen“. Danach ManaWG vom Home-Bildschirm öffnen und einmal anmelden.',
 			],
 			[
 				'Wer steckt hinter ManaWG?',
-				'Betreiber ist Abubakar Abditube, mehr unter [Über ManaWG](/ueber-manawg). ManaWG wird privat und nicht-kommerziell betrieben, Kontakt: info@manawg.com.',
+				'Betreiber ist Abubakar Abditube, mehr unter [Über ManaWG](/ueber-manawg). ManaWG wird privat und nicht kommerziell betrieben, Kontakt: info@manawg.com.',
 			],
 			[
 				'Hat ManaWG etwas mit WireGuard zu tun?',
@@ -1045,7 +1046,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Fakten auf einen Blick',
-				'Preis: kostenlos, keine Werbung, keine Bezahlstufe. Sprachen: Deutsch, Englisch und Spanisch, Währung: Euro in der App, ohne Umrechnung (Franken, US-Dollar und Pfund nur über die API). Plattform: Web-App (PWA), installierbar auf iPhone, Android und Desktop, ohne App Store. Anmeldung: Google oder E-Mail-Code, Passwort optional. Größe: bis zu 20 aktive Mitglieder pro WG. Daten: in der EU gespeichert (Frankfurt am Main). Beitritt: per Einladungslink. Lizenz: Apache-2.0, Quellcode auf GitHub, selbst hostbar mit Docker, mehr unter [Open-Source-WG-App](/open-source-wg-app).',
+				'Preis: kostenlos, keine Werbung, keine Bezahlstufe\nSprachen: Deutsch, Englisch und Spanisch\nWährung: Euro in der App, ohne Umrechnung (Franken, US-Dollar und Pfund nur über die API)\nPlattform: Web-App (PWA), installierbar auf iPhone, Android und Desktop, ohne App Store\nAnmeldung: Google oder E-Mail-Code, Passwort optional\nGröße: bis zu 20 aktive Mitglieder pro WG\nDaten: in der EU gespeichert (Frankfurt am Main)\nBeitritt: per Einladungslink\nLizenz: Apache-2.0, Quellcode auf GitHub, selbst hostbar mit Docker, mehr unter [Open-Source-WG-App](/open-source-wg-app)',
 			],
 			[
 				'Funktionen',
@@ -1053,7 +1054,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Betreiber und Kontakt',
-				'Betreiber ist Abubakar Abditube. ManaWG wird privat und nicht-kommerziell betrieben. Kontakt: info@manawg.com.',
+				'Betreiber ist Abubakar Abditube. ManaWG wird privat und nicht kommerziell betrieben. Kontakt: info@manawg.com.',
 			],
 			[
 				'Abgrenzung: ManaWG und WireGuard',

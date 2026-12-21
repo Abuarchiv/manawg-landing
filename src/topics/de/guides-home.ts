@@ -49,7 +49,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Schritt 1: Aufgaben nach Räumen sammeln',
-				'Schreibt auf, was regelmäßig anfällt, und ordnet es den Räumen zu. Je konkreter die Aufgabe, desto weniger Diskussion: „Bad putzen“ ist besser als „Hygiene“. Legt fest, was dazugehört, etwa Waschbecken, Dusche, WC und Boden. Jede Aufgabe bekommt einen Rhythmus: täglich, wöchentlich, alle 14 Tage oder monatlich. Die Tabelle zeigt ein Beispiel für eine typische WG-Wohnung, streicht darin, was bei euch nicht anfällt.',
+				'Schreibt auf, was regelmäßig anfällt, und ordnet es den Räumen zu. Je konkreter die Aufgabe, desto weniger Diskussion: „Bad putzen“ ist besser als „Hygiene“. Legt fest, was dazugehört, etwa Waschbecken, Dusche, WC und Boden. Jede Aufgabe bekommt einen Rhythmus: täglich, wöchentlich, alle 14 Tage oder monatlich. Die Tabelle zeigt ein Beispiel für eine typische WG-Wohnung. Streicht darin, was bei euch nicht anfällt.',
 			],
 			[
 				'Kühlschrank und Spülmaschine',
@@ -160,8 +160,8 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 					['Montag', 'Müll', 'Müll, Altpapier und Pfand rausbringen'],
 					['Dienstag', 'Küche', 'Herd, Arbeitsflächen, Spüle, Boden'],
 					['Mittwoch', 'Bad', 'Waschbecken, Dusche, WC, Spiegel, Boden'],
-					['Donnerstag', 'Böden', 'Flur und Wohnzimmer saugen'],
-					['Freitag', 'Kühlschrank', 'durchsehen, Abgelaufenes entsorgen'],
+					['Donnerstag', 'Böden', 'Wohnzimmer saugen, alle 14 Tage auch den Flur'],
+					['Freitag', 'Kühlschrank', 'alle 14 Tage durchsehen, Abgelaufenes entsorgen'],
 					['Samstag', 'Böden und Wäsche', 'Böden wischen, Handtücher und Lappen waschen'],
 					['Sonntag', 'frei', 'Puffer für Verschobenes'],
 				],
@@ -272,10 +272,10 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 		},
 		updated: '2026-11-08',
 		published: '2026-10-11',
-		title: 'Putzplan WG Vorlage: PDF & Excel, 2 bis 5 Personen | ManaWG',
+		title: 'WG-Putzplan-Vorlage: PDF & Excel, 2 bis 5 Personen | ManaWG',
 		description:
-			'Kostenlose WG-Putzplan Vorlage als A4-PDF und Excel-Datei für 2, 3, 4 und 5 Personen, dazu CSV und ein Generator mit euren Namen. Ohne Konto.',
-		h1: 'WG-Putzplan Vorlage als PDF und Excel zum Ausdrucken',
+			'Kostenlose WG-Putzplan-Vorlage als A4-PDF und Excel-Datei für 2, 3, 4 und 5 Personen, dazu CSV und ein Generator mit euren Namen. Ohne Konto.',
+		h1: 'WG-Putzplan-Vorlage als PDF und Excel zum Ausdrucken',
 		intro:
 			'Hier gibt es den WG-Putzplan als fertiges A4-PDF und als Excel-Datei für zwei, drei, vier und fünf Personen, kostenlos und ohne Konto. Wollt ihr eigene Aufgaben, tragt ihr im Generator eure Namen ein, druckt den Plan oder ladet ihn als CSV herunter.',
 		sections: [
@@ -293,7 +293,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Putzplan-Generator: Namen eintragen, Plan drucken',
-				'Tragt zwei bis sechs Namen ein, wählt die Aufgaben und die Zahl der Wochen, und der Plan steht da. Er lässt sich drucken, auch als PDF speichern, oder als CSV herunterladen, die fertigen Dateien oben sind für zwei bis fünf Personen mit den Standardaufgaben. Nichts wird gespeichert, ihr braucht kein Konto. Der Generator rotiert der Reihe nach. Die App verteilt zusätzlich nach überfälligen Aufgaben und überspringt Abwesende.',
+				'Tragt zwei bis sechs Namen ein, wählt die Aufgaben und die Zahl der Wochen, und der Plan steht da. Er lässt sich drucken, auch als PDF speichern, oder als CSV herunterladen. Die fertigen Dateien oben sind für zwei bis fünf Personen mit den Standardaufgaben. Nichts wird gespeichert, ihr braucht kein Konto. Der Generator rotiert der Reihe nach. Die App verteilt zusätzlich nach überfälligen Aufgaben und überspringt Abwesende.',
 			],
 			[
 				'Vorlage für drei und fünf Personen',
@@ -317,7 +317,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Wann der Zettel nicht reicht',
-				'Ein ausgedruckter Plan rotiert nicht von selbst und erinnert niemanden. Wer verreist ist, muss von Hand getauscht werden. Die [WG Putzplan App](/putzplan) von ManaWG legt Aufgaben mit Rhythmus an, zeigt, wer als Nächstes dran ist, überspringt Abwesende und erinnert per Push an fällige Aufgaben. Dafür erstellt ihr eine WG, schickt den Einladungslink und legt die Aufgaben an, kostenlos und im Browser.',
+				'Ein ausgedruckter Plan rotiert nicht von selbst und erinnert niemanden. Ist jemand verreist, tauscht ihr von Hand. Die [WG-Putzplan-App](/putzplan) von ManaWG legt Aufgaben mit Rhythmus an, zeigt, wer als Nächstes dran ist, überspringt Abwesende und erinnert per Push an fällige Aufgaben. Dafür erstellt ihr eine WG, schickt den Einladungslink und legt die Aufgaben an, kostenlos und im Browser.',
 			],
 		],
 		tables: [
@@ -385,7 +385,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 				'Für den Aushang nehmt ihr das fertige PDF: ausdrucken, Namen eintragen, aufhängen. Wollt ihr den Plan am Rechner pflegen, nehmt die Excel-Datei, in der eure Namen in jede Woche übernommen werden. Die CSV-Datei aus dem Generator ist für Pläne mit eigenen Aufgaben, die ihr in einem Tabellenprogramm weiterbearbeitet. Im Druckdialog des Browsers lässt sich auch der Generator-Plan als PDF speichern.',
 			],
 			[
-				'Gibt es die WG-Putzplan Vorlage als PDF zum Ausdrucken?',
+				'Gibt es die WG-Putzplan-Vorlage als PDF zum Ausdrucken?',
 				'Ja. Für zwei, drei, vier und fünf Personen gibt es je ein A4-PDF zum Herunterladen, siehe oben. Es zeigt die Rotation über mindestens acht Wochen mit einer Spalte für das Datum, einem Kästchen zum Abhaken je Feld und Zeilen für die Namen. Es ist kostenlos, ihr braucht kein Konto.',
 			],
 			[
@@ -393,7 +393,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 				'Vier Aufgaben, je zwei pro Person, und jede Woche wird getauscht. Die Zwei-Wochen-Rotation steht als Tabelle auf dieser Seite. Im Generator tragt ihr beide Namen ein und wählt die Aufgaben selbst.',
 			],
 			[
-				'Gibt es die WG-Putzplan Vorlage als Excel-Datei?',
+				'Gibt es die WG-Putzplan-Vorlage als Excel-Datei?',
 				'Ja. Für zwei, drei, vier und fünf Personen gibt es je eine Excel-Datei (xlsx) zum Herunterladen, siehe oben. Ihr tragt eure Namen in gelbe Felder ein, die Rotation übernimmt sie, und das Datum jeder Woche tragt ihr selbst ein. Zusätzlich gibt es eine CSV-Datei, die sich in Excel, Numbers und Google Tabellen öffnen lässt und die Rotation mit euren Namen aus dem Generator enthält. Zusätzliche Spalten wie „Erledigt“ ergänzt ihr selbst.',
 			],
 		],
@@ -402,9 +402,9 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 		link: 'WG-Regeln',
 		updated: '2026-12-15',
 		published: '2026-10-11',
-		title: 'WG-Regeln Vorlage: 10 Regeln zum Übernehmen | ManaWG',
+		title: 'WG-Regeln: Vorlage mit 10 Regeln zum Übernehmen | ManaWG',
 		description:
-			'WG-Regeln Vorlage mit zehn Regeln für Ruhezeiten, Besuch, Putzen, Kühlschrank und Geld. Mit Spielraum, Folgen bei Verstößen und Aushang zum Ausfüllen.',
+			'Vorlage mit zehn WG-Regeln für Ruhezeiten, Besuch, Putzen, Kühlschrank und Geld. Mit Spielraum, Folgen bei Verstößen und Aushang zum Ausfüllen.',
 		h1: 'WG-Regeln: Vorlage mit zehn Regeln, die funktionieren',
 		intro:
 			'Viele WGs haben entweder gar keine Regeln oder einen langen Katalog, an den sich niemand hält. Gute WG-Regeln sind kurz, konkret und von allen beschlossen, meist reichen zehn auf einer Seite. Unten steht eine Vorlage mit zehn Regeln zum Übernehmen, danach ein Aushang mit Lücken zum Ausfüllen, die einzelnen Bereiche und Beispiele, welche Folgen ihr bei Verstößen vereinbaren könnt.',
@@ -417,12 +417,12 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 					[
 						'Ruhezeiten',
 						'unter der Woche ab 22 Uhr, am Wochenende ab Mitternacht',
-						'Feiern einen Tag vorher ankündigen, Endzeit absprechen',
+						'in Prüfungsphasen gilt eine Leise-Zeit nach Absprache',
 					],
 					[
 						'Besuch',
 						'Übernachtungsgäste willkommen, ab der vierten Nacht vorher absprechen',
-						'in Prüfungsphasen gilt eine Leise-Zeit nach Absprache',
+						'Feiern einen Tag vorher ankündigen, Endzeit absprechen',
 					],
 					[
 						'Geschirr',
@@ -486,7 +486,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 		sections: [
 			[
 				'Vorlage: zehn WG-Regeln zum Übernehmen',
-				'1. Unter der Woche ist ab 22 Uhr Ruhe, am Wochenende ab Mitternacht.\n2. Partys werden mindestens einen Tag vorher angekündigt.\n3. Übernachtungsgäste sind willkommen, wer länger als drei Nächte bleibt, wird vorher abgesprochen.\n4. Geschirr wird am selben Tag gespült oder in die Spülmaschine geräumt.\n5. Der Putzplan rotiert wöchentlich, wer verreist ist, wird übersprungen und holt nichts nach.\n6. Jede Person hat ein eigenes Fach im Kühlschrank, Fremdes wird nur nach Frage gegessen.\n7. Putzmittel, Klopapier und Spülmittel zahlen alle gemeinsam, private Lebensmittel jede Person selbst.\n8. Anschaffungen über 30 Euro für die WG werden vorher abgesprochen.\n9. Ausgaben werden sofort eingetragen und am Monatsersten ausgeglichen.\n10. Einmal im Monat gibt es eine kurze WG-Runde, in der Regeln angepasst werden können.',
+				'1. Unter der Woche ist ab 22 Uhr Ruhe, am Wochenende ab Mitternacht.\n2. Partys werden mindestens einen Tag vorher angekündigt.\n3. Übernachtungsgäste sind willkommen, mehr als drei Nächte sprechen wir vorher ab.\n4. Geschirr wird am selben Tag gespült oder in die Spülmaschine geräumt.\n5. Der Putzplan rotiert wöchentlich, wer verreist ist, wird übersprungen und holt nichts nach.\n6. Jede Person hat ein eigenes Fach im Kühlschrank, Fremdes wird nur nach Frage gegessen.\n7. Putzmittel, Klopapier und Spülmittel zahlen alle gemeinsam, private Lebensmittel jede Person selbst.\n8. Anschaffungen über 30 Euro für die WG werden vorher abgesprochen.\n9. Ausgaben werden sofort eingetragen und am Monatsersten ausgeglichen.\n10. Einmal im Monat gibt es eine kurze WG-Runde, in der Regeln angepasst werden können.',
 			],
 			[
 				'Aushang zum Ausfüllen: die Vorlage mit Lücken',
@@ -676,7 +676,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 		sections: [
 			[
 				'Putzplan bei Abwesenheit',
-				'Wer nicht da ist, kann nicht putzen. Beim [Putzplan erstellen](/putzplan-erstellen) gehört dafür eine Regel dazu. Üblich ist, dass Abwesende übersprungen werden und danach nicht alles nachholen müssen. Manche WGs vereinbaren, dass vor einer längeren Reise die eigene Aufgabe noch erledigt wird, damit niemand ein ungeputztes Bad übernimmt. In [ManaWG als Putzplan-App](/putzplan) tragt ihr eine Abwesenheit mit Zeitraum ein. Beim Erledigen einer Aufgabe wird die Person dann bei der nächsten Zuweisung übergangen. Schon zugewiesene Aufgaben bleiben bei ihr, die App markiert sie als abwesend, und jemand anderes kann sie übernehmen.',
+				'Wer nicht da ist, kann nicht putzen. In den [Putzplan](/putzplan-erstellen) gehört deshalb eine Regel dafür. Üblich ist, dass Abwesende übersprungen werden und danach nicht alles nachholen müssen. Manche WGs vereinbaren, dass vor einer längeren Reise die eigene Aufgabe noch erledigt wird, damit niemand ein ungeputztes Bad übernimmt. In [ManaWG als Putzplan-App](/putzplan) tragt ihr eine Abwesenheit mit Zeitraum ein. Beim Erledigen einer Aufgabe wird die Person dann bei der nächsten Zuweisung übergangen. Schon zugewiesene Aufgaben bleiben bei ihr, die App markiert sie als abwesend, und jemand anderes kann sie übernehmen.',
 			],
 			[
 				'Miete und Fixkosten',
@@ -688,7 +688,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Längere Abwesenheit: Praktikum und Auslandssemester',
-				'Bei mehreren Monaten stellt sich die Frage nach einer [Zwischenmiete](/wg-zwischenmiete). Ob das erlaubt ist, hängt vom Mietvertrag ab, meist muss der Vermieter zustimmen. Klärt in der WG, ob alle mit der Person einverstanden sind, denn sie lebt in dieser Zeit mit euch. Die Zwischenmieterin oder der Zwischenmieter kann der WG in ManaWG beitreten und übernimmt für die Zeit Aufgaben und Kosten. Danach tritt sie wieder aus.',
+				'Bei mehreren Monaten stellt sich die Frage nach einer [Zwischenmiete](/wg-zwischenmiete). Ob das erlaubt ist, hängt vom Mietvertrag ab, meist muss der Vermieter zustimmen. Klärt in der WG, ob alle mit der Person einverstanden sind, denn sie lebt in dieser Zeit mit euch. Die Zwischenmieterin oder der Zwischenmieter kann der WG in ManaWG beitreten und übernimmt für die Zeit Aufgaben und Kosten. Danach tritt die Person wieder aus.',
 			],
 			[
 				'Beispiel: Auslandssemester ohne Zwischenmiete',
@@ -795,7 +795,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Zusage und Absage: Mustertexte',
-				'Zusage: „Hallo Tim, wir würden uns freuen, wenn du bei uns einziehst. Das Zimmer ist ab 1. Dezember frei, 420 Euro warm. Sag uns bitte bis Freitag, ob du zusagst, dann schicken wir dir den Vertragsentwurf und unsere WG-Regeln.“\nAbsage: „Hallo Lena, danke für das nette Gespräch gestern. Wir haben uns für jemanden entschieden, bei dem der Alltag noch etwas besser passt. Das war keine leichte Wahl. Wir wünschen dir viel Erfolg bei der Suche.“\nZeitpunkt: Absagen am selben Tag wie die Zusage schicken, damit niemand wartet.\nInhalt: Keine Gründe, die die Person bewerten, und keine Vergleiche mit anderen.\nDanach: Was vor dem Einzug zu klären ist, steht unter [Mitbewohner finden](/mitbewohner-finden) und in der [Einzug-Checkliste](/wg-einzug-checkliste).',
+				'Zusage: „Hallo Tim, wir würden uns freuen, wenn du bei uns einziehst. Das Zimmer ist ab 1. Dezember frei, 420 Euro warm. Sag uns bitte bis Freitag, ob du zusagst, dann schicken wir dir den Vertragsentwurf und unsere WG-Regeln.“\nAbsage: „Hallo Lena, danke für das nette Gespräch gestern. Wir haben uns für jemanden entschieden, bei dem der Alltag noch etwas besser passt. Das war keine leichte Wahl. Wir wünschen dir viel Erfolg bei der Suche.“\nZeitpunkt: Absagen am selben Tag wie die Zusage schicken, damit niemand wartet.\nInhalt: Keine Gründe, die die Person bewerten, und keine Vergleiche mit anderen.\nDanach: Was vor dem Einzug zu klären ist, steht unter [Mitbewohner finden](/mitbewohner-finden) und in der [Einzugs-Checkliste](/wg-einzug-checkliste).',
 			],
 		],
 		tables: [
@@ -1000,6 +1000,10 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 				'https://www.gesetze-im-internet.de/bgb/__551.html',
 			],
 			['§ 17 BMG, An- und Abmeldung', 'https://www.gesetze-im-internet.de/bmg/__17.html'],
+			[
+				'§ 27 BMG, Ausnahmen von der Meldepflicht',
+				'https://www.gesetze-im-internet.de/bmg/__27.html',
+			],
 		],
 	},
 };

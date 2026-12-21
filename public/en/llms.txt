@@ -23,6 +23,7 @@ Note on the name: ManaWG is a household app for shared flats and has nothing to 
 ## Pages
 
 - [Home](https://manawg.com/en): overview
+- Home page in other languages: [Deutsch](https://manawg.com/), [Español](https://manawg.com/es), [Français](https://manawg.com/fr), [Italiano](https://manawg.com/it), [Nederlands](https://manawg.com/nl), [Polski](https://manawg.com/pl), [Português](https://manawg.com/pt), [Türkçe](https://manawg.com/tr)
 - [Flat-share app overview](https://manawg.com/en/flat-share-app)
 - [Cleaning rota](https://manawg.com/en/cleaning-rota)
 - [Shared expenses](https://manawg.com/en/shared-expenses)
@@ -84,6 +85,7 @@ Note on the name: ManaWG is a household app for shared flats and has nothing to 
 ## Details
 
 - Price: free
-- Languages: English, German and Spanish
+- Languages of the app: English, German and Spanish
+- Languages of the website: the home page in nine languages (German, English, Spanish, French, Italian, Dutch, Polish, Portuguese, Turkish), all other pages in German and English
 - Platform: web app (PWA) for iPhone, Android and desktop
 - No ads; data is stored in Frankfurt am Main (EU)

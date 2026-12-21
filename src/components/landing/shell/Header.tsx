@@ -1,66 +1,50 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
 import { appUrl } from '@/lib/app-origin';
 import { useDict } from '../dict';
+import s from './Header.module.css';
 
-// Header: logo on the left, button on the right, fixed to the window. While the end layer of the intro covers the
-// header area, --header-off fades it out (stage.ts). Safe-area insets for notch and corners.
-
+// Header: the button, fixed to the window: a slip of paper with a line around it, so it reads on paper and
+// on ink alike. Mark and name stand in the opening itself (film/Film.tsx).
 export function Header() {
-	const dict = useDict();
+	const { header, links } = useDict();
+	const cta = useRef<HTMLAnchorElement>(null);
+	useEffect(() => {
+		// The button comes forward on the way back up and rests on the way down, so nothing passes under it
+		// while the page is read; it also rests while the page shows a button of its own.
+		const seen = new Set<Element>();
+		let up = false;
+		let last = scrollY;
+		const set = () => cta.current?.toggleAttribute('data-rest', !up || seen.size > 0);
+		const watch = new IntersectionObserver((entries) => {
+			for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+			set();
+		});
+		for (const el of document.querySelectorAll('.btn--big')) watch.observe(el);
+		const onScroll = () => {
+			const y = scrollY;
+			if (Math.abs(y - last) < 6) return;
+			up = y < last;
+			last = y;
+			set();
+		};
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => {
+			watch.disconnect();
+			window.removeEventListener('scroll', onScroll);
+		};
+	}, []);
 	return (
-		<header
-			data-header="1"
-			style={{
-				position: 'fixed',
-				zIndex: '20',
-				top: 'var(--header-top)',
-				left: 'calc(var(--margin) + env(safe-area-inset-left))',
-				right: 'calc(var(--margin) + env(safe-area-inset-right))',
-				display: 'flex',
-				alignItems: 'center',
-				justifyContent: 'space-between',
-				pointerEvents: 'none',
-				opacity: 'calc(1 - var(--header-off,0))',
-			}}
-		>
-			{/* Soft paper shadow like the buttons (.cta): the logo stays legible where bright clouds pass behind it
-			    (phone in landscape); a filter here and not on the img, which carries the light mode's invert */}
-			<div
-				data-hole="logo"
-				style={{
-					display: 'flex',
-					alignItems: 'center',
-					gap: 'var(--sp-10)',
-					filter:
-						'drop-shadow(0 0 3px rgb(var(--paper-rgb) / 0.9)) drop-shadow(0 0 10px rgb(var(--paper-rgb) / 0.7))',
-				}}
-			>
-				<img
-					src="/manawg-mark-white-80.webp"
-					data-invert=""
-					alt=""
-					width={416}
-					height={346}
-					style={{ height: '22px', width: 'auto' }}
-				/>
-				<span
-					style={{
-						fontFamily: "'Inter Tight','Inter Tight Fallback',sans-serif",
-						fontWeight: '600',
-						fontSize: 'var(--t-20)',
-						letterSpacing: '-0.03em',
-					}}
-				>
-					ManaWG
-				</span>
-			</div>
+		<header data-header="" className={s.header}>
 			<a
-				data-hole="cta"
+				ref={cta}
+				data-rest=""
 				data-cta="header_create"
-				href={appUrl(dict.links.create)}
-				className="cta cta--solid"
-				style={{ pointerEvents: 'auto', opacity: 'calc(1 - var(--header-cta-out,0))' }}
+				href={appUrl(links.create)}
+				className={`btn btn--line btn--small ${s.cta}`}
 			>
-				{dict.header.cta}
+				{header.cta}
 			</a>
 		</header>
 	);

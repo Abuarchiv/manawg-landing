@@ -19,9 +19,14 @@ export function cleaningRota(
 	};
 }
 
-/** Table as CSV (separator `sep`, semicolon by default; CRLF, BOM first), shared by the generator and the download. */
+/**
+ * Table as CSV (separator `sep`, semicolon by default; CRLF, BOM first), shared by the generator and
+ * the download. A name that starts like a formula gets an apostrophe, so a spreadsheet reads it as text.
+ */
 export function tableToCsv(header: string[], rows: string[][], sep = ';'): string {
-	const field = (value: string): string =>
-		value.includes(sep) || /["\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+	const field = (raw: string): string => {
+		const value = /^[=+\-@\t]/.test(raw) ? `'${raw}` : raw;
+		return value.includes(sep) || /["\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+	};
 	return `\uFEFF${[header, ...rows].map((row) => row.map(field).join(sep)).join('\r\n')}\r\n`;
 }

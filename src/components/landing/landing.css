@@ -1,361 +1,57 @@
-/* Tokens, modes and classes of the landing.
+/* Tokens and shared classes of the landing.
    Rule for a design value d: clamp(MIN, min(d/12,8 vw, d/8 svh), MAX). At 1280 x 800 this yields exactly d. */
-/* Breathing of the end layer (scenes/end/hand sets it every frame on the phone carrier): not inherited,
-   otherwise the browser recalculates the styles of the whole phone layer every frame although only the
-   carrier's transform reads them */
-@property --ax {
-	syntax: "<length>";
-	inherits: false;
-	initial-value: 0px;
-}
-@property --ay {
-	syntax: "<length>";
-	inherits: false;
-	initial-value: 0px;
-}
-@property --ar {
-	syntax: "<angle>";
-	inherits: false;
-	initial-value: 0deg;
-}
 :root {
 	/* Type */
-	--t-label: 11px; /* one mono step for all labels (nothing below 10 px) */
-	--t-13: 13px;
-	--t-14: 14px;
-	--t-15: 15px;
-	--t-body: clamp(15px, min(1.25vw, 2svh), 17.5px);
 	--t-17: clamp(15px, min(1.328125vw, 2.125svh), 18.5px);
-	--t-18: clamp(16px, min(1.40625vw, 2.25svh), 19.5px);
-	--t-19: clamp(16px, min(1.484375vw, 2.375svh), 20.5px);
-	--t-20: clamp(17px, min(1.5625vw, 2.5svh), 21px);
-	--t-26: clamp(20px, min(2.03125vw, 3.25svh), 28px);
-	--t-30: clamp(24px, min(2.34375vw, 3.75svh), 33px);
-	--t-32: clamp(24px, min(2.5vw, 4svh), 35px);
-	--t-40: clamp(28px, min(3.125vw, 5svh), 44px);
-	--t-44: clamp(28px, min(3.4375vw, 5.5svh), 48px);
-	--t-64: clamp(38px, min(5vw, 8svh), 72px);
-	--t-72: clamp(40px, min(5.625vw, 9svh), 80px);
-	--t-80: clamp(46px, min(6.25vw, 10svh), 88px);
-	--t-96: clamp(54px, min(7.5vw, 12svh), 104px);
-	--t-176: clamp(88px, min(10.9vw, 17.5svh), 140px); /* loader digit, at most 140 px */
-	--t-200: clamp(80px, min(15.625vw, 25svh), 216px);
 
 	/* Margins and section spacing */
 	--margin: clamp(20px, min(3.125vw, 5svh), 48px);
 	--margin-header: clamp(16px, min(2.1875vw, 3.5svh), 32px);
-	--section-top: clamp(56px, min(7.5vw, 12svh), 105.6px);
-	--section-bottom: clamp(64px, min(9.375vw, 15svh), 132px);
 	--anchor: 110px;
 	--header-top: max(var(--margin-header), calc(env(safe-area-inset-top) + 8px));
 	--header-bottom: calc(var(--header-top) + 40px + 8px);
 
 	/* Spacing and widths */
-	--sp-10: clamp(5px, min(0.78125vw, 1.25svh), 11px);
-	--sp-12: clamp(6px, min(0.9375vw, 1.5svh), 13.2px);
-	--sp-14: clamp(7px, min(1.09375vw, 1.75svh), 15.4px);
 	--sp-16: clamp(8px, min(1.25vw, 2svh), 17.6px);
-	--sp-18: clamp(9px, min(1.40625vw, 2.25svh), 19.8px);
-	--sp-20: clamp(10px, min(1.5625vw, 2.5svh), 22px);
-	--sp-22: clamp(11px, min(1.71875vw, 2.75svh), 24.2px);
-	--sp-24: clamp(12px, min(1.875vw, 3svh), 26.4px);
-	--sp-26: clamp(13px, min(2.03125vw, 3.25svh), 28.6px);
 	--sp-28: clamp(14px, min(2.1875vw, 3.5svh), 30.8px);
 	--sp-32: clamp(16px, min(2.5vw, 4svh), 35.2px);
-	--sp-36: clamp(18px, min(2.8125vw, 4.5svh), 39.6px);
 	--sp-40: clamp(20px, min(3.125vw, 5svh), 44px);
-	--sp-44: clamp(22px, min(3.4375vw, 5.5svh), 48.4px);
-	--sp-48: clamp(24px, min(3.75vw, 6svh), 52.8px);
-	--sp-56: clamp(28px, min(4.375vw, 7svh), 61.6px);
-	--sp-60: clamp(30px, min(4.6875vw, 7.5svh), 66px);
-	--sp-64: clamp(32px, min(5vw, 8svh), 70.4px);
 	--sp-72: clamp(36px, min(5.625vw, 9svh), 79.2px);
-	--sp-96: clamp(48px, min(7.5vw, 12svh), 105.6px);
-	--sp-120: clamp(60px, min(9.375vw, 15svh), 132px);
-	--sp-150: clamp(75px, min(11.71875vw, 18.75svh), 165px);
-	--w-340: clamp(170px, min(26.5625vw, 42.5svh), 374px);
-	--w-380: clamp(190px, min(29.6875vw, 47.5svh), 418px);
-	--w-420: clamp(210px, min(32.8125vw, 52.5svh), 462px);
-	--w-440: clamp(220px, min(34.375vw, 55svh), 484px);
-	--w-520: clamp(260px, min(40.625vw, 65svh), 572px);
-	--w-640: clamp(320px, min(50vw, 80svh), 704px);
-	--h-150: clamp(75px, min(11.71875vw, 18.75svh), 165px);
-	--h-520: clamp(260px, min(40.625vw, 65svh), 572px);
-
-	/* Controls */
-	--cta-h: 32px;
-	--cta-fs: 12px;
-	--cta-large-h: 32px;
-	--cta-large-fs: 13px;
-	--faq-mark: clamp(20px, 1.7vw, 22px);
-	--time: 140ms; /* transitions of the interaction states, 120 to 160 ms */
-	--hairline: rgb(var(--ink-rgb) / 0.18);
 }
 
-/* Base styles of the frame */
 #final {
+	/* A hundredth of a scene's width; a narrow window looks at a part of the scene, enlarged */
+	--u: 1vw;
 	position: relative;
-	background: var(--paper);
-	color: var(--ink);
-	font-family: Inter, "Inter Fallback", system-ui, sans-serif;
 	overflow-x: clip;
 }
-#final [data-sec]:focus {
-	outline: none;
+@media (max-aspect-ratio: 4 / 5) {
+	#final {
+		--u: 1.75vw;
+	}
 }
 #final [data-sec] {
 	scroll-margin-top: var(--anchor);
+}
+#final [data-sec]:focus {
+	outline: none;
 }
 /* Keyboard focus: controls land below the header band instead of being hidden behind it */
 #final :is(a, button, input, [tabindex="0"]):not([data-sec]) {
 	scroll-margin-top: calc(var(--header-bottom) + 16px);
 }
 
-/* Class contract. SHELL styles hover, focus and active centrally here.
-   Buttons are fine mono text in brackets, without fill and without a box: visible height 32 px,
-   hit area 44 px (6 px padding above and below, offset by a negative margin).
-   The primary button (--voll) is bright with a hairline, the others are muted. Hover and focus: the brackets
-   open, the line runs in, the text goes to full brightness. */
-.cta,
-.tab {
-	box-sizing: border-box;
-	position: relative;
-	display: inline-flex;
-	align-items: center;
-	gap: 0.7em;
-	height: calc(var(--cta-h) + 12px);
-	margin-block: -6px;
-	padding: 6px 0;
-	font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
-	font-size: var(--cta-fs);
-	font-weight: 500;
-	line-height: 1;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	white-space: nowrap;
-	flex-shrink: 0;
-	cursor: pointer;
-	text-decoration: none;
-	color: rgb(var(--ink-rgb) / 0.7);
-	/* no fill: legibility over the artwork (mountain, hand, ASCII) comes from a soft dark shadow */
-	text-shadow:
-		0 0 10px rgb(var(--paper-rgb) / 0.85),
-		0 0 2px rgb(var(--paper-rgb) / 0.6);
-	background: transparent no-repeat;
-	border: 0;
-	border-radius: 2px;
-	background-image: linear-gradient(var(--ink), var(--ink));
-	background-position: 0 29px;
-	background-size: 0 1px;
-	transition:
-		color var(--time) ease,
-		gap var(--time) ease,
-		background-size var(--time) ease,
-		transform var(--time) ease;
-}
-.cta::before,
-.cta::after,
-.tab::before,
-.tab::after {
-	opacity: 0.6;
-	transition: opacity var(--time) ease;
-}
-.cta::before,
-.tab::before {
-	content: "[";
-}
-.cta::after,
-.tab::after {
-	content: "]";
-}
-/* Tabs: only the selected one shows brackets, the others are plain text */
-.tab:not([aria-selected="true"])::before,
-.tab:not([aria-selected="true"])::after {
-	content: none;
-}
-.tab {
-	--cta-h: 32px;
-	--cta-fs: 12px;
-	color: rgb(var(--ink-rgb) / 0.5);
-}
-.tab[aria-selected="true"] {
-	color: var(--ink);
-	background-image: linear-gradient(rgb(var(--ink-rgb) / 0.45), rgb(var(--ink-rgb) / 0.45));
-	background-size: 100% 1px;
-}
-.cta--solid {
-	color: var(--ink);
-	background-image:
-		linear-gradient(var(--ink), var(--ink)),
-		linear-gradient(rgb(var(--ink-rgb) / 0.45), rgb(var(--ink-rgb) / 0.45));
-	background-position:
-		0 29px,
-		0 29px;
-	background-size:
-		0 1px,
-		100% 1px;
-}
-.cta--solid::before,
-.cta--solid::after {
-	opacity: 0.85;
-}
-.cta--dark {
-	color: rgb(var(--ink-rgb) / 0.88);
-}
-/* Light mode: mountain and clouds are drawn in full ink there (hero.ts, sky.ts), the dark mode's single soft halo
-   drowns in the dense strokes. A tighter, stronger paper halo keeps the labels legible. */
-:root[data-theme="light"] .cta {
-	text-shadow:
-		0 0 2px var(--paper),
-		0 0 4px var(--paper),
-		0 0 8px var(--paper),
-		0 0 16px rgb(var(--paper-rgb) / 0.85);
-}
-.cta:focus-visible,
-.tab:focus-visible {
-	color: var(--ink);
-	gap: 1.1em;
-	background-size: 100% 1px;
-	outline: 2px solid var(--ink);
-	outline-offset: 0;
-}
-.cta:focus-visible::before,
-.cta:focus-visible::after {
-	opacity: 1;
-}
-.cta--large {
-	font-size: var(--cta-large-fs);
-}
-.label {
-	font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
-	font-size: var(--t-label);
-	font-weight: 500;
-	letter-spacing: 0.1em;
-	color: var(--text-3);
-}
-.hairline {
-	height: 1px;
-	background: var(--hairline);
-}
-/* Questions: accordion with height animation via grid-template-rows */
-.faq-row {
-	/* Width of the number column: 3.2 em of the 11 px label */
-	--faq-num: 35.2px;
-	border-top: 1px solid var(--hairline);
-	padding-bottom: var(--sp-26);
-}
-.faq-question {
-	all: unset;
-	box-sizing: border-box;
-	width: 100%;
-	display: flex;
-	justify-content: space-between;
-	align-items: baseline;
-	gap: var(--sp-24);
-	padding: var(--sp-26) 0 0;
-	min-height: 44px;
-	cursor: pointer;
-	font-family: "Inter Tight", "Inter Tight Fallback", sans-serif;
-	font-weight: 600;
-	font-size: var(--t-32);
-	letter-spacing: -0.03em;
-	line-height: 1.2;
-	overflow-wrap: break-word;
-	opacity: 0.72;
-	transition: opacity var(--time) ease;
-}
-/* Hanging indent: a wrapped question continues beside its number, not below it */
-.faq-question > span:first-child {
-	min-width: 0;
-	padding-left: var(--faq-num);
-	text-indent: calc(-1 * var(--faq-num));
-}
-.faq-question:focus-visible {
-	outline: 2px solid var(--ink);
-	outline-offset: 3px;
-}
-.faq-question[aria-expanded="true"] {
-	opacity: 1;
-}
-.faq-mark {
-	flex-shrink: 0;
-	position: relative;
-	width: var(--faq-mark);
-	height: var(--faq-mark);
-	align-self: flex-start;
-	margin-top: calc(0.6 * var(--t-32) - var(--faq-mark) / 2);
-	transition: transform var(--time) ease;
-}
-/* Plus made of two 1 px strokes; when open the vertical one scales to 0 (200 ms): plus and minus share the same metrics */
-.faq-mark i {
-	position: absolute;
-	background: currentColor;
-}
-.faq-mark i:first-child {
-	left: 15%;
-	right: 15%;
-	top: calc(50% - 0.5px);
-	height: 1px;
-}
-.faq-mark i:last-child {
-	top: 15%;
-	bottom: 15%;
-	left: calc(50% - 0.5px);
-	width: 1px;
-	transition: transform 0.2s ease;
-}
-.faq-question[aria-expanded="true"] .faq-mark i:last-child {
-	transform: scaleY(0);
-}
-.faq-answer {
-	display: grid;
-	grid-template-rows: 0fr;
-	visibility: hidden;
-	transition:
-		grid-template-rows 0.3s ease,
-		visibility 0s linear 0.3s;
-}
-.faq-answer[data-open="true"] {
-	grid-template-rows: 1fr;
-	visibility: visible;
-	transition-delay: 0s;
-}
-.faq-inner {
-	min-height: 0;
-	overflow: hidden;
-}
-.faq-num {
-	display: inline-block;
-	min-width: var(--faq-num);
-	text-indent: 0;
-	vertical-align: 0.5em;
-	/* The closed question dims to 0.72; these keep the dimmed number above 4.5:1 against the paper. */
-	color: #a6a6a6;
-}
-:root[data-theme="light"] .faq-num {
-	color: #333;
-}
-.faq-inner p {
+/* Shared classes of the home page.
+   Type: display lines are set in roman capitals, like the lettering under a plate. */
+.display {
 	margin: 0;
-	padding-top: var(--sp-14);
-	font-size: var(--t-17);
-	line-height: 1.5;
-	opacity: 0.72;
-	max-width: var(--w-640);
+	font-family: var(--font-display);
+	font-weight: 400;
+	line-height: 0.98;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+	text-wrap: balance;
 }
-
-/* Footer links: hit height 44 px */
-.footer-link {
-	display: flex;
-	align-items: center;
-	min-height: 44px;
-	font-size: var(--t-14);
-	opacity: 0.72;
-	cursor: pointer;
-	text-decoration: none;
-	transition: opacity var(--time) ease;
-}
-
 /* screen readers only */
 .sr-only {
 	position: absolute;
@@ -369,134 +65,31 @@
 	border: 0;
 }
 
-/* "Skip to content": hidden until focused by keyboard */
+/* "Skip to content": the first tab stop, hidden until focused by keyboard, then below the header */
 .skip-link {
 	position: fixed;
+	top: calc(var(--header-bottom) + 8px);
 	left: calc(var(--margin) + env(safe-area-inset-left));
+	z-index: 22;
 	width: 1px;
 	height: 1px;
 	overflow: hidden;
 	clip-path: inset(50%);
 	white-space: nowrap;
+	font-size: 15px;
 	color: var(--ink);
 	text-decoration: none;
-}
-/* The skip link is the first tab stop and appears below the header band */
-.skip-link {
-	top: calc(var(--header-bottom) + 8px);
-	z-index: 22;
 }
 .skip-link:focus-visible {
 	width: auto;
 	height: auto;
 	overflow: visible;
 	clip-path: none;
-	padding: 8px 12px;
+	padding: 10px 14px;
 	background: var(--paper);
-	border: 1px solid rgb(var(--ink-rgb) / 0.4);
-	border-radius: 8px;
 	outline: 2px solid var(--ink);
 	outline-offset: 2px;
 }
 #content:focus {
 	outline: none;
-}
-
-/* Header: no veil over the artwork, which runs edge to edge up to the top. When content (text) runs under the
-   header, HeaderMask fades out the band. The logo has no background of its own. */
-
-[data-header][inert] {
-	visibility: hidden;
-}
-
-/* Focus on light surfaces */
-[data-hell]:focus-visible,
-[data-hell] :focus-visible {
-	outline-color: var(--paper);
-}
-
-/* Hover only with a pointer, active everywhere */
-@media (hover: hover) {
-	.cta:hover,
-	.tab:hover {
-		color: var(--ink);
-		gap: 1.1em;
-		background-size: 100% 1px;
-	}
-	.cta:hover::before,
-	.cta:hover::after {
-		opacity: 1;
-	}
-	.faq-question:hover {
-		opacity: 1;
-	}
-	.faq-question[aria-expanded="false"]:hover .faq-mark {
-		transform: rotate(90deg);
-	}
-	.footer-link:hover {
-		opacity: 1;
-		text-decoration: underline;
-		text-underline-offset: 3px;
-	}
-}
-.cta:active {
-	transform: scale(0.98);
-}
-
-/* The stages before these sections end with their lower part empty (the overview of the flat fills the upper
-   58 % in landscape and about 78 % in portrait; the last depth sentence is gone by then, depth/tunnel.ts). The
-   sections rise into that room while the stage still stands, so no empty screen passes between them. */
-#so-gehts {
-	z-index: 2;
-	margin-top: -30lvh;
-}
-#final[data-mode="portrait"] #so-gehts {
-	margin-top: -8lvh;
-}
-#fragen {
-	margin-top: -25lvh;
-}
-
-/* Reduced motion: no transition animation except opacity, intro shortened to four screens
-   (the stage reads its distance from the section height, stage.ts) */
-@media (prefers-reduced-motion: reduce) {
-	#intro {
-		height: calc(5 * 100lvh) !important;
-	}
-	#so-gehts,
-	#final[data-mode="portrait"] #so-gehts,
-	#fragen {
-		margin-top: 0;
-	}
-	.cta,
-	.tab,
-	.faq-mark,
-	.faq-answer {
-		transition-property: opacity;
-	}
-	.faq-answer {
-		transition-duration: 0s;
-	}
-	.cta:active {
-		transform: none;
-	}
-	.faq-question[aria-expanded="false"]:hover .faq-mark {
-		transform: none;
-	}
-}
-
-/* Light theme: the scroll hint stands on the engraved foot of the mountain, gray ink breaks up in its strokes */
-:root[data-theme="light"] [data-hints] > div {
-	color: var(--ink);
-	text-shadow:
-		0 0 6px var(--paper),
-		0 0 2px var(--paper);
-}
-
-/* Stacked hero (portrait, narrow windows): the demo phone is cut by the lower edge and already says "scroll";
-   the hint would sit on its frame (Hints.tsx) */
-@media (max-aspect-ratio: 1 / 1), (max-width: 699px) and (min-height: 500px) {
-	[data-hints] > div {
-		display: none;
-	}
 }

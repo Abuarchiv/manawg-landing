@@ -23,6 +23,7 @@ Hinweis zum Namen: ManaWG ist eine Haushalts-App für Wohngemeinschaften und hat
 ## Seiten
 
 - [Startseite](https://manawg.com/): Überblick
+- Startseite in weiteren Sprachen: [English](https://manawg.com/en), [Español](https://manawg.com/es), [Français](https://manawg.com/fr), [Italiano](https://manawg.com/it), [Nederlands](https://manawg.com/nl), [Polski](https://manawg.com/pl), [Português](https://manawg.com/pt), [Türkçe](https://manawg.com/tr)
 - [WG-App im Überblick](https://manawg.com/wg-app)
 - [Putzplan](https://manawg.com/putzplan)
 - [WG-Kasse](https://manawg.com/wg-kasse)
@@ -85,6 +86,7 @@ Hinweis zum Namen: ManaWG ist eine Haushalts-App für Wohngemeinschaften und hat
 ## Rahmen
 
 - Preis: kostenlos
-- Sprachen: Deutsch, Englisch und Spanisch (englische Fassung: https://manawg.com/en/llms.txt)
+- Sprachen der App: Deutsch, Englisch und Spanisch (englische Fassung dieser Datei: https://manawg.com/en/llms.txt)
+- Sprachen der Website: die Startseite in neun Sprachen (Deutsch, Englisch, Spanisch, Französisch, Italienisch, Niederländisch, Polnisch, Portugiesisch, Türkisch), alle weiteren Seiten auf Deutsch und Englisch
 - Plattform: Web-App (PWA) für iPhone, Android und Desktop
 - Keine Werbung; Daten liegen in Frankfurt am Main (EU)

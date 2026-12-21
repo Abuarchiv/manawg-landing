@@ -1,0 +1,65 @@
+/* A slip of paper at the foot of the window. It comes up once the page has opened. */
+.hint {
+	position: absolute;
+	z-index: 30;
+	left: 50%;
+	bottom: max(16px, env(safe-area-inset-bottom));
+	translate: -50% 0;
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px 20px;
+	width: max-content;
+	max-width: calc(100vw - 32px);
+	padding: 12px 20px;
+	background: var(--paper);
+	border: 1px solid var(--ink);
+	font-size: 15px;
+	line-height: 1.4;
+	animation: rise 0.6s 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hint p {
+	margin: 0;
+}
+.hint button {
+	all: unset;
+	min-height: 44px;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.hint button:hover {
+	text-decoration: none;
+}
+.hint button:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 3px;
+}
+/* On a phone one row: the button already says it in the visitor's language */
+@media (max-width: 760px) {
+	.hint {
+		flex-wrap: nowrap;
+		padding: 6px 16px 6px 8px;
+	}
+	.hint p {
+		display: none;
+	}
+}
+@keyframes rise {
+	from {
+		visibility: hidden;
+		translate: -50% calc(100% + 24px);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.hint {
+		animation: none;
+	}
+}
+@media print {
+	.hint {
+		display: none;
+	}
+}

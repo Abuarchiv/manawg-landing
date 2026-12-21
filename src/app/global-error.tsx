@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
+import { SYSTEM } from '@/content/system';
+import { LANGUAGES, type Locale, localeOfPath } from '@/lib/locale';
 import { reportError } from '@/lib/telemetry';
 
 const noSubscription = () => () => {};
@@ -18,14 +20,15 @@ export default function GlobalError({
 	}, [error]);
 
 	// The root layouts are gone when this renders, so the language comes from the path. The server
-	// snapshot is German, which keeps hydration consistent; the client switches to English right after.
-	const en = useSyncExternalStore(
+	// snapshot is German, which keeps hydration consistent; the client switches right after.
+	const locale = useSyncExternalStore<Locale>(
 		noSubscription,
-		() => /^\/en(\/|$)/.test(location.pathname),
-		() => false,
+		() => localeOfPath(location.pathname),
+		() => 'de',
 	);
+	const t = SYSTEM[locale].error;
 	return (
-		<html lang={en ? 'en-GB' : 'de'} suppressHydrationWarning>
+		<html lang={LANGUAGES[locale].lang} suppressHydrationWarning>
 			<body
 				style={{
 					fontFamily: 'system-ui',
@@ -38,12 +41,8 @@ export default function GlobalError({
 					justifyContent: 'center',
 				}}
 			>
-				<h2 style={{ fontSize: 24, fontWeight: 600 }}>
-					{en ? 'This page could not be shown.' : 'Die Seite konnte nicht angezeigt werden.'}
-				</h2>
-				<p style={{ marginTop: 8, opacity: 0.7 }}>
-					{en ? 'Please try again.' : 'Bitte versuche es erneut.'}
-				</p>
+				<h2 style={{ fontSize: 24, fontWeight: 600 }}>{t.title}</h2>
+				<p style={{ marginTop: 8, opacity: 0.7 }}>{t.text}</p>
 				<button
 					type="button"
 					onClick={() => reset()}
@@ -55,7 +54,7 @@ export default function GlobalError({
 						cursor: 'pointer',
 					}}
 				>
-					{en ? 'Try again' : 'Erneut versuchen'}
+					{t.retry}
 				</button>
 			</body>
 		</html>

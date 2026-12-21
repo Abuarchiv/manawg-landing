@@ -26,23 +26,62 @@ pnpm dev                                                 # http://localhost:3100
 
 ## Rules for changes
 
-- **Both languages.** A page that exists in German and English changes in both. German pages live
-  in `src/topics/de/` and `src/app/(de)/`, English in `src/topics/en/` and `src/app/(en)/en/`.
-  A new topic needs an entry in the slug map in `src/lib/locale.ts`. Both languages use the same
-  files: product and comparison pages in `topics.ts`, guides in `guides-money.ts`,
-  `guides-home.ts` or `guides-moving.ts`, in the same place on both sides.
+- **German and English together.** A page that exists in German and English changes in both. German
+  pages live in `src/topics/de/` and `src/app/(de)/`, English in `src/topics/en/` and
+  `src/app/(en)/en/`. The other seven languages have the home page only.
 - **Facts must match the app.** Describe only what ManaWG really does today. If you are unsure,
   check the app repository.
 - **Legal pages.** The German imprint, privacy policy and terms are the binding versions. Changes
   to them need an issue first; the English pages translate them.
-- **Home page design.** The layout, scene order, sizes and motion of the home page follow a fixed
-  design. Copy fixes are welcome; changes to layout or motion need an issue first.
+- **Home page design.** The layout, the plates, the motion and the type of the home page follow a
+  fixed design. Copy fixes are welcome; changes to layout or motion need an issue first.
+- **Copy.** Texts of the home page live in `src/content/home/<locale>.ts`, one file per language.
+  They use no en dash or em dash, and the unit tests check lengths and completeness.
+
+## Add a language
+
+The home page can be offered in any language; the guides, calculators, demo and legal pages stay in
+German and English. A native speaker's review is the best contribution. The steps:
+
+1. Add the language to `LANGUAGES` in `src/lib/locale.ts`: its name in itself, the `<html lang>`
+   value, the full BCP 47 tag, and the `og:locale`. If the app itself has the language, add it to
+   `APP_LOCALES` too.
+2. Copy `src/content/home/en.ts` to `src/content/home/<locale>.ts` and translate every string. The
+   exported constant is named after the language code, as in `export const pl: HomeCopy`. Keep the
+   limits stated in `src/content/home/types.ts` and checked by `home.test.ts`: the lines of the title
+   and the finale are short, because they are set large, and every answer opens with its short form.
+3. Register the file in `src/content/home/index.ts`.
+4. Add the texts of the 404 page, the error page and the language offer to `src/content/system.ts`.
+   The offer is written in the language it offers.
+5. Add the preview picture `public/og-<locale>.jpg` (1200 x 630 pixels) next to the others.
+6. Run `pnpm typecheck && pnpm test`. The type checker names every register that still lacks the
+   language. The address `/<locale>`, `hreflang`, the sitemap, the language menu in the footer, the
+   redirect for visitors and the 404 page follow from the register without further changes, and
+   `pnpm test:e2e` checks them.
+
+## Add or change a guide
+
+1. Write the German page in the file of its kind in `src/topics/de/` (`topics.ts` for product and
+   comparison pages, `guides-money.ts`, `guides-home.ts` or `guides-moving.ts` for guides) and the
+   English page in the same file of `src/topics/en/`.
+2. Map the slugs in `TOPIC_SLUG_EN` in `src/lib/locale.ts`, and place the German slug in a group in
+   `src/topics/groups.ts`.
+3. List the page in `public/llms.txt` and `public/en/llms.txt`; a unit test fails when a topic is
+   missing there.
+4. Give a legal or financial claim its `sources` and set `updated` to the date of the change; the
+   sitemap and the feeds read it.
 
 ## Before you open the pull request
 
 ```sh
 pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e
 ```
+
+`pnpm test:e2e` serves the build on port 3200 and needs Chromium once
+(`pnpm exec playwright install chromium`). If a dev server runs, build into another folder with
+`NEXT_DIST_DIR=.next-check pnpm build`, run `NEXT_DIST_DIR=.next-check pnpm test:e2e`, and delete the
+folder afterwards. `pnpm format` fixes formatting. After changing the printable cleaning rotas
+(`scripts/build-rota-templates.mts`), run `pnpm templates` and commit the PDFs it changes.
 
 Describe what changed and why, and link the issue if there is one. Keep a pull request to one
 topic.

@@ -1,0 +1,117 @@
+/* The way down the column: a tall stretch of page with one window standing in it. */
+.way {
+	height: 960svh;
+	contain: layout;
+}
+.stage {
+	position: sticky;
+	top: 0;
+	height: 100svh;
+	overflow: clip;
+	background: var(--paper);
+	color: var(--text);
+}
+.stage canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+/* The words stand beside the column, left and right by turns; each rolls in from below and out above */
+.fact {
+	--roll: 1;
+	position: absolute;
+	left: var(--margin);
+	top: 50%;
+	width: calc(29 * var(--u));
+	transform: translateY(-50%);
+}
+.fact[data-fact="right"] {
+	left: auto;
+	right: var(--margin);
+	width: calc(31 * var(--u));
+}
+.fact h3,
+.fact p {
+	overflow-x: visible;
+	overflow-y: clip;
+	margin: 0;
+}
+.fact span {
+	display: block;
+	transform: translateY(calc(var(--roll) * 104%));
+}
+.fact h3 {
+	font-family: var(--font-display);
+	font-size: calc(4.4 * var(--u) * var(--fit));
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+}
+.fact p {
+	max-width: 21em;
+	margin-top: calc(1.4 * var(--u));
+	font-size: clamp(15px, calc(1.35 * var(--u)), 24px);
+	line-height: 1.42;
+	text-wrap: pretty;
+}
+
+@media (max-aspect-ratio: 9 / 10) {
+	.way {
+		height: 860svh;
+	}
+	.fact,
+	.fact[data-fact="right"] {
+		top: calc(var(--header-top) + 54px);
+		left: var(--margin);
+		right: var(--margin);
+		width: auto;
+		transform: none;
+	}
+	.fact h3 {
+		font-size: calc(
+			min(10vw, 64px) *
+			min(1, var(--fit) * 1.22)
+		); /* the whole width: room for 19 letters */
+	}
+	.fact p {
+		max-width: 27em;
+		margin-top: 10px;
+		font-size: clamp(16px, 2.5vw, 22px);
+	}
+}
+
+/* Without motion: one picture of the column, and the words under it in two columns */
+.way[data-still] {
+	height: auto;
+}
+.way[data-still] .stage {
+	position: static;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: calc(3 * var(--u)) var(--margin);
+	height: auto;
+	padding: 0 var(--margin);
+}
+.way[data-still] picture {
+	grid-column: 1 / -1;
+	order: -1;
+}
+.way[data-still] img {
+	width: 100%;
+	height: auto;
+}
+.way[data-still] .fact {
+	--roll: 0;
+	position: static;
+	width: auto;
+	transform: none;
+}
+@media (max-aspect-ratio: 9 / 10) {
+	.way[data-still] .stage {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

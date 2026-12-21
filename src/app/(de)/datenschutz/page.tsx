@@ -15,15 +15,15 @@ export default function PrivacyPage() {
 			locale="de"
 			page="privacy"
 			title="Datenschutzerklärung"
-			intro={<p className="text-sm text-(--text-3) mb-8">Stand: 11. Dezember 2026</p>}
+			intro={<p className="text-sm text-(--text) mb-8">Stand: 21. Dezember 2026</p>}
 		>
 			{/* 1. Controller */}
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">1. Verantwortlicher</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">1. Verantwortlicher</h2>
 				<p>Abubakar Abditube</p>
 				<p>
 					E-Mail:{' '}
-					<a href="mailto:info@manawg.com" className="break-all">
+					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
 				</p>
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
 
 			{/* 2. Data protection officer */}
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">2. Datenschutzbeauftragter</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">2. Datenschutzbeauftragter</h2>
 				<p>
 					ManaWG wird von Abubakar Abditube privat betrieben. Ein Datenschutzbeauftragter ist nicht
 					benannt.
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
 
 			{/* 3. Who we are */}
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">3. Wer wir sind</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">3. Wer wir sind</h2>
 				<p>
 					ManaWG ist eine App für Wohngemeinschaften. Wir verkaufen keine personenbezogenen Daten
 					und schalten keine Werbung. Für die Produktanalyse übermitteln wir nur die in Abschnitt 4f
@@ -52,9 +52,9 @@ export default function PrivacyPage() {
 
 			{/* 4. Processing activities */}
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">4. Verarbeitungstätigkeiten</h2>
+				<h2 className="text-lg font-semibold text-(--text) mb-2">4. Verarbeitungstätigkeiten</h2>
 
-				<h3 id="4a" className="text-base font-semibold text-(--text-1) mb-2 mt-4">
+				<h3 id="4a" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4a. Konto, Authentifizierung und lokale Daten
 				</h3>
 				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
 					</li>
 					<li>
 						<strong>Speicherdauer:</strong> Kontodaten speichern wir, bis du dein Konto über{' '}
-						<em>Einstellungen → Zugang → Konto löschen</em> löschst. Lokale Daten bleiben im
+						<em>Einstellungen → Zugang → „Konto löschen“</em> löschst. Lokale Daten bleiben im
 						Browser, bis du dessen Speicher manuell löschst; offline vorgemerkte Aktionen samt
 						Belegfotos hält die App bis zu etwa 7 Tage vor, bis sie synchronisiert sind.
 					</li>
@@ -105,7 +105,7 @@ export default function PrivacyPage() {
 					</li>
 				</ul>
 
-				<h3 id="4b" className="text-base font-semibold text-(--text-1) mb-2 mt-4">
+				<h3 id="4b" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4b. WG-Daten (WG-Name, Mitgliedschaften, Ausgaben, Fixkosten, Putzplan, Einkaufsliste,
 					Vorräte, Kalender, Pinnwand, Chat)
 				</h3>
@@ -136,7 +136,7 @@ export default function PrivacyPage() {
 					</li>
 				</ul>
 
-				<h3 id="4c" className="text-base font-semibold text-(--text-1) mb-2 mt-4">
+				<h3 id="4c" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4c. Technische Logs und Fehlerdiagnose
 				</h3>
 				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
@@ -193,7 +193,7 @@ export default function PrivacyPage() {
 					</li>
 				</ul>
 
-				<h3 id="4d" className="text-base font-semibold text-(--text-1) mb-2 mt-4">
+				<h3 id="4d" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4d. Foto-Uploads
 				</h3>
 				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
@@ -232,7 +232,7 @@ export default function PrivacyPage() {
 					übernimmst; dann sendet ManaWG die erkannten Daten an die eigene Import-API.
 				</p>
 
-				<h3 id="4e" className="text-base font-semibold text-(--text-1) mb-2 mt-4">
+				<h3 id="4e" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4e. Rate-Limiting (Missbrauchsschutz)
 				</h3>
 				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
@@ -265,7 +265,7 @@ export default function PrivacyPage() {
 					</li>
 				</ul>
 
-				<h3 id="4f" className="text-base font-semibold text-(--text-1) mb-2 mt-4">
+				<h3 id="4f" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4f. Produktanalyse ohne Analyse-Cookies (PostHog)
 				</h3>
 				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
@@ -334,7 +334,7 @@ export default function PrivacyPage() {
 					Inhaltsblocker können die Analyse verhindern; ManaWG funktioniert dann weiter.
 				</p>
 
-				<h3 id="4g" className="text-base font-semibold text-(--text-1) mb-2 mt-4">
+				<h3 id="4g" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4g. Push-Benachrichtigungen
 				</h3>
 				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
@@ -365,7 +365,7 @@ export default function PrivacyPage() {
 					</li>
 				</ul>
 
-				<h3 id="4h" className="text-base font-semibold text-(--text-1) mb-2 mt-4">
+				<h3 id="4h" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4h. Verbundene KI-Assistenten
 				</h3>
 				<p className="mb-3">
@@ -418,7 +418,7 @@ export default function PrivacyPage() {
 
 			{/* 5. Recipients and processors */}
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">
+				<h2 className="text-lg font-semibold text-(--text) mb-2">
 					5. Empfänger und Auftragsverarbeiter
 				</h2>
 				<p className="mb-2">Folgende Dienste erhalten Daten für die jeweils genannten Zwecke:</p>
@@ -477,22 +477,22 @@ export default function PrivacyPage() {
 
 			{/* 6. No advertising and no advertising profiles */}
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">
+				<h2 className="text-lg font-semibold text-(--text) mb-2">
 					6. Keine Werbung und keine Werbeprofile
 				</h2>
 				<p>
-					ManaWG enthält <strong>keine Werbung</strong>, <strong>kein Google Analytics</strong>
-					und keine Social-Media-Tracker. Wir verwenden Daten nicht für Werbung und verfolgen dich
-					nicht über verschiedene Websites hinweg. Die in Abschnitt 4f beschriebene Produktanalyse
-					ohne Analyse-Cookies dient der Weiterentwicklung von ManaWG; dafür werden keine
-					Analyseprofile angelegt. Die Konten für Anmeldung und WG-Mitgliedschaft sind davon
-					getrennt; sie sind in Abschnitt 4a beschrieben.
+					ManaWG enthält <strong>keine Werbung</strong>, <strong>kein Google Analytics</strong> und
+					keine Social-Media-Tracker. Wir verwenden Daten nicht für Werbung und verfolgen dich nicht
+					über verschiedene Websites hinweg. Die in Abschnitt 4f beschriebene Produktanalyse ohne
+					Analyse-Cookies dient der Weiterentwicklung von ManaWG; dafür werden keine Analyseprofile
+					angelegt. Die Konten für Anmeldung und WG-Mitgliedschaft sind davon getrennt; sie sind in
+					Abschnitt 4a beschrieben.
 				</p>
 			</section>
 
 			{/* 7. Cookies & local storage */}
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">
+				<h2 className="text-lg font-semibold text-(--text) mb-2">
 					7. Cookies und lokaler Browser-Speicher
 				</h2>
 				<p>
@@ -517,17 +517,15 @@ export default function PrivacyPage() {
 					Sprachlink anklickst oder von der Seite der anderen Sprache auf eine Sprachseite
 					wechselst, speichert das Cookie manawg_locale deine Wahl ein Jahr lang (Pfad /,
 					SameSite=Lax); es trägt denselben Namen wie das Sprach-Cookie der App, wird aber für
-					manawg.com getrennt gesetzt und nicht mit app.manawg.com geteilt. Im Local Storage
-					speichert der Schlüssel manawg-theme das gewählte Farbschema (hell oder dunkel), wenn du
-					es umschaltest; bei „System“ wird er entfernt. Im Session Storage merkt sich der Schlüssel
-					manawg-lader, dass der Einleitungsbildschirm in diesem Tab schon gezeigt wurde; er endet
-					mit dem Tab.
+					manawg.com getrennt gesetzt und nicht mit app.manawg.com geteilt. Schließt du den Hinweis
+					auf eine andere Sprache, merkt sich das Cookie manawg_hint das, bis du den Browser
+					schließt. Im Local Storage und im Session Storage legt die Website nichts ab.
 				</p>
 			</section>
 
 			{/* 8. Data subject rights */}
 			<section>
-				<h2 id="rechte" className="text-lg font-semibold text-(--text-1) mb-2">
+				<h2 id="rechte" className="text-lg font-semibold text-(--text) mb-2">
 					8. Deine Rechte (Betroffenenrechte)
 				</h2>
 				<p className="mb-2">Du kannst folgende Rechte uns gegenüber geltend machen:</p>
@@ -540,17 +538,17 @@ export default function PrivacyPage() {
 					</li>
 					<li>
 						<strong>Art. 17 DSGVO</strong>: Löschung. Du kannst dein Konto jederzeit löschen. Wähle
-						dazu <em>Einstellungen → Zugang → Konto löschen</em>. Dabei werden deine Anmeldedaten
+						dazu <em>Einstellungen → Zugang → „Konto löschen“</em>. Dabei werden deine Anmeldedaten
 						entfernt und du verlässt alle WGs. Daten einer WG, in der du allein bist, werden aus der
 						aktiven Datenbank entfernt; zugehörige Fotos siehe Abschnitt <a href="#4d">4d</a>.
 						Bleiben weitere Mitglieder in einer WG, bleibt dein Anzeigename an deinen bisherigen
 						Beiträgen stehen (siehe Abschnitt <a href="#4b">4b</a>). Wer in der WG Admin ist, kann
-						sie über <em>Einstellungen → Zugang → WG dauerhaft löschen</em> unwiderruflich
+						sie über <em>Einstellungen → Zugang → „WG dauerhaft löschen“</em> unwiderruflich
 						entfernen. Dann werden alle Mitglieder, Ausgaben, Listen, Aufgaben und Pinnwand-Beiträge
 						der WG aus der aktiven Datenbank entfernt. Der Abruf zugehöriger Bilder wird sofort
 						gesperrt; die physische Löschung folgt später (siehe Abschnitt <a href="#4d">4d</a>
 						). Du kannst eine weitergehende Löschung per E-Mail an{' '}
-						<a href="mailto:info@manawg.com" className="break-all">
+						<a href="mailto:info@manawg.com" className="break-words">
 							info@manawg.com
 						</a>{' '}
 						beantragen.
@@ -579,7 +577,7 @@ export default function PrivacyPage() {
 							href="https://datenschutz.hessen.de"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="break-all"
+							className="break-words"
 						>
 							https://datenschutz.hessen.de
 						</a>
@@ -587,7 +585,7 @@ export default function PrivacyPage() {
 				</ul>
 				<p className="mt-2 text-sm">
 					Anfragen an:{' '}
-					<a href="mailto:info@manawg.com" className="break-all">
+					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
 				</p>
@@ -610,7 +608,7 @@ export default function PrivacyPage() {
 
 			{/* 9. No automated decision-making */}
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">
+				<h2 className="text-lg font-semibold text-(--text) mb-2">
 					9. Keine automatisierte Entscheidungsfindung / Profiling
 				</h2>
 				<p>
@@ -622,7 +620,7 @@ export default function PrivacyPage() {
 
 			{/* 10. Obligation to provide data */}
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">
+				<h2 className="text-lg font-semibold text-(--text) mb-2">
 					10. Pflicht zur Bereitstellung der Daten
 				</h2>
 				<p>
@@ -635,7 +633,7 @@ export default function PrivacyPage() {
 
 			{/* 11. Updates */}
 			<section>
-				<h2 className="text-lg font-semibold text-(--text-1) mb-2">
+				<h2 className="text-lg font-semibold text-(--text) mb-2">
 					11. Aktualisierungen dieser Erklärung
 				</h2>
 				<p>

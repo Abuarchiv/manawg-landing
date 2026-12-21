@@ -1,134 +1,136 @@
-import { FAQ_DE } from './faq-de.ts';
-import type { HomeDict } from './types.ts';
+import type { HomeCopy } from './types.ts';
 
 // German copy of the home page.
-export const de: HomeDict = {
+export const de: HomeCopy = {
+	meta: {
+		title: 'Kostenlose WG-App: Ausgaben, Putzplan & Einkauf | ManaWG',
+		description:
+			'Die kostenlose, werbefreie WG-App auf Deutsch: Ausgaben teilen, Putzplan organisieren und gemeinsam einkaufen. Für eure WG im Browser, ohne App Store.',
+		imageAlt:
+			'Die WG-App, die mitzählt: der Titel in der Lichtung eines grün gestochenen Gartens mit Göttern, Haus und Schiff',
+	},
 	skip: 'Zum Inhalt springen',
-	aria: {
-		intro: 'Intro',
-		flat: 'Die Wohnung',
-		features: 'Funktionen',
-	},
-	links: {
-		create: '/signup?action=create',
-		invite: '/login',
-		inviteFooter: '/signup',
-		login: '/login',
-		guides: '/ratgeber',
-		legalNotice: '/impressum',
-		privacy: '/datenschutz',
-		terms: '/agb',
-		other: '/en',
-		install: '/wg-app#manawg-installieren-iphone-android-desktop',
-		openSource: '/open-source-wg-app',
-	},
 	header: { cta: 'WG erstellen' },
-	loader: { label: 'MANAWG · LÄDT DIE WG' },
-	hints: {
-		scroll: 'SCROLLEN',
-	},
 	hero: {
-		title: ['Die WG-App ', 'für eure WG.'],
-		sub: 'Die kostenlose WG-App: Ausgaben, Einkauf und Putzplan. Im Browser.',
+		title: ['Die WG-App, ', 'die mitzählt'],
+		sub: 'Ausgaben, Einkauf und Putzplan für eure WG. Kostenlos und ohne Werbung.',
 		create: 'WG erstellen',
-		install: 'Installieren',
-		trust: { openSource: 'Open Source', rest: ' · werbefrei · Daten in Frankfurt' },
+		next: 'Zum ersten Bild',
 	},
-	heroDemo: {
-		aria: 'Demo: ManaWG installieren und im WG-Alltag nutzen',
-		label: '[ DEMO ] IN 30 SEKUNDEN',
-		chapters: ['INSTALLIEREN', 'GELD TEILEN', 'PUTZPLAN', 'EINKAUF', 'ABSPRECHEN'],
-		pause: 'PAUSE',
-		play: 'ABSPIELEN',
+	film: {
+		lines: [
+			'Eure alten Listen kommen mit',
+			'Jeder trägt seinen Teil',
+			'Ein Haus für alle',
+			'Vier Götter zeigen die App',
+			'Auch Götter teilen sich die Küche',
+			'So kommt ManaWG aufs Handy',
+		],
+		notes: [
+			'ManaWG liest Ausgaben aus Splitwise, Splid und Settle Up als CSV ein.',
+			'Ausgaben teilt ihr gleichmäßig, nach Anteilen oder nach Betrag. Aufgaben bekommt, wer gerade am wenigsten zu tun hat.',
+		],
+		statement:
+			'ManaWG ist die App für eure WG. Sie hält fest, wer zahlt, wer einkauft und wer putzt. Dazu kommen Kalender, Pinnwand und Chat. Der Quellcode ist offen.',
+		olympus:
+			'Zeus zahlt das Olivenöl, Hera kauft den Käse, Dionysos vergisst das Altglas. Eintragen müsst ihr selbst. Am Monatsende steht fest, wer wem was schuldet.',
 	},
-	rooms: [
-		{
-			number: '01 / 04',
-			room: 'KÜCHE',
-			title: 'Einkäufe & Vorräte',
-			text: 'Eine Liste für alle. Wer einkauft, hakt ab, der Vorrat zählt mit.',
-			rowTitle: 'Hafermilch',
-			rowSub: '2 Packungen · von Mika',
-			amount: '',
-		},
-		{
-			number: '02 / 04',
-			room: 'WOHNZIMMER',
-			title: 'Ausgaben & Fixkosten',
-			text: 'Jede Ausgabe in unter zehn Sekunden erfasst. Die Salden rechnet ManaWG.',
-			rowTitle: 'Pizzaabend',
-			rowSub: 'Mika bezahlt · durch 4',
-			amount: '28,40 €',
-		},
-		{
-			number: '03 / 04',
-			room: 'BAD',
-			title: 'Putzplan',
-			text: 'Aufgaben rotieren von selbst. Die App erinnert, sie mahnt nicht.',
-			rowTitle: 'Bad ist heute dran.',
-			rowSub: 'Lea · heute',
-			amount: '',
-		},
-		{
-			number: '04 / 04',
-			room: 'FLUR',
-			title: 'Pinnwand & Chat',
-			text: 'Absprachen an einem Ort statt in drei Chats und auf Zetteln.',
-			rowTitle: 'Übergabe am Freitag',
-			rowSub: 'Jona · Schlüssel liegen im Flur',
-			amount: '',
-		},
-	],
-	canvasRooms: [
-		'KÜCHE',
-		'BAD',
-		'ZIMMER · JONA',
-		'FLUR',
-		'WOHNZIMMER',
-		'ZIMMER · LEA',
-		'ZIMMER · LINA',
-		'ZIMMER · MIKA',
-	],
-	people: ['LINA', 'MIKA', 'JONA', 'LEA'],
-	howItWorks: {
-		prefix: '[ 05 ] ',
-		title: 'SO GEHT’S',
-		steps: [
-			{ number: '01', title: 'WG erstellen', text: 'Namen eingeben. Mehr braucht es nicht.' },
-			{ number: '02', title: 'Einladen', text: 'Link teilen, die anderen treten bei.' },
+	show: {
+		facts: [
 			{
-				number: '03',
-				title: 'Eintragen',
-				text: 'Erste Ausgabe, erster Einkauf, erster Putztermin.',
+				name: 'Ausgaben',
+				text: 'trägt ein, wer bezahlt hat. ManaWG rechnet daraus aus, wer wem wie viel schuldet.',
+			},
+			{
+				name: 'Die Einkaufsliste',
+				text: 'gehört allen. Was ihr oft kauft, schlägt ManaWG vor, und knappe Vorräte setzen sich selbst darauf.',
+			},
+			{
+				name: 'Der Putzplan',
+				text: 'zählt den Aufwand mit und gibt jede Aufgabe von selbst weiter. Wer abwesend ist, wird übersprungen.',
+			},
+			{
+				name: 'Die Pinnwand',
+				text: 'sammelt Bitten, Fragen und Ankündigungen. Was erledigt ist, verschwindet.',
+			},
+			{
+				name: 'Der Kalender',
+				text: 'zeigt Termine und Putzaufgaben, erinnert am Vortag und kommt per iCal in den Kalender eures Handys.',
+			},
+			{
+				name: 'Die Abrechnung',
+				text: 'kommt nach jedem Monat, auch per E-Mail. Gezahlt wird bar oder per Überweisung, die App vermerkt den Ausgleich.',
 			},
 		],
+		end: {
+			name: 'Alles in einer App',
+			text: 'ManaWG läuft im Browser auf jedem Handy. Die App ist kostenlos und ohne Werbung.',
+		},
 	},
-	depth: {
-		srHeading: 'Funktionen',
-		hint: '[ TIEFE ] WEITER SCROLLEN',
-		counter: 'TIEFE ',
-		captions: [
-			{ label: '01 · GELD', text: 'Wer zahlt, trägt ein. ManaWG teilt auf.' },
-			{ label: '02 · HAUSHALT', text: 'Einkauf, Vorräte, Putzplan.' },
-			{ label: '03 · ABSPRACHEN', text: 'Kalender, Pinnwand, Chat.' },
+	install: {
+		lead: 'ManaWG braucht keinen App Store. Ihr öffnet app.manawg.com und legt die App auf den Startbildschirm.',
+		ways: [
+			{
+				name: 'iPhone',
+				steps:
+					'Öffnet app.manawg.com in Safari. Tippt im Seitenmenü auf „Teilen“, dann auf „Mehr anzeigen“ und „Zum Home-Bildschirm“.',
+			},
+			{
+				name: 'Android',
+				steps:
+					'Öffnet app.manawg.com in Chrome. Tippt im Menü auf „Installieren und Verknüpfung erstellen“ und bestätigt mit „Installieren“.',
+			},
+			{
+				name: 'Computer',
+				steps:
+					'In Chrome und Edge klickt ihr in der Adressleiste auf „Installieren“. In Safari wählt ihr „Ablage“ und „Zum Dock hinzufügen“.',
+			},
+		],
+		open: 'ManaWG öffnen',
+		scan: 'Oder mit dem Handy scannen',
+		codeAlt: 'QR-Code: app.manawg.com',
+	},
+	faq: [
+		[
+			'Wie kommen die anderen in die WG?',
+			'Per Einladungslink. Eine Person erstellt die WG und schickt den Link. Die anderen melden sich mit Google oder per E-Mail-Code an und sind drin.',
+		],
+		[
+			'Müssen wir etwas aus dem Store laden?',
+			'Nein. ManaWG läuft im Browser unter app.manawg.com. Vom Startbildschirm öffnet ihr es wie jede andere App. Im App Store und im Play Store gibt es ManaWG derzeit nicht.',
+		],
+		[
+			'Was kostet ManaWG?',
+			'Nichts. ManaWG ist kostenlos, ohne Abo und ohne Werbung. Der Quellcode ist offen, und wer will, betreibt die App selbst.',
+		],
+		[
+			'Wer putzt als Nächstes?',
+			'Wer am wenigsten zu tun hat. ManaWG rechnet dabei nach Aufwand. Wer als abwesend eingetragen ist, wird übersprungen. Eine feste Reihenfolge gibt es nicht.',
+		],
+		[
+			'Wie rechnen wir ab?',
+			'Mit möglichst wenigen Zahlungen. Ihr tragt gemeinsame Ausgaben ein und verteilt sie auf die Beteiligten. ManaWG zeigt, wer wem wie viel schuldet, und schlägt vor, wie ihr das ausgleicht. Gezahlt wird außerhalb der App.',
+		],
+	],
+	questions: {
+		title: 'Fragt die Sphinx',
+		short: [
+			'Per Einladungslink.',
+			'Nein.',
+			'Nichts.',
+			'Wer am wenigsten zu tun hat.',
+			'Mit möglichst wenigen Zahlungen.',
 		],
 	},
-	tunnelWords: ['GELD', 'HAUSHALT', 'ABSPRACHEN'],
-	faq: FAQ_DE,
-	questions: { prefix: '[ 06 ] ', title: 'FRAGEN' },
-	finale: { title: ['Zieht', 'ein.'], create: 'WG erstellen', invite: 'Einladung einlösen' },
+	finale: { title: ['Zieht', 'ein'], create: 'WG erstellen', invite: 'WG beitreten' },
 	footer: {
-		tagline: 'ManaWG, die App für den WG-Alltag.',
-		copyright: '© 2026 MANAWG',
-		language: 'ENGLISH',
+		copyright: '© 2026 ManaWG',
+		languages: 'Sprache',
 		product: 'Produkt',
-		features: 'Funktionen',
-		howItWorks: 'So geht’s',
 		questions: 'Fragen',
 		guides: 'Ratgeber',
 		account: 'Konto',
-		create: 'WG erstellen',
-		invite: 'Einladung einlösen',
+		invite: 'WG beitreten',
 		login: 'Anmelden',
 		legal: 'Rechtliches',
 		legalNotice: 'Impressum',
@@ -137,7 +139,7 @@ export const de: HomeDict = {
 	},
 	schema: {
 		description:
-			'Mit ManaWG teilt ihr Ausgaben, organisiert Einkäufe und verteilt Aufgaben im Putzplan. Die App ist kostenlos und läuft im Browser.',
+			'Mit ManaWG teilt ihr Ausgaben, führt Einkaufsliste und Putzplan und plant im Kalender. Die App ist kostenlos und läuft im Browser.',
 		featureList: ['Ausgaben teilen', 'Einkaufsliste', 'Putzplan', 'Pinnwand', 'Kalender', 'Chat'],
 		browserRequirements: 'Aktueller Browser, installierbar als PWA',
 	},

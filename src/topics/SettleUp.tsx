@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import type { Locale } from '@/lib/locale';
+import type { FullLocale } from '@/lib/locale';
 import { euro } from './rent-calculator';
 import {
 	balances,
@@ -12,22 +12,23 @@ import {
 	MIN_PEOPLE,
 	parseCents,
 	settle,
+	uniqueLabels,
 } from './settle-up';
 import { useRowFocus } from './use-row-focus';
 
 const fieldCls =
-	'min-h-[44px] min-w-0 w-full px-3 rounded border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--ink) text-[16px] aria-invalid:border-(--ink) aria-invalid:border-2';
+	'min-h-[44px] min-w-0 w-full px-3 rounded border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[16px] aria-invalid:border-(--ink) aria-invalid:border-2';
 const buttonCls =
-	'inline-flex items-center justify-center min-h-[44px] px-6 rounded-full border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--ink) cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40 disabled:cursor-default';
+	'inline-flex items-center justify-center min-h-[44px] px-6 border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[14px] cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40 disabled:cursor-default';
 const removeCls =
-	'inline-flex items-center justify-center size-[44px] rounded-full border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--ink) text-[20px] leading-none cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40 disabled:cursor-default';
+	'inline-flex items-center justify-center size-[44px] border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[20px] leading-none cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40 disabled:cursor-default';
 const rowCls = 'grid grid-cols-[minmax(0,1fr)_minmax(0,6.5rem)_44px] gap-2 items-center';
 const cellCls =
 	'px-2 py-2 border-b border-[rgb(var(--ink-rgb)/0.1)] align-top [overflow-wrap:anywhere]';
-const mono = 'font-mono text-[12px] tracking-[0.02em] text-(--text-3)';
+const mono = 'text-[12px] tracking-[0.01em] tabular-nums text-(--text)';
 
 const TEXT: Record<
-	Locale,
+	FullLocale,
 	{
 		people: string;
 		name: string;
@@ -67,7 +68,8 @@ const TEXT: Record<
 		balance: 'Saldo',
 		even: 'Alle haben genau ihren Anteil bezahlt. Niemand schuldet etwas.',
 		hint: 'Tragt ein, was die Personen bezahlt haben. Wer nichts bezahlt hat, bekommt eine 0.',
-		invalid: 'Mindestens ein Betrag ist keine gültige Zahl. Er ist markiert.',
+		invalid:
+			'Mindestens ein Betrag ist keine gültige Zahl oder größer als 1.000.000 €. Er ist markiert.',
 	},
 	en: {
 		people: 'Who paid how much? (2 to 16 people)',
@@ -87,7 +89,7 @@ const TEXT: Record<
 		balance: 'Balance',
 		even: 'Everyone paid exactly their share. Nobody owes anything.',
 		hint: 'Enter what each person paid. Anyone who paid nothing gets a 0.',
-		invalid: 'At least one amount is not a valid number. It is marked.',
+		invalid: 'At least one amount is not a valid number or above €1,000,000. It is marked.',
 	},
 };
 
@@ -104,14 +106,14 @@ interface Row {
 }
 
 // No storage and no account: inputs and result live in the browser only.
-export default function SettleUp({ locale }: { locale: Locale }) {
+export default function SettleUp({ locale }: { locale: FullLocale }) {
 	const t = TEXT[locale];
 	const nextId = useRef(EXAMPLE.length);
 	const [rows, setRows] = useState<Row[]>(EXAMPLE.map(([name, paid], id) => ({ id, name, paid })));
 
 	const focus = useRowFocus(rows);
 
-	const label = (row: Row, i: number) => row.name.trim() || `${t.person} ${i + 1}`;
+	const labels = uniqueLabels(rows.map((r, i) => r.name.trim() || `${t.person} ${i + 1}`));
 	const update = (id: number, change: Partial<Row>) =>
 		setRows(rows.map((r) => (r.id === id ? { ...r, ...change } : r)));
 
@@ -155,7 +157,7 @@ export default function SettleUp({ locale }: { locale: Locale }) {
 									autoComplete="off"
 									value={row.paid}
 									placeholder="0"
-									aria-label={t.paidLabel(label(row, i))}
+									aria-label={t.paidLabel(labels[i] ?? '')}
 									aria-invalid={paid[i] === null ? true : undefined}
 									onChange={(e) => update(row.id, { paid: e.target.value })}
 								/>
@@ -163,7 +165,7 @@ export default function SettleUp({ locale }: { locale: Locale }) {
 									type="button"
 									className={removeCls}
 									disabled={rows.length <= MIN_PEOPLE}
-									aria-label={t.removeLabel(label(row, i))}
+									aria-label={t.removeLabel(labels[i] ?? '')}
 									onClick={() => {
 										focus.beforeRemove(row.id);
 										setRows(rows.filter((r) => r.id !== row.id));
@@ -181,7 +183,9 @@ export default function SettleUp({ locale }: { locale: Locale }) {
 							className={buttonCls}
 							disabled={rows.length >= MAX_PEOPLE}
 							onClick={() => {
-								setRows([...rows, { id: nextId.current++, name: '', paid: '' }]);
+								const id = nextId.current++;
+								if (rows.length === MAX_PEOPLE - 1) focus.beforeLast(id);
+								setRows([...rows, { id, name: '', paid: '' }]);
 							}}
 						>
 							{t.add}
@@ -196,17 +200,17 @@ export default function SettleUp({ locale }: { locale: Locale }) {
 						<p className={`${mono} m-0`}>{t.hint}</p>
 					) : (
 						<>
-							<p className="m-0 mb-1 text-[17px] leading-[1.5] text-(--text-2)">
+							<p className="m-0 mb-1 text-[17px] leading-[1.5] text-(--text)">
 								{t.total}: {euro(totalCent, locale)}
 								<br />
 								{t.share}: {euro(shares.at(-1) ?? 0, locale)}
 							</p>
 							{totalCent % rows.length !== 0 && <p className={`${mono} m-0 mb-4`}>{t.shareRest}</p>}
 							{transfers.length === 0 ? (
-								<p className="m-0 mt-4 text-[17px] leading-[1.5] text-(--text-2)">{t.even}</p>
+								<p className="m-0 mt-4 text-[17px] leading-[1.5] text-(--text)">{t.even}</p>
 							) : (
 								<>
-									<h3 className="font-display font-semibold m-0 mt-4 mb-3 text-[20px] leading-[1.2] tracking-[-0.02em]">
+									<h3 className="font-display font-normal m-0 mt-9 mb-3 text-[21px] leading-[1.2] tracking-[-0.01em]">
 										{t.transfers(transfers.length)}
 									</h3>
 									<ol className="list-none m-0 mb-6 p-0">
@@ -215,8 +219,7 @@ export default function SettleUp({ locale }: { locale: Locale }) {
 												key={`${tr.from}-${tr.to}`}
 												className="py-3 border-b border-[rgb(var(--ink-rgb)/0.1)] text-[17px] leading-[1.4] [overflow-wrap:anywhere]"
 											>
-												{label(rows[tr.from] as Row, tr.from)} {t.pays}{' '}
-												{label(rows[tr.to] as Row, tr.to)}{' '}
+												{labels[tr.from]} {t.pays} {labels[tr.to]}{' '}
 												<span className="font-semibold whitespace-nowrap">
 													{euro(tr.cent, locale)}
 												</span>
@@ -225,17 +228,17 @@ export default function SettleUp({ locale }: { locale: Locale }) {
 									</ol>
 								</>
 							)}
-							<table className="w-full table-fixed border-collapse text-left text-[14px]">
+							<table className="w-full border-collapse text-left text-[14px]">
 								<caption className="sr-only">{t.caption}</caption>
 								<thead>
 									<tr>
-										<th scope="col" className={`${cellCls} font-normal ${mono} w-[38%]`}>
+										<th scope="col" className={`${cellCls} font-normal ${mono} whitespace-nowrap`}>
 											{t.person}
 										</th>
-										<th scope="col" className={`${cellCls} font-normal ${mono}`}>
+										<th scope="col" className={`${cellCls} font-normal ${mono} whitespace-nowrap`}>
 											{t.paid}
 										</th>
-										<th scope="col" className={`${cellCls} font-normal ${mono}`}>
+										<th scope="col" className={`${cellCls} font-normal ${mono} whitespace-nowrap`}>
 											{t.balance}
 										</th>
 									</tr>
@@ -244,10 +247,12 @@ export default function SettleUp({ locale }: { locale: Locale }) {
 									{rows.map((row, i) => (
 										<tr key={row.id}>
 											<th scope="row" className={`${cellCls} text-left font-normal`}>
-												{label(row, i)}
+												{labels[i]}
 											</th>
-											<td className={cellCls}>{euro(paidCent[i] ?? 0, locale)}</td>
-											<td className={cellCls}>{sign(balance[i] ?? 0)}</td>
+											<td className={`${cellCls} whitespace-nowrap`}>
+												{euro(paidCent[i] ?? 0, locale)}
+											</td>
+											<td className={`${cellCls} whitespace-nowrap`}>{sign(balance[i] ?? 0)}</td>
 										</tr>
 									))}
 								</tbody>
