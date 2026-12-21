@@ -305,7 +305,7 @@ interface Sheet {
 	flip: boolean;
 }
 
-const pause = () => new Promise(requestAnimationFrame);
+const pause = () => new Promise((done) => setTimeout(done, 16));
 
 const firstMove = (gone: AbortSignal) =>
 	new Promise<unknown>((done) => {
