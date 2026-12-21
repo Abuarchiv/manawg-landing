@@ -97,6 +97,9 @@ The CSP allows only the configured endpoints.
 - `house/`, `install/` and `closing/` are the house that goes dark room by room, where the visitor
   carries an oil lamp that shows the day (`lamp.ts` draws it in WebGL, `lantern.ts` moves it), the way onto a phone,
   and the questions, the night scene and the footer with the language menu. `shell/` is the header.
+- Behind the rider of the night scene lies an engraved star chart (`closing/Sky.tsx`, `closing/sky/`):
+  drawn in code on canvas, turned round its pole by the scroll, with constellations of a shared home
+  whose lines and figures the scroll draws. The pointer makes a constellation draw its lines again.
 - `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
   [Lenis](https://lenis.darkroom.engineering), touch stays native, and with reduced motion Lenis is
   off.
