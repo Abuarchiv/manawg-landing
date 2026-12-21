@@ -5,7 +5,7 @@ import type { Topic } from '../types.ts';
 export const OPEN_SOURCE_DE: Record<string, Topic> = {
 	'open-source-wg-app': {
 		link: 'Open-Source-WG-App',
-		updated: '2026-12-11',
+		updated: '2026-12-21',
 		published: '2026-10-29',
 		title: 'Open-Source-WG-App zum Selbsthosten | ManaWG',
 		description:
@@ -36,7 +36,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Kostenlos nutzen unter app.manawg.com',
-				'Für die meisten WGs ist das der richtige Weg. Öffnet app.manawg.com, legt eine WG an und teilt den Einladungslink. Es gibt nichts zu installieren oder zu betreiben, alle Funktionen stehen jeder WG offen, und die Datenbank liegt in der EU, in Frankfurt am Main. Was die App kann, beschreibt die Seite [WG-App](/wg-app).',
+				'Für die meisten WGs ist das der richtige Weg. [Legt eine WG in ManaWG an](https://app.manawg.com/) und teilt den Einladungslink mit mindestens einer weiteren Person. Sobald die zweite Person beitritt, könnt ihr Ausgaben und Putzplan gemeinsam nutzen. Es gibt nichts zu installieren oder zu betreiben, alle Funktionen stehen jeder WG offen, und die Datenbank liegt in der EU, in Frankfurt am Main. Was die App kann, beschreibt die Seite [WG-App](/wg-app).',
 			],
 			[
 				'Selbst hosten: was ihr braucht',

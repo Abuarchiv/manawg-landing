@@ -5,7 +5,7 @@ import type { Topic } from '../types.ts';
 export const OPEN_SOURCE_EN: Record<string, Topic> = {
 	'open-source-flat-share-app': {
 		link: 'Open-source flat-share app',
-		updated: '2026-12-11',
+		updated: '2026-12-21',
 		published: '2026-10-29',
 		title: 'Open-source flat-share app you can self-host | ManaWG',
 		description:
@@ -36,7 +36,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Use it free at app.manawg.com',
-				'For most flats this is the right choice. Open app.manawg.com, create a flat and share the invite link. There is nothing to install or run, every feature is open to every flat, and the database is hosted in the EU, in Frankfurt am Main. What the app does is described on [Flat-share app](/flat-share-app).',
+				'For most flats this is the right choice. [Create a flat in ManaWG](https://app.manawg.com/) and share the invite link with at least one other flatmate. Once the second person joins, you can share expenses and the cleaning rota. There is nothing to install or run, every feature is open to every flat, and the database is hosted in the EU, in Frankfurt am Main. What the app does is described on [Flat-share app](/flat-share-app).',
 			],
 			[
 				'Host it yourself: what you need',
