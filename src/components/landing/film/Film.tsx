@@ -135,19 +135,30 @@ export function Film() {
 			window.__landing = undefined;
 		};
 	}, []);
-	// On a slow line the plates of the first scenes would share it with the opening: they wait until that has
-	// arrived, or until the visitor scrolls
-	const [held, setHeld] = useState(true);
+	// On a slow line plates that load together all arrive late. The opening has it to itself until it is there or the
+	// visitor scrolls, then comes the first scene, and the second one when the first is complete.
+	const [released, release] = useState(0);
 	useEffect(() => {
-		const free = () => setHeld(false);
-		if (document.readyState === 'complete') return free();
-		addEventListener('load', free);
-		addEventListener('scroll', free, { passive: true });
+		const next = () => release((n) => Math.max(n, 1));
+		if (document.readyState === 'complete') return next();
+		addEventListener('load', next);
+		addEventListener('scroll', next, { passive: true });
 		return () => {
-			removeEventListener('load', free);
-			removeEventListener('scroll', free);
+			removeEventListener('load', next);
+			removeEventListener('scroll', next);
 		};
 	}, []);
+	useEffect(() => {
+		if (released !== 1) return;
+		const next = () => release(2);
+		const shown = [...document.querySelectorAll<HTMLImageElement>('#bild-1 img')].filter(
+			(img) => img.getClientRects().length > 0,
+		);
+		void Promise.allSettled(shown.map((img) => img.decode())).then(next);
+		// Whoever arrives further down the page does not wait for a scene above
+		const late = setTimeout(next, 3000);
+		return () => clearTimeout(late);
+	}, [released]);
 	const first = (hero.title[0] as string).replace(/ /g, '').length;
 	const letters = hero.title.join('').replace(/ /g, '').length;
 	// One sentence to a line
@@ -239,12 +250,12 @@ export function Film() {
 			<section id="bild-1" tabIndex={-1} className={s.act}>
 				<Head i={0} />
 				<div className={`${s.scene} ${s.cut}`} data-p="" style={scene(57, 63, 1.5)}>
-					<Art held={held} name="nike" w={27} x={72} y={-22} flip wide />
-					<Art held={held} name="cloud" w={22} x={80} y={0} narrow={1.5} />
-					<Art held={held} name="wind" w={44} x={-3} y={0} narrow={1.5} />
-					<Art held={held} name="wave-1" w={104} x={-2} y={43.5} narrow={1.5} />
+					<Art held={released < 1} name="nike" w={27} x={72} y={-22} flip wide />
+					<Art held={released < 1} name="cloud" w={22} x={80} y={0} narrow={1.5} />
+					<Art held={released < 1} name="wind" w={44} x={-3} y={0} narrow={1.5} />
+					<Art held={released < 1} name="wave-1" w={104} x={-2} y={43.5} narrow={1.5} />
 					<Art
-						held={held}
+						held={released < 1}
 						name="ship"
 						w={64}
 						x={22}
@@ -253,7 +264,7 @@ export function Film() {
 						span={[0.12, 0.62]}
 						narrow={1.5}
 					/>
-					<Art held={held} name="wave-2" w={104} x={-2} y={46.5} narrow={1.5} />
+					<Art held={released < 1} name="wave-2" w={104} x={-2} y={46.5} narrow={1.5} />
 				</div>
 			</section>
 
@@ -261,9 +272,9 @@ export function Film() {
 			<section id="bild-2" tabIndex={-1} className={`night ${s.panel}`}>
 				<Head i={1} />
 				<div className={s.scene} data-p="" style={scene(37.1, 50, 2.3)}>
-					<Art held={held} name="lamp" w={18} x={82.5} y={-31} wide night />
+					<Art held={released < 2} name="lamp" w={18} x={82.5} y={-31} wide night />
 					<Art
-						held={held}
+						held={released < 2}
 						name="frieze"
 						w={130}
 						x={-1}
