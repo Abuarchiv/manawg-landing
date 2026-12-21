@@ -585,7 +585,7 @@ test.describe('rent calculator', () => {
 		const rooms = page.locator('fieldset input');
 		for (const i of [0, 1, 2]) await rooms.nth(i).fill('0,04');
 		await expect(page.getByText('Tragt die Miete und mindestens zwei Zimmer ein.')).toBeVisible();
-		await expect(page.getByText('NaN')).toHaveCount(0);
+		await expect(page.getByText(/NaN/)).toHaveCount(0);
 	});
 });
 
