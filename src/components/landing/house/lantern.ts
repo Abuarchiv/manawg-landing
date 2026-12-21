@@ -198,10 +198,11 @@ export function carry(root: HTMLElement, lights: HTMLElement) {
 			const left = size.left + tx;
 			const top = stageTop + size.top;
 
-			const full = Math.min(w * 0.12, vw * 0.3);
-			// The lamp is lit as the night comes over the house, and goes into the fire at the end
+			const full = Math.min(w * 0.12, vw * 0.25);
+			// The lamp is lit as the first room goes dark, for over a lit one only its rays would show, in splinters
+			// on the walls. At the end it goes into the fire
 			const home = smooth(0.9, 0.975, q);
-			const r = full * smooth(0.16, 0.45, q) * (1 - home);
+			const r = full * smooth(0.2, 1, out) * (1 - home);
 			const held = now < touch.until ? touch : mouse;
 			let gx: number;
 			let gy: number;

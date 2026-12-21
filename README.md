@@ -85,7 +85,8 @@ The CSP allows only the configured endpoints.
 
 ### The home page
 
-- `film/` holds the opening and the plates. `drive.ts` gives every element marked `data-p` one number,
+- `film/` holds the opening, which is printed line by line (`opening.ts` gives it depth at the pointer),
+  and the plates. `drive.ts` gives every element marked `data-p` one number,
   `--p`, for how far it has travelled through the window, and the style sheet turns that into
   everything that travels or appears. `live.ts` draws the plates of a scene marked `data-live` a second
   time in WebGL, on a net that the wind bends: cloaks, wings and sails stir, the sea rolls, and the scroll

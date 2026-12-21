@@ -30,7 +30,7 @@
 	visibility: hidden;
 }
 /* The net draws them now (live.ts); they keep their place and tell it where they are */
-:global([data-lit]) :is(img, canvas[data-under]) {
+:global([data-net]) :is(img, canvas[data-under]) {
 	visibility: hidden;
 }
 /* Lags behind the page (or runs ahead of it) by --k over the whole pass */

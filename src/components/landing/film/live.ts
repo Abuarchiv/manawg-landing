@@ -533,14 +533,14 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 		}
 		if (canvas.isConnected) return;
 		scene.append(canvas);
-		scene.dataset.lit = '';
+		scene.dataset.net = '';
 	});
 	const dark = () => {
 		stop();
 		resized.disconnect();
 		removeEventListener('pointermove', point);
 		canvas.remove();
-		delete scene.dataset.lit;
+		delete scene.dataset.net;
 	};
 	canvas.addEventListener('webglcontextlost', dark);
 	return () => {
