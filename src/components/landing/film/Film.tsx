@@ -321,10 +321,10 @@ export function Film() {
 						held={released < 2}
 						name="dolphin"
 						w={24}
-						x={58}
-						y={-10}
-						to={[74, -24]}
-						span={[0, 0.5]}
+						x={56}
+						y={-11}
+						to={[74, -15]}
+						span={[0, 0.6]}
 						wide
 					/>
 					<Art

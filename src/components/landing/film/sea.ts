@@ -44,10 +44,12 @@ vec3 water(vec2 rest, out vec4 wave){
 vec3 crest(float x, float v, float size, out vec4 wave){
 	float line = uGreat.y + .5 * sin(x * .33 + .6) + .22 * sin(x * .87 + 2.);
 	vec3 p = water(vec2(x, line), wave);
-	float hang = max(0., v - .3);
-	p.z -= .12 + size * (.42 * sin(hang * 2.6) + .05 * sin(x * 1.7 + uTime * .5) * hang);
+	float hang = max(0., v - .3), away = p.z;
 	p.y += size * (.36 - v * (.93 + .1 * sin(x * .8 + 1.3)));
 	p.x += size * .05 * hang * sin(uTime * .9 + x * 1.3);
+	// It stands in front of the wave, but looks no larger for it: high above the eye it would be drawn up and off the wave
+	p.z -= .7;
+	p.xy = vec2(0., 1.) + (p.xy - vec2(0., 1.)) * p.z / away;
 	wave.w = 1.;
 	return p;
 }
