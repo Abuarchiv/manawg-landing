@@ -287,20 +287,20 @@ export function Film() {
 				</div>
 			</section>
 
+			{/* The app on the column: the title stands in the sky over the statue */}
+			<section id="bild-3" tabIndex={-1} className={`${s.act} ${s.sky}`}>
+				<Head i={2} />
+				<Show />
+			</section>
+
 			{/* The house, cut open: the day turns into night, and the lights go out */}
-			<section id="bild-3" tabIndex={-1} className={s.act}>
+			<section id="bild-4" tabIndex={-1} className={s.act}>
 				<House />
 				<div className="night">
 					<p className={s.say} data-p="0.06 0.34">
 						<Words text={film.statement} />
 					</p>
 				</div>
-			</section>
-
-			{/* The app on the column: the title stands in the sky over the statue */}
-			<section id="bild-4" tabIndex={-1} className={`${s.act} ${s.sky}`}>
-				<Head i={3} />
-				<Show />
 			</section>
 
 			{/* Olympus: the sun's chariot crosses above the table; a rope ladder hangs down from the clouds */}

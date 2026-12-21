@@ -46,7 +46,7 @@ export function House() {
 	const way = useRef<HTMLDivElement>(null);
 	const night = useRef<HTMLDivElement>(null);
 	const rooms = useRef<HTMLDivElement>(null);
-	const line = film.lines[2];
+	const line = film.lines[3];
 
 	useEffect(() => {
 		const root = way.current;

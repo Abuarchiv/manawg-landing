@@ -89,7 +89,7 @@ for (const locale of LOCALES) {
 			);
 			expect(overflow).toBeLessThanOrEqual(0);
 			// The stage of the column clips its titles, so a title too long for the window shows up only here
-			const cut = await page.locator('#bild-4 h3 span').evaluateAll((titles) =>
+			const cut = await page.locator('#bild-3 h3 span').evaluateAll((titles) =>
 				titles.flatMap((title) => {
 					const text = document.createRange();
 					text.selectNodeContents(title);
@@ -256,7 +256,7 @@ test.describe('reduced motion', () => {
 		const problems = watch(page, baseURL);
 		await page.goto('/en?qa=1');
 		await homeReady(page);
-		const way = page.locator('#bild-4 [data-still]');
+		const way = page.locator('#bild-3 [data-still]');
 		await way.scrollIntoViewIfNeeded();
 		await expect(way).toHaveCount(1);
 		await expect(way.locator('canvas')).toHaveCount(0);

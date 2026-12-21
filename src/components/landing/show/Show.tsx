@@ -7,7 +7,10 @@ import { useDict } from '../dict';
 import { fit } from '../film/parts';
 import { renderer } from './gl';
 import s from './Show.module.css';
-import { at, FIRST, LAST, SIDES, STONE } from './scene';
+import { at, FIRST, LAST, STONE } from './scene';
+import { SCREENS } from './sheets';
+import type { Lang } from './stage';
+import { SIDES } from './stations';
 
 // The app on a column: an engraved column stands in the window, and the scroll walks down along it. Round it come
 // real pieces of the app, one station after the other (scene.ts says where everything is, gl.ts draws it). The words
@@ -29,7 +32,7 @@ const load = async (name: string, small: boolean) => {
 
 export function Show() {
 	const { show, locale } = useDict();
-	const app = APP_LOCALES.includes(locale) ? locale : 'en'; // the cards show the app in a language it speaks
+	const app = (APP_LOCALES.includes(locale) ? locale : 'en') as Lang; // the cards show the app in a language it speaks
 	const way = useRef<HTMLDivElement>(null);
 	const stage = useRef<HTMLDivElement>(null);
 	const canvas = useRef<HTMLCanvasElement>(null);
@@ -52,14 +55,29 @@ export function Show() {
 
 		const start = async () => {
 			const small = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) < 2000;
-			const [ui, art, ...bands] = await Promise.all(
-				[`app-${app}`, 'figures', ...Array.from({ length: 6 }, (_, i) => `band-${i}`)].map((n) =>
-					load(n, small),
+			const [ui, art, sheet, back, ...bands] = await Promise.all(
+				[
+					`app-${app}`,
+					'figures',
+					`screens-${app}`,
+					'back',
+					...Array.from({ length: 6 }, (_, i) => `band-${i}`),
+				].map((n) => load(n, small)),
+			);
+			if (off || !ui || !art || !sheet || !back) return;
+			// the screens lie six by two on their sheet, all as large as the back of the phone
+			const { width, height } = back;
+			const screens = await Promise.all(
+				SCREENS.slice(0, -1).map((_, i) =>
+					createImageBitmap(sheet, (i % 6) * width, Math.floor(i / 6) * height, width, height, {
+						premultiplyAlpha: 'none',
+						colorSpaceConversion: 'none',
+					}),
 				),
 			);
-			if (off || !ui || !art) return;
-			draw = await renderer(cv, STONE, { ui, art, bands });
-			for (const picture of [ui, art, ...bands]) picture.close();
+			screens.push(back);
+			draw = await renderer(cv, STONE, { ui, art, bands, screens });
+			for (const picture of [ui, art, sheet, ...screens, ...bands]) picture.close();
 			if (off) return draw?.dispose();
 			if (!draw) {
 				setStill(true);
@@ -93,7 +111,7 @@ export function Show() {
 					size = `${W} ${H}`;
 					head = Math.max(...words.map((word) => word.offsetTop + word.offsetHeight)) / H;
 				}
-				const shot = at(q, W / H, head);
+				const shot = at(q, W / H, app, head);
 				frame.classList.toggle('night', shot.night);
 				// The faster the scroll, the faster the words roll: they are gone before the column stands in their place
 				const time = performance.now();
@@ -128,7 +146,7 @@ export function Show() {
 			});
 		};
 		const near = new IntersectionObserver(([entry]) => entry?.isIntersecting && begin(), {
-			rootMargin: '250% 0px',
+			rootMargin: '100% 0px',
 		});
 		cv.addEventListener('ahead', begin);
 		near.observe(root);

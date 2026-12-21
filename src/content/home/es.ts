@@ -21,8 +21,8 @@ export const es: HomeCopy = {
 		lines: [
 			'Vuestras listas también se mudan',
 			'Cada uno carga con su parte',
-			'Una casa para todos',
 			'Cuatro dioses enseñan la app',
+			'Una casa para todos',
 			'Hasta los dioses comparten cocina',
 			'Así llega ManaWG al móvil',
 		],
@@ -39,7 +39,7 @@ export const es: HomeCopy = {
 		facts: [
 			{
 				name: 'Los gastos',
-				text: 'los apunta quien ha pagado. ManaWG calcula quién debe cuánto a quién.',
+				text: 'los apunta quien ha pagado. ManaWG calcula quién debe cuánto a quién y apunta cada mes los gastos fijos, como el alquiler.',
 			},
 			{
 				name: 'La lista de la compra',
@@ -51,7 +51,7 @@ export const es: HomeCopy = {
 			},
 			{
 				name: 'El tablón',
-				text: 'reúne peticiones, preguntas y avisos. Lo que ya está resuelto desaparece.',
+				text: 'reúne peticiones, preguntas y avisos hasta que se resuelven. Para todo lo demás está el chat.',
 			},
 			{
 				name: 'El calendario',
