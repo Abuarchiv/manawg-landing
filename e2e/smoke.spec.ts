@@ -1,88 +1,273 @@
-import { expect, type Page, test } from '@playwright/test';
+import { type APIRequestContext, expect, type Page, test } from '@playwright/test';
+import { SYSTEM } from '../src/content/system';
+import { HOME_ONLY, homePath, LANGUAGES, LOCALES, type Locale } from '../src/lib/locale';
 
-/** Collects page errors, console errors and failed same-origin requests. */
-function watch(page: Page) {
+// Smoke test of the production build (`pnpm build && pnpm test:e2e`, see playwright.config.ts).
+//
+// The language register (src/lib/locale.ts) drives the loops below, so a new language is covered without a
+// change here. The tests check structure, never the wording of a language: its copy changes without notice.
+// German pages send a visitor whose browser prefers another language away (src/proxy.ts), so tests that need
+// a German page set the language cookie or the browser language.
+
+const COOKIE = 'manawg_locale';
+
+/** Collects page errors, console errors and failed requests to the site itself. */
+function watch(page: Page, baseURL: string | undefined) {
+	if (!baseURL) throw new Error('Missing test base URL');
+	const origin = new URL(baseURL).origin;
 	const problems: string[] = [];
 	page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
 	page.on('console', (m) => {
 		if (m.type() === 'error') problems.push(`console: ${m.text()}`);
 	});
 	page.on('response', (r) => {
-		if (r.status() >= 400 && r.url().startsWith(page.url().split('/').slice(0, 3).join('/')))
+		if (r.status() >= 400 && new URL(r.url()).origin === origin)
 			problems.push(`${r.status()} ${r.url()}`);
 	});
 	return problems;
 }
 
-for (const path of ['/', '/en']) {
-	test(`home ${path} scrolls to the end without errors`, async ({ page }) => {
-		const problems = watch(page);
-		await page.goto(`${path}?qa=1`);
-		// The engine reports ready once the first hero frame (or its 2D fallback) is drawn
-		await page.waitForFunction(() => window.__landing?.ready === true);
-		await expect(page.locator('h1').first()).toBeVisible();
-		const height = await page.evaluate(() => document.documentElement.scrollHeight);
-		for (let y = 0; y <= height; y += 900) {
-			await page.evaluate((top) => window.scrollTo(0, top), y);
-			await page.waitForTimeout(120);
-		}
-		await expect(page.locator('#fusszeile')).toBeInViewport();
-		expect(problems).toEqual([]);
+/** Scrolls from the top to the foot of the page, a window at a time, and waits for the footer. */
+async function scrollThrough(page: Page) {
+	const { height, step } = await page.evaluate(() => ({
+		height: document.documentElement.scrollHeight,
+		step: Math.round(innerHeight * 0.9),
+	}));
+	for (let y = 0; y <= height; y += step) {
+		await page.evaluate((top) => window.scrollTo(0, top), y);
+		await page.waitForTimeout(120);
+	}
+	await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+	await expect(page.locator('#fusszeile')).toBeInViewport();
+}
+
+/** The page reports ready once the scroll drives it; `?qa=1` switches the hook on. */
+const homeReady = (page: Page) => page.waitForFunction(() => window.__landing?.ready === true);
+
+/** Path of an absolute or relative address (a Location header may be either). */
+const pathOf = (url: string | null) => (url ? new URL(url, 'http://site.test').pathname : null);
+
+// ---------------------------------------------------------------------------------------------------------
+// The home page in every language
+
+for (const locale of LOCALES) {
+	const { lang, tag, og } = LANGUAGES[locale];
+
+	test.describe(`home page in ${locale}`, () => {
+		// A visitor whose system speaks the language of the page: German addresses do not redirect them.
+		test.use({ locale: tag });
+
+		test('answers with its language, title and alternates', async ({ page }) => {
+			const res = await page.goto(homePath(locale));
+			expect(res?.status()).toBe(200);
+			await expect(page.locator('html')).toHaveAttribute('lang', lang);
+			await expect(page).toHaveTitle(/\S/);
+			await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S/);
+			await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', og);
+			await expect(page.locator('h1')).toHaveCount(1);
+			expect(pathOf(await page.locator('link[rel="canonical"]').getAttribute('href'))).toBe(
+				homePath(locale),
+			);
+			// Every language points at every language, and the German address is the default
+			for (const other of LOCALES) {
+				const link = page.locator(`link[rel="alternate"][hreflang="${other}"]`);
+				await expect(link).toHaveCount(1);
+				expect(pathOf(await link.getAttribute('href'))).toBe(homePath(other));
+			}
+			const fallback = page.locator('link[rel="alternate"][hreflang="x-default"]');
+			expect(pathOf(await fallback.getAttribute('href'))).toBe('/');
+		});
+
+		test('scrolls to the end without errors', async ({ page, baseURL }) => {
+			const problems = watch(page, baseURL);
+			await page.goto(`${homePath(locale)}?qa=1`);
+			await homeReady(page);
+			await expect(page.locator('h1')).toBeVisible();
+			await scrollThrough(page);
+			const overflow = await page.evaluate(
+				() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+			);
+			expect(overflow).toBeLessThanOrEqual(0);
+			// The stage of the column clips its titles, so a title too long for the window shows up only here
+			const cut = await page.locator('#bild-4 h3 span').evaluateAll((titles) =>
+				titles.flatMap((title) => {
+					const text = document.createRange();
+					text.selectNodeContents(title);
+					const { left, right } = text.getBoundingClientRect();
+					return left < 0 || right > innerWidth ? [title.textContent] : [];
+				}),
+			);
+			expect(cut).toEqual([]);
+			expect(problems).toEqual([]);
+		});
 	});
 }
 
-// The WebGL hero (hero.ts) requests the GPU probe and the mountain mask when it starts; the still hero does neither (#126)
-const glRequests = (page: Page) => {
-	const urls: string[] = [];
-	page.on('request', (r) => {
-		if (/\/gl-probe\.js|mountain-mask\.webp/.test(r.url())) urls.push(r.url());
+// ---------------------------------------------------------------------------------------------------------
+// Which language a visitor gets
+
+test.describe('language of the arrival', () => {
+	const get = (request: APIRequestContext, path: string, headers: Record<string, string>) =>
+		request.get(path, { headers, maxRedirects: 0 });
+
+	test('a system in another language is sent to that language, once', async ({ request }) => {
+		const redirected = async (acceptLanguage: string, path = '/') => {
+			const res = await get(request, path, { 'Accept-Language': acceptLanguage });
+			return res.status() === 307 ? pathOf(res.headers().location ?? null) : res.status();
+		};
+		for (const locale of HOME_ONLY)
+			expect(await redirected(LANGUAGES[locale].tag)).toBe(`/${locale}`);
+		expect(await redirected('en-GB,en;q=0.9')).toBe('/en');
+		// The first language on offer wins, whatever its place in the header
+		expect(await redirected('ja;q=1,fr;q=0.5,es;q=0.9')).toBe('/es');
+		// A language the site does not offer ends up on English
+		expect(await redirected('ja')).toBe('/en');
+		// German systems and requests without a preference stay
+		expect(await redirected('de-DE,de;q=0.9')).toBe(200);
+		expect((await request.get('/', { maxRedirects: 0 })).status()).toBe(200);
+		// A page that exists in German and English only falls back to English
+		expect(await redirected('es', '/ratgeber')).toBe('/en/guides');
 	});
-	return urls;
-};
 
-test('hero loads WebGL only on large screens without reduced motion', async ({ page }, info) => {
-	const urls = glRequests(page);
-	await page.goto('/?qa=1');
-	await page.waitForFunction(() => window.__landing?.ready === true);
-	await page.waitForTimeout(500);
-	if (info.project.name === 'phone') expect(urls).toEqual([]);
-	else expect(urls.length).toBeGreaterThan(0);
+	test('an address in a language of its own is never redirected', async ({ request }) => {
+		for (const path of ['/en', '/en/guides', ...HOME_ONLY.map((l) => `/${l}`)]) {
+			const res = await get(request, path, { 'Accept-Language': 'de-DE' });
+			expect(res.status(), path).toBe(200);
+		}
+	});
+
+	test('the stored choice beats the system, crawlers keep the address', async ({ request }) => {
+		const cookie = await get(request, '/', {
+			'Accept-Language': 'de-DE',
+			Cookie: `${COOKIE}=fr`,
+		});
+		expect(cookie.status()).toBe(307);
+		expect(pathOf(cookie.headers().location ?? null)).toBe('/fr');
+		const german = await get(request, '/', { 'Accept-Language': 'es', Cookie: `${COOKIE}=de` });
+		expect(german.status()).toBe(200);
+		const crawler = await get(request, '/', {
+			'Accept-Language': 'es',
+			'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+		});
+		expect(crawler.status()).toBe(200);
+	});
+
+	test('the old home address of a language moves to its own', async ({ request }) => {
+		for (const locale of HOME_ONLY) {
+			const res = await request.get(`/home/${locale}`, { maxRedirects: 0 });
+			expect(res.status()).toBe(308);
+			expect(pathOf(res.headers().location ?? null)).toBe(`/${locale}`);
+		}
+	});
+
+	test.describe('a browser in Spanish', () => {
+		test.use({ locale: 'es-ES' });
+
+		test('arrives on /es and the language menu stores the choice', async ({ page, context }) => {
+			await page.goto('/?qa=1');
+			await expect(page).toHaveURL(/\/es\?qa=1$/);
+			await expect(page.locator('html')).toHaveAttribute('lang', LANGUAGES.es.lang);
+			await homeReady(page);
+			// The menu lists every other language, each as a link to its home page in its own name
+			await page.locator('#fusszeile').scrollIntoViewIfNeeded();
+			const menu = page.locator('#fusszeile a[data-lang-link]');
+			await expect(menu).toHaveCount(LOCALES.length - 1);
+			await menu.filter({ hasText: LANGUAGES.de.name }).click();
+			await expect(page).toHaveURL(/\/$/);
+			const stored = async () => (await context.cookies()).find((c) => c.name === COOKIE)?.value;
+			await expect.poll(stored).toBe('de');
+			// The browser still prefers Spanish, but a choice made by hand wins from now on
+			await page.goto('/');
+			await expect(page).toHaveURL(/\/$/);
+			await expect(page.locator('html')).toHaveAttribute('lang', LANGUAGES.de.lang);
+		});
+	});
 });
 
-test('hero stays still with reduced motion', async ({ page }) => {
-	await page.emulateMedia({ reducedMotion: 'reduce' });
-	const urls = glRequests(page);
-	await page.goto('/?qa=1');
-	await page.waitForFunction(() => window.__landing?.ready === true);
-	await page.waitForTimeout(500);
-	expect(urls).toEqual([]);
+test.describe('the offer of a language', () => {
+	test.use({ locale: 'es-ES' });
+	const offer = (page: Page) => page.locator('aside[lang]');
+
+	test('appears for a visitor whose language differs and stays away once closed', async ({
+		page,
+		context,
+	}) => {
+		await page.goto('/en?qa=1');
+		await homeReady(page);
+		await expect(offer(page)).toBeVisible();
+		await expect(offer(page)).toHaveAttribute('lang', LANGUAGES.es.lang);
+		await expect(offer(page).locator('a[data-lang-link]')).toHaveAttribute('href', '/es');
+		await offer(page).getByRole('button').click();
+		await expect(offer(page)).toHaveCount(0);
+		// Closing is not a choice: the cookie would send the visitor to English from every German address
+		expect((await context.cookies()).some((c) => c.name === COOKIE)).toBe(false);
+
+		await page.reload();
+		await homeReady(page);
+		await page.waitForTimeout(500);
+		await expect(offer(page)).toHaveCount(0);
+		// Nor on another page of the same language
+		await page.goto('/en/guides');
+		await page.waitForTimeout(500);
+		await expect(offer(page)).toHaveCount(0);
+	});
+
+	test('does not appear where the page already speaks the visitor language', async ({ page }) => {
+		await page.goto('/es?qa=1');
+		await homeReady(page);
+		await page.waitForTimeout(500);
+		await expect(offer(page)).toHaveCount(0);
+	});
+
+	test('following it leads to the page in that language and stores the choice', async ({
+		page,
+		context,
+	}) => {
+		await page.goto('/en');
+		await offer(page).locator('a[data-lang-link]').click();
+		await expect(page).toHaveURL(/\/es$/);
+		await expect(page.locator('html')).toHaveAttribute('lang', LANGUAGES.es.lang);
+		const stored = (await context.cookies()).find((c) => c.name === COOKIE)?.value;
+		expect(stored).toBe('es');
+	});
 });
 
-test('hero switches to the still image when reduced motion turns on after load', async ({
-	page,
-}) => {
-	await page.setViewportSize({ width: 1440, height: 900 }); // large window: WebGL hero
-	await page.goto('/?qa=1');
-	const hero = page.locator('canvas[data-intro="hero"]');
-	await expect(hero).toHaveAttribute('data-hero', 'gl');
-	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await expect(hero).toHaveAttribute('data-hero', 'still');
+// ---------------------------------------------------------------------------------------------------------
+// Keyboard and reduced motion
+
+test.describe('keyboard', () => {
+	test('the skip link is the first stop and moves the focus to the content', async ({ page }) => {
+		await page.goto('/en?qa=1');
+		await homeReady(page);
+		await page.keyboard.press('Tab');
+		const skip = page.locator('a.skip-link');
+		await expect(skip).toBeFocused();
+		await expect(skip).toBeInViewport({ ratio: 1 });
+		await page.keyboard.press('Enter');
+		await expect(page).toHaveURL(/#content$/);
+		await expect(page.locator('#content')).toBeFocused();
+	});
 });
 
-test('hero switches to the still image when the window becomes narrow', async ({ page }) => {
-	await page.setViewportSize({ width: 1440, height: 900 }); // large window: WebGL hero
-	await page.goto('/?qa=1');
-	const hero = page.locator('canvas[data-intro="hero"]');
-	await expect(hero).toHaveAttribute('data-hero', 'gl');
-	await page.setViewportSize({ width: 412, height: 823 });
-	await expect(hero).toHaveAttribute('data-hero', 'still');
-});
+test.describe('reduced motion', () => {
+	test.use({ reducedMotion: 'reduce' });
 
-test('still hero gets ready when the mountain image fails', async ({ page }) => {
-	await page.setViewportSize({ width: 412, height: 823 }); // phone size: still hero
-	await page.route('**/hero/mountain.webp', (r) => r.abort());
-	await page.goto('/?qa=1');
-	await page.waitForFunction(() => window.__landing?.ready === true, null, { timeout: 5000 });
+	test('shows the still picture of the column instead of the canvas', async ({ page, baseURL }) => {
+		const problems = watch(page, baseURL);
+		await page.goto('/en?qa=1');
+		await homeReady(page);
+		const way = page.locator('#bild-4 [data-still]');
+		await way.scrollIntoViewIfNeeded();
+		await expect(way).toHaveCount(1);
+		await expect(way.locator('canvas')).toHaveCount(0);
+		const picture = way.locator('img');
+		await picture.scrollIntoViewIfNeeded();
+		await expect
+			.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+			.toBeGreaterThan(0);
+		await scrollThrough(page);
+		expect(problems).toEqual([]);
+	});
 });
 
 test('animation loop stops while the tab is hidden', async ({ page }) => {
@@ -95,8 +280,8 @@ test('animation loop stops while the tab is hidden', async ({ page }) => {
 			return raf(cb);
 		};
 	});
-	await page.goto('/?qa=1');
-	await page.waitForFunction(() => window.__landing?.ready === true);
+	await page.goto('/en?qa=1');
+	await homeReady(page);
 	const count = () => page.evaluate(() => (window as unknown as { __raf: number }).__raf);
 	await page.evaluate(() => {
 		Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
@@ -106,6 +291,9 @@ test('animation loop stops while the tab is hidden', async ({ page }) => {
 	await page.waitForTimeout(500);
 	expect((await count()) - before).toBeLessThanOrEqual(1);
 });
+
+// ---------------------------------------------------------------------------------------------------------
+// Pages, guides, calculators and the demo
 
 const PAGES = [
 	'/ratgeber',
@@ -132,8 +320,8 @@ const PAGES = [
 ];
 
 for (const path of PAGES) {
-	test(`page ${path} renders`, async ({ page }) => {
-		const problems = watch(page);
+	test(`page ${path} renders`, async ({ page, baseURL }) => {
+		const problems = watch(page, baseURL);
 		const res = await page.goto(path);
 		expect(res?.status()).toBe(200);
 		await expect(page.locator('h1')).toBeVisible();
@@ -288,15 +476,22 @@ test('roommate guide offers a next step from the move-in checklist', async ({
 	await expect(page.locator('iframe[title="ManaWG-Demo mit Beispieldaten"]')).toBeVisible();
 });
 
-// One static 404 page holds both languages and hides the other one with CSS.
-for (const [path, heading] of [
-	['/gibts-nicht', 'Seite nicht gefunden'],
-	['/en/does-not-exist', 'Page not found'],
-] as const) {
-	test(`unknown path ${path} answers 404 in its language`, async ({ page }) => {
-		const res = await page.goto(path);
-		expect(res?.status()).toBe(404);
-		await expect(page.locator('h1:visible')).toHaveText(heading);
+// One static 404 page holds every language and shows the one of the address; German addresses carry none,
+// so a German system gets German there.
+for (const [path, locale] of [
+	['/gibts-nicht', 'de'],
+	['/en/does-not-exist', 'en'],
+	...HOME_ONLY.map((l) => [`/${l}/unknown`, l] as const),
+] as readonly (readonly [string, Locale])[]) {
+	test.describe(`unknown path ${path}`, () => {
+		test.use({ locale: LANGUAGES[locale].tag });
+
+		test('answers 404 in its language', async ({ page }) => {
+			const res = await page.goto(path);
+			expect(res?.status()).toBe(404);
+			await expect(page.locator('html')).toHaveAttribute('lang', LANGUAGES[locale].lang);
+			await expect(page.locator('h1:visible')).toHaveText(SYSTEM[locale].notFound.title);
+		});
 	});
 }
 
@@ -304,13 +499,27 @@ test('machine-readable files', async ({ request }) => {
 	for (const path of [
 		'/feed.xml',
 		'/en/feed.xml',
+		'/llms.txt',
+		'/en/llms.txt',
 		'/llms-full.txt',
+		'/en/llms-full.txt',
 		'/sitemap.xml',
 		'/robots.txt',
 	]) {
 		const res = await request.get(path);
 		expect(res.status(), path).toBe(200);
 		expect((await res.text()).length, path).toBeGreaterThan(100);
+	}
+});
+
+test('the sitemap lists the home page of every language with all its alternates', async ({
+	request,
+}) => {
+	const xml = await (await request.get('/sitemap.xml')).text();
+	const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => pathOf(m[1] ?? null));
+	for (const locale of LOCALES) {
+		expect(locs, locale).toContain(homePath(locale));
+		expect(xml, locale).toMatch(new RegExp(`hreflang="${locale}" href="[^"]*${homePath(locale)}"`));
 	}
 });
 
@@ -333,27 +542,36 @@ for (const path of ['/putzplan-vorlage', '/en/cleaning-rota-template']) {
 	});
 }
 
-// A horizontally scrolling table must be reachable by keyboard and have a name.
-for (const path of ['/wg-miete-rechner', '/putzplan-erstellen']) {
-	test(`scrollable tables on ${path} are focusable regions`, async ({ page }) => {
-		await page.setViewportSize({ width: 390, height: 844 });
-		await page.goto(path);
-		await expect(page.locator('.overflow-x-auto table').first()).toBeVisible();
-		const scrollers = await page.locator('.overflow-x-auto').evaluateAll((els) =>
-			els
-				.filter((el) => el.scrollWidth > el.clientWidth)
-				.map((el) => ({
-					tabindex: el.getAttribute('tabindex'),
-					role: el.getAttribute('role'),
-					label: el.getAttribute('aria-label') ?? '',
-				})),
-		);
-		expect(scrollers.length).toBeGreaterThan(0);
-		for (const s of scrollers) {
-			expect(s.tabindex).toBe('0');
-			expect(s.role).toBe('region');
-			expect(s.label).not.toBe('');
-		}
+// A table may scroll sideways inside its own region: the region must be reachable by keyboard and have a name.
+for (const [path, locale] of [
+	['/wg-miete-rechner', 'de-DE'],
+	['/putzplan-erstellen', 'de-DE'],
+	['/en/rent-split-calculator', 'en-GB'],
+	['/en/open-source-splitwise-alternatives', 'en-GB'],
+] as const) {
+	test.describe(`tables on ${path}`, () => {
+		test.use({ locale });
+
+		test('sit in labelled, focusable regions', async ({ page }) => {
+			await page.setViewportSize({ width: 390, height: 844 });
+			await page.goto(path);
+			await expect(page.locator('table').first()).toBeAttached();
+			const regions = await page.locator('table').evaluateAll((tables) =>
+				tables.map((table) => {
+					const region = table.closest('[role="region"]');
+					return {
+						found: region !== null,
+						tabindex: region?.getAttribute('tabindex') ?? null,
+						label: region?.getAttribute('aria-label') ?? '',
+					};
+				}),
+			);
+			for (const region of regions) {
+				expect(region.found).toBe(true);
+				expect(region.tabindex).toBe('0');
+				expect(region.label).not.toBe('');
+			}
+		});
 	});
 }
 
@@ -465,46 +683,3 @@ for (const [path, locale] of [
 		});
 	});
 }
-
-type RGB = [number, number, number];
-
-// The dimmed FAQ question blends its number into the paper; WCAG 1.4.3 asks 4.5:1 for that blend.
-test.describe('light theme', () => {
-	test.use({ colorScheme: 'light' });
-
-	for (const path of ['/', '/en']) {
-		test(`closed FAQ number on ${path} keeps 4.5:1 after the dim`, async ({ page }) => {
-			await page.goto(path);
-			await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
-			const question = page.locator('#faq-frage-2');
-			await expect(question).toHaveAttribute('aria-expanded', 'false');
-			// Wait for the opacity transition to settle on the closed value.
-			await expect.poll(() => question.evaluate((el) => getComputedStyle(el).opacity)).toBe('0.72');
-			const { fg, opacity, bg } = await page.evaluate(() => {
-				const num = document.querySelector('#faq-frage-2 .faq-num') as HTMLElement;
-				const rgb = (v: string) => (v.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number) as RGB;
-				const probe = document.createElement('i');
-				probe.style.color = 'var(--paper)';
-				document.body.append(probe);
-				const bg = rgb(getComputedStyle(probe).color);
-				probe.remove();
-				return {
-					fg: rgb(getComputedStyle(num).color),
-					opacity: Number(getComputedStyle(num.closest('.faq-question') as Element).opacity),
-					bg,
-				};
-			});
-			const lum = (c: RGB) => {
-				const [r, g, b] = c.map((v) => {
-					const s = v / 255;
-					return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-				});
-				return 0.2126 * (r ?? 0) + 0.7152 * (g ?? 0) + 0.0722 * (b ?? 0);
-			};
-			// Rendered pixels are 8-bit, so the blend rounds like the compositor does.
-			const blend = fg.map((v, i) => Math.round(opacity * v + (1 - opacity) * (bg[i] ?? 0))) as RGB;
-			const [a, b] = [lum(blend), lum(bg)];
-			expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toBeGreaterThanOrEqual(4.5);
-		});
-	}
-});

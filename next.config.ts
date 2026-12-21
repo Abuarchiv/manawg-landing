@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import { APP_ORIGIN } from './src/lib/app-origin';
+import { HOME_ONLY } from './src/lib/locale';
 
 // HSTS and upgrade-insecure-requests only on Vercel (https). A local production start over http would
 // otherwise be unreachable for WebKit/Chrome on devices (subresources get upgraded to https).
@@ -47,6 +48,7 @@ const nextConfig: NextConfig = {
 	distDir: process.env.NEXT_DIST_DIR ?? '.next',
 	// no generated AGENTS.md in the repo root on dev start
 	agentRules: false,
+	devIndicators: false,
 	typescript: {
 		ignoreBuildErrors: false,
 		tsconfigPath: process.env.NEXT_TSCONFIG_PATH ?? 'tsconfig.json',
@@ -73,14 +75,10 @@ const nextConfig: NextConfig = {
 			...[
 				'/manawg-mark.svg',
 				'/icon-512.png',
-				'/og.jpg',
-				'/og-en.jpg',
+				'/og-:locale.jpg',
 				'/apple-touch-icon.png',
-				'/hero/:path*',
-				'/hero-demo/:path*',
-				'/sky/:path*',
-				'/flat/:path*',
-				'/manawg-mark-white-80.webp',
+				'/show/:path*',
+				'/manawg-mark-white-240.webp',
 				'/manawg-mark-white.png',
 				'/favicon-16.png',
 				'/favicon-32.png',
@@ -89,6 +87,11 @@ const nextConfig: NextConfig = {
 				'/favicon-192.png',
 				'/icon-192.png',
 			].map((source) => ({ source, headers: [{ key: 'Cache-Control', value: publicCache }] })),
+			// The plates carry a hash of their file in the address (film/plates.ts).
+			{
+				source: '/film/:path*',
+				headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+			},
 			// Fonts never change under the same name: cache for one year. A new font file means a new file name.
 			{
 				source: '/fonts/:path*',
@@ -102,11 +105,11 @@ const nextConfig: NextConfig = {
 	},
 	experimental: {
 		globalNotFound: true,
-		optimizePackageImports: ['lucide-react'],
 		inlineCss: true,
 	},
 	async redirects() {
 		return [
+			{ source: `/home/:locale(${HOME_ONLY.join('|')})`, destination: '/:locale', permanent: true },
 			{ source: '/wg', destination: `${APP_ORIGIN}/login`, permanent: true },
 			{ source: '/wg/:path*', destination: `${APP_ORIGIN}/wg/:path*`, permanent: true },
 			{ source: '/neu', destination: `${APP_ORIGIN}/login`, permanent: true },
@@ -115,6 +118,8 @@ const nextConfig: NextConfig = {
 	},
 	async rewrites() {
 		return [
+			// The home page in the languages without further pages, see src/app/(intl)
+			{ source: `/:locale(${HOME_ONLY.join('|')})`, destination: '/home/:locale' },
 			// Domain-association files must be served from the apex domain the
 			// native apps claim, so these stay proxied rather than redirected —
 			// a redirect would break association.

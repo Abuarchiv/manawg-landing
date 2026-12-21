@@ -1,34 +1,18 @@
 'use client';
 
-import { createContext, Fragment, type ReactNode, useContext } from 'react';
-import { HOME_DICT } from '@/content/home';
-import type { HomeDict, Lines } from '@/content/home/types';
+import { createContext, useContext } from 'react';
+import type { homeLinks } from '@/content/home/links';
+import type { HomeCopy } from '@/content/home/types';
 import type { Locale } from '@/lib/locale';
 
-// Language of the landing: the provider sits at the root of <Landing>, every component reads its strings
-// with useDict(). Canvas modules never read the context; they get their words through registration calls.
+/** The home page in one language: its copy, its links and which language it is. */
+export type Home = HomeCopy & { locale: Locale; links: ReturnType<typeof homeLinks> };
 
-const Ctx = createContext<{ locale: Locale; dict: HomeDict } | null>(null);
+/** Sits at the root of <Landing>; every component reads its strings with useDict(). */
+export const DictContext = createContext<Home | null>(null);
 
-export function DictProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
-	return <Ctx.Provider value={{ locale, dict: HOME_DICT[locale] }}>{children}</Ctx.Provider>;
-}
-
-function useCtx() {
-	const v = useContext(Ctx);
-	if (!v) throw new Error('useDict: missing <DictProvider>');
-	return v;
-}
-
-export const useDict = (): HomeDict => useCtx().dict;
-export const useLocale = (): Locale => useCtx().locale;
-
-/** Lines of one heading, joined with <br />. */
-export function BrLines({ lines }: { lines: Lines }) {
-	return lines.map((line, i) => (
-		<Fragment key={i}>
-			{i > 0 && <br />}
-			{line}
-		</Fragment>
-	));
+export function useDict(): Home {
+	const home = useContext(DictContext);
+	if (!home) throw new Error('useDict: missing <DictContext>');
+	return home;
 }

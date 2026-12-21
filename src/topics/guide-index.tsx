@@ -1,18 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
-import {
-	counterpartPath,
-	IN_LANGUAGE,
-	type Locale,
-	languageAlternates,
-	localiseHref,
-	PATHS,
-	toEnglishSlug,
-} from '@/lib/locale';
+import { type FullLocale, LANGUAGES, localiseHref, PATHS, toEnglishSlug } from '@/lib/locale';
 import { pageMetadata } from '@/lib/page-metadata';
 import { schemaIds } from '@/lib/schema-ids';
-import { gutter, mono, TopicCta, TopicFooter, TopicHeader } from './frame';
+import { gutter, mono, TopicCta, TopicFooter, TopicHead, title } from './frame';
 import { GROUPS } from './groups';
 import { topics, ui } from './registry';
 
@@ -62,7 +54,7 @@ const CLUSTERS_DE: Array<[ClusterId, string[]]> =
 	unassigned.length > 0 ? [...CLUSTERS, ['more', unassigned]] : CLUSTERS;
 
 /** Clusters of a language as [name, slugs of that language]; slugs without a page there are dropped. */
-function clustersOf(locale: Locale): Array<[string, string[]]> {
+function clustersOf(locale: FullLocale): Array<[string, string[]]> {
 	const txt = ui(locale).guideIndex;
 	const data = topics(locale);
 	return CLUSTERS_DE.map(([id, slugs]): [string, string[]] => [
@@ -73,18 +65,17 @@ function clustersOf(locale: Locale): Array<[string, string[]]> {
 	]).filter(([, slugs]) => slugs.length > 0);
 }
 
-export function guideIndexMetadata(locale: Locale): Metadata {
+export function guideIndexMetadata(locale: FullLocale): Metadata {
 	const txt = ui(locale).guideIndex;
 	return pageMetadata({
 		locale,
 		path: PATHS[locale].guides,
 		title: txt.title,
 		description: txt.description,
-		languages: languageAlternates(PATHS.de.guides, PATHS.en.guides),
 	});
 }
 
-export function GuideIndex({ locale }: { locale: Locale }) {
+export function GuideIndex({ locale }: { locale: FullLocale }) {
 	const { site, website } = schemaIds();
 	const txt = ui(locale).guideIndex;
 	const data = topics(locale);
@@ -98,7 +89,7 @@ export function GuideIndex({ locale }: { locale: Locale }) {
 		name: txt.collectionName,
 		description: txt.description,
 		url: `${site}${path}`,
-		inLanguage: IN_LANGUAGE[locale],
+		inLanguage: LANGUAGES[locale].tag,
 		isPartOf: { '@id': website },
 		mainEntity: {
 			'@type': 'ItemList',
@@ -128,39 +119,42 @@ export function GuideIndex({ locale }: { locale: Locale }) {
 		<main
 			id="main"
 			tabIndex={-1}
-			className="topic-page min-h-screen flex flex-col bg-(--paper) text-(--ink) focus:outline-hidden"
+			className="topic-page min-h-screen flex flex-col bg-(--paper) text-(--text) focus:outline-hidden"
 		>
 			<JsonLd data={breadcrumb} />
 			<JsonLd data={collection} />
 
-			<TopicHeader locale={locale} />
-
-			<nav aria-label={ui(locale).breadcrumbLabel} className={`${gutter} ${mono} pb-10 md:pb-16`}>
-				<ol className="flex flex-wrap gap-x-2 m-0 p-0 list-none">
-					<li>
-						<Link href={localiseHref(locale, '/')} prefetch={false}>
-							ManaWG
-						</Link>
-					</li>
-					<li aria-current="page">/ {txt.crumb}</li>
-				</ol>
-			</nav>
+			<TopicHead locale={locale} art="labyrinth">
+				<nav
+					aria-label={ui(locale).breadcrumbLabel}
+					className={`${gutter} ${mono} pb-8 md:pb-12 relative`}
+				>
+					<ol className="flex flex-wrap gap-x-2 m-0 p-0 list-none">
+						<li>
+							<Link href={localiseHref(locale, '/')} prefetch={false}>
+								ManaWG
+							</Link>
+						</li>
+						<li aria-current="page">/ {txt.crumb}</li>
+					</ol>
+				</nav>
+				<div className={`${gutter} relative`}>
+					<h1 className={`${title} ${locale === 'de' ? 'hyphens-auto' : 'hyphens-manual'}`}>
+						{txt.h1}
+					</h1>
+				</div>
+			</TopicHead>
 
 			<div className={`${gutter} flex-1`}>
-				<h1
-					className={`font-display font-semibold m-0 text-[clamp(40px,7.2vw,104px)] leading-[0.95] tracking-[-0.05em] max-w-[16ch] md:max-w-[18ch] ${locale === 'de' ? 'hyphens-auto' : 'hyphens-manual'} [hyphenate-limit-chars:10_4_4] wrap-break-word`}
-				>
-					{txt.h1}
-				</h1>
 				<TopicCta locale={locale} />
-				<p className="mt-10 md:mt-16 md:ml-[33.33%] max-w-[60ch] text-[clamp(18px,1.5vw,22px)] leading-[1.5] text-(--text-2)">
+				<p className="mt-10 md:mt-16 md:ml-[calc((100%+2rem)*5/12)] max-w-[60ch] text-[clamp(18px,1.5vw,22px)] leading-[1.5] text-(--text)">
 					{txt.intro}
 				</p>
 
 				<div className="mt-20 md:mt-32">
 					{clusters.map(([name, list]) => (
 						<section key={name} className="divider py-10 md:py-14 md:grid md:grid-cols-12 md:gap-8">
-							<h2 className="font-display font-semibold m-0 mb-4 md:mb-0 md:col-span-4 text-[22px] leading-[1.15] tracking-[-0.03em]">
+							<h2 className="font-display font-normal m-0 mb-4 md:mb-0 md:col-span-4 text-[27px] md:text-[25px] leading-[1.15] tracking-[-0.012em]">
 								{name}
 							</h2>
 							<ul className="list-none m-0 p-0 md:col-start-6 md:col-span-7 flex flex-col">
@@ -172,11 +166,11 @@ export function GuideIndex({ locale }: { locale: Locale }) {
 											<Link
 												href={localiseHref(locale, `/${slug}`)}
 												prefetch={false}
-												className="font-display font-semibold text-[19px] leading-[1.25] tracking-[-0.02em] no-underline hover:text-(--text-2)"
+												className="font-display font-normal text-[19px] md:text-[21px] leading-[1.25] tracking-[-0.01em] no-underline underline-offset-4 decoration-1 hover:underline"
 											>
 												{t.h1}
 											</Link>
-											<p className="m-0 mt-2 text-[16px] leading-[1.55] text-(--text-2) max-w-[62ch]">
+											<p className="m-0 mt-2 text-[16px] leading-[1.55] text-(--text) max-w-[62ch]">
 												{t.description}
 											</p>
 										</li>
@@ -188,7 +182,7 @@ export function GuideIndex({ locale }: { locale: Locale }) {
 				</div>
 			</div>
 
-			<TopicFooter locale={locale} counterpart={counterpartPath(path)} />
+			<TopicFooter locale={locale} path={path} />
 		</main>
 	);
 }

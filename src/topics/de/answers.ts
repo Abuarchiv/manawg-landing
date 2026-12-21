@@ -9,7 +9,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 		link: 'WG-Kosten teilen per App',
 		updated: '2026-12-11',
 		published: '2026-11-22',
-		title: 'WG Kosten teilen App: kostenlos, ohne Limit | ManaWG',
+		title: 'WG-Kosten teilen: App kostenlos, ohne Limit | ManaWG',
 		description:
 			'Welche App teilt WG-Kosten kostenlos? ManaWG: Ausgaben eintragen, Salden in ganzen Cent, wenige Überweisungen. Mit Vergleich zu Splitwise, Tricount, Flatastic.',
 		h1: 'Mit welcher App teilt eine WG ihre Kosten?',
@@ -78,7 +78,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 			],
 			[
 				'Was die App rechnet und was nicht',
-				'ManaWG speichert Beträge in ganzen Cent. Bei gleicher Teilung weichen die Anteile höchstens um einen Cent voneinander ab, die Summe stimmt immer genau. Aus allen Ausgaben bildet die App für jede Person einen Saldo und schlägt Zahlungen vor, mit denen die WG mit wenigen Überweisungen ausgeglichen ist. Überweisen müsst ihr selbst, eine Bankanbindung gibt es nicht. Prozentanteile und eine Aufteilung nach Tagen kennt die App nicht; wer etwa die Miete nach Zimmergröße teilt, rechnet die Beträge mit dem [WG-Miete-Rechner](/wg-miete-rechner) aus und trägt sie als eigene Beträge ein. Am Monatsersten kommt eine Abrechnung per E-Mail, die jedes Mitglied abschalten kann.',
+				'ManaWG speichert Beträge in ganzen Cent. Bei gleicher Teilung weichen die Anteile höchstens um einen Cent voneinander ab, die Summe stimmt immer genau. Aus allen Ausgaben bildet die App für jede Person einen Saldo und schlägt Zahlungen vor, mit denen die WG mit wenigen Überweisungen ausgeglichen ist. Überweisen müsst ihr selbst, eine Bankanbindung gibt es nicht. Prozentanteile und eine Aufteilung nach Tagen kennt die App nicht; wer etwa die Miete nach Zimmergröße teilt, rechnet die Beträge mit dem [WG-Mietrechner](/wg-miete-rechner) aus und trägt sie als eigene Beträge ein. Am Monatsersten kommt eine Abrechnung per E-Mail, die jedes Mitglied abschalten kann.',
 			],
 			[
 				'Welche App zu welcher WG passt',
@@ -86,7 +86,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 			],
 			[
 				'Umzug aus einer anderen App',
-				'Habt ihr eure Ausgaben schon in Splitwise, Splid, Tricount oder Settle Up, exportiert ihr sie dort als CSV-Datei (Tricount hat den Export mit Version 8 entfernt, nur ältere Dateien lassen sich noch importieren) und importiert sie in ManaWG. Vor dem Speichern seht ihr eine Vorschau, ordnet Namen zu und könnt einzelne Zeilen abwählen; ein Import lässt sich rückgängig machen. Übernommen werden nur Euro-Beträge. Die Schritte stehen unter [Von Splitwise oder Splid wechseln](/splitwise-splid-wechseln). Wer die App erst ansehen will, öffnet die [Demo ohne Konto](/demo).',
+				'Habt ihr eure Ausgaben schon in Splitwise, Splid, Tricount oder Settle Up, exportiert ihr sie dort als CSV-Datei (Tricount hat den Export mit Version 8 entfernt, nur ältere Dateien lassen sich noch importieren) und importiert sie in ManaWG. Vor dem Speichern seht ihr eine Vorschau, ordnet Namen zu und könnt einzelne Zeilen abwählen; ein Import lässt sich rückgängig machen. Übernommen werden nur Euro-Beträge. Die Schritte stehen unter [Von Splitwise, Splid, Tricount oder Settle Up wechseln](/splitwise-splid-wechseln). Wer die App erst ansehen will, öffnet die [Demo ohne Konto](/demo).',
 			],
 		],
 		faq: [
@@ -120,12 +120,12 @@ export const ANSWERS_DE: Record<string, Topic> = {
 		link: 'Putzplan-App kostenlos',
 		updated: '2026-11-22',
 		published: '2026-11-22',
-		title: 'Putzplan WG App kostenlos: fair, ohne Punkte | ManaWG',
+		title: 'Putzplan-App für die WG: kostenlos, ohne Punkte | ManaWG',
 		description:
 			'Welche Putzplan-App für die WG ist kostenlos? ManaWG verteilt Aufgaben nach Auslastung, überspringt Abwesende und erinnert per Push. Mit App-Vergleich.',
 		h1: 'Welche Putzplan-App für die WG ist kostenlos?',
 		intro:
-			'Eine kostenlose Putzplan-App für die WG ist ManaWG: Ihr legt Aufgaben wie Bad, Küche und Müll mit ihrem Rhythmus an, und nach jeder Erledigung teilt die App die Aufgabe der Person mit der geringsten Auslastung zu. Wer verreist, trägt die Abwesenheit ein und wird bei der nächsten Zuweisung übersprungen; die App läuft im Browser, kostet nichts und zeigt keine Werbung. Wie Rotation, Abwesenheit und Erinnerungen im Detail funktionieren, steht unter [WG Putzplan App](/putzplan), einen Plan auf Papier gibt es als [Putzplan-Vorlage](/putzplan-vorlage).',
+			'Eine kostenlose Putzplan-App für die WG ist ManaWG: Ihr legt Aufgaben wie Bad, Küche und Müll mit ihrem Rhythmus an, und nach jeder Erledigung teilt die App die Aufgabe der Person mit der geringsten Auslastung zu. Wer verreist, trägt die Abwesenheit ein und wird bei der nächsten Zuweisung übersprungen; die App läuft im Browser, kostet nichts und zeigt keine Werbung. Wie Rotation, Abwesenheit und Erinnerungen im Detail funktionieren, steht unter [WG-Putzplan-App](/putzplan), einen Plan auf Papier gibt es als [Putzplan-Vorlage](/putzplan-vorlage).',
 		sources: [
 			['Flatastic', 'https://www.flatastic-app.com/'],
 			['Flatastic Premium', 'https://www.flatastic-app.com/en/premium'],

@@ -1,20 +1,76 @@
 import Link from 'next/link';
-import { LanguageLink } from '@/components/LanguageLink';
+import { LanguageLinks } from '@/components/LanguageLinks';
+import { PLATES, type Plate } from '@/components/landing/film/plates';
 import { appUrl } from '@/lib/app-origin';
-import { type Locale, localiseHref, PATHS, TOPIC_SLUG_EN } from '@/lib/locale';
+import { type FullLocale, localiseHref, PATHS, TOPIC_SLUG_EN } from '@/lib/locale';
 import { LEGAL_PAGES } from '@/lib/page-metadata';
 import { GROUPS } from './groups';
 import { groupName, topics, ui } from './registry';
 
 // Header and footer of the text pages (topics, guides, guide index).
-export const mono = 'font-mono text-[12px] tracking-[0.02em] text-(--text-3)';
+export const mono = 'text-[12px] leading-[1.5] tracking-[0.01em] text-(--text)';
 export const gutter = 'px-5 md:px-8 lg:px-16 mx-auto w-full max-w-[1440px]';
 
-export function TopicHeader({ locale }: { locale: Locale }) {
+/** The title of a text page, white on the block of ink. */
+export const title =
+	'font-display font-normal m-0 text-[clamp(30px,3.7vw,56px)] leading-[1.04] tracking-[-0.018em] max-w-[22ch] md:max-w-[58%] [hyphenate-limit-chars:10_4_4] wrap-break-word';
+
+/** The plate at the head of a text page, chosen by what the page is about (German slug). */
+const ART: Array<[RegExp, Plate]> = [
+	[/putz/, 'bath'],
+	[/einkauf/, 'kitchen'],
+	[/alternative|beste|kostenlos|wechseln/, 'scales'],
+	[/kosten|miete|kasse|schuld|kaution|rundfunk|rechner/, 'market'],
+	[/regeln|streit|abkuerz|casting|faq/, 'theatre'],
+	[/einzug|auszug|gruenden|vertrag|anmeldung|zwischen|kuendigen|finden|einlagern|urlaub/, 'ship'],
+	[/app|assistent|open-source|hosten/, 'messenger'],
+	[/ueber/, 'lyre'],
+];
+export const artOf = (slug: string): Plate => ART.find(([re]) => re.test(slug))?.[1] ?? 'loom';
+
+/**
+ * The head of a text page, as on the reference: a block of ink with the header, the breadcrumb and the title in
+ * white, and one plate at its right edge. On a phone the plate stands under the title.
+ */
+export function TopicHead({
+	locale,
+	art,
+	children,
+}: {
+	locale: FullLocale;
+	art: Plate;
+	children: React.ReactNode;
+}) {
+	const [w, h, v] = PLATES[art];
+	return (
+		<div className="night relative overflow-hidden md:pb-14">
+			<a
+				href="#content"
+				className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-5 focus-visible:top-20 focus-visible:z-20 focus-visible:bg-(--ink) focus-visible:px-4 focus-visible:py-3 focus-visible:text-[14px] focus-visible:text-(--paper)"
+			>
+				{ui(locale).skip}
+			</a>
+			<TopicHeader locale={locale} />
+			<div id="content" tabIndex={-1} className="focus:outline-hidden">
+				{children}
+			</div>
+			<img
+				src={`/film/${art}-n-s.avif?v=${v}`}
+				alt=""
+				width={w / 2}
+				height={h / 2}
+				fetchPriority="high"
+				className="pointer-events-none block h-auto w-[84vw] max-w-none ml-auto -mr-[10vw] -mb-[9vw] mt-4 md:absolute md:m-0 md:-right-[3vw] md:-bottom-[4vw] md:w-[min(40vw,580px)]"
+			/>
+		</div>
+	);
+}
+
+function TopicHeader({ locale }: { locale: FullLocale }) {
 	const t = ui(locale);
 	return (
 		<header
-			className={`${gutter} flex items-center justify-between pt-[max(1.25rem,env(safe-area-inset-top))] pb-6`}
+			className={`${gutter} relative z-10 flex items-center justify-between pt-[max(1.25rem,env(safe-area-inset-top))] pb-6`}
 		>
 			{/* No prefetch: the home page brings ~100 KB of scene JS that text pages should not preload. */}
 			<Link
@@ -23,21 +79,10 @@ export function TopicHeader({ locale }: { locale: Locale }) {
 				aria-label={t.homeLabel}
 				className="inline-flex items-center gap-3 min-h-[44px] no-underline"
 			>
-				<img
-					src="/manawg-mark-white-80.webp"
-					data-invert=""
-					alt=""
-					width={416}
-					height={346}
-					className="h-5 w-auto"
-				/>
-				<span className="font-display text-[17px] font-semibold tracking-[-0.03em]">ManaWG</span>
+				<span className="mark h-5" />
+				<span className="text-[16px] font-semibold tracking-[-0.02em] text-(--ink)">ManaWG</span>
 			</Link>
-			<a
-				href={appUrl(PATHS[locale].signup)}
-				data-cta="topic_header_open"
-				className="font-mono text-[12px] text-(--text-3) min-h-[44px] inline-flex items-center"
-			>
+			<a href={appUrl('/')} data-cta="topic_header_open" className="btn btn--small">
 				{t.openApp}
 			</a>
 		</header>
@@ -49,22 +94,18 @@ export function TopicHeader({ locale }: { locale: Locale }) {
  * phones: create a flat (app sign-up) and look at the demo first. One component for every topic, guide, calculator and comparison page. The ids in data-cta
  * are what the click telemetry sends.
  */
-export function TopicCta({ locale }: { locale: Locale }) {
+export function TopicCta({ locale }: { locale: FullLocale }) {
 	const t = ui(locale);
 	return (
-		<div className="no-print mt-8 md:mt-12 md:ml-[33.33%] flex flex-wrap items-center gap-x-6 gap-y-1">
-			<a
-				href={appUrl(PATHS[locale].signup)}
-				data-cta="topic_create"
-				className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-(--ink) text-(--paper) text-[14px] font-semibold no-underline hover:bg-[rgb(var(--ink-rgb)/0.82)] transition-colors"
-			>
+		<div className="no-print mt-8 md:mt-12 md:ml-[calc((100%+2rem)*5/12)] flex flex-wrap items-center gap-x-6 gap-y-1">
+			<a href={appUrl(PATHS[locale].signup)} data-cta="topic_create" className="btn">
 				{t.ctaTopCreate}
 			</a>
 			<Link
 				href={locale === 'de' ? '/demo' : '/en/demo'}
 				prefetch={false}
 				data-cta="topic_demo"
-				className="inline-flex items-center min-h-[44px] text-[14px] text-(--text-2) underline underline-offset-4 hover:text-(--ink)"
+				className="inline-flex items-center min-h-[44px] text-[14px] text-(--text) underline underline-offset-4 hover:decoration-2"
 			>
 				{t.ctaTopDemo}
 			</Link>
@@ -72,15 +113,15 @@ export function TopicCta({ locale }: { locale: Locale }) {
 	);
 }
 
-/** Footer. `counterpart` is this page's path in the other language; without it no language link shows. */
+/** Footer. path is the address of the page, for the link to it in the other language. */
 export function TopicFooter({
 	locale,
 	active,
-	counterpart,
+	path,
 }: {
-	locale: Locale;
+	locale: FullLocale;
 	active?: string;
-	counterpart?: string | null;
+	path: string;
 }) {
 	const t = ui(locale);
 	const data = topics(locale);
@@ -89,14 +130,19 @@ export function TopicFooter({
 		<footer
 			className={`${gutter} divider mt-24 md:mt-32 pt-12 pb-[max(2rem,env(safe-area-inset-bottom))]`}
 		>
-			<div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
+			<div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-[auto_1fr] gap-x-6 gap-y-10">
 				{GROUPS.map((g) => {
 					// Slugs without data in this language are skipped; a group left empty is dropped.
 					const slugs = g.slugs.map(localSlug).filter((s): s is string => !!s && s in data);
 					if (slugs.length === 0) return null;
 					const name = groupName(locale, g.id);
 					return (
-						<nav key={g.id} aria-label={name}>
+						<nav
+							key={g.id}
+							aria-label={name}
+							// The guides are the long list: they run in two columns, across two of the grid
+							className={g.id === 'guides' ? 'max-md:order-last col-span-2 md:row-span-2' : ''}
+						>
 							<p className={`${mono} m-0 mb-4`}>
 								{g.id === 'guides' ? (
 									<Link href={PATHS[locale].guides} prefetch={false}>
@@ -106,14 +152,14 @@ export function TopicFooter({
 									name
 								)}
 							</p>
-							<ul className="list-none m-0 p-0 flex flex-col">
+							<ul className={`list-none m-0 p-0 ${g.id === 'guides' ? 'columns-2 gap-x-6' : ''}`}>
 								{slugs.map((slug) => (
-									<li key={slug}>
+									<li key={slug} className="break-inside-avoid">
 										<Link
 											href={localiseHref(locale, `/${slug}`)}
 											prefetch={false}
 											aria-current={slug === active ? 'page' : undefined}
-											className="inline-block py-[7px] text-[14px] text-(--text-2) no-underline hover:text-(--ink) aria-[current=page]:text-(--ink)"
+											className="inline-block py-[7px] text-[14px] text-(--text) no-underline underline-offset-4 hover:underline aria-[current=page]:underline"
 										>
 											{data[slug]?.link}
 										</Link>
@@ -138,7 +184,7 @@ export function TopicFooter({
 				<Link href={LEGAL_PAGES.terms[locale].path} prefetch={false}>
 					{t.legal.terms}
 				</Link>
-				{counterpart && <LanguageLink to={locale === 'de' ? 'en' : 'de'} href={counterpart} />}
+				<LanguageLinks path={path} />
 			</p>
 		</footer>
 	);

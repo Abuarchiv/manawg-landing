@@ -1,11 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import type { Locale } from '@/lib/locale';
+import type { FullLocale } from '@/lib/locale';
 import { cleaningRota, tableToCsv } from './cleaning-rota';
+import { glueNumber } from './glue-number';
+import { uniqueLabels } from './settle-up';
 
 const TEXT: Record<
-	Locale,
+	FullLocale,
 	{
 		tasks: string[];
 		names: string[];
@@ -68,22 +70,20 @@ const TEXT: Record<
 		download: 'Download as CSV',
 	},
 };
-const buttonCls =
-	'inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-(--ink) text-(--paper) font-semibold cursor-pointer border-0 hover:bg-[rgb(var(--ink-rgb)/0.82)] transition-colors disabled:opacity-40';
 const fieldCls =
-	'min-h-[44px] px-3 rounded border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--ink)';
+	'min-h-[44px] px-3 rounded border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[16px]';
 const cellCls = 'px-3 py-2 border-b border-[rgb(var(--ink-rgb)/0.1)]';
-const mono = 'font-mono text-[12px] tracking-[0.02em] text-(--text-3)';
+const mono = 'text-[12px] tracking-[0.01em] tabular-nums text-(--text)';
 
 // No storage and no account: inputs and plan live in the browser only.
-export default function RotaGenerator({ locale }: { locale: Locale }) {
+export default function RotaGenerator({ locale }: { locale: FullLocale }) {
 	const t = TEXT[locale];
 	const allTasks = t.tasks;
 	const [names, setNames] = useState(t.names);
 	const [tasks, setTasks] = useState(allTasks.slice(0, 4));
 	const [weeks, setWeeks] = useState(4);
 
-	const people = names.map((n) => n.trim()).filter(Boolean);
+	const people = uniqueLabels(names.map((n) => n.trim()).filter(Boolean));
 	const chosen = allTasks.filter((a) => tasks.includes(a));
 	const plan =
 		people.length >= 2 && chosen.length > 0
@@ -174,16 +174,18 @@ export default function RotaGenerator({ locale }: { locale: Locale }) {
 			<div className="md:col-span-12 min-w-0 plan-print" aria-live="polite">
 				{plan ? (
 					<>
-						<h3 className="m-0 mb-4 font-display font-semibold text-[20px]">{t.title(weeks)}</h3>
+						<h3 className="m-0 mb-4 font-display font-normal text-[21px] tracking-[-0.01em]">
+							{t.title(weeks)}
+						</h3>
 						{/* biome-ignore lint/a11y/useSemanticElements: scrollable table needs a labelled region */}
 						<div
-							className="overflow-x-auto"
+							className="table-scroll"
 							role="region"
 							aria-label={t.caption}
 							// biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be reachable by keyboard
 							tabIndex={0}
 						>
-							<table className="w-full min-w-[540px] border-collapse text-left">
+							<table className="w-full fits border-collapse text-left">
 								<caption className="sr-only">{t.caption}</caption>
 								<thead>
 									<tr>
@@ -204,7 +206,7 @@ export default function RotaGenerator({ locale }: { locale: Locale }) {
 														scope="row"
 														className={`${cellCls} text-left font-normal`}
 													>
-														{cellText}
+														{glueNumber(cellText)}
 													</th>
 												) : (
 													<td key={j} className={cellCls}>
@@ -228,10 +230,10 @@ export default function RotaGenerator({ locale }: { locale: Locale }) {
 					<p className={`${mono} m-0`}>{t.hint}</p>
 				)}
 				<div className="mt-6 flex flex-wrap gap-3 no-print">
-					<button type="button" className={buttonCls} onClick={print} disabled={!plan}>
+					<button type="button" className="btn" onClick={print} disabled={!plan}>
 						{t.print}
 					</button>
-					<button type="button" className={buttonCls} onClick={csv} disabled={!plan}>
+					<button type="button" className="btn btn--line" onClick={csv} disabled={!plan}>
 						{t.download}
 					</button>
 				</div>

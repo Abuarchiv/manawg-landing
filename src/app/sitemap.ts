@@ -1,70 +1,45 @@
 import type { MetadataRoute } from 'next';
 import { getAppUrl } from '@/lib/app-url';
-import { languageAlternates, STATIC_PAIRS, TOPIC_SLUG_EN, toGermanSlug } from '@/lib/locale';
-import { TOPICS_DE } from '@/topics/de/index';
-import { TOPICS_EN } from '@/topics/en/index';
-import { newestUpdate } from '@/topics/registry';
+import {
+	type FullLocale,
+	homePath,
+	LOCALES,
+	languageAlternates,
+	localiseHref,
+	PATHS,
+	STATIC_PAIRS,
+} from '@/lib/locale';
+import { newestUpdate, topics } from '@/topics/registry';
 
-type Entry = MetadataRoute.Sitemap[number];
+const FULL: readonly FullLocale[] = ['de', 'en'];
 
-const newest = (data: Record<string, { updated: string }>) => new Date(newestUpdate(data));
-
-// Only topic, guide pages and the guide indexes carry their known last-updated date.
-// Home page and legal pages have no known date and get none;
-// priority/changefreq are dropped (Google ignores them).
+// Every address in every language, each with its counterparts. Only the topics and the guide indexes carry the
+// date of their last update; the other pages have no known date. No priority or changefreq: Google ignores them.
 export default function sitemap(): MetadataRoute.Sitemap {
-	const appUrl = getAppUrl();
-	const entry = (
-		path: string,
-		lastModified: Date | undefined,
-		dePath: string,
-		enPath: string | null,
-	): Entry => {
-		const languages = languageAlternates(dePath, enPath);
+	const site = getAppUrl();
+	const entry = (path: string, updated?: string): MetadataRoute.Sitemap[number] => {
+		const languages = Object.entries(languageAlternates(path) ?? {});
 		return {
-			url: `${appUrl}${path}`,
-			...(lastModified ? { lastModified } : {}),
-			...(languages
+			url: `${site}${path}`,
+			...(updated ? { lastModified: new Date(updated) } : {}),
+			...(languages.length > 0
 				? {
 						alternates: {
-							languages: Object.fromEntries(
-								Object.entries(languages).map(([lang, p]) => [lang, `${appUrl}${p}`]),
-							),
+							languages: Object.fromEntries(languages.map(([l, p]) => [l, `${site}${p}`])),
 						},
 					}
 				: {}),
 		};
 	};
-	const pair = (de: string) => STATIC_PAIRS.find(([d]) => d === de)?.[1] ?? null;
-	const english = Object.keys(TOPICS_EN);
 	return [
-		entry('/', undefined, '/', pair('/')),
-		...Object.entries(TOPICS_DE).map(([slug, t]) => {
-			const en = TOPIC_SLUG_EN[slug];
-			return entry(
-				`/${slug}`,
-				new Date(t.updated),
-				`/${slug}`,
-				en && en in TOPICS_EN ? `/en/${en}` : null,
-			);
-		}),
-		entry('/demo', undefined, '/demo', pair('/demo')),
-		entry('/ratgeber', newest(TOPICS_DE), '/ratgeber', pair('/ratgeber')),
-		entry('/agb', undefined, '/agb', pair('/agb')),
-		entry('/datenschutz', undefined, '/datenschutz', pair('/datenschutz')),
-		entry('/impressum', undefined, '/impressum', pair('/impressum')),
-		// English entries: static pairs first, then the topics that exist.
-		...STATIC_PAIRS.map(([de, en]) =>
-			entry(en, en === '/en/guides' && english.length > 0 ? newest(TOPICS_EN) : undefined, de, en),
-		),
-		...Object.entries(TOPICS_EN).map(([slug, t]) => {
-			const de = toGermanSlug(slug);
-			return entry(
-				`/en/${slug}`,
-				new Date(t.updated),
-				de ? `/${de}` : `/en/${slug}`,
-				`/en/${slug}`,
-			);
-		}),
+		...LOCALES.map((locale) => entry(homePath(locale))),
+		...FULL.flatMap((locale, i) => [
+			...STATIC_PAIRS.map((pair) => pair[i] as string).map((path) =>
+				entry(path, path === PATHS[locale].guides ? newestUpdate(topics(locale)) : undefined),
+			),
+			...Object.entries(topics(locale)).map(([slug, { updated }]) =>
+				entry(localiseHref(locale, `/${slug}`), updated),
+			),
+		]),
 	];
 }

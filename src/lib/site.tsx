@@ -1,30 +1,18 @@
 import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
 import { JsonLd } from '@/components/JsonLd';
+import { LanguageHint } from '@/components/LanguageHint';
+import { Telemetry } from '@/components/Telemetry';
+import { HOME_COPY } from '@/content/home';
 import { getAppUrl } from '@/lib/app-url';
-import { type Locale, languageAlternates } from '@/lib/locale';
+import { homePath, LANGUAGES, LOCALES, type Locale } from '@/lib/locale';
 import { pageMetadata } from '@/lib/page-metadata';
 import { schemaIds } from '@/lib/schema-ids';
-import { THEME_COLOR, THEME_SCRIPT } from '@/lib/theme';
 
-// Parts of the root layout shared by the German and the English tree.
+// The root layout, one per language tree: German, English, and the languages with a home page only.
 
 const appUrl = getAppUrl();
 const ids = schemaIds();
-
-const TEXT = {
-	de: {
-		title: 'Kostenlose WG-App: Ausgaben, Putzplan & Einkauf | ManaWG',
-		description:
-			'Die kostenlose, werbefreie WG-App auf Deutsch: Ausgaben teilen, Putzplan organisieren und gemeinsam einkaufen. Für eure WG im Browser – ohne App-Store.',
-		path: '/',
-	},
-	en: {
-		title: 'Free roommate app: split bills, chores & shopping | ManaWG',
-		description:
-			'The free, ad-free and open-source app for flatmates and roommates: split bills, run a cleaning rota and shop together. In English, German and Spanish, in the browser.',
-		path: '/en',
-	},
-} as const;
 
 function organizationSchema(locale: Locale) {
 	return {
@@ -34,8 +22,8 @@ function organizationSchema(locale: Locale) {
 		name: 'ManaWG',
 		url: ids.site,
 		logo: { '@type': 'ImageObject', url: `${appUrl}/icon-512.png`, width: 512, height: 512 },
-		image: `${appUrl}/og.jpg`,
-		description: TEXT[locale].description,
+		image: `${appUrl}/og-de.jpg`,
+		description: HOME_COPY[locale].meta.description,
 		email: 'info@manawg.com',
 		contactPoint: {
 			'@type': 'ContactPoint',
@@ -56,12 +44,13 @@ const webSiteSchema = {
 	name: 'ManaWG',
 	alternateName: ['Mana WG', 'ManaWG App'],
 	url: ids.site,
-	inLanguage: ['de-DE', 'en-GB'],
+	inLanguage: LOCALES.map((l) => LANGUAGES[l].tag),
 	publisher: { '@id': ids.organisation },
 };
 
 export function siteMetadata(locale: Locale): Metadata {
-	const { title, description, path } = TEXT[locale];
+	const { title, description } = HOME_COPY[locale].meta;
+	const path = homePath(locale);
 	return {
 		metadataBase: new URL(appUrl),
 		...pageMetadata({
@@ -69,7 +58,6 @@ export function siteMetadata(locale: Locale): Metadata {
 			path,
 			title,
 			description,
-			languages: languageAlternates('/', '/en'),
 		}),
 		authors: [{ name: 'ManaWG' }],
 		applicationName: 'ManaWG',
@@ -95,35 +83,44 @@ export const siteViewport: Viewport = {
 	width: 'device-width',
 	initialScale: 1,
 	viewportFit: 'cover',
-	themeColor: THEME_COLOR.dark,
-	colorScheme: 'dark light',
+	themeColor: '#fcfcfc',
+	colorScheme: 'light',
 };
 
-/** Contents of <head>: preloads for the fonts of the first paint, then the two site-wide JSON-LD blocks. */
-export function SiteHead({ locale }: { locale: Locale }) {
+/** Preloads for the fonts of the first paint, then the two site-wide JSON-LD blocks. */
+function SiteHead({ locale }: { locale: Locale }) {
 	return (
 		<head>
-			<script
-				// biome-ignore lint/security/noDangerouslySetInnerHtml: static constant, sets the theme before the first paint
-				dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}
-			/>
-			{/* Request the fonts of the first paint (H1, loader digits) now, not after the CSS parse */}
+			{/* Request the fonts of the first paint (titles, running text) now, not after the CSS parse */}
 			<link
 				rel="preload"
 				as="font"
 				type="font/woff2"
-				href="/fonts/inter-tight-latin.woff2"
+				href="/fonts/newsreader-latin.woff2"
 				crossOrigin="anonymous"
 			/>
 			<link
 				rel="preload"
 				as="font"
 				type="font/woff2"
-				href="/fonts/jetbrains-mono-latin.woff2"
+				href="/fonts/inter-latin.woff2"
 				crossOrigin="anonymous"
 			/>
 			<JsonLd data={organizationSchema(locale)} />
 			<JsonLd data={webSiteSchema} />
 		</head>
+	);
+}
+
+export function SiteLayout({ locale, children }: { locale: Locale; children: ReactNode }) {
+	return (
+		<html lang={LANGUAGES[locale].lang} suppressHydrationWarning>
+			<SiteHead locale={locale} />
+			<body>
+				{children}
+				<LanguageHint />
+				<Telemetry />
+			</body>
+		</html>
 	);
 }

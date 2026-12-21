@@ -3,6 +3,7 @@ import { COMPARISON_NOTICE } from './comparison.ts';
 
 export const UI_DE: TopicUi = {
 	homeLabel: 'ManaWG, zur Startseite',
+	skip: 'Zum Inhalt springen',
 	openApp: 'App öffnen',
 	footerNote: 'ManaWG, 2026',
 	legal: { notice: 'Impressum', privacy: 'Datenschutz', terms: 'AGB' },
@@ -12,18 +13,13 @@ export const UI_DE: TopicUi = {
 	authorName: 'Abubakar Abditube (ManaWG)',
 	published: 'Veröffentlicht am',
 	updated: 'Aktualisiert am',
-	// The FAQ page is itself called "Häufige Fragen"; it keeps this title there.
-	faqHeading: (link) => {
-		if (link.startsWith('Häufige Fragen')) return link;
-		return `Häufige Fragen ${/rechner$/i.test(link) ? 'zum' : 'zu'} ${link}`;
-	},
+	faqHeading: () => 'Häufige Fragen',
 	sources: (date) => `Quellen (Stand ${date})`,
 	guideNoteLabel: 'Über diesen Ratgeber',
 	guideNote:
-		'Geschrieben vom Betreiber von ManaWG. Wir prüfen die Seite bei Änderungen der Rechtslage oder der App. Fehler gefunden? Schreibt an',
-	ctaTagline: 'Eure WG, an einem Ort.',
-	ctaButton: 'WG kostenlos erstellen',
-	ctaNote: 'Kostenlos, ohne Werbung, im Browser.',
+		'Geschrieben vom Betreiber von ManaWG, der die Seite bei Änderungen der Rechtslage oder der App prüft. Fehler gefunden? Schreibt an',
+	ctaTagline: 'Ausgaben, Einkauf und Putzplan in einer App',
+	ctaNote: 'Kostenlos und ohne Werbung. Läuft im Browser.',
 	ctaTopCreate: 'WG erstellen',
 	ctaTopDemo: 'Demo ansehen',
 	readNext: 'Weiterlesen',
@@ -41,7 +37,7 @@ export const UI_DE: TopicUi = {
 		compare: ['Beste WG-App', '/beste-wg-app'],
 		features: ['WG-App', '/wg-app'],
 	},
-	ogSubtitle: 'Kostenlose WG-App · manawg.com',
+	ogSubtitle: 'Kostenlose WG-App, manawg.com',
 	ogFallback: 'Die App für den WG-Alltag',
 	guideIndex: {
 		title: 'WG-Ratgeber: Geld, Putzplan, Regeln, Einzug, Auszug | ManaWG',

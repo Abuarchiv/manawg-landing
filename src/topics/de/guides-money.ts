@@ -1,6 +1,6 @@
 // Guides about money, shopping and finding flatmates. General tips, not legal advice.
 // Only name features that really exist in manawg-app.
-import type { Locale } from '../../lib/locale.ts';
+import type { FullLocale } from '../../lib/locale.ts';
 import {
 	dayShares,
 	EXAMPLE_BILL_CENT,
@@ -33,7 +33,7 @@ const SETTLE_NAMES = EXAMPLE_NAMES;
 const SETTLE_TOTAL = EXAMPLE_PAID_CENT.reduce((a, b) => a + b, 0);
 const SETTLE_BALANCE = balances(EXAMPLE_PAID_CENT);
 const SETTLE_TRANSFERS = settle(SETTLE_BALANCE);
-const signed = (cent: number, locale: Locale = 'de') =>
+const signed = (cent: number, locale: FullLocale = 'de') =>
 	`${cent > 0 ? '+' : ''}${euro(cent, locale)}`;
 const list = (items: string[], and: string) =>
 	items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`;
@@ -101,7 +101,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 		],
 	},
 	'wg-miete-rechner': {
-		link: 'WG-Miete Rechner',
+		link: 'WG-Mietrechner',
 		widget: { after: 'Rechner', kind: 'rent-calculator' },
 		updated: '2026-10-27',
 		published: '2026-10-27',
@@ -192,7 +192,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Nebenkosten: Vorauszahlung und Abrechnung',
-				'Die Nebenkosten bezahlt ihr in der Regel als monatliche Vorauszahlung, im Folgejahr kommt die Abrechnung des Vermieters, spätestens zwölf Monate nach Ende des Abrechnungszeitraums. Kommt sie später, kann der Vermieter in der Regel keine Nachzahlung mehr verlangen. Sie kann zu einer Nachzahlung oder einem Guthaben führen. Prüft zuerst die Abrechnung und eure Mietverträge. Für eure interne Verteilung könnt ihr vereinbaren, Nachzahlung oder Guthaben entsprechend den Vorauszahlungen und der Wohndauer aufzuteilen. Bei verbrauchsabhängigen Kosten und unterschiedlichen Anteilen kann eine einfache Monatsrechnung ungenau sein.',
+				'Die Nebenkosten bezahlt ihr in der Regel als monatliche Vorauszahlung, im Folgejahr kommt die Abrechnung des Vermieters, spätestens zwölf Monate nach Ende des Abrechnungszeitraums. Kommt sie später, kann der Vermieter in der Regel keine Nachzahlung mehr verlangen. Die Abrechnung kann zu einer Nachzahlung oder einem Guthaben führen. Prüft zuerst die Abrechnung und eure Mietverträge. Für eure interne Verteilung könnt ihr vereinbaren, Nachzahlung oder Guthaben entsprechend den Vorauszahlungen und der Wohndauer aufzuteilen. Bei verbrauchsabhängigen Kosten und unterschiedlichen Anteilen kann eine einfache Monatsrechnung ungenau sein.',
 			],
 			[
 				'Beispiel: Nachzahlung bei Wechsel in der WG',
@@ -200,7 +200,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Nach Köpfen oder nach Zimmergröße?',
-				'Nach Köpfen ist einfach. Alternativ könnt ihr nach Zimmerfläche aufteilen, etwa wenn die Zimmer unterschiedlich groß sind. Beispiel: Zimmer mit 20, 16 und 14 Quadratmetern ergeben Anteile von 40, 32 und 28 Prozent. Bei 300 Euro Nebenkosten zahlen die drei 120, 96 und 84 Euro. Ihr könnt auch verschiedene Schlüssel vereinbaren; die Heizkostenabrechnung des Vermieters kann eigene Vorgaben haben. Wie ihr die Miete selbst nach Zimmergröße teilt, rechnet der [WG-Miete-Rechner](/wg-miete-rechner) vor.',
+				'Nach Köpfen ist einfach. Alternativ könnt ihr nach Zimmerfläche aufteilen, etwa wenn die Zimmer unterschiedlich groß sind. Beispiel: Zimmer mit 20, 16 und 14 Quadratmetern ergeben Anteile von 40, 32 und 28 Prozent. Bei 300 Euro Nebenkosten zahlen die drei 120, 96 und 84 Euro. Ihr könnt auch verschiedene Schlüssel vereinbaren; die Heizkostenabrechnung des Vermieters kann eigene Vorgaben haben. Wie ihr die Miete selbst nach Zimmergröße teilt, rechnet der [WG-Mietrechner](/wg-miete-rechner) vor.',
 			],
 			[
 				'Strom und Gas',
@@ -265,7 +265,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 				'Im privaten Bereich ist nach § 2 Absatz 1 des Rundfunkbeitragsstaatsvertrags (RBStV) für jede Wohnung ein Rundfunkbeitrag zu entrichten, und zwar vom Inhaber der Wohnung. Inhaber ist jede volljährige Person, die die Wohnung selbst bewohnt (§ 2 Absatz 2). Als Inhaber wird vermutet, wer dort nach dem Melderecht gemeldet ist (siehe [Anmeldung in der WG](/wg-anmeldung)) oder im Mietvertrag als Mieter steht. Wie viele Personen in der Wohnung leben, spielt für die Höhe laut Beitragsservice keine Rolle.',
 			],
 			[
-				'Mitbewohner zahlt bereits: so meldet ihr euch ab',
+				'Jemand zahlt bereits: So meldet ihr euch ab',
 				'Zahlt in eurer WG schon jemand, braucht ihr kein eigenes Beitragskonto. Meldet in diesem Fall euer Konto ab. Haltet dafür am besten Name und Beitragsnummer der Person bereit, die den Beitrag zahlt, und fragt sie zuerst danach. Eure eigene steht auf den Schreiben des Beitragsservice, etwa auf der Anmeldebestätigung oder dem Kontoauszug, und hat neun Stellen. Die Abmeldung läuft über das Formular „Wohnung abmelden“ auf rundfunkbeitrag.de und ist nur unter bestimmten Voraussetzungen möglich. Welche Angaben das Formular verlangt, seht ihr dort. Reagiert auf Briefe des Beitragsservice, damit für dieselbe Wohnung kein zweites Konto stehen bleibt.',
 			],
 			[
@@ -278,7 +278,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Auszug und Wechsel des Zahlers',
-				'Wer auszieht, zeigt das dem Beitragsservice an. Die Beitragspflicht endet nach § 7 Absatz 2 RBStV mit Ablauf des Monats, in dem das Innehaben der Wohnung endet, aber nicht vor Ablauf des Monats, in dem dies angezeigt worden ist. Wer sich nicht meldet, zahlt also unter Umständen weiter. Zieht die zahlende Person aus, bleibt die Wohnung beitragspflichtig. Sprecht rechtzeitig ab, wer künftig zahlt, und meldet das über die Formulare auf rundfunkbeitrag.de, damit Beitragsnummer und Abbuchung zur richtigen Person gehören. Mehr zum Auszug steht in der [Auszug-Checkliste](/wg-auszug-checkliste).',
+				'Wer auszieht, zeigt das dem Beitragsservice an. Die Beitragspflicht endet nach § 7 Absatz 2 RBStV mit Ablauf des Monats, in dem das Innehaben der Wohnung endet, aber nicht vor Ablauf des Monats, in dem dies angezeigt worden ist. Wer sich nicht meldet, zahlt also unter Umständen weiter. Zieht die zahlende Person aus, bleibt die Wohnung beitragspflichtig. Sprecht rechtzeitig ab, wer künftig zahlt, und meldet das über die Formulare auf rundfunkbeitrag.de, damit Beitragsnummer und Abbuchung zur richtigen Person gehören. Mehr zum Auszug steht in der [Auszugs-Checkliste](/wg-auszug-checkliste).',
 			],
 			[
 				'Befreiung',
@@ -313,7 +313,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Wie melde ich mich ab, wenn mein Mitbewohner zahlt?',
-				'Über das Formular „Wohnung abmelden“ auf rundfunkbeitrag.de. Ihr braucht eure eigene Beitragsnummer, und die Abmeldung ist nur unter bestimmten Voraussetzungen möglich. Haltet außerdem Name und Beitragsnummer der zahlenden Person bereit, welche Angaben das Formular verlangt, seht ihr dort.',
+				'Über das Formular „Wohnung abmelden“ auf rundfunkbeitrag.de. Ihr braucht eure eigene Beitragsnummer, und die Abmeldung ist nur unter bestimmten Voraussetzungen möglich. Haltet außerdem Name und Beitragsnummer der zahlenden Person bereit. Welche Angaben das Formular verlangt, seht ihr dort.',
 			],
 			[
 				'Wer haftet, wenn der Beitrag nicht bezahlt wird?',
@@ -504,7 +504,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 		],
 	},
 	'wer-schuldet-wem-rechner': {
-		link: 'Wer schuldet wem Rechner',
+		link: 'Wer-schuldet-wem-Rechner',
 		widget: { after: 'Rechner', kind: 'settle-up' },
 		updated: '2026-11-06',
 		published: '2026-11-06',
@@ -534,7 +534,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Was der Rechner nicht kann',
-				'Er teilt immer gleichmäßig auf alle in der Liste. Ungleiche Anteile, Ausgaben nur für einen Teil der Gruppe, andere Währungen als Euro und Rückzahlungen, die schon geflossen sind, kennt er nicht. Wollt ihr die Miete nach Zimmergröße teilen, hilft der [WG-Miete-Rechner](/wg-miete-rechner), weitere Modelle stehen unter [WG-Kosten fair aufteilen](/wg-kosten-aufteilen). Für Ausgaben, die sich über Wochen ansammeln, ist ein Rechner mühsam, weil ihr alles immer wieder neu eintragen müsst.',
+				'Er teilt immer gleichmäßig auf alle in der Liste. Ungleiche Anteile, Ausgaben nur für einen Teil der Gruppe, andere Währungen als Euro und Rückzahlungen, die schon geflossen sind, kennt er nicht. Wollt ihr die Miete nach Zimmergröße teilen, hilft der [WG-Mietrechner](/wg-miete-rechner), weitere Modelle stehen unter [WG-Kosten fair aufteilen](/wg-kosten-aufteilen). Für Ausgaben, die sich über Wochen ansammeln, ist ein Rechner mühsam, weil ihr alles immer wieder neu eintragen müsst.',
 			],
 			[
 				'Wie ManaWG das dauerhaft erledigt',
@@ -594,7 +594,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Welche Rechnungen dazu passen',
-				'Der Rechner passt zu Kosten, die alle gleichermaßen betreffen, solange sie dort wohnen: Strom, Internet, Streaming, Rundfunkbeitrag oder die Nachzahlung aus der Nebenkostenabrechnung. Was dabei in der WG üblich ist, steht unter [WG-Nebenkosten](/wg-nebenkosten), dort wird nach Monaten gerechnet. Für eine Zwischenmiete findet ihr den Ablauf unter [Zwischenmiete](/wg-zwischenmiete), für den Auszug in der [Checkliste zum WG-Auszug](/wg-auszug-checkliste) und für den Einzug in der [Checkliste zum WG-Einzug](/wg-einzug-checkliste). Die Miete nach Zimmergröße teilt der [WG-Miete-Rechner](/wg-miete-rechner).',
+				'Der Rechner passt zu Kosten, die alle gleichermaßen betreffen, solange sie dort wohnen: Strom, Internet, Streaming, Rundfunkbeitrag oder die Nachzahlung aus der Nebenkostenabrechnung. Was dabei in der WG üblich ist, steht unter [WG-Nebenkosten](/wg-nebenkosten), dort wird nach Monaten gerechnet. Für eine Zwischenmiete findet ihr den Ablauf unter [Zwischenmiete](/wg-zwischenmiete), für den Auszug in der [Checkliste zum WG-Auszug](/wg-auszug-checkliste) und für den Einzug in der [Checkliste zum WG-Einzug](/wg-einzug-checkliste). Die Miete nach Zimmergröße teilt der [WG-Mietrechner](/wg-miete-rechner).',
 			],
 			[
 				'Was der Rechner nicht kann',
@@ -661,7 +661,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 		sections: [
 			[
 				'Was ihr vorher braucht',
-				'1. Eine CSV-Datei mit den Ausgaben aus Splitwise, Splid, Tricount oder Settle Up. Den Export bieten Splitwise, Splid und Settle Up an, die Menüs ändern sich, schaut deshalb dort nach. Tricount hat den Export mit Version 8 (2024) entfernt: Nur eine Datei, die ihr mit einer früheren Version exportiert habt, lässt sich noch importieren (Excel-Export vorher als CSV speichern). Ohne so eine Datei lest ihr ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein.\n2. Eine WG in ManaWG, in der alle Mitbewohner schon Mitglied sind. Die Namen aus der Datei ordnet ihr später den Mitgliedern zu.\n3. Wer die Historie anderer Mitglieder importiert, braucht Admin-Rechte in der WG.\n4. Nur Euro-Beträge: Der Import übernimmt nur Zeilen in Euro und rechnet nichts um.',
+				'1. Eine CSV-Datei mit den Ausgaben aus Splitwise, Splid, Tricount oder Settle Up. Den Export bieten Splitwise, Splid und Settle Up an. Die Menüs ändern sich, schaut deshalb dort nach. Tricount hat den Export mit Version 8 (2024) entfernt: Nur eine Datei, die ihr mit einer früheren Version exportiert habt, lässt sich noch importieren (Excel-Export vorher als CSV speichern). Ohne so eine Datei lest ihr ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein.\n2. Eine WG in ManaWG, in der alle Mitbewohner schon Mitglied sind. Die Namen aus der Datei ordnet ihr später den Mitgliedern zu.\n3. Wer die Historie anderer Mitglieder importiert, braucht Admin-Rechte in der WG.\n4. Nur Euro-Beträge: Der Import übernimmt nur Zeilen in Euro und rechnet nichts um.',
 			],
 			[
 				'Der Import in vier Schritten',
@@ -823,7 +823,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Kühlschrank und Regale aufteilen',
-				'Wer getrennt einkauft, braucht feste Plätze: ein Fach im Kühlschrank und ein Regalbrett pro Person, dazu ein gemeinsames Fach für Geteiltes. Was im gemeinsamen Fach steht, darf jede Person nehmen, alles andere nur nach Fragen. Einmal pro Woche sieht die Person mit dem Küchendienst den Kühlschrank durch und sortiert Abgelaufenes aus.',
+				'Wer getrennt einkauft, braucht feste Plätze: ein Fach im Kühlschrank und ein Regalbrett pro Person, dazu ein gemeinsames Fach für Geteiltes. Was im gemeinsamen Fach steht, darf jede Person nehmen, alles andere nur nach Fragen. Alle zwei Wochen sieht die Person mit dem Küchendienst den Kühlschrank durch und sortiert Abgelaufenes aus.',
 			],
 			[
 				'Einen Rhythmus finden',
@@ -898,7 +898,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Mitbewohner gesucht: Textvorlage für die WG-Anzeige',
-				'„Ab 1. Dezember wird in unserer Dreier-WG in Leipzig-Connewitz ein 16-Quadratmeter-Zimmer frei, 420 Euro warm inklusive Internet. Wir sind Mia (26, Pflege) und Jonas (24, Informatik) und suchen jemanden zwischen 21 und 30. Unter der Woche kocht jeder für sich, sonntags essen wir oft zusammen. Geputzt wird nach Plan im Wochenwechsel, gemeinsame Ausgaben rechnen wir in einer App ab. Schreib uns kurz, was du machst und wie du dir WG-Leben vorstellst.“',
+				'„Ab 1. Dezember wird in unserer Dreier-WG in Leipzig-Connewitz ein 16-Quadratmeter-Zimmer frei, 420 Euro warm inklusive Internet. Wir sind Mia (26, Pflege) und Jonas (24, Informatik) und suchen jemanden zwischen 21 und 30. Unter der Woche kocht jeder für sich, sonntags essen wir oft zusammen. Geputzt wird nach Plan im Wochenwechsel, gemeinsame Ausgaben rechnen wir in einer App ab. Schreib uns kurz, was du machst und wie du dir das WG-Leben vorstellst.“',
 			],
 			[
 				'Ausstattung ankreuzen und Fotos beschriften',
@@ -914,7 +914,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Auswählen ohne Chaos',
-				'Bei beliebten Zimmern kommen schnell dutzende Nachrichten, deshalb legt ihr fest, wer antwortet, und ladet nur Personen zum Casting ein, deren Nachricht zur WG passt. Entscheidet nach den Terminen zeitnah gemeinsam, sagt allen Eingeladenen ab, die es nicht geworden sind, und nutzt fürs Gespräch den [Ratgeber zum WG-Casting](/wg-casting-fragen).',
+				'Bei beliebten Zimmern kommen schnell Dutzende Nachrichten, deshalb legt ihr fest, wer antwortet, und ladet nur Personen zum Casting ein, deren Nachricht zur WG passt. Entscheidet nach den Terminen zeitnah gemeinsam, sagt allen Eingeladenen ab, die es nicht geworden sind, und nutzt fürs Gespräch den [Ratgeber zum WG-Casting](/wg-casting-fragen).',
 			],
 			[
 				'Vor dem Einzug',
@@ -974,7 +974,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Wie lange dauert es, einen Mitbewohner zu finden?',
-				'Das hängt von Stadt, Preis und Jahreszeit ab. Plant mindestens vier bis sechs Wochen ein. Zum Semesterbeginn melden sich in Hochschulstädten meist mehr Interessenten als im Sommer oder um den Jahreswechsel.',
+				'Das hängt von Stadt, Preis und Jahreszeit ab. Plant sechs bis acht Wochen ein. Zum Semesterbeginn melden sich in Hochschulstädten meist mehr Interessenten als im Sommer oder um den Jahreswechsel.',
 			],
 			[
 				'Was kostet eine WG-Anzeige bei WG-Gesucht?',
@@ -982,7 +982,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Brauche ich ein Konto, um eine WG-Anzeige aufzugeben?',
-				'Ja. Bei WG-Gesucht legt ihr das Konto beim Inserieren an, mit E-Mail-Adresse oder über Google oder Apple. Die Registrierung wird per SMS-Code bestätigt.',
+				'Bei WG-Gesucht ja: Ihr legt das Konto beim Inserieren an, mit E-Mail-Adresse oder über Google oder Apple. Die Registrierung wird per SMS-Code bestätigt.',
 			],
 			[
 				'Wie lang sollte eine WG-Anzeige sein?',

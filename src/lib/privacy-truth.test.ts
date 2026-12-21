@@ -11,8 +11,8 @@ const pages = {
 const text = (file: string) => readFileSync(file, 'utf8').replace(/\s+/g, ' ');
 
 test('both privacy texts show the same last-updated date', () => {
-	assert.match(text(pages['de/datenschutz']), /Stand: 11\. Dezember 2026/);
-	assert.match(text(pages['en/privacy']), /Last updated: 11 December 2026/);
+	assert.match(text(pages['de/datenschutz']), /Stand: 21\. Dezember 2026/);
+	assert.match(text(pages['en/privacy']), /Last updated: 21 December 2026/);
 });
 
 test('both privacy texts list invite analytics and share methods', () => {
@@ -91,14 +91,7 @@ test('the privacy texts describe a connected AI assistant and how to disconnect 
 
 test('the privacy texts name the current host and the website storage keys', () => {
 	for (const [name, file] of Object.entries(pages)) {
-		for (const term of [
-			'Oracle',
-			'eu-frankfurt-1',
-			'Caddy',
-			'manawg_locale',
-			'manawg-theme',
-			'manawg-lader',
-		])
+		for (const term of ['Oracle', 'eu-frankfurt-1', 'Caddy', 'manawg_locale'])
 			assert.ok(text(file).includes(term), `${name}: ${term}`);
 		assert.doesNotMatch(text(file), /Vercel KV/, name);
 	}

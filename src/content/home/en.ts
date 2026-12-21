@@ -1,149 +1,135 @@
-import type { HomeDict } from './types.ts';
+import type { HomeCopy } from './types.ts';
 
 // English copy of the home page: en-GB, sentence case, calm tone, glossary terms of the app.
-export const en: HomeDict = {
+export const en: HomeCopy = {
+	meta: {
+		title: 'Free roommate app: split bills, chores & shopping | ManaWG',
+		description:
+			'The free, ad-free and open-source app for flatmates and roommates: split bills, run a cleaning rota and shop together. In English, in the browser.',
+		imageAlt:
+			'The flat app that counts: the title in the clearing of a garden engraved in green, with gods, a house and a ship',
+	},
 	skip: 'Skip to content',
-	aria: {
-		intro: 'Intro',
-		flat: 'The flat',
-		features: 'Features',
-	},
-	links: {
-		create: '/signup?action=create',
-		invite: '/login',
-		inviteFooter: '/signup',
-		login: '/login',
-		guides: '/en/guides',
-		legalNotice: '/en/legal-notice',
-		privacy: '/en/privacy',
-		terms: '/en/terms',
-		other: '/',
-		install: '/en/flat-share-app#installing-manawg-iphone-android-desktop',
-		openSource: '/en/open-source-flat-share-app',
-	},
 	header: { cta: 'Create a flat' },
-	loader: { label: 'MANAWG · LOADING YOUR FLAT' },
-	hints: {
-		scroll: 'SCROLL',
-	},
 	hero: {
-		title: ['The flat app ', 'for your flat.'],
-		sub: 'The free app for flatmates and roommates: split bills, shopping and a cleaning rota. In English, German and Spanish, in your browser.',
+		title: ['The flat app ', 'that counts'],
+		sub: 'Bills, shopping and a cleaning rota for your flat. Free and without ads.',
 		create: 'Create a flat',
-		install: 'Install',
-		trust: { openSource: 'Open source', rest: ' · no ads · data stored in Frankfurt' },
+		next: 'To the first picture',
 	},
-	heroDemo: {
-		aria: 'Demo: installing ManaWG and using it in everyday flat life',
-		label: '[ DEMO ] IN 30 SECONDS',
-		chapters: ['INSTALL', 'SHARE COSTS', 'CLEANING ROTA', 'SHOPPING', 'TALK IT OVER'],
-		pause: 'PAUSE',
-		play: 'PLAY',
+	film: {
+		lines: [
+			'Your old lists come along',
+			'Everyone carries a share',
+			'One house for all',
+			'Four gods show you the app',
+			'Even gods share a kitchen',
+			'How to get ManaWG on your phone',
+		],
+		notes: [
+			'ManaWG imports expenses from Splitwise, Splid and Settle Up as CSV.',
+			'You split expenses evenly, by shares or by amount. The next chore goes to whoever has the least on their plate.',
+		],
+		statement:
+			'ManaWG is the app for your flat. It keeps track of who pays, who shops and who cleans. There is a calendar, a pinboard and a chat too. The source code is open.',
+		olympus:
+			'Zeus pays for the olive oil, Hera buys the cheese, Dionysus forgets the bottle bank. You still have to enter things yourselves. At the end of the month it is clear who owes whom what.',
 	},
-	rooms: [
-		{
-			number: '01 / 04',
-			room: 'KITCHEN',
-			title: 'Shopping & supplies',
-			text: 'One list for everyone. Whoever shops ticks it off; the supplies keep count.',
-			rowTitle: 'Oat milk',
-			rowSub: '2 packs · by Mika',
-			amount: '',
-		},
-		{
-			number: '02 / 04',
-			room: 'LIVING ROOM',
-			title: 'Expenses & fixed costs',
-			text: 'Log any expense in under ten seconds. ManaWG works out the balances.',
-			rowTitle: 'Pizza night',
-			rowSub: 'Mika paid · split 4 ways',
-			amount: '€28.40',
-		},
-		{
-			number: '03 / 04',
-			room: 'BATHROOM',
-			title: 'Cleaning rota',
-			text: 'Tasks rotate by themselves. The app reminds, it does not chase.',
-			rowTitle: 'Bathroom is due today.',
-			rowSub: 'Lea · today',
-			amount: '',
-		},
-		{
-			number: '04 / 04',
-			room: 'HALLWAY',
-			title: 'Noticeboard & chat',
-			text: 'Arrangements in one place instead of three chats and scraps of paper.',
-			rowTitle: 'Handover on Friday',
-			rowSub: 'Jona · keys are in the hallway',
-			amount: '',
-		},
-	],
-	canvasRooms: [
-		'KITCHEN',
-		'BATHROOM',
-		'ROOM · JONA',
-		'HALLWAY',
-		'LIVING ROOM',
-		'ROOM · LEA',
-		'ROOM · LINA',
-		'ROOM · MIKA',
-	],
-	people: ['LINA', 'MIKA', 'JONA', 'LEA'],
-	howItWorks: {
-		prefix: '[ 05 ] ',
-		title: 'HOW IT WORKS',
-		steps: [
-			{ number: '01', title: 'Create a flat', text: 'Enter a name. That is all it takes.' },
-			{ number: '02', title: 'Invite', text: 'Share the link and the others join.' },
+	show: {
+		facts: [
 			{
-				number: '03',
-				title: 'Start logging',
-				text: 'First expense, first shop, first cleaning day.',
+				name: 'Expenses',
+				text: 'are entered by whoever paid. ManaWG works out who owes whom how much.',
+			},
+			{
+				name: 'The shopping list',
+				text: 'belongs to everyone. ManaWG suggests what you buy often, and low supplies put themselves on it.',
+			},
+			{
+				name: 'The cleaning rota',
+				text: 'weighs the effort and passes every task on by itself. Anyone marked as away is skipped.',
+			},
+			{
+				name: 'The pinboard',
+				text: 'collects requests, questions and notices. What is dealt with leaves the board.',
+			},
+			{
+				name: 'The calendar',
+				text: 'shows events and chores, reminds you the day before and reaches your phone through iCal.',
+			},
+			{
+				name: 'The statement',
+				text: 'comes after each month, by email too. You pay in cash or by transfer, and the app records it.',
 			},
 		],
+		end: {
+			name: 'All in one app',
+			text: 'ManaWG runs in the browser on every phone. The app is free and has no ads.',
+		},
 	},
-	depth: {
-		srHeading: 'Features',
-		hint: '[ DEPTH ] KEEP SCROLLING',
-		counter: 'DEPTH ',
-		captions: [
-			{ label: '01 · MONEY', text: 'Whoever pays logs it. ManaWG splits it.' },
-			{ label: '02 · HOUSEHOLD', text: 'Shopping, supplies, cleaning rota.' },
-			{ label: '03 · TOGETHER', text: 'Calendar, noticeboard, chat.' },
+	install: {
+		lead: 'ManaWG needs no app store. You open app.manawg.com and put the app on your home screen.',
+		ways: [
+			{
+				name: 'iPhone',
+				steps:
+					'Open app.manawg.com in Safari. In the page menu tap "Share", then "View More" and "Add to Home Screen".',
+			},
+			{
+				name: 'Android',
+				steps:
+					'Open app.manawg.com in Chrome. In the menu tap "Install and create shortcut" and confirm with "Install".',
+			},
+			{
+				name: 'Computer',
+				steps:
+					'In Chrome and Edge, click "Install" in the address bar. In Safari, choose "File" and "Add to Dock".',
+			},
 		],
+		open: 'Open ManaWG',
+		scan: 'Or scan with your phone',
+		codeAlt: 'QR code: app.manawg.com',
 	},
-	tunnelWords: ['MONEY', 'HOUSEHOLD', 'TOGETHER'],
 	faq: [
 		[
-			'How do my flatmates join the flat?',
-			'You create the flat and share the invite link. Your flatmates sign in with Google or with an email code, then join through the link.',
+			'How do the others join the flat?',
+			'With an invite link. One of you creates the flat and sends the link. The others sign in with Google or an email code, and they are in.',
 		],
 		[
-			'Do I need an app from a store?',
-			'No. ManaWG runs in the browser at app.manawg.com. You can add it to your home screen and open it from there; there is no download from the App Store or Google Play.',
+			'Do we need to get anything from a store?',
+			'No. ManaWG runs in the browser at app.manawg.com. From the home screen it opens like any other app. ManaWG is not in the App Store or on Google Play at the moment.',
 		],
 		[
 			'What does ManaWG cost?',
-			'Nothing. ManaWG is free and ad-free. There is no subscription and no paid premium tier.',
+			'Nothing. ManaWG is free, with no subscription and no ads. The source code is open, and anyone who likes can run the app themselves.',
 		],
 		[
-			'How does settling up work?',
-			'You log shared expenses in euros and split them between the people involved. ManaWG calculates the balances and suggests payments to settle up. You make the transfers yourselves, outside the app.',
+			'Who cleans next?',
+			'Whoever has the least on their plate. ManaWG goes by effort. Anyone marked as away is skipped. There is no fixed order.',
+		],
+		[
+			'How do we settle up?',
+			'With as few payments as possible. You enter shared expenses in euros and split them between the people involved. ManaWG shows who owes whom how much and suggests how to settle it. You pay outside the app.',
 		],
 	],
-	questions: { prefix: '[ 06 ] ', title: 'QUESTIONS' },
-	finale: { title: ['Move', 'in.'], create: 'Create a flat', invite: 'Accept an invitation' },
+	questions: {
+		title: 'Ask the sphinx',
+		short: [
+			'With an invite link.',
+			'No.',
+			'Nothing.',
+			'Whoever has the least on their plate.',
+			'With as few payments as possible.',
+		],
+	},
+	finale: { title: ['Move', 'in'], create: 'Create a flat', invite: 'Accept an invitation' },
 	footer: {
-		tagline: 'ManaWG, the app for everyday flat life.',
-		copyright: '© 2026 MANAWG',
-		language: 'DEUTSCH',
+		copyright: '© 2026 ManaWG',
+		languages: 'Language',
 		product: 'Product',
-		features: 'Features',
-		howItWorks: 'How it works',
 		questions: 'Questions',
 		guides: 'Guides',
 		account: 'Account',
-		create: 'Create a flat',
 		invite: 'Accept an invitation',
 		login: 'Sign in',
 		legal: 'Legal',

@@ -1,11 +1,5 @@
-import { HomeHead } from '@/components/landing/home-head';
-import { Landing } from '@/components/landing/Landing';
+import { HomePage } from '@/components/landing/HomePage';
 
 export default function Page() {
-	return (
-		<>
-			<HomeHead locale="de" />
-			<Landing locale="de" />
-		</>
-	);
+	return <HomePage locale="de" />;
 }

@@ -4,7 +4,7 @@ labels: [website]
 body:
   - type: markdown
     attributes:
-      value: English or German is fine. Problems with the app itself belong in the app repository.
+      value: English or German is fine. For a wrong translation of the home page, name the language. Problems with the app itself belong in the app repository.
   - type: input
     id: url
     attributes:
