@@ -80,7 +80,7 @@
 	padding: calc(1.9 * var(--u)) 0 calc(1.7 * var(--u));
 	cursor: pointer;
 	font-family: var(--font-display);
-	font-size: clamp(21px, calc(2.1 * var(--u)), 42px);
+	font-size: clamp(21px, calc(2.1 * var(--u)), 66px);
 	font-weight: 400;
 	line-height: 1.1;
 	letter-spacing: -0.012em;
@@ -129,7 +129,7 @@
 .rest {
 	max-width: 27em;
 	margin: calc(1 * var(--u)) 0 0;
-	font-size: clamp(16px, calc(1.3 * var(--u)), 26px);
+	font-size: clamp(16px, calc(1.3 * var(--u)), 40px);
 	line-height: 1.36;
 	text-wrap: pretty;
 }
@@ -150,6 +150,7 @@
 
 /* The night: the rider over the title, the footer in the same block of ink */
 .night {
+	display: flow-root;
 	overflow: clip;
 }
 .finale {
@@ -186,13 +187,6 @@
 	text-underline-offset: 5px;
 }
 
-/* The footer and the band share the last window: the page comes to rest on them */
-.last {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	min-height: 100svh;
-}
 .foot {
 	padding: calc(10 * var(--u)) var(--margin) 0;
 	overflow: clip;
@@ -297,10 +291,6 @@
 	}
 	.brand {
 		grid-column: 1 / -1;
-	}
-	/* A phone has no room to spare between the footer and the band */
-	.last {
-		min-height: 0;
 	}
 	/* The legal links in one row under the two columns */
 	.column:last-child {

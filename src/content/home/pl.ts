@@ -3,7 +3,7 @@ import type { HomeCopy } from './types.ts';
 // Polish copy of the home page.
 export const pl: HomeCopy = {
 	meta: {
-		title: 'Darmowa aplikacja dla współlokatorów: rachunki | ManaWG',
+		title: 'Aplikacja dla współlokatorów: rachunki i sprzątanie | ManaWG',
 		description:
 			'Darmowa aplikacja dla współlokatorów, bez reklam i z otwartym kodem: dzielenie rachunków, grafik sprzątania i wspólne zakupy. W przeglądarce.',
 		imageAlt:
@@ -73,7 +73,7 @@ export const pl: HomeCopy = {
 			{
 				name: 'iPhone',
 				steps:
-					'Otwórzcie app.manawg.com w Safari. Stuknijcie „Udostępnij”, przewińcie listę do „Do ekranu głównego” i stuknijcie „Dodaj”.',
+					'Otwórzcie app.manawg.com w Safari. Stuknijcie „Udostępnij”, przewińcie listę do „Dodaj do ekranu początkowego” i stuknijcie „Dodaj”.',
 			},
 			{
 				name: 'Android',

@@ -132,12 +132,12 @@ export function Closing() {
 
 			<div className={`night ${s.night}`}>
 				<section id="bild-6" tabIndex={-1} className={s.finale}>
-					<div className={f.scene} data-p="" style={scene(45, 50, 1.4)}>
+					<div className={f.scene} data-p="" style={scene(54, 50, 1.6)}>
 						<Art name="lion" w={19} x={1} y={3} wide night />
 						<Art name="comet" w={20} x={82} y={7} wide night />
 						<Art name="laurel" w={19} x={-8} y={50} flip wide night />
 						<Art name="olive" w={19} x={89} y={49.5} wide night />
-						<Art name="selene" w={66} x={30} y={0} to={[17, 0]} span={[0.08, 0.55]} night />
+						<Art name="selene" w={80} x={24} y={0} to={[10, 0]} span={[0.08, 0.55]} night />
 					</div>
 					<h2 className={`display ${s.invite}`} data-p="0.04 0.3" aria-label={title}>
 						<Type text={title} />
@@ -151,49 +151,47 @@ export function Closing() {
 						</a>
 					</div>
 				</section>
-				<div className={s.last}>
-					<footer id="fusszeile" data-sec="fusszeile" tabIndex={-1} className={s.foot}>
-						<div className={s.columns}>
-							<p className={s.brand}>
-								<span className="mark" />
-								ManaWG
-							</p>
-							<nav className={s.column} aria-label={footer.product}>
-								<a href="#fragen">{footer.questions}</a>
-								<SitePage href={links.guides}>{footer.guides}</SitePage>
-							</nav>
-							<nav className={s.column} aria-label={footer.account}>
-								<a href={appUrl(links.invite)} data-cta="footer_invite">
-									{footer.invite}
-								</a>
-								<a href={appUrl(links.login)} data-cta="footer_login">
-									{footer.login}
-								</a>
-							</nav>
-							<nav className={s.column} aria-label={footer.legal}>
-								<SitePage href={links.legalNotice}>{footer.legalNotice}</SitePage>
-								<SitePage href={links.privacy}>{footer.privacy}</SitePage>
-								<SitePage href={links.terms}>{footer.terms}</SitePage>
-							</nav>
-						</div>
-						<div className={s.base}>
-							<span>{footer.copyright}</span>
-							<nav className={s.languages} aria-label={footer.languages}>
-								{LOCALES.map((l) =>
-									l === locale ? (
-										<span key={l} aria-current="true">
-											{LANGUAGES[l].name}
-										</span>
-									) : (
-										<LanguageLink key={l} to={l} href={homePath(l)} />
-									),
-								)}
-							</nav>
-						</div>
-					</footer>
-					<div className={`${f.scene} ${s.band}`} style={scene(22, 50, 2.6)}>
-						<Art name="band" w={130} x={-15} y={0} night />
+				<footer id="fusszeile" data-sec="fusszeile" tabIndex={-1} className={s.foot}>
+					<div className={s.columns}>
+						<p className={s.brand}>
+							<span className="mark" />
+							ManaWG
+						</p>
+						<nav className={s.column} aria-label={footer.product}>
+							<a href="#fragen">{footer.questions}</a>
+							<SitePage href={links.guides}>{footer.guides}</SitePage>
+						</nav>
+						<nav className={s.column} aria-label={footer.account}>
+							<a href={appUrl(links.invite)} data-cta="footer_invite">
+								{footer.invite}
+							</a>
+							<a href={appUrl(links.login)} data-cta="footer_login">
+								{footer.login}
+							</a>
+						</nav>
+						<nav className={s.column} aria-label={footer.legal}>
+							<SitePage href={links.legalNotice}>{footer.legalNotice}</SitePage>
+							<SitePage href={links.privacy}>{footer.privacy}</SitePage>
+							<SitePage href={links.terms}>{footer.terms}</SitePage>
+						</nav>
 					</div>
+					<div className={s.base}>
+						<span>{footer.copyright}</span>
+						<nav className={s.languages} aria-label={footer.languages}>
+							{LOCALES.map((l) =>
+								l === locale ? (
+									<span key={l} aria-current="true">
+										{LANGUAGES[l].name}
+									</span>
+								) : (
+									<LanguageLink key={l} to={l} href={homePath(l)} />
+								),
+							)}
+						</nav>
+					</div>
+				</footer>
+				<div className={`${f.scene} ${s.band}`} style={scene(22, 50, 2.6)}>
+					<Art name="band" w={130} x={-15} y={0} night />
 				</div>
 			</div>
 		</div>

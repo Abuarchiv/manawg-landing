@@ -42,6 +42,15 @@
 .fact span {
 	display: block;
 	transform: translateY(calc(var(--roll) * 104%));
+	transition: transform 0.7s cubic-bezier(0.3, 0, 0.1, 1);
+}
+.fact p span {
+	transition-delay: 0.05s;
+}
+/* The card that turns the ground green takes the words of the day along */
+.fact[data-leap] span,
+.stage:global(.night) .fact:nth-child(-n + 5) span {
+	transition: none;
 }
 .fact h3 {
 	font-family: var(--font-display);
@@ -54,7 +63,7 @@
 .fact p {
 	max-width: 21em;
 	margin-top: calc(1.4 * var(--u));
-	font-size: clamp(15px, calc(1.35 * var(--u)), 24px);
+	font-size: clamp(15px, calc(1.35 * var(--u)), 40px);
 	line-height: 1.42;
 	text-wrap: pretty;
 }
@@ -103,6 +112,7 @@
 .way[data-still] img {
 	width: 100%;
 	height: auto;
+	aspect-ratio: 16 / 9;
 }
 .way[data-still] .fact {
 	--roll: 0;
@@ -113,5 +123,8 @@
 @media (max-aspect-ratio: 9 / 10) {
 	.way[data-still] .stage {
 		grid-template-columns: minmax(0, 1fr);
+	}
+	.way[data-still] img {
+		aspect-ratio: 4 / 5;
 	}
 }

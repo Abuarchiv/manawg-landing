@@ -38,7 +38,7 @@
 	outline-offset: 3px;
 }
 /* On a phone one row: the button already says it in the visitor's language */
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
 	.hint {
 		flex-wrap: nowrap;
 		padding: 6px 16px 6px 8px;

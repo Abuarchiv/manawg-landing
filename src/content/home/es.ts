@@ -3,7 +3,7 @@ import type { HomeCopy } from './types.ts';
 // Spanish (Spain) copy of the home page.
 export const es: HomeCopy = {
 	meta: {
-		title: 'App gratis para pisos compartidos: gastos y compra | ManaWG',
+		title: 'App gratis para pisos: gastos, limpieza y compra | ManaWG',
 		description:
 			'La app gratis y sin publicidad para pisos compartidos, en español: dividid gastos, montad el plan de limpieza y haced la compra juntos. En el navegador.',
 		imageAlt:
@@ -19,7 +19,7 @@ export const es: HomeCopy = {
 	},
 	film: {
 		lines: [
-			'Vuestras listas viejas se mudan',
+			'Vuestras listas también se mudan',
 			'Cada uno carga con su parte',
 			'Una casa para todos',
 			'Cuatro dioses enseñan la app',

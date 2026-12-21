@@ -10,7 +10,7 @@ Newsreader (titles), Inter (running text), Inter Tight and JetBrains Mono are li
 Open Font License 1.1.
 
 - **Newsreader and Inter.** The Latin files in [public/fonts/](public/fonts/) are served by the
-  site. The letters beyond Western Europe (Polish, Turkish) come from the Latin Extended files of the
+  site, cut down to the weights it uses. The letters beyond Western Europe (Polish, Turkish) come from the Latin Extended files of the
   packages `@fontsource-variable/newsreader` and `@fontsource-variable/inter`, which the build
   bundles. A static cut of Newsreader in `src/topics/newsreader.woff` draws the
   titles of the share images of the topic pages.

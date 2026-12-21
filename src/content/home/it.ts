@@ -3,9 +3,9 @@ import type { HomeCopy } from './types.ts';
 // Italian copy of the home page: voi form, casa for the shared flat, coinquilini for flatmates.
 export const it: HomeCopy = {
 	meta: {
-		title: 'App gratis per coinquilini: spese e turni pulizie | ManaWG',
+		title: 'App gratis per coinquilini: spese, pulizie e spesa | ManaWG',
 		description:
-			'L’app gratuita e senza pubblicità per coinquilini: dividete le spese, organizzate i turni di pulizia e fate la spesa insieme, dal browser.',
+			'L’app gratuita e senza pubblicità per coinquilini: dividete le spese, organizzate il piano pulizie e fate la spesa insieme, dal browser.',
 		imageAlt:
 			'L’app che tiene i conti di casa: il titolo nella radura di un giardino inciso in verde, con dèi, una casa e una nave',
 	},
@@ -13,7 +13,7 @@ export const it: HomeCopy = {
 	header: { cta: 'Crea una casa' },
 	hero: {
 		title: ['L’app che tiene ', 'i conti di casa'],
-		sub: 'Spese, spesa e piano pulizie per la vostra casa. Gratis e senza pubblicità.',
+		sub: 'Spese, lista della spesa e piano pulizie per la vostra casa. Gratis e senza pubblicità.',
 		create: 'Crea una casa',
 		next: 'Alla prima immagine',
 	},
@@ -47,7 +47,7 @@ export const it: HomeCopy = {
 			},
 			{
 				name: 'Il piano pulizie',
-				text: 'tiene conto della fatica di ogni compito e lo passa da solo a chi tocca dopo. Chi è assente viene saltato.',
+				text: 'tiene conto dell’impegno di ogni compito e lo passa da solo a chi tocca dopo. Chi è assente viene saltato.',
 			},
 			{
 				name: 'La bacheca',
@@ -101,11 +101,11 @@ export const it: HomeCopy = {
 		],
 		[
 			'Quanto costa ManaWG?',
-			'Niente. ManaWG è gratis, senza abbonamento e senza pubblicità. Il codice sorgente è aperto e chi vuole può ospitare l’app da sé. L’app è solo in inglese, tedesco e spagnolo.',
+			'Niente. ManaWG è gratis, senza abbonamento e senza pubblicità. Il codice sorgente è aperto e chi vuole può installarla su un proprio server. L’app è solo in inglese, tedesco e spagnolo.',
 		],
 		[
 			'Chi pulisce la prossima volta?',
-			'Chi ha meno da fare. ManaWG calcola in base alla fatica. Chi è segnato come assente viene saltato. Non esiste un ordine fisso.',
+			'Chi ha meno da fare. ManaWG calcola in base all’impegno. Chi è segnato come assente viene saltato. Non esiste un ordine fisso.',
 		],
 		[
 			'Come facciamo i conti?',

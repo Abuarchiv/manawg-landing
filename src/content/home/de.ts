@@ -39,7 +39,7 @@ export const de: HomeCopy = {
 		facts: [
 			{
 				name: 'Ausgaben',
-				text: 'trägt ein, wer bezahlt hat. ManaWG rechnet daraus aus, wer wem wie viel schuldet.',
+				text: 'trägt ein, wer bezahlt hat. ManaWG rechnet aus, wer wem wie viel schuldet.',
 			},
 			{
 				name: 'Die Einkaufsliste',
@@ -59,7 +59,7 @@ export const de: HomeCopy = {
 			},
 			{
 				name: 'Die Abrechnung',
-				text: 'kommt nach jedem Monat, auch per E-Mail. Gezahlt wird bar oder per Überweisung, die App vermerkt den Ausgleich.',
+				text: 'kommt zum Monatswechsel, auch per E-Mail. Gezahlt wird bar oder per Überweisung, die App vermerkt den Ausgleich.',
 			},
 		],
 		end: {

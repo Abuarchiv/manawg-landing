@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PLATES } from '@/components/landing/film/plates';
 import { SYSTEM } from '@/content/system';
 import { homePath, LANGUAGES, LOCALES } from '@/lib/locale';
 import './globals.css';
@@ -17,6 +18,7 @@ const SHOW_ONE = LOCALES.map(
 ).join(',');
 
 export default function NotFound() {
+	const [w, h, v] = PLATES.ship;
 	return (
 		<html lang="de" suppressHydrationWarning>
 			<head>
@@ -25,24 +27,34 @@ export default function NotFound() {
 				<script dangerouslySetInnerHTML={{ __html: PICK }} />
 			</head>
 			<body>
-				<main className="min-h-dvh bg-(--paper) flex flex-col items-center justify-center px-4 text-center">
-					<span className="mark mb-6 h-[60px]" />
+				<main className="min-h-dvh overflow-hidden flex flex-col items-center justify-between gap-6 pt-[clamp(32px,7vh,72px)] text-center">
 					{LOCALES.map((l) => (
 						<div
 							key={l}
 							lang={LANGUAGES[l].lang}
 							data-not-found={l}
-							className="flex flex-col items-center"
+							className="flex flex-col items-center px-5"
 						>
-							<h1 className="font-display font-normal text-[34px] leading-[1.08] tracking-[-0.015em] text-(--text) mb-3">
+							<h1 className="font-display font-normal m-0 mb-5 text-[clamp(40px,7vw,112px)] leading-[0.96] tracking-[-0.02em] uppercase text-balance">
 								{SYSTEM[l].notFound.title}
 							</h1>
-							<p className="text-(--text) mb-6 max-w-sm">{SYSTEM[l].notFound.text}</p>
+							<p className="m-0 mb-7 max-w-[44ch] text-[17px] leading-[1.5]">
+								{SYSTEM[l].notFound.text}
+							</p>
 							<a href={homePath(l)} className="btn">
 								{SYSTEM[l].notFound.home}
 							</a>
 						</div>
 					))}
+					<img
+						src={`/film/ship-s.avif?v=${v}`}
+						srcSet={`/film/ship-s.avif?v=${v} ${w / 2}w, /film/ship.avif?v=${v} ${w}w`}
+						sizes="max(100vw, 90vh)"
+						alt=""
+						width={w}
+						height={h}
+						className="block h-auto w-[max(100vw,90vh)] max-w-none"
+					/>
 				</main>
 			</body>
 		</html>

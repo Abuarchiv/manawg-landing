@@ -18,8 +18,6 @@ import { useRowFocus } from './use-row-focus';
 
 const fieldCls =
 	'min-h-[44px] min-w-0 w-full px-3 rounded border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[16px] aria-invalid:border-(--ink) aria-invalid:border-2';
-const buttonCls =
-	'inline-flex items-center justify-center min-h-[44px] px-6 border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[14px] cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40 disabled:cursor-default';
 const removeCls =
 	'inline-flex items-center justify-center size-[44px] border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[20px] leading-none cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40 disabled:cursor-default';
 const rowCls = 'grid grid-cols-[minmax(0,1fr)_minmax(0,6.5rem)_44px] gap-2 items-center';
@@ -180,7 +178,7 @@ export default function SettleUp({ locale }: { locale: FullLocale }) {
 						<button
 							ref={focus.addButton}
 							type="button"
-							className={buttonCls}
+							className="btn btn--line"
 							disabled={rows.length >= MAX_PEOPLE}
 							onClick={() => {
 								const id = nextId.current++;

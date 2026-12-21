@@ -9,8 +9,6 @@ import { parseCents } from './settle-up';
 
 const fieldCls =
 	'min-h-[44px] px-3 rounded border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[16px] aria-invalid:border-(--ink) aria-invalid:border-2';
-const buttonCls =
-	'inline-flex items-center justify-center min-h-[44px] px-6 border border-[rgb(var(--ink-rgb)/0.2)] bg-transparent text-(--text) text-[14px] cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40';
 const cellCls = 'px-2 sm:px-3 py-2 border-b border-[rgb(var(--ink-rgb)/0.1)]';
 const mono = 'text-[12px] tracking-[0.01em] tabular-nums text-(--text)';
 
@@ -137,7 +135,7 @@ export default function RentCalculator({ locale }: { locale: FullLocale }) {
 					<div className="mt-3 flex flex-wrap gap-3">
 						<button
 							type="button"
-							className={buttonCls}
+							className="btn btn--line"
 							disabled={areas.length >= 8}
 							onClick={(e) => {
 								if (areas.length === 7) other(e.currentTarget);
@@ -148,7 +146,7 @@ export default function RentCalculator({ locale }: { locale: FullLocale }) {
 						</button>
 						<button
 							type="button"
-							className={buttonCls}
+							className="btn btn--line"
 							disabled={areas.length <= 2}
 							onClick={(e) => {
 								if (areas.length === 3) other(e.currentTarget);
@@ -164,7 +162,7 @@ export default function RentCalculator({ locale }: { locale: FullLocale }) {
 				</p>
 			</div>
 
-			<div className="md:col-span-12 min-w-0">
+			<div className="md:col-start-6 md:col-span-6 min-w-0">
 				{shares && (
 					// biome-ignore lint/a11y/useSemanticElements: scrollable table needs a labelled region
 					<div
