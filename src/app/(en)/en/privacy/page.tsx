@@ -64,7 +64,7 @@ export default function PrivacyPage() {
 				<h3 id="4a" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4a. Account, authentication and local data
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Purpose:</strong> So that contributions can be assigned to your flat membership.
 					</li>
@@ -110,7 +110,7 @@ export default function PrivacyPage() {
 					4b. Flat data (flat name, memberships, expenses, fixed costs, cleaning rota, shopping
 					list, supplies, calendar, noticeboard, chat)
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Purpose:</strong> So that the organisation features of your flat are available.
 					</li>
@@ -138,7 +138,7 @@ export default function PrivacyPage() {
 				<h3 id="4c" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4c. Technical logs and error diagnostics
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Purpose:</strong> For secure, stable operation, troubleshooting and protection
 						against misuse.
@@ -193,7 +193,7 @@ export default function PrivacyPage() {
 				<h3 id="4d" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4d. Photo uploads
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Purpose:</strong> So that photos you upload in the flat app (for example for the
 						noticeboard or as a receipt) can be stored and displayed.
@@ -220,7 +220,7 @@ export default function PrivacyPage() {
 					</li>
 				</ul>
 
-				<p className="mb-3 text-sm">
+				<p className="mb-3">
 					If you start text recognition of a screenshot in the import (OCR), recognition runs in
 					your browser with files that app.manawg.com serves itself. The screenshot and the
 					recognised text stay on your device until you open the preview or confirm the import; then
@@ -230,7 +230,7 @@ export default function PrivacyPage() {
 				<h3 id="4e" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4e. Rate limiting (protection against misuse)
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Purpose:</strong> To protect against automated requests, password guessing
 						(brute force) and other misuse. For this we keep counters per IP address, membership ID,
@@ -262,7 +262,7 @@ export default function PrivacyPage() {
 				<h3 id="4f" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4f. Product analytics without analytics cookies (PostHog)
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Purpose:</strong> To develop ManaWG further, we record page views and count how
 						often a flat is created, someone joins a flat and how many visitors complete the steps
@@ -327,7 +327,7 @@ export default function PrivacyPage() {
 				<h3 id="4g" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4g. Push notifications
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Purpose:</strong> So that you receive alerts about new flat events such as
 						expenses, tasks or messages if you switch on notifications.
@@ -363,7 +363,7 @@ export default function PrivacyPage() {
 					(app.manawg.com) offers it in the app under Settings, Access, together with the address of
 					the ManaWG MCP server.
 				</p>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Purpose:</strong> So that an AI assistant you choose (for example Claude or
 						ChatGPT) can read and change your flat data on your behalf, for example to list what is
@@ -410,7 +410,7 @@ export default function PrivacyPage() {
 				<p className="mb-2">
 					The following services receive data for the purposes stated in each case:
 				</p>
-				<ul className="list-disc pl-5 space-y-2 text-sm">
+				<ul className="list-disc pl-5 space-y-2">
 					<li>
 						<strong>Supabase</strong>: manages sign-ins and hosts the Postgres database and the file
 						storage for photos in Frankfurt am Main (EU).
@@ -515,7 +515,7 @@ export default function PrivacyPage() {
 					8. Your rights (data subject rights)
 				</h2>
 				<p className="mb-2">You can assert the following rights against us:</p>
-				<ul className="list-disc pl-5 space-y-1 text-sm">
+				<ul className="list-disc pl-5 space-y-1">
 					<li>
 						<strong>Art. 15 GDPR</strong>: access to the data we hold about you
 					</li>
@@ -571,13 +571,13 @@ export default function PrivacyPage() {
 						</a>
 					</li>
 				</ul>
-				<p className="mt-2 text-sm">
+				<p className="mt-2">
 					Requests to:{' '}
 					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
 				</p>
-				<p className="mt-2 text-sm">
+				<p className="mt-2">
 					We will answer your request without undue delay and at the latest within one month. For
 					complex requests or a large number of requests, we may extend this period by up to two
 					further months. We will tell you about the extension and the reasons for it within the
@@ -585,7 +585,7 @@ export default function PrivacyPage() {
 					physically deleted within one month; for photos in particular, the description in section{' '}
 					<a href="#4d">4d</a> applies. Statutory deletion obligations remain unaffected.
 				</p>
-				<p className="mt-2 text-sm">
+				<p className="mt-2">
 					Where we process data on the basis of your consent, you can withdraw your consent at any
 					time with effect for the future. Withdrawal does not affect the lawfulness of processing
 					carried out before it (Art. 7(3) GDPR). For push notifications, see section{' '}

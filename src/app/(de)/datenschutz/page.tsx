@@ -57,7 +57,7 @@ export default function PrivacyPage() {
 				<h3 id="4a" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4a. Konto, Authentifizierung und lokale Daten
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Zweck:</strong> Damit Beiträge deiner WG-Mitgliedschaft zugeordnet werden
 						können.
@@ -109,7 +109,7 @@ export default function PrivacyPage() {
 					4b. WG-Daten (WG-Name, Mitgliedschaften, Ausgaben, Fixkosten, Putzplan, Einkaufsliste,
 					Vorräte, Kalender, Pinnwand, Chat)
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Zweck:</strong> Damit die Organisationsfunktionen deiner WG bereitstehen.
 					</li>
@@ -139,7 +139,7 @@ export default function PrivacyPage() {
 				<h3 id="4c" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4c. Technische Logs und Fehlerdiagnose
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Zweck:</strong> Für einen sicheren, stabilen Betrieb, die Fehlersuche und den
 						Schutz vor Missbrauch.
@@ -196,7 +196,7 @@ export default function PrivacyPage() {
 				<h3 id="4d" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4d. Foto-Uploads
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Zweck:</strong> Damit Fotos, die du in der WG-App hochlädst (zum Beispiel für
 						die Pinnwand oder als Beleg), gespeichert und angezeigt werden können.
@@ -225,7 +225,7 @@ export default function PrivacyPage() {
 					</li>
 				</ul>
 
-				<p className="mb-3 text-sm">
+				<p className="mb-3">
 					Wenn du die Belegerkennung (OCR, automatische Texterkennung) startest, läuft die Erkennung
 					in deinem Browser mit Dateien, die app.manawg.com selbst ausliefert. Das Belegbild und der
 					erkannte Text bleiben auf deinem Gerät, bis du die Vorschau öffnest oder den Import
@@ -235,7 +235,7 @@ export default function PrivacyPage() {
 				<h3 id="4e" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4e. Rate-Limiting (Missbrauchsschutz)
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Zweck:</strong> Zum Schutz vor automatisierten Anfragen, Erraten von Passwörtern
 						(Brute-Force) und anderem Missbrauch. Dafür führen wir Zähler pro IP-Adresse,
@@ -268,7 +268,7 @@ export default function PrivacyPage() {
 				<h3 id="4f" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4f. Produktanalyse ohne Analyse-Cookies (PostHog)
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Zweck:</strong> Um ManaWG weiterzuentwickeln, erfassen wir Seitenaufrufe und
 						zählen, wie oft eine WG erstellt wird, jemand einer WG beitritt und wie viele Besucher
@@ -337,7 +337,7 @@ export default function PrivacyPage() {
 				<h3 id="4g" className="text-base font-semibold text-(--text) mb-2 mt-4">
 					4g. Push-Benachrichtigungen
 				</h3>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Zweck:</strong> Damit du Hinweise auf neue WG-Ereignisse wie Ausgaben, Aufgaben
 						oder Nachrichten erhältst, wenn du Benachrichtigungen einschaltest.
@@ -373,7 +373,7 @@ export default function PrivacyPage() {
 					offizielle Instanz (app.manawg.com) bietet es in der App unter Einstellungen, Zugang an,
 					zusammen mit der Adresse des ManaWG-MCP-Servers.
 				</p>
-				<ul className="list-disc pl-5 space-y-1 text-sm mb-3">
+				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Zweck:</strong> Damit ein KI-Assistent deiner Wahl (z. B. Claude oder ChatGPT)
 						in deinem Auftrag deine WG-Daten lesen und ändern kann, etwa um Fälliges aufzulisten
@@ -422,7 +422,7 @@ export default function PrivacyPage() {
 					5. Empfänger und Auftragsverarbeiter
 				</h2>
 				<p className="mb-2">Folgende Dienste erhalten Daten für die jeweils genannten Zwecke:</p>
-				<ul className="list-disc pl-5 space-y-2 text-sm">
+				<ul className="list-disc pl-5 space-y-2">
 					<li>
 						<strong>Supabase</strong>: verwaltet Anmeldungen und hostet die Postgres-Datenbank sowie
 						den Dateispeicher für Fotos in Frankfurt am Main (EU).
@@ -529,7 +529,7 @@ export default function PrivacyPage() {
 					8. Deine Rechte (Betroffenenrechte)
 				</h2>
 				<p className="mb-2">Du kannst folgende Rechte uns gegenüber geltend machen:</p>
-				<ul className="list-disc pl-5 space-y-1 text-sm">
+				<ul className="list-disc pl-5 space-y-1">
 					<li>
 						<strong>Art. 15 DSGVO</strong>: Auskunft über deine gespeicherten Daten
 					</li>
@@ -583,13 +583,13 @@ export default function PrivacyPage() {
 						</a>
 					</li>
 				</ul>
-				<p className="mt-2 text-sm">
+				<p className="mt-2">
 					Anfragen an:{' '}
 					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
 				</p>
-				<p className="mt-2 text-sm">
+				<p className="mt-2">
 					Wir beantworten deinen Antrag ohne unangemessene Verzögerung und spätestens binnen eines
 					Monats. Bei komplexen Anträgen oder einer großen Zahl von Anfragen können wir diese Frist
 					um bis zu zwei weitere Monate verlängern. Über die Verlängerung und ihre Gründe
@@ -598,7 +598,7 @@ export default function PrivacyPage() {
 					werden; bei Fotos gilt insbesondere die Beschreibung in Abschnitt <a href="#4d">4d</a>.
 					Gesetzliche Löschpflichten bleiben unberührt.
 				</p>
-				<p className="mt-2 text-sm">
+				<p className="mt-2">
 					Wenn wir Daten auf Grundlage deiner Einwilligung verarbeiten, kannst du deine Einwilligung
 					jederzeit mit Wirkung für die Zukunft widerrufen. Der Widerruf berührt die Rechtmäßigkeit
 					der Verarbeitung vor dem Widerruf nicht (Art. 7 Abs. 3 DSGVO). Für Push-Benachrichtigungen

@@ -27,7 +27,7 @@ export const pl: HomeCopy = {
 			'Tak ManaWG trafia na telefon',
 		],
 		notes: [
-			'ManaWG wczytuje wydatki z Splitwise, Splid i Settle Up jako pliki CSV.',
+			'ManaWG wczytuje wydatki ze Splitwise, Splid i Settle Up jako pliki CSV.',
 			'Wydatki dzielicie po równo, według udziałów albo ustalonych kwot. Obowiązki dostaje ten, kto ma teraz najmniej na głowie.',
 		],
 		statement:
@@ -63,7 +63,7 @@ export const pl: HomeCopy = {
 			},
 		],
 		end: {
-			name: 'Wszystko w jednej aplikacji',
+			name: 'Wszystko w jednym',
 			text: 'ManaWG działa w przeglądarce na każdym telefonie. Aplikacja jest darmowa i bez reklam. Interfejs jest na razie tylko po angielsku, niemiecku i hiszpańsku.',
 		},
 	},
