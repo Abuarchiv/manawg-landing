@@ -20,12 +20,21 @@
 	document.head.insertAdjacentHTML('beforeend', '<style>::view-transition-old(root),::view-transition-new(root){animation-duration:200ms;animation-timing-function:cubic-bezier(.2,0,0,1)}</style>');
 
 	// ---------------------------------------------------------------- Clock and dates
-	// Fixed clock Tue 06 Oct 2026 17:43 Europe/Berlin (time of the original recordings): all date and
-	// time texts of the preview are fixed, nothing follows the system time (at night "Pizza tonight?" at 00:14 would not be believable).
-	const REF_NOW = Date.parse('2026-10-06T15:43:00Z');
+	// The recordings are from Tue 06 Oct 2026 17:43 Europe/Berlin. The clock of the preview stands on the Tuesday next to
+	// today at the same hour, so the dates are this week's and every recorded weekday still fits (and "Pizza tonight?" is
+	// never written at 00:14). After the 3rd, when the fixed costs of the month are booked, as in the recordings.
+	const RECORDED = Date.parse('2026-10-06T15:43:00Z');
+	const TZ = 'Europe/Berlin';
+	const REF_NOW = (() => {
+		if (REF) return RECORDED;
+		const part = (ms, o) => +new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hourCycle: 'h23', ...o }).format(ms);
+		const week = 7 * 86400000;
+		let ms = RECORDED + Math.round((Date.now() - RECORDED) / week) * week;
+		if (part(ms, { day: 'numeric' }) < 4) ms += week;
+		return ms + (17 - part(ms, { hour: 'numeric' })) * 3600000; // summer and winter time
+	})();
 	const clock = () => REF_NOW;
 	const T0 = clock();
-	const TZ = 'Europe/Berlin';
 	// One player for both languages: index.html of app-demo (de) and app-demo-en (en-GB) load this file
 	const EN = root.lang.startsWith('en');
 	const dtf = (o) => new Intl.DateTimeFormat(EN ? 'en-GB' : 'de-DE', { timeZone: 'UTC', ...o });
@@ -45,6 +54,7 @@
 		dmy: dtf({ day: 'numeric', month: 'numeric', year: 'numeric' }), // 6.10.2026
 		lang: dtf({ weekday: 'long', day: '2-digit', month: 'long' }), // Dienstag, 06. Oktober
 		voll: dtf({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), // Mittwoch, 7. Oktober 2026
+		mon: dtf({ month: 'long' }), // Oktober
 		my: dtf({ month: 'long', year: 'numeric' }), // Oktober 2026
 		dm: dtf({ day: '2-digit', month: '2-digit', year: 'numeric' }), // 06.10.2026
 	};
@@ -164,7 +174,7 @@
 		for (const a of rootEl.querySelectorAll('a[href]')) a.setAttribute('href', '#');
 	};
 
-	/** Recalculate the month grid to the current month (numbers, labels, today, event dots). */
+	/** Recalculate the month grid to the current month (numbers, labels, today, chosen day, event dots). */
 	const gridFix = (rootEl) => {
 		for (const tb of rootEl.querySelectorAll('table[role=grid]')) {
 			let g;
@@ -173,33 +183,47 @@
 			} catch {
 				continue;
 			}
+			const P = M.grid;
 			const b0 = berlin(clock());
 			const first = Date.UTC(b0.y, b0.m - 1 + g.m, 1, 12);
+			const month = new Date(first).getUTCMonth();
 			const lead = (new Date(first).getUTCDay() + 6) % 7;
 			const today = day(0);
-			const ev = new Map(Object.entries(g.ev).map(([k, suf]) => [k === 'F' ? nextFriday() : +k, suf]));
-			const P = M.grid;
-			tb.querySelectorAll('td button[data-day-cell]').forEach((btn, i) => {
+			// What was recorded for a day follows that day (counted from today), not its place in the month
+			const shift = g.m === 0 ? lead + b0.d - 1 - g.t : 0;
+			const buttons = () => [...tb.querySelectorAll('td button[data-day-cell]')];
+			const old = buttons().map((btn) => {
+				const num = btn.querySelector('span');
+				const chosen = btn.closest('td').getAttribute('aria-selected') === 'true';
+				return {
+					suf: btn.getAttribute('aria-label')?.match(/\d{4}(, .+)$/)?.[1], // ", 1 Termin, Putzplan"
+					look: chosen ? [btn.className, num?.className] : null,
+				};
+			});
+			// Some months run over six weeks
+			const weeks = Math.ceil((lead + new Date(Date.UTC(b0.y, b0.m + g.m, 0)).getUTCDate()) / 7);
+			const rows = [...tb.querySelectorAll('tr')].filter((tr) => tr.querySelector('button[data-day-cell]'));
+			for (let n = rows.length; n < weeks; n++) rows.at(-1).after(rows.at(-1).cloneNode(true));
+			for (const tr of rows.slice(weeks)) tr.remove();
+			buttons().forEach((btn, i) => {
 				const u = first + (i - lead) * 86400000;
-				const k = Math.round((u - today) / 86400000);
-				const inMonth = new Date(u).getUTCMonth() === new Date(first).getUTCMonth();
-				const suf = ev.get(k);
-				const kind = k === 0 ? 'today' : suf !== undefined ? 'ev' : inMonth ? 'in' : 'out';
-				if (P && [P.out, P.in, P.today, P.ev].includes(btn.className)) btn.className = P[kind];
+				const { suf, look } = old[i - shift] ?? {};
+				const kind = u === today ? 'today' : suf ? 'ev' : new Date(u).getUTCMonth() === month ? 'in' : 'out';
+				const num = btn.querySelector('span');
+				const plain = P?.[kind] ?? btn.className;
+				btn.className = look?.[0] ?? plain;
+				if (num) num.className = look?.[1] ?? P?.sp?.[kind] ?? num.className;
+				btn.closest('td').setAttribute('aria-selected', String(!!look));
 				if (kind === 'today') btn.setAttribute('aria-current', 'date');
 				else btn.removeAttribute('aria-current');
 				btn.setAttribute('tabindex', kind === 'today' ? '0' : '-1');
 				btn.setAttribute('aria-label', FMT.voll.format(u) + (suf ?? ''));
 				btn.setAttribute('data-day-date', new Date(u - 14 * 3600000).toISOString());
-				const num = btn.querySelector('span');
-				if (num) {
-					num.textContent = String(new Date(u).getUTCDate());
-					if (P?.sp && Object.values(P.sp).includes(num.className)) num.className = P.sp[kind];
-				}
-				const dot = btn.querySelector('span[aria-hidden]');
-				if (suf !== undefined && !dot && P) btn.insertAdjacentHTML('beforeend', P.dot);
-				if (suf === undefined && dot) dot.remove();
-				if (g.keys[i]) btn.setAttribute('data-k', g.keys[i]);
+				if (num) num.textContent = String(new Date(u).getUTCDate());
+				btn.querySelector('span[aria-hidden]')?.remove();
+				if (suf && P) btn.insertAdjacentHTML('beforeend', P.dot);
+				if (g.keys[i - shift]) btn.setAttribute('data-k', g.keys[i - shift]);
+				else btn.removeAttribute('data-k');
 			});
 		}
 	};
