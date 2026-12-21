@@ -10,10 +10,10 @@
 
 import { useEffect, useRef } from 'react';
 import { loop, onFrame } from '../core/loop';
+import { silhouette } from '../film/silhouette';
 import s from './Sky.module.css';
 import { type Box, print } from './sky/chart';
-import { draw, type State } from './sky/draw';
-import { FIGURES, type Figure, type FigureName } from './sky/figures';
+import { draw, FIGURES, type Figure, type FigureName, type State } from './sky/figures';
 import { PAPER } from './sky/ink';
 
 /** The widest turn of the sky to either side, in radians. */
@@ -54,59 +54,6 @@ interface Body {
 	near: boolean;
 }
 
-/** The plate's outline with the hollows inside it closed, a little wider than the lines, in the colour of the night. */
-function shade(canvas: HTMLCanvasElement, img: HTMLImageElement, ground: string) {
-	// Small is enough for an edge that only meets hairlines, and quick to flood
-	const w = 640;
-	const h = Math.round((w * img.naturalHeight) / img.naturalWidth);
-	canvas.width = w;
-	canvas.height = h;
-	const c = canvas.getContext('2d', { willReadFrequently: true });
-	if (!c) return;
-	const margin = 8.5;
-	// The plate is scaled down once; the copies that widen it are taken from that
-	const small = document.createElement('canvas');
-	small.width = w;
-	small.height = h;
-	small.getContext('2d', { willReadFrequently: true })?.drawImage(img, 0, 0, w, h);
-	c.drawImage(small, 0, 0);
-	for (let i = 0; i < 12; i++) {
-		const a = (i / 12) * Math.PI * 2;
-		c.drawImage(small, Math.cos(a) * margin, Math.sin(a) * margin);
-	}
-	const data = c.getImageData(0, 0, w, h);
-	const solid = (i: number) => (data.data[i * 4 + 3] as number) > 40;
-	// Flood the ground from the rim; whatever it does not reach belongs to the figure
-	const outside = new Uint8Array(w * h);
-	const queue = new Int32Array(w * h);
-	let end = 0;
-	const visit = (i: number) => {
-		if (outside[i] || solid(i)) return;
-		outside[i] = 1;
-		queue[end++] = i;
-	};
-	for (let x = 0; x < w; x++) {
-		visit(x);
-		visit((h - 1) * w + x);
-	}
-	for (let y = 0; y < h; y++) {
-		visit(y * w);
-		visit(y * w + w - 1);
-	}
-	for (let k = 0; k < end; k++) {
-		const i = queue[k] as number;
-		if (i % w) visit(i - 1);
-		if (i % w < w - 1) visit(i + 1);
-		if (i >= w) visit(i - w);
-		if (i < w * (h - 1)) visit(i + w);
-	}
-	for (let i = 0; i < w * h; i++) data.data[i * 4 + 3] = outside[i] ? 0 : 255;
-	c.putImageData(data, 0, 0);
-	c.globalCompositeOperation = 'source-in';
-	c.fillStyle = ground;
-	c.fillRect(0, 0, w, h);
-}
-
 export function Sky() {
 	const root = useRef<HTMLDivElement>(null);
 
@@ -141,7 +88,8 @@ export function Sky() {
 				if (!img.complete || !img.naturalWidth) return;
 				under.className = img.className;
 				under.style.cssText = img.style.cssText;
-				shade(under, img, ground);
+				under.dataset.under = '';
+				silhouette(under, img, ground);
 			}, 60);
 		};
 
@@ -223,7 +171,7 @@ export function Sky() {
 				return {
 					el,
 					c: ctx,
-					figure: FIGURES[name](),
+					figure: FIGURES[name],
 					x,
 					y,
 					w,
@@ -258,7 +206,7 @@ export function Sky() {
 		};
 
 		const paint = (b: Body, state: State) => {
-			const key = `${state.lines.toFixed(3)} ${state.figure.toFixed(3)} ${state.swell.toFixed(2)}`;
+			const key = `${state.lines.toFixed(3)} ${state.swell.toFixed(2)}`;
 			if (key === b.shown) return;
 			b.shown = key;
 			const { c, el } = b;
@@ -296,8 +244,7 @@ export function Sky() {
 				const breath = (now - b.breathed) / 1800;
 				const again = !calm && since < 1;
 				paint(b, {
-					lines: again ? Math.min(cl(q / 0.5), since * since * (3 - 2 * since)) : cl(q / 0.5),
-					figure: cl((q - 0.3) / 0.7),
+					lines: again ? Math.min(q, since * since * (3 - 2 * since)) : q,
 					swell: again
 						? Math.sin(Math.PI * since)
 						: !calm && breath < 1

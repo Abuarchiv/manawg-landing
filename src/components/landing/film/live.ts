@@ -7,6 +7,7 @@
 
 import { loop, onFrame } from '../core/loop';
 import type { Plate } from './plates';
+import { silhouette } from './silhouette';
 
 /** Cloth held at x, y that reaches dx, dy to its free end. All in shares of the plate: within how far to either side it
  *  moves, and how far its end swings. Then how many waves run along it, and how fast. */
@@ -26,6 +27,8 @@ interface Life {
 	sea?: readonly [roll: number, waves: number, pace: number, still: number, free: number];
 	/** Riding: how far it turns, in radians, round which point, and how far it rises. */
 	ride?: readonly [turn: number, x: number, y: number, rise: number, pace: number];
+	/** It hides what is engraved behind it (closing/Sky.tsx). */
+	solid?: true;
 	/** The wheel rolls, that many radians in a second. */
 	roll?: number;
 }
@@ -152,6 +155,7 @@ const LIFE: Partial<Record<Plate, Life>> = {
 		],
 	},
 	selene: {
+		solid: true,
 		ride: [0.013, 0.5, 0.7, 0.007, 1.4],
 		cloth: [
 			[0.53, 0.26, 0.4, -0.05, 0.27, 0.024, 1.1, 1.9],
@@ -377,6 +381,18 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	gl.uniform3f(u('uInk'), ...INK);
 	gl.uniform3f(u('uPaper'), PAPER, PAPER, PAPER);
 
+	const print = (picture: TexImageSource) => {
+		const texture = gl.createTexture();
+		gl.bindTexture(gl.TEXTURE_2D, texture);
+		// There are only two colours in a plate: one channel tells them apart, one says where the plate is
+		const kind = gl.LUMINANCE_ALPHA;
+		gl.texImage2D(gl.TEXTURE_2D, 0, kind, kind, gl.UNSIGNED_BYTE, picture);
+		gl.generateMipmap(gl.TEXTURE_2D);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+		return texture;
+	};
 	const sheets: Sheet[] = [];
 	for (const img of pictures) {
 		const reply = await fetch(img.currentSrc, { cache: 'force-cache' });
@@ -389,28 +405,15 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 			free();
 			return null;
 		}
-		const texture = gl.createTexture();
-		gl.bindTexture(gl.TEXTURE_2D, texture);
-		// There are only two colours in a plate: one channel tells them apart, one says where the plate is
-		gl.texImage2D(
-			gl.TEXTURE_2D,
-			0,
-			gl.LUMINANCE_ALPHA,
-			gl.LUMINANCE_ALPHA,
-			gl.UNSIGNED_BYTE,
-			bitmap,
-		);
+		const life = LIFE[img.dataset.art as Plate] ?? {};
+		const flip = getComputedStyle(img).scale.startsWith('-1');
+		if (life.solid) {
+			const under = document.createElement('canvas');
+			silhouette(under, img, '#000');
+			sheets.push({ img, life, flip, texture: print(under) });
+		}
+		sheets.push({ img, life, flip, texture: print(bitmap) });
 		bitmap.close();
-		gl.generateMipmap(gl.TEXTURE_2D);
-		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-		sheets.push({
-			img,
-			texture,
-			life: LIFE[img.dataset.art as Plate] ?? {},
-			flip: getComputedStyle(img).scale.startsWith('-1'),
-		});
 	}
 
 	// The canvas is as wide as the window and as high as everything in the scene, with room for what swings out
@@ -419,12 +422,11 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	const measure = () => {
 		stirred = performance.now();
 		const room = 0.05 * scene.offsetWidth;
-		const high = scene.offsetHeight;
 		const top = Math.min(0, ...sheets.map(({ img }) => img.offsetTop)) - room;
+		// The motifs of the opening lag behind the page while it leaves
+		const lag = scene.dataset.live === 'late' ? 0.18 * loop.vh : 0;
 		const foot =
-			getComputedStyle(scene).clipPath === 'none'
-				? Math.max(high, ...sheets.map(({ img }) => img.offsetTop + img.offsetHeight)) + room
-				: high;
+			Math.max(...sheets.map(({ img }) => img.offsetTop + img.offsetHeight)) + room + lag;
 		Object.assign(frame, { top, w: document.documentElement.clientWidth, h: foot - top });
 		canvas.style.cssText = `position:absolute;left:${-scene.offsetLeft}px;top:${top}px;width:${frame.w}px;height:${frame.h}px`;
 	};
@@ -531,14 +533,14 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 		}
 		if (canvas.isConnected) return;
 		scene.append(canvas);
-		for (const { img } of sheets) img.style.visibility = 'hidden';
+		scene.dataset.lit = '';
 	});
 	const dark = () => {
 		stop();
 		resized.disconnect();
 		removeEventListener('pointermove', point);
 		canvas.remove();
-		for (const { img } of sheets) img.style.visibility = '';
+		delete scene.dataset.lit;
 	};
 	canvas.addEventListener('webglcontextlost', dark);
 	return () => {

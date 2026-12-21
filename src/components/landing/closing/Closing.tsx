@@ -133,7 +133,12 @@ export function Closing() {
 			<div className={`night ${s.night}`}>
 				<section id="bild-6" tabIndex={-1} className={s.finale}>
 					<Sky />
-					<div className={`${f.scene} ${s.stage}`} data-p="" data-live="" style={scene(54, 50, 1.6)}>
+					<div
+						className={`${f.scene} ${s.stage}`}
+						data-p=""
+						data-live=""
+						style={scene(54, 50, 1.6)}
+					>
 						<Art name="lion" w={19} x={1} y={3} wide night />
 						<Art name="comet" w={20} x={82} y={7} wide night />
 						<Art
