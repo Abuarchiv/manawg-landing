@@ -351,7 +351,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			},
 			{
 				after: 'Tasks with a rhythm',
-				title: 'Tasks with a rhythm',
+				title: 'Which task how often',
 				header: ['Task', 'Rhythm', 'What it includes'],
 				rows: [
 					['Bathroom', 'weekly', 'Sink, shower, toilet, floor'],

@@ -535,7 +535,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 		widget: { after: 'Calculator', kind: 'settle-up' },
 		updated: '2026-11-06',
 		published: '2026-11-06',
-		title: 'Who owes whom? Settle-up calculator for flatmates and friends | ManaWG',
+		title: 'Who owes whom? Settle-up calculator | ManaWG',
 		description:
 			'Free calculator, no sign-up: enter names and amounts and see who pays whom. The fewest transfers, exact to the cent.',
 		h1: 'Who owes whom? Settle shared costs',
@@ -596,7 +596,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 		widget: { after: 'Calculator', kind: 'day-split' },
 		updated: '2026-11-06',
 		published: '2026-11-06',
-		title: 'Split a bill by days: calculator for moving in, out and subletting | ManaWG',
+		title: 'Split a bill by days: move-in and move-out calculator | ManaWG',
 		description:
 			'Free calculator, no sign-up: split a bill by days between flatmates and subtenants, with move-in and move-out days, leap years and exact to the cent.',
 		h1: 'Split a bill by days',

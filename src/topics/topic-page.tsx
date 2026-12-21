@@ -31,9 +31,9 @@ const anchorId = (s: string) =>
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-|-$/g, '');
 
-// Reduce markdown links back to the link word for machine text (schema).
+// Reduce markdown links back to the link word, and `code` to its text, for machine text (schema).
 const stripLinks = (text: string) =>
-	text.replace(/\[([^\]]+)\]\((?:\/[a-z0-9-]*|https:\/\/[^)\s]+)\)/g, '$1');
+	text.replace(/\[([^\]]+)\]\((?:\/[a-z0-9-]*|https:\/\/[^)\s]+)\)/g, '$1').replaceAll('`', '');
 
 // Links in running text as [word](/path): guides point at each other in the text, not only via the list at the end.
 // Data links are written without the /en prefix; localiseHref adds it for English. [word](https://...) is an external link;
@@ -41,7 +41,7 @@ const stripLinks = (text: string) =>
 const withLinks = (text: string, locale: FullLocale, sponsored?: string) =>
 	text.split(/(\[[^\]]+\]\((?:\/[a-z0-9-]*|https:\/\/[^)\s]+)\))/).map((part, i) => {
 		const m = /^\[([^\]]+)\]\((\/[a-z0-9-]*|https:\/\/[^)\s]+)\)$/.exec(part);
-		if (!m?.[1] || !m[2]) return markGerman(glue(part), locale);
+		if (!m?.[1] || !m[2]) return markCode(part, locale);
 		if (m[2].startsWith('https://')) {
 			return (
 				<a
@@ -65,6 +65,21 @@ const withLinks = (text: string, locale: FullLocale, sponsored?: string) =>
 			</Link>
 		);
 	});
+
+// `Commands` and addresses to type stand out and never break inside a word.
+const markCode = (part: string, locale: FullLocale) =>
+	part.split('`').map((piece, i) =>
+		i % 2 === 1 ? (
+			<code
+				key={i}
+				className="inline-block max-w-full rounded-[4px] text-[0.9em] bg-[rgb(var(--ink-rgb)/0.07)] px-[0.35em] font-[inherit] leading-[1.45] hyphens-none"
+			>
+				{piece}
+			</code>
+		) : (
+			<Fragment key={i}>{markGerman(glue(piece), locale)}</Fragment>
+		),
+	);
 
 // German form names and model sentences quoted inside English prose, marked lang="de" for screen readers.
 const GERMAN_QUOTES =

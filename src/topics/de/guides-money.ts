@@ -569,7 +569,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 		widget: { after: 'Rechner', kind: 'day-split' },
 		updated: '2026-11-06',
 		published: '2026-11-06',
-		title: 'Nebenkosten tagesgenau aufteilen: Rechner für Ein- und Auszug | ManaWG',
+		title: 'Nebenkosten tagesgenau aufteilen: Rechner | ManaWG',
 		description:
 			'Kostenloser Rechner ohne Anmeldung: Rechnung nach Tagen auf Mitbewohner und Zwischenmieter verteilen, mit Ein- und Auszugstag, Schaltjahr und auf den Cent genau.',
 		h1: 'Nebenkosten tagesgenau aufteilen',

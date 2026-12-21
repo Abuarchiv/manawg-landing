@@ -609,7 +609,7 @@ for (const [path, locale, caption, share, billField, personField] of [
 		'Anteil je Person nach Tagen',
 		'255,37 €',
 		'Betrag der Rechnung in Euro',
-		'Ben: letzter Tag',
+		'Bis, Ben: letzter Tag',
 	],
 	[
 		'/en/split-bill-by-days-calculator',
@@ -617,7 +617,7 @@ for (const [path, locale, caption, share, billField, personField] of [
 		'Share per person by days',
 		'€255.37',
 		'Bill amount in euros',
-		'Ben: last day',
+		'To, Ben: last day',
 	],
 ] as const) {
 	test.describe(`by-days calculator on ${path}`, () => {
