@@ -1,0 +1,93 @@
+/* Without a stage (reduced motion, no scripts, no WebGL2) the two wrappers are not there: title, mountain and
+   chariot stand on the paper, and the banquet follows closely. */
+.way,
+.stage,
+.title {
+	display: contents;
+}
+.scene {
+	--h: 40;
+	--focus: 50;
+	--narrow: 1.3;
+}
+
+/* The stage: it begins on the ink of the night and stands for a screen and a half while the day breaks.
+   Everything is laid out where it ends; the scroll brings Helios there. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+	.way:not([data-off]) {
+		display: block;
+		height: calc(100lvh + 150svh);
+		background: var(--ink);
+	}
+	.way:not([data-off])[data-day] {
+		background: var(--paper);
+	}
+	.way:not([data-off]) .stage {
+		display: block;
+		position: sticky;
+		top: 0;
+		height: 100lvh;
+		overflow: clip;
+	}
+	.stage > canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.way:not([data-off]) .title {
+		display: block;
+		position: absolute;
+		z-index: 1;
+		inset: 0 0 auto;
+	}
+	/* Written by the sunrise, not by the place of the heading in the window */
+	.way:not([data-off]) .title h2 {
+		--p: var(--title, 0) !important;
+	}
+	.way:not([data-off]) .scene {
+		position: absolute;
+		inset: 0;
+		width: auto;
+		height: auto;
+		margin: 0;
+	}
+	.way:not([data-off]) .scene img {
+		display: block;
+		--sun: min(60vw, 102svh);
+		--mount: min(33vw, 63svh);
+	}
+	.way:not([data-off]) .scene img[data-art="helios"] {
+		left: calc(46vw - 0.5 * var(--sun));
+		top: calc(94svh - 0.667 * var(--sun));
+		width: var(--sun);
+	}
+	/* The mountain only shows where the sky is light: the sky draws it (rays.ts), this is its place */
+	.way:not([data-off]) .scene img:not([data-art="helios"]) {
+		visibility: hidden;
+		left: calc(104vw - var(--mount));
+		top: calc(97svh - 1.5 * var(--mount));
+		width: var(--mount);
+	}
+}
+
+/* A narrow window: title, mountain and chariot one under the other, he cut by both edges */
+@media (max-aspect-ratio: 4 / 5) {
+	@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+		.way:not([data-off]) {
+			height: calc(100lvh + 128svh);
+		}
+		.way:not([data-off]) .scene img {
+			--sun: min(132vw, 82svh);
+			--mount: min(58vw, 36svh);
+		}
+		.way:not([data-off]) .scene img[data-art="helios"] {
+			left: -7vw;
+			top: calc(93svh - 0.667 * var(--sun));
+		}
+		.way:not([data-off]) .scene img:not([data-art="helios"]) {
+			left: calc(105vw - var(--mount));
+			top: 17svh;
+		}
+	}
+}
