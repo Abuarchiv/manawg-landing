@@ -7,6 +7,7 @@
 
 import { loop, onFrame } from '../core/loop';
 import type { Plate } from './plates';
+import { water } from './sea';
 import { silhouette } from './silhouette';
 
 /** Cloth held at x, y that reaches dx, dy to its free end. All in shares of the plate: within how far to either side it
@@ -31,6 +32,8 @@ interface Life {
 	solid?: true;
 	/** The wheel rolls, that many radians in a second. */
 	roll?: number;
+	/** How far away it is in a scene with a sea (sea.ts): nearer waves hide it. */
+	far?: number;
 }
 
 const LIFE: Partial<Record<Plate, Life>> = {
@@ -108,6 +111,7 @@ const LIFE: Partial<Record<Plate, Life>> = {
 		],
 	},
 	ship: {
+		far: 10,
 		ride: [0.018, 0.5, 0.86, 0.007, 0.8],
 		sea: [0.005, 5, 1.5, 0.76, 0.9],
 		cloth: [
@@ -120,6 +124,18 @@ const LIFE: Partial<Record<Plate, Life>> = {
 			[0.89, 0.23, -0.04, -0.06, 0.06, 0.006, 0, 2.8],
 		],
 	},
+	poseidon: {
+		far: 8,
+		ride: [0.008, 0.5, 0.9, 0.005, 0.9],
+		cloth: [
+			[0.56, 0.36, 0.17, -0.09, 0.1, 0.016, 0.9, 1.8],
+			[0.21, 0.4, 0.12, 0.03, 0.1, 0.01, 0.9, 2.2],
+			[0.79, 0.4, -0.12, 0.03, 0.1, 0.01, 0.9, 2.3],
+			[0.48, 0.22, -0.09, 0.02, 0.05, 0.007, 0.9, 2.2],
+			[0.46, 0.5, -0.07, 0.22, 0.05, 0.005, 0.8, 1.6],
+		],
+	},
+	dolphin: { ride: [0.09, 0.5, 0.5, 0.012, 1] },
 	'wave-1': { sea: [0.0075, 4, 0.8, 0.98, 0.3] },
 	'wave-2': { sea: [0.0085, 5, 1.1, 0.98, 0.2] },
 	nike: {
@@ -231,6 +247,7 @@ uniform vec4 uSea; uniform float uFree;
 uniform vec4 uHold[${CLOTHS}], uSwing[${CLOTHS}];
 uniform vec4 uHand; // where the hand is, and what it pushes, in shares of the canvas
 uniform vec2 uReach; // how far the hand reaches there
+uniform float uDeep;
 out vec2 uv;
 void main(){
 	uv = at;
@@ -264,7 +281,7 @@ void main(){
 	q = uBox.xy + q * uBox.zw;
 	vec2 near = (q - uHand.xy) / uReach;
 	q += uHand.zw * exp(-dot(near, near));
-	gl_Position = vec4(q.x * 2. - 1., 1. - q.y * 2., 0., 1.);
+	gl_Position = vec4(q.x * 2. - 1., 1. - q.y * 2., uDeep, 1.);
 }`;
 const FRAGMENT = `#version 300 es
 precision highp float;
@@ -330,21 +347,25 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	const canvas = document.createElement('canvas');
 	const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: true });
 	if (gone.aborted || !gl) return null;
-	const program = gl.createProgram();
-	for (const [type, source] of [
-		[gl.VERTEX_SHADER, VERTEX],
-		[gl.FRAGMENT_SHADER, FRAGMENT],
-	] as const) {
-		const shader = gl.createShader(type) as WebGLShader;
-		gl.shaderSource(shader, source);
-		gl.compileShader(shader);
-		gl.attachShader(program, shader);
-	}
-	gl.linkProgram(program);
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+	const link = (vertex: string, fragment: string) => {
+		const program = gl.createProgram();
+		for (const [type, source] of [
+			[gl.VERTEX_SHADER, vertex],
+			[gl.FRAGMENT_SHADER, fragment],
+		] as const) {
+			const shader = gl.createShader(type) as WebGLShader;
+			gl.shaderSource(shader, source);
+			gl.compileShader(shader);
+			gl.attachShader(program, shader);
+		}
+		gl.linkProgram(program);
+		if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program;
 		console.error(gl.getProgramInfoLog(program));
 		return null;
-	}
+	};
+	const program = link(VERTEX, FRAGMENT);
+	if (!program) return null;
+	const sea = scene.dataset.sea ? water(gl, link, INK, PAPER) : null;
 	gl.useProgram(program);
 	const free = () => gl.getExtension('WEBGL_lose_context')?.loseContext();
 	const spot = new Map<string, WebGLUniformLocation | null>();
@@ -395,6 +416,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	};
 	const sheets: Sheet[] = [];
 	for (const img of pictures) {
+		if (sea && img.dataset.art?.startsWith('wave')) continue; // the sea takes the place of the printed one
 		const reply = await fetch(img.currentSrc, { cache: 'force-cache' });
 		const bitmap = await createImageBitmap(await reply.blob(), {
 			premultiplyAlpha: 'none',
@@ -412,7 +434,11 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 			silhouette(under, img, '#000');
 			sheets.push({ img, life, flip, texture: print(under) });
 		}
-		sheets.push({ img, life, flip, texture: print(bitmap) });
+		const texture = print(bitmap);
+		if (sea && img.dataset.art === 'crest') {
+			gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT);
+			sea.crest = texture;
+		} else sheets.push({ img, life, flip, texture });
 		bitmap.close();
 	}
 
@@ -422,7 +448,9 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	const measure = () => {
 		stirred = performance.now();
 		const room = 0.05 * scene.offsetWidth;
-		const top = Math.min(0, ...sheets.map(({ img }) => img.offsetTop)) - room;
+		// A scene with a sea stands on the lower edge of the window, and its last wave rises over the upper one
+		const sky = sea ? scene.offsetHeight - innerHeight : 0;
+		const top = Math.min(0, sky, ...sheets.map(({ img }) => img.offsetTop)) - room;
 		// The motifs of the opening lag behind the page while it leaves
 		const lag = scene.dataset.live === 'late' ? 0.18 * loop.vh : 0;
 		const foot =
@@ -489,7 +517,23 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 		const to = Math.min(frame.h, loop.vh - top + 160) * dpr;
 		gl.scissor(0, Math.floor(h - to), w, Math.ceil(to - from));
 		gl.clearColor(0, 0, 0, 0);
-		gl.clear(gl.COLOR_BUFFER_BIT);
+		gl.depthMask(true);
+		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+		if (sea) {
+			const unit = (scene.offsetWidth / 100) * dpr;
+			sea.draw({
+				w,
+				h,
+				unit,
+				horizon: -frame.top * dpr + Number(scene.dataset.sea) * unit,
+				line: Math.max(3.1, Math.min(4.6, (0.3 * unit) / dpr)) * dpr,
+				time,
+				way: Number(scene.style.getPropertyValue('--p')) || 0,
+			});
+			gl.useProgram(program);
+			// The clear parts of a plate do not hide the one behind it
+			gl.depthMask(false);
+		}
 		gl.uniform1f(u('uTime'), time);
 		gl.uniform1f(u('uWind'), wind);
 		const push = Math.min(1, 26 / Math.max(1, Math.hypot(hand.dx, hand.dy)));
@@ -517,6 +561,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 			gl.uniform1f(u('uRatio'), img.height / img.width);
 			gl.uniform1f(u('uFlip'), flip ? 1 : 0);
 			gl.uniform1f(u('uShape'), img.height / img.width);
+			gl.uniform1f(u('uDeep'), sea?.depth(life.far ?? 80) ?? 0);
 			gl.uniform1f(u('uSpin'), life.roll ? life.roll * time + 1e-4 : 0);
 			const [turn, rx, ry, rise, pace] = life.ride ?? [0, 0, 0, 0, 0];
 			gl.uniform4f(u('uRide'), turn, rx, ry, rise);

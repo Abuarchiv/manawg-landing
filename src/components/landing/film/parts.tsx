@@ -22,7 +22,7 @@ export const plate = (name: Plate, cut = '') => `/film/${name}${cut}.avif?v=${PL
 /**
  * One engraving inside a scene. Measures are hundredths of the scene width: w wide, x from the left, y from
  * the top. k lets it lag behind the page (or run ahead of it, negative) by that much over the whole pass.
- * to, turn and span make it a flyer: it travels to [x, y] while it turns from one angle to the other, within
+ * to and span make it a flyer: it travels to [x, y] within
  * the part [from, length] of the pass. flip mirrors it; wide shows it in wide windows only, where the margins
  * it stands in exist. night is a plate on a block of ink, printed the other way round. soon is fetched ahead of
  * its use, held not yet fetched at all. narrow is how many times larger its scene is set in a narrow window (Film.tsx, scene).
@@ -34,7 +34,6 @@ export function Art({
 	y,
 	k,
 	to,
-	turn = [0, 0],
 	span = [0, 1],
 	soon,
 	held,
@@ -49,7 +48,6 @@ export function Art({
 	y: number;
 	k?: number;
 	to?: readonly [number, number];
-	turn?: readonly [number, number];
 	span?: readonly [number, number];
 	soon?: boolean;
 	held?: boolean;
@@ -85,8 +83,6 @@ export function Art({
 							'--y': y,
 							'--dx': to[0] - x,
 							'--dy': to[1] - y,
-							'--r0': turn[0],
-							'--r1': turn[1],
 							'--a': span[0],
 							'--d': span[1],
 						}

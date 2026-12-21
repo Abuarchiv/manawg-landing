@@ -275,22 +275,41 @@ export function Film() {
 			{/* The crossing: the ship sails on while the page passes; the sea ends on the edge of the ink */}
 			<section id="bild-1" tabIndex={-1} className={s.act}>
 				<Head i={0} />
-				<div className={`${s.scene} ${s.cut}`} data-p="" data-live="" style={scene(57, 63, 1.5)}>
-					<Art held={released < 1} name="nike" w={27} x={72} y={-18} flip wide />
-					<Art held={released < 1} name="cloud" w={22} x={80} y={3} narrow={1.5} />
-					<Art held={released < 1} name="wind" w={44} x={-3} y={0} narrow={1.5} />
-					<Art held={released < 1} name="wave-1" w={104} x={-2} y={43.5} narrow={1.5} />
-					<Art
-						held={released < 1}
-						name="ship"
-						w={64}
-						x={22}
-						y={10}
-						to={[36, 10]}
-						span={[0.12, 0.62]}
-						narrow={1.5}
-					/>
-					<Art held={released < 1} name="wave-2" w={104} x={-2} y={46.5} narrow={1.5} />
+				<div className={s.voyage}>
+					<div
+						className={`${s.scene} ${s.cut} ${s.stand}`}
+						data-p="stand"
+						data-live=""
+						data-sea="41"
+						style={scene(57, 63, 1.5)}
+					>
+						<Art held={released < 1} name="nike" w={27} x={72} y={-18} flip wide />
+						<Art held={released < 1} name="cloud" w={22} x={80} y={3} narrow={1.5} />
+						<Art held={released < 1} name="wind" w={44} x={-3} y={0} narrow={1.5} />
+						<Art held={released < 1} name="wave-1" w={104} x={-2} y={43.5} narrow={1.5} />
+						<Art
+							held={released < 1}
+							name="ship"
+							w={64}
+							x={22}
+							y={12}
+							to={[112, 12]}
+							span={[0, 0.42]}
+							narrow={1.5}
+						/>
+						<Art
+							held={released < 1}
+							name="poseidon"
+							w={64}
+							x={18}
+							y={58}
+							to={[18, 11.5]}
+							span={[0.14, 0.38]}
+							narrow={1.5}
+						/>
+						<Art held={released < 1} name="crest" w={100} x={0} y={60} narrow={1.5} />
+						<Art held={released < 1} name="wave-2" w={104} x={-2} y={46.5} narrow={1.5} />
+					</div>
 				</div>
 			</section>
 
@@ -298,7 +317,16 @@ export function Film() {
 			<section id="bild-2" tabIndex={-1} className={`night ${s.panel}`}>
 				<Head i={1} />
 				<div className={s.scene} data-p="" data-live="" style={scene(37.1, 50, 2.3)}>
-					<Art held={released < 2} name="lamp" w={18} x={82.5} y={-31} wide night />
+					<Art
+						held={released < 2}
+						name="dolphin"
+						w={24}
+						x={58}
+						y={-10}
+						to={[74, -24]}
+						span={[0, 0.5]}
+						wide
+					/>
 					<Art
 						held={released < 2}
 						name="frieze"
