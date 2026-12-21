@@ -127,8 +127,13 @@ const SKY: readonly (readonly [Figure, number, number, number, number, number])[
 	['bank', 5, 6, 2.6, -1.9, 1.7],
 ];
 
-/** head is the share of a narrow window that the words above the column take: the more, the lower the column. */
-export function at(q: number, aspect: number, lang: Lang, head = 0): Shot {
+/** How far the statue is turned from the eye: while she rises into the window she comes round from looking away to
+ * three quarters towards it, rests so beside the title, and turns on with the column as the first station begins. */
+const turnOfStatue = (q: number) => 0.4 - 0.62 * ease(-2.1, -1.1, q) - 0.24 * ease(-0.95, 0, q);
+
+/** head is the share of a narrow window that the words above the column take: the more, the lower the column. lean is
+ * where the pointer stands, -1 at the left edge and 1 at the right one: the statue turns a little after it. */
+export function at(q: number, aspect: number, lang: Lang, head = 0, lean = 0): Shot {
 	const narrow = aspect < 0.9;
 	const low = narrow ? Math.max(0, head - 0.28) : 0;
 	const reach = ease(-0.8, -0.28, q); // before the first words the statue has the window to itself
@@ -170,8 +175,14 @@ export function at(q: number, aspect: number, lang: Lang, head = 0): Shot {
 	const foot = STONE.top + 1.87 + PITCH * turn;
 	if (q < 1.6) {
 		const w = 1.95;
+		const [l, t, width, height, ratio] = ART.statue;
 		things.push({
-			...plate('statue', w, { at: [0, foot + w / ART.statue[4] / 2 - 0.03, 0.05], ry: yaw }),
+			kind: 'relief',
+			w,
+			h: w / ratio,
+			art: [l, t, width, height],
+			at: [0, foot + w / ratio / 2 - 0.03, 0.05],
+			ry: yaw + turnOfStatue(q) + 0.08 * lean,
 			ends: narrow,
 		});
 	}
