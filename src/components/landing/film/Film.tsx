@@ -13,9 +13,9 @@ import { Art, BLANK, fit, plate, Type, Words } from './parts';
 import { PLATES, type Plate } from './plates';
 
 // The home page: engraved plates printed large on the paper in one green ink, one after the other, with a line of type between
-// them. The page itself is the only thing that moves. A plate never changes; in a scene at most one picture
-// travels across the others, and the type appears letter by letter as the scroll reaches it (drive.ts). The
-// product has one stage of its own: the column (show/), which the scroll turns.
+// them. In a scene at most one picture travels across the others, and the type appears letter by letter as the
+// scroll reaches it (drive.ts); what is cloth, wing or water in a plate stirs in the wind (live.ts). The product has one
+// stage of its own: the column (show/), which the scroll turns.
 
 declare global {
 	interface Window {

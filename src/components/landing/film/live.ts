@@ -1,7 +1,8 @@
 // Life in the plates. A scene marked data-live draws its engravings a second time, on a fine net that the wind can
 // move: cloaks, hair, sails and wings stir, the sea rolls and the ship rides on it. The lines stay as sharp as they
 // were cut, because it is the net that bends and not the picture. How hard it blows is up to the visitor: a breath
-// while the page stands, a gust while it is scrolled, and a hand passing over a plate pushes the lines aside.
+// while the page stands, a gust while it is scrolled, and a hand passing over a plate pushes the lines aside. When
+// nobody has stirred for a while, the wind lies down and nothing is drawn until someone does.
 // Until the net is ready, without WebGL and with reduced motion, the pictures themselves stand there.
 
 import { loop, onFrame } from '../core/loop';
@@ -286,6 +287,8 @@ void main(){
 
 /** Fine enough for the cloaks of the procession, which is one very wide plate */
 const NET = [160, 48] as const;
+/** How long the wind blows on by itself, in milliseconds. */
+const BREATH = 20_000;
 const MOST_PIXELS = 8e6;
 /** The green of the plates and the white in them. */
 const INK = [10 / 255, 105 / 255, 56 / 255] as const;
@@ -300,7 +303,7 @@ interface Sheet {
 
 const pause = () => new Promise(requestAnimationFrame);
 
-const stirred = (gone: AbortSignal) =>
+const firstMove = (gone: AbortSignal) =>
 	new Promise<unknown>((done) => {
 		for (const type of ['pointermove', 'pointerdown', 'scroll'])
 			addEventListener(type, done, { once: true, passive: true, signal: gone });
@@ -308,7 +311,7 @@ const stirred = (gone: AbortSignal) =>
 
 async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void) | null> {
 	// The opening is complete without it: the net comes when the visitor first stirs
-	if (scene.dataset.live === 'late') await stirred(gone);
+	if (scene.dataset.live === 'late') await firstMove(gone);
 	const pictures = [...scene.querySelectorAll<HTMLImageElement>('img[data-art]')].filter(
 		(img) => img.getClientRects().length > 0,
 	);
@@ -412,7 +415,9 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 
 	// The canvas is as wide as the window and as high as everything in the scene, with room for what swings out
 	const frame = { top: 0, w: 0, h: 0 };
+	let stirred = performance.now();
 	const measure = () => {
+		stirred = performance.now();
 		const room = 0.05 * scene.offsetWidth;
 		const high = scene.offsetHeight;
 		const top = Math.min(0, ...sheets.map(({ img }) => img.offsetTop)) - room;
@@ -429,6 +434,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 
 	const hand = { x: -9, y: -9, dx: 0, dy: 0, tx: 0, ty: 0 };
 	const point = (event: PointerEvent) => {
+		stirred = performance.now();
 		if (hand.x > -9) {
 			hand.tx += event.clientX - hand.x;
 			hand.ty += event.clientY - hand.y;
@@ -454,12 +460,15 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 		const speed = last ? Math.min(3, Math.abs(box.top - was) / loop.vh / Math.max(dt, 0.004)) : 0;
 		last = now;
 		was = box.top;
+		if (speed > 0) stirred = now;
+		const calm = now - stirred > BREATH;
+		if (calm && wind < 0.002) return;
 		gust += (speed - gust) * (1 - Math.exp(-dt * (speed > gust ? 6 : 1.6)));
-		wind += (1 + 0.45 * gust - wind) * (1 - Math.exp(-dt * 1.5));
+		wind += ((calm ? 0 : 1 + 0.45 * gust) - wind) * (1 - Math.exp(-dt * 1.5));
 		time += dt * (1 + 0.8 * gust);
-		const calm = Math.exp(-dt * 5);
-		hand.tx *= calm;
-		hand.ty *= calm;
+		const rest = Math.exp(-dt * 5);
+		hand.tx *= rest;
+		hand.ty *= rest;
 		const follow = 1 - Math.exp(-dt * 9);
 		hand.dx += (hand.tx - hand.dx) * follow;
 		hand.dy += (hand.ty - hand.dy) * follow;
