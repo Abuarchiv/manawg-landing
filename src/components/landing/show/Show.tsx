@@ -18,7 +18,9 @@ import { at, FIRST, LAST, SIDES, STONE } from './scene';
 const MOST_PIXELS = 8e6;
 
 const load = async (name: string, small: boolean) => {
-	const reply = await fetch(`/show/${name}${small ? '-s' : ''}.avif`);
+	const reply = await fetch(`/show/${name}${small ? '-s' : ''}.avif`, {
+		priority: 'low', // the plates before the column come first
+	});
 	return createImageBitmap(await reply.blob(), {
 		premultiplyAlpha: 'none',
 		colorSpaceConversion: 'none',

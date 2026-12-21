@@ -15,6 +15,21 @@ interface Mark {
 	p: number;
 }
 
+/** Three at a time and in the order of the page: on a slow line the next plate is there before the one after it. */
+async function loadAhead(root: HTMLElement, signal: AbortSignal) {
+	// A plate that is not shown at this width has no box and is not fetched
+	const queue = [...root.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')].filter(
+		(img) => !img.complete && img.getClientRects().length > 0,
+	);
+	const next = async () => {
+		for (let img = queue.shift(); img && !signal.aborted; img = queue.shift()) {
+			img.loading = 'eager';
+			await img.decode().catch(() => {});
+		}
+	};
+	await Promise.all([next(), next(), next()]);
+}
+
 export function drive(root: HTMLElement): () => void {
 	let marks: Mark[] = [];
 	let H = innerHeight;
@@ -50,11 +65,19 @@ export function drive(root: HTMLElement): () => void {
 		queued = requestAnimationFrame(measure);
 	});
 	observer.observe(root);
+	// Whoever starts to scroll will see the rest: from then on the plates load ahead of the window
+	const gone = new AbortController();
+	addEventListener('scroll', () => void loadAhead(root, gone.signal), {
+		once: true,
+		passive: true,
+		signal: gone.signal,
+	});
 	measure();
 	const stop = onFrame(frame);
 	return () => {
 		stop();
 		cancelAnimationFrame(queued);
 		observer.disconnect();
+		gone.abort();
 	};
 }
