@@ -75,7 +75,7 @@ export function Closing() {
 					>
 						<Type text={questions.title} />
 					</h2>
-					<div className={`${f.scene} ${s.sphinx}`} style={scene(45, 50, 1)}>
+					<div className={`${f.scene} ${s.sphinx}`} data-live="" style={scene(45, 50, 1)}>
 						<Art name="sphinx" w={30} x={0} y={0} narrow={1} />
 					</div>
 				</div>
@@ -131,7 +131,7 @@ export function Closing() {
 
 			<div className={`night ${s.night}`}>
 				<section id="bild-6" tabIndex={-1} className={s.finale}>
-					<div className={f.scene} data-p="" style={scene(54, 50, 1.6)}>
+					<div className={f.scene} data-p="" data-live="" style={scene(54, 50, 1.6)}>
 						<Art name="lion" w={19} x={1} y={3} wide night />
 						<Art name="comet" w={20} x={82} y={7} wide night />
 						<Art name="laurel" w={19} x={-8} y={50} flip wide night />
