@@ -135,7 +135,7 @@ void main(){
 		float tone = .05 + .55 * smoothstep(.95, .2, wall) * (.25 + 1.1 * ribbon) + .6 * smoothstep(.46, .74, ribbon * .62 + run * .38) * smoothstep(1.1, .62, wall);
 		lines = min(lines, hatch(up * 2., mix(1.05, tone * (1. - .85 * night), stand)));
 		// and turns the wave into the sky
-		if(night > .6) lines = max(lines, smoothstep(.6, 1., night) * smoothstep(.36, .41, wall) * stars(vec2(gl_FragCoord.x, uSky.x - gl_FragCoord.y), uSky.y, uSky.x, vec3(0.), vec2(1., uTime)));
+		if(night > .6 && wall > .36) lines = max(lines, smoothstep(.6, 1., night) * smoothstep(.36, .41, wall) * stars(vec2(gl_FragCoord.x, uSky.x - gl_FragCoord.y), uSky.y, uSky.x, vec3(0.), vec2(1., uTime)));
 	}
 	// The outline of every wave
 	lines = min(lines, max(far, smoothstep(0., min(.2, fwidth(face) * 1.6), face - .015)));

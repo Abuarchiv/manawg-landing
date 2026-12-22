@@ -25,20 +25,24 @@ export function onFrame(fn: FrameFn, first = false): () => void {
 }
 
 // When the median gap of 45 frames is above 22 ms twice in a row, the resolution drops by a step. It does not come
-// back, otherwise the sharpness would swing.
+// back, otherwise the sharpness would swing. A machine that draws without a graphics card would need minutes for 45
+// frames: there three seconds are enough, and the resolution drops to the last step at once.
 const STEPS = [0.8, 0.65, 0.5];
 let gaps: number[] = [];
+let spent = 0;
 let slow = 0;
 function watch(gap: number) {
-	if (gap > 250) return;
 	gaps.push(gap);
-	if (gaps.length < 45) return;
-	const median = gaps.sort((a, b) => a - b)[22] as number;
+	spent += gap;
+	if (gaps.length < 45 && (spent < 3000 || gaps.length < 9)) return;
+	const median = gaps.sort((a, b) => a - b)[gaps.length >> 1] as number;
 	gaps = [];
+	spent = 0;
 	slow = median > 22 ? slow + 1 : 0;
-	if (slow < 2) return;
+	const crawls = median > 100;
+	if (slow < 2 && !crawls) return;
 	slow = 0;
-	loop.quality = STEPS.shift() ?? loop.quality;
+	loop.quality = STEPS.splice(0, crawls ? STEPS.length : 1).at(-1) ?? loop.quality;
 }
 
 /** Starts the loop. Returns the function that stops it. */

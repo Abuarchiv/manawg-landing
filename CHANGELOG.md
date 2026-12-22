@@ -7,6 +7,7 @@
 - Draw the night house in outlines. Where the lamp comes, the lines swell to the full engraving, room by room along the walls, and draw back towards the flame when it moves on.
 - Engrave the back of the phone with a guilloche that turns with it, draw the clouds of the column aside for the words instead of cutting them, write those words as whole sentences, and keep chat bubbles and words apart on every width.
 - Show the plates of the text pages whole and in full size, give more guides a plate of their own subject, and set a second, large plate into every long guide. The trees on two of them end in whole twigs.
+- Lower the resolution of the scenes on machines that need more than a tenth of a second for a frame. Such frames were left out of the count until now, so the slowest machines never got any help.
 - Make the 404 page a labyrinth with the thread that leads out of it, as high as the window.
 - Lay the offer of another language on the plate of a text page, where it covers no line of the text.
 - Lay the three ways onto a home screen side by side under the winged sandal, with the button and the code at the top.
