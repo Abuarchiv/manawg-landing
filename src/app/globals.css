@@ -276,7 +276,7 @@ a:hover {
 }
 @media (max-width: 399.98px) {
 	.topic-page .table-scroll table.fits {
-		hyphenate-limit-chars: 6 3 3;
+		hyphenate-limit-chars: 8 3 3;
 	}
 	.topic-page .table-scroll table.fits :is(th, td) {
 		padding-right: 6px;

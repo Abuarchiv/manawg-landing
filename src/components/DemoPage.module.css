@@ -106,7 +106,7 @@
 		/* On a very wide window the two halves stay together */
 		--spare: calc((100vw - 1760px) / 2);
 		--edge: max(clamp(24px, 4.4vw, 80px), var(--spare));
-		grid-template: "home app" auto "words app" auto "action app" 1fr / 1fr auto;
+		grid-template: "home app" auto "legal app" auto "words app" auto "action app" 1fr / 1fr auto;
 		column-gap: clamp(24px, 5vw, 96px);
 		--right: max(clamp(24px, 9vw, 180px), var(--spare));
 		padding: 24px var(--right) 24px 0;
@@ -132,10 +132,7 @@
 		margin-top: 0.6em;
 	}
 	.legal {
-		position: absolute;
-		z-index: 1;
-		bottom: 20px;
-		left: 0;
+		padding: 0 0 0 var(--edge);
 	}
 	.action {
 		z-index: 1;
@@ -162,5 +159,16 @@
 		height: clamp(520px, 100dvh - 48px, 864px);
 		border: 10px solid #000;
 		border-radius: 54px;
+	}
+}
+
+/* Wide enough for one line with the name */
+@media (min-width: 1024px) {
+	.legal {
+		grid-area: home;
+		justify-self: end;
+	}
+	.legal a {
+		min-height: 44px;
 	}
 }

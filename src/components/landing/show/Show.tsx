@@ -190,7 +190,8 @@ export function Show() {
 			<div ref={stage} className={s.stage}>
 				{show.map(({ name, text }, i) => (
 					<div key={name} data-fact={SIDES[i] === 1 ? 'left' : 'right'} className={s.fact}>
-						<h2 style={fit(SIDES[i] === 1 ? 14 : 16, name)}>
+						{/* The foot of the column leaves room for a longer name */}
+						<h2 style={fit(i === show.length - 1 ? 16 : 14, name)}>
 							<span>{name}</span>
 						</h2>
 						<p>
