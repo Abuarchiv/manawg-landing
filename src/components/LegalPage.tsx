@@ -21,7 +21,7 @@ export function LegalPage({
 	return (
 		<TextPage
 			locale={locale}
-			art="scales"
+			art="theatre"
 			path={LEGAL_PAGES[page][locale].path}
 			head={
 				<div className={`${gutter} relative pt-4 md:pt-10`}>
