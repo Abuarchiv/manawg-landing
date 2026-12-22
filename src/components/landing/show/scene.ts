@@ -8,7 +8,7 @@
 import { gaze, type Shot, type Stone, type Thing, type Vec3 } from './gl';
 import { ART } from './sheets';
 import { ease, flight, type Lang, settle, stage, TAU } from './stage';
-import { type Figure, FLOOD, lead, plate, SIDES, STATIONS } from './stations';
+import { carved, type Figure, FLOOD, lead, plate, SIDES, STATIONS } from './stations';
 
 export const FIRST = -1.4;
 export const LAST = 6.6;
@@ -175,14 +175,11 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, lean = 0): S
 	const foot = STONE.top + 1.87 + PITCH * turn;
 	if (q < 1.6) {
 		const w = 1.95;
-		const [l, t, width, height, ratio] = ART.statue;
 		things.push({
-			kind: 'relief',
-			w,
-			h: w / ratio,
-			art: [l, t, width, height],
-			at: [0, foot + w / ratio / 2 - 0.03, 0.05],
-			ry: yaw + turnOfStatue(q) + 0.08 * lean,
+			...carved('athena', 'statue', w, {
+				at: [0, foot + w / ART.statue[4] / 2 - 0.03, 0.05],
+				ry: yaw + turnOfStatue(q) + 0.08 * lean,
+			}),
 			ends: narrow,
 		});
 	}

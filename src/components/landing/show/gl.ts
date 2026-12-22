@@ -3,11 +3,11 @@
 //   column   a turned stone with a spiral band of figures, shaded by engraved lines whose width is the light
 //   slab     a sheet with round corners, two faces and an edge: a card of the app, a coin, a phone
 //   plate    a cut-out engraving
-//   relief   the engraving of the statue on a net as deep as she is, carved of the same stone as the column
+//   relief   an engraving on a net as deep as what it shows, carved of the same stone as the column (relief.ts)
 //
 // Units: x to the right, y up, z towards the viewer; the axis of the column is x = z = 0.
 
-import { LAYERS, net, reliefShaders } from './relief';
+import { CARVED, type Figure, measures, net, reliefShaders } from './relief';
 
 export type Vec3 = [number, number, number];
 /** A piece of a sheet of pictures: left, top, width, height as shares of the sheet. */
@@ -55,9 +55,10 @@ export interface Plate extends Pose {
 	/** Runs out towards the top together with the stone, and round the words. */
 	ends?: boolean;
 }
-/** The statue on top: her drawing on a net, as deep as scripts/statue-depth.mjs carved her. */
+/** An engraving carved in the round: its drawing on a net, as deep as scripts/depths.mjs made it. */
 export interface Relief extends Pose {
 	kind: 'relief';
+	figure: Figure;
 	w: number;
 	h: number;
 	art: Rect;
@@ -420,8 +421,8 @@ export interface Sheets {
 	art: ImageBitmap | HTMLImageElement;
 	bands: (ImageBitmap | HTMLImageElement)[];
 	screens: (ImageBitmap | HTMLImageElement)[];
-	/** The depth of the statue (public/show/athena-depth.avif). */
-	depth: ImageBitmap | HTMLImageElement;
+	/** How deep the carved engravings are (public/show/*-depth.avif). */
+	depths: Record<Figure, ImageBitmap | HTMLImageElement>;
 }
 
 /** The next frame: shaders and textures are set up one at a time, so that the page keeps scrolling meanwhile. */
@@ -653,12 +654,16 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 	};
 	await stack(gl.TEXTURE2, gl.RG8, gl.RG, sheets.bands);
 	await stack(gl.TEXTURE3, gl.RGBA8, gl.RGBA, sheets.screens);
-	gl.activeTexture(gl.TEXTURE4);
-	gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-	gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, sheets.depth);
-	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+	const carvings = Object.keys(CARVED) as Figure[];
+	for (const [i, name] of carvings.entries()) {
+		gl.activeTexture(gl.TEXTURE4 + i);
+		gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, sheets.depths[name]);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+		await pause();
+	}
 
 	gl.enable(gl.DEPTH_TEST);
 	gl.depthFunc(gl.LEQUAL);
@@ -739,12 +744,13 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			gl.useProgram(relief.at);
 			gl.uniformMatrix4fv(u.uCam as WebGLUniformLocation, false, m);
 			gl.uniform1i(u.uArt as WebGLUniformLocation, 1);
-			gl.uniform1i(u.uMap as WebGLUniformLocation, 4);
+			gl.uniform1i(u.uMap as WebGLUniformLocation, 4 + carvings.indexOf(t.figure));
+			measures(gl, u, t.figure);
 			gl.uniform1f(u.uLine as WebGLUniformLocation, line);
 			gl.uniform3f(u.uEye as WebGLUniformLocation, ...eye);
 			// the light of the column, but it wanders further than she turns, so that it can be seen to wander
 			const [lx, ly, lz] = LIGHT;
-			const by = 0.9 * (shot.yaw - (t.ry ?? 0));
+			const by = 0.9 * ((t.frame ? 0 : shot.yaw) - (t.ry ?? 0));
 			const [c, sn] = [Math.cos(by), Math.sin(by)];
 			gl.uniform3f(u.uLamp as WebGLUniformLocation, lx * c + lz * sn, ly, lz * c - lx * sn);
 			gl.uniformMatrix3fv(u.uTurnBy as WebGLUniformLocation, false, turned(t));
@@ -755,10 +761,13 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			part(u, t.ends);
 			cast(relief);
 			gl.bindVertexArray(netMesh.vao);
-			for (let layer = 0; layer < LAYERS; layer++) {
+			// what flies in the frame of the eye lets the cards cross it, as a plate does; the statue stands in the room
+			gl.depthMask(!t.frame);
+			for (let layer = 0; layer < CARVED[t.figure].map.layers; layer++) {
 				gl.uniform1f(u.uLayer as WebGLUniformLocation, layer);
 				gl.drawElements(gl.TRIANGLES, netMesh.n, gl.UNSIGNED_SHORT, 0);
 			}
+			gl.depthMask(true);
 			gl.useProgram(sheet.at);
 			gl.bindVertexArray(sheetMesh.vao);
 		};

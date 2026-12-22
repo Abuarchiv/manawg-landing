@@ -60,8 +60,9 @@ export function Show() {
 
 		const start = async () => {
 			const small = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) < 2000;
-			const [depth, ui, art, sheet, back, ...bands] = await Promise.all([
-				load('athena-depth', false), // one size for every window: it is small
+			const [athena, hermes, ui, art, sheet, back, ...bands] = await Promise.all([
+				load('athena-depth', false), // one size for every window: they are small
+				load('hermes-depth', false),
 				...[
 					`app-${app}`,
 					'figures',
@@ -70,7 +71,7 @@ export function Show() {
 					...Array.from({ length: 6 }, (_, i) => `band-${i}`),
 				].map((n) => load(n, small)),
 			]);
-			if (off || !depth || !ui || !art || !sheet || !back) return;
+			if (off || !athena || !hermes || !ui || !art || !sheet || !back) return;
 			// the screens lie six by two on their sheet, all as large as the back of the phone
 			const { width, height } = back;
 			const screens = await Promise.all(
@@ -82,8 +83,9 @@ export function Show() {
 				),
 			);
 			screens.push(back);
-			draw = await renderer(cv, STONE, { ui, art, bands, screens, depth });
-			for (const picture of [depth, ui, art, sheet, ...screens, ...bands]) picture.close();
+			const depths = { athena, hermes };
+			draw = await renderer(cv, STONE, { ui, art, bands, screens, depths });
+			for (const picture of [athena, hermes, ui, art, sheet, ...screens, ...bands]) picture.close();
 			if (off) return draw?.dispose();
 			if (!draw) {
 				setStill(true);
