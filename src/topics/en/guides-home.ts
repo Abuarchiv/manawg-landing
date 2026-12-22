@@ -61,7 +61,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Fridge and dishwasher',
-				'These two corners of the kitchen tend to get missed because they belong to nobody. Give them their own lines in the plan. Go through the fridge every two weeks: bin anything out of date and wipe the shelves. Empty the dishwasher daily and clean its filter now and then. If someone notices that something has run out, they add it to the list. In ManaWG, when a supply drops below its threshold, it goes on the shopping list automatically. More on that on the [shared shopping list](/shopping-list) page.',
+				'These two corners of the kitchen tend to get missed because they belong to nobody. Give them their own lines in the plan. Go through the fridge every two weeks: bin anything out of date and wipe the shelves. Empty the dishwasher daily and clean its filter now and then. If someone notices that something has run out, they add it to the list. In ManaWG, when a supply reaches its threshold, it goes on the shopping list automatically. More on that on the [shared shopping list](/shopping-list) page.',
 			],
 			[
 				'Step 2: estimate the effort',

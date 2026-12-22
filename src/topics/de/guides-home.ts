@@ -53,7 +53,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Kühlschrank und Spülmaschine',
-				'Beide werden leicht vergessen, weil sie niemandem gehören. Gebt ihnen eigene Zeilen im Plan. Der Kühlschrank wird alle zwei Wochen durchgesehen: Abgelaufenes entsorgen, Fächer abwischen. Die Spülmaschine wird täglich ausgeräumt und ab und zu am Sieb gereinigt. Wer dabei merkt, dass etwas fehlt, trägt es ein: Fällt in ManaWG ein Vorrat unter den Schwellwert, kommt er automatisch auf die [gemeinsame Einkaufsliste](/einkaufsliste).',
+				'Beide werden leicht vergessen, weil sie niemandem gehören. Gebt ihnen eigene Zeilen im Plan. Der Kühlschrank wird alle zwei Wochen durchgesehen: Abgelaufenes entsorgen, Fächer abwischen. Die Spülmaschine wird täglich ausgeräumt und ab und zu am Sieb gereinigt. Wer dabei merkt, dass etwas fehlt, trägt es ein: Erreicht in ManaWG ein Vorrat den Schwellwert, kommt er automatisch auf die [gemeinsame Einkaufsliste](/einkaufsliste).',
 			],
 			[
 				'Schritt 2: Aufwand schätzen',

@@ -74,7 +74,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Cleaning rota, shopping and supplies',
-				'The [cleaning rota app](/cleaning-rota) repeats tasks every few days or months and picks who is next according to workload. Anyone who is away enters their dates and is skipped at the next assignment. Read more about the [free cleaning rota app for flat shares](/free-cleaning-rota-app). On the [shared shopping list](/shopping-list) you tick items off and can then record the shop as an expense. When a supply drops below its threshold, ManaWG puts it on the shopping list. Reminders for due tasks arrive as push notifications.',
+				'The [cleaning rota app](/cleaning-rota) repeats tasks every few days or months and picks who is next according to workload. Anyone who is away enters their dates and is skipped at the next assignment. Read more about the [free cleaning rota app for flat shares](/free-cleaning-rota-app). On the [shared shopping list](/shopping-list) you tick items off and can then record the shop as an expense. When a supply reaches its threshold, ManaWG puts it on the shopping list. Reminders for due tasks arrive as push notifications.',
 			],
 			[
 				'Calendar, noticeboard and chat',
@@ -266,10 +266,22 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 		published: '2026-10-29',
 		title: 'Split bills with roommates and flatmates: free app | ManaWG',
 		description:
-			'Free app to split bills with flatmates or roommates: equally, by shares or custom amounts, fixed costs such as rent, few settle-up transfers, monthly statement.',
+			'Free app to split bills with flatmates or roommates equally, by shares or with custom amounts. Fixed costs such as rent, few transfers, monthly statement.',
 		h1: 'The shared expenses app for costs, fixed costs and statements',
 		intro:
 			'ManaWG is a free shared expenses app in English, German and Spanish for a WG (shared flat). Every expense lands in everyone’s balance at once, with no notes and no spreadsheet. The short answer with a comparison to Splitwise, Tricount and Flatastic is on [App to split flat costs](/app-to-split-flat-costs).',
+		tables: [
+			{
+				after: 'intro',
+				title: 'Share expenses in three steps',
+				header: ['Step', 'What to do'],
+				rows: [
+					['1', 'Create a flat in ManaWG.'],
+					['2', 'Send the invite link to your flatmates.'],
+					['3', 'Once they join, you can all add expenses and see each person’s balance.'],
+				],
+			},
+		],
 		sections: [
 			[
 				'Splitting expenses in a flat',
@@ -352,7 +364,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Supplies',
-				'For things that should never run out, you keep supplies with a name, quantity, unit and threshold. Whoever uses something logs it, and ManaWG keeps a usage log. “Quick restock” suggests items that are nearly empty and those used often in the last 30 days. When a supply drops below its threshold, ManaWG puts it on the shopping list.',
+				'For things that should never run out, you keep supplies with a name, quantity, unit and threshold. Whoever uses something logs it, and ManaWG keeps a usage log. “Quick restock” suggests items that are nearly empty and those used often in the last 30 days. When a supply reaches its threshold, ManaWG puts it on the shopping list.',
 			],
 			[
 				'From shop to expense',
@@ -386,7 +398,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'How do supplies work?',
-				'You add supplies with a quantity, unit and threshold and log what is used. When a supply drops below its threshold, ManaWG puts it on the shopping list. “Quick restock” suggests items that are nearly empty or used often for you to buy again.',
+				'You add supplies with a quantity, unit and threshold and log what is used. When a supply reaches its threshold, ManaWG puts it on the shopping list. “Quick restock” suggests items that are nearly empty or used often for you to buy again.',
 			],
 		],
 	},
@@ -746,7 +758,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Shopping, noticeboard and chat',
-				'The shopping list spots duplicates and, after ticking, suggests recording the shop straight away as an expense. When a supply drops below its threshold, ManaWG puts it on the shopping list. The noticeboard collects the flat’s information and decisions, and in the chat you reply, react with emojis and mention flatmates with @.',
+				'The shopping list spots duplicates and, after ticking, suggests recording the shop straight away as an expense. When a supply reaches its threshold, ManaWG puts it on the shopping list. The noticeboard collects the flat’s information and decisions, and in the chat you reply, react with emojis and mention flatmates with @.',
 			],
 			[
 				'What ManaWG cannot do',

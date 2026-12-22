@@ -33,7 +33,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Putzplan, Einkauf und Vorräte',
-				'Die [Putzplan-App](/putzplan) wiederholt Aufgaben in Tagen oder Monaten und bestimmt nach der Auslastung, wer als Nächstes dran ist. Wer verreist ist, trägt eine Abwesenheit ein und wird bei der nächsten Zuweisung übergangen. Mehr dazu steht auf der Seite zur [kostenlosen Putzplan-App für die WG](/putzplan-wg-app-kostenlos). Auf der [gemeinsamen Einkaufsliste](/einkaufsliste) hakt ihr ab und könnt den Einkauf danach als Ausgabe erfassen. Fällt ein Vorrat unter den Schwellwert, setzt ManaWG ihn auf die Einkaufsliste. Erinnerungen an fällige Aufgaben kommen als Push.',
+				'Die [Putzplan-App](/putzplan) wiederholt Aufgaben in Tagen oder Monaten und bestimmt nach der Auslastung, wer als Nächstes dran ist. Wer verreist ist, trägt eine Abwesenheit ein und wird bei der nächsten Zuweisung übergangen. Mehr dazu steht auf der Seite zur [kostenlosen Putzplan-App für die WG](/putzplan-wg-app-kostenlos). Auf der [gemeinsamen Einkaufsliste](/einkaufsliste) hakt ihr ab und könnt den Einkauf danach als Ausgabe erfassen. Erreicht ein Vorrat den Schwellwert, setzt ManaWG ihn auf die Einkaufsliste. Erinnerungen an fällige Aufgaben kommen als Push.',
 			],
 			[
 				'Kalender, Pinnwand und Chat',
@@ -220,7 +220,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			'WG-Kasse einrichten: Ausgaben eintragen, ManaWG rechnet aus, wer wem was schuldet. Die Abrechnung kommt am Monatsersten per Mail. Kostenlos, ohne Werbung.',
 		h1: 'WG-Kasse per App: Ausgaben, Fixkosten und Abrechnung',
 		intro:
-			'Eine WG-Kasse hält fest, was die WG gemeinsam bezahlt und wer wem dafür noch Geld schuldet. In ManaWG legt ihr eine WG an, ladet die Mitbewohner per Link ein und tragt jede Ausgabe mit Bezahler und Beteiligten ein; die App rechnet die Salden und schlägt Überweisungen vor. Eine Dose mit Bargeld oder ein Gemeinschaftskonto braucht ihr dafür nicht. ManaWG ist kostenlos, ohne Werbung und auf Deutsch, Englisch und Spanisch nutzbar. Die Kurzantwort mit Vergleich zu Splitwise, Tricount und Flatastic steht unter [WG-Kosten teilen per App](/wg-kosten-teilen-app).',
+			'Eine WG-Kasse hält fest, was die WG gemeinsam bezahlt und wer wem dafür noch Geld schuldet. ManaWG berechnet die Salden und schlägt Überweisungen vor. Eine Dose mit Bargeld oder ein Gemeinschaftskonto braucht ihr dafür nicht. ManaWG ist kostenlos, ohne Werbung und auf Deutsch, Englisch und Spanisch nutzbar. Die Kurzantwort mit Vergleich zu Splitwise, Tricount und Flatastic steht unter [WG-Kosten teilen per App](/wg-kosten-teilen-app).',
 		sections: [
 			[
 				'Ausgaben teilen in der WG',
@@ -256,6 +256,19 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 		],
 		tables: [
+			{
+				after: 'intro',
+				title: 'In drei Schritten zur gemeinsamen WG-Kasse',
+				header: ['Schritt', 'So geht’s'],
+				rows: [
+					['1', 'Erstellt eine WG in ManaWG.'],
+					['2', 'Schickt euren Mitbewohnern den Einladungslink.'],
+					[
+						'3',
+						'Sobald sie beigetreten sind, könnt ihr gemeinsam Ausgaben eintragen und eure Salden sehen.',
+					],
+				],
+			},
 			{
 				after: 'WG-Abrechnung per App: wer wem was schuldet',
 				title: 'Beispiel: Monatsabrechnung einer Vierer-WG (erfundene Zahlen)',
@@ -325,7 +338,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Vorräte',
-				'Für Dinge, die nie ausgehen sollen, führt ihr Vorräte mit Name, Menge, Einheit und Schwellwert. Wer etwas verbraucht, trägt es ein, ManaWG führt ein Verbrauchslog. „Schnell nachfüllen“ schlägt fast leere Vorräte vor und solche, die in den letzten 30 Tagen oft verbraucht wurden. Fällt ein Vorrat unter den Schwellwert, setzt ManaWG ihn auf die Einkaufsliste.',
+				'Für Dinge, die nie ausgehen sollen, führt ihr Vorräte mit Name, Menge, Einheit und Schwellwert. Wer etwas verbraucht, trägt es ein, ManaWG führt ein Verbrauchslog. „Schnell nachfüllen“ schlägt fast leere Vorräte vor und solche, die in den letzten 30 Tagen oft verbraucht wurden. Erreicht ein Vorrat den Schwellwert, setzt ManaWG ihn auf die Einkaufsliste.',
 			],
 			[
 				'Vom Einkauf zur Ausgabe',
@@ -359,7 +372,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Wie funktionieren die Vorräte?',
-				'Ihr legt Vorräte mit Menge, Einheit und Schwellwert an und tragt den Verbrauch ein. Fällt ein Vorrat unter den Schwellwert, setzt ManaWG ihn auf die Einkaufsliste. „Schnell nachfüllen“ schlägt fast leere und oft verbrauchte Vorräte zum Nachkaufen vor.',
+				'Ihr legt Vorräte mit Menge, Einheit und Schwellwert an und tragt den Verbrauch ein. Erreicht ein Vorrat den Schwellwert, setzt ManaWG ihn auf die Einkaufsliste. „Schnell nachfüllen“ schlägt fast leere und oft verbrauchte Vorräte zum Nachkaufen vor.',
 			],
 		],
 	},
@@ -728,7 +741,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Einkauf, Pinnwand und Chat',
-				'Die Einkaufsliste erkennt Duplikate und schlägt nach dem Abhaken vor, den Einkauf direkt als Ausgabe zu erfassen. Fällt ein Vorrat unter den Schwellwert, setzt ManaWG ihn auf die Einkaufsliste. „Schnell nachfüllen“ schlägt fast Leeres vor. Die Pinnwand sammelt Infos und Entscheidungen der WG, im Chat antwortet ihr, reagiert mit Emojis und erwähnt Mitbewohner mit @.',
+				'Die Einkaufsliste erkennt Duplikate und schlägt nach dem Abhaken vor, den Einkauf direkt als Ausgabe zu erfassen. Erreicht ein Vorrat den Schwellwert, setzt ManaWG ihn auf die Einkaufsliste. „Schnell nachfüllen“ schlägt fast Leeres vor. Die Pinnwand sammelt Infos und Entscheidungen der WG, im Chat antwortet ihr, reagiert mit Emojis und erwähnt Mitbewohner mit @.',
 			],
 			[
 				'Was ManaWG nicht kann',

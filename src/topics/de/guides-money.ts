@@ -810,7 +810,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Vorräte im Blick behalten',
-				'In ManaWG führt ihr eine Vorratsliste. Fällt ein Vorrat unter seine Grenze, landet er automatisch auf der Einkaufsliste.',
+				'In ManaWG führt ihr eine Vorratsliste. Erreicht ein Vorrat den Schwellwert, setzt ManaWG ihn automatisch auf die Einkaufsliste.',
 			],
 			[
 				'Einkäufe abrechnen',

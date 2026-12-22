@@ -318,7 +318,12 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					...(t.faq ? [faqHeading] : []),
 				].map((heading) => (
 					<li key={heading}>
-						<a className="block py-1.5" href={`#${heading === faqHeading ? 'fragen' : anchorId(heading)}`}>{heading}</a>
+						<a
+							className="block py-1.5"
+							href={`#${heading === faqHeading ? 'fragen' : anchorId(heading)}`}
+						>
+							{heading}
+						</a>
 					</li>
 				))}
 			</ol>

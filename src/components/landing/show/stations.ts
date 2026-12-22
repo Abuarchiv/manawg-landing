@@ -217,4 +217,11 @@ const calendar: Station = (t, out, _, on, lang) => {
 /** The month is added up, and so it stays: this is the end of the way. */
 const statement: Station = () => {};
 
-export const STATIONS: readonly Station[] = [expenses, shopping, chores, board, calendar, statement];
+export const STATIONS: readonly Station[] = [
+	expenses,
+	shopping,
+	chores,
+	board,
+	calendar,
+	statement,
+];

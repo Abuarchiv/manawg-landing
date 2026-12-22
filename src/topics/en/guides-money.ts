@@ -847,7 +847,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Keeping an eye on supplies',
-				'In ManaWG you keep a list of supplies. When an item drops below its threshold, ManaWG puts it on the shopping list automatically.',
+				'In ManaWG you keep a list of supplies. When an item reaches its threshold, ManaWG puts it on the shopping list automatically.',
 			],
 			[
 				'Settling up the shopping',
