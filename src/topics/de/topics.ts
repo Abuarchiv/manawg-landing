@@ -213,14 +213,14 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'wg-kasse': {
 		link: 'WG-Kasse',
-		updated: '2026-11-23',
+		updated: '2026-12-22',
 		published: '2026-10-09',
 		title: 'WG-Kasse per App: Ausgaben teilen, Abrechnung | ManaWG',
 		description:
 			'WG-Kasse einrichten: Ausgaben eintragen, ManaWG rechnet aus, wer wem was schuldet. Die Abrechnung kommt am Monatsersten per Mail. Kostenlos, ohne Werbung.',
 		h1: 'WG-Kasse per App: Ausgaben, Fixkosten und Abrechnung',
 		intro:
-			'Eine WG-Kasse hält fest, was die WG gemeinsam bezahlt und wer wem dafür noch Geld schuldet. In ManaWG legt ihr eine WG an, ladet die Mitbewohner per Link ein und tragt jede Ausgabe mit Bezahler und Beteiligten ein; die App rechnet die Salden und schlägt Überweisungen vor. Eine Dose mit Bargeld oder ein Gemeinschaftskonto braucht ihr dafür nicht. ManaWG ist kostenlos, ohne Werbung und auf Deutsch, Englisch und Spanisch nutzbar. Die Kurzantwort mit Vergleich zu Splitwise, Tricount und Flatastic steht unter [WG-Kosten teilen per App](/wg-kosten-teilen-app).',
+			'Eine WG-Kasse hält fest, was die WG gemeinsam bezahlt und wer wem dafür noch Geld schuldet. ManaWG berechnet die Salden und schlägt Überweisungen vor. Eine Dose mit Bargeld oder ein Gemeinschaftskonto braucht ihr dafür nicht. ManaWG ist kostenlos, ohne Werbung und auf Deutsch, Englisch und Spanisch nutzbar. Die Kurzantwort mit Vergleich zu Splitwise, Tricount und Flatastic steht unter [WG-Kosten teilen per App](/wg-kosten-teilen-app).',
 		sections: [
 			[
 				'Ausgaben teilen in der WG',
@@ -256,6 +256,19 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 		],
 		tables: [
+			{
+				after: 'intro',
+				title: 'In drei Schritten zur gemeinsamen WG-Kasse',
+				header: ['Schritt', 'So geht’s'],
+				rows: [
+					['1', 'Erstelle eine WG in ManaWG.'],
+					['2', 'Schick deinen Mitbewohnern den Einladungslink.'],
+					[
+						'3',
+						'Sobald sie beigetreten sind, könnt ihr gemeinsam Ausgaben eintragen und eure Salden sehen.',
+					],
+				],
+			},
 			{
 				after: 'WG-Abrechnung per App: wer wem was schuldet',
 				title: 'Beispiel: Monatsabrechnung einer Vierer-WG (erfundene Zahlen)',

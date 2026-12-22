@@ -259,7 +259,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'shared-expenses': {
 		link: 'Shared expenses',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Split bills with roommates and flatmates: free app | ManaWG',
 		description:
@@ -267,6 +267,18 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 		h1: 'The shared expenses app for costs, fixed costs and statements',
 		intro:
 			'Who paid for the loo roll, and who still owes whom? ManaWG is a free shared expenses app in English, German and Spanish for a WG (shared flat). Every expense lands in everyone’s balance at once, with no notes and no spreadsheet. The short answer with a comparison to Splitwise, Tricount and Flatastic is on [App to split flat costs](/app-to-split-flat-costs).',
+		tables: [
+			{
+				after: 'intro',
+				title: 'Share expenses in three steps',
+				header: ['Step', 'What to do'],
+				rows: [
+					['1', 'Create a flat in ManaWG.'],
+					['2', 'Send the invite link to your flatmates.'],
+					['3', 'Once they join, you can all add expenses and see each person’s balance.'],
+				],
+			},
+		],
 		sections: [
 			[
 				'Splitting expenses in a flat',
