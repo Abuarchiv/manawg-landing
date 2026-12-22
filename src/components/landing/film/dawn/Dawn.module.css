@@ -1,5 +1,5 @@
-/* Without a stage (reduced motion, no scripts, no WebGL2) the two wrappers are not there: title, mountain and
-   chariot stand on the paper, and the banquet follows closely. */
+/* Without a stage (reduced motion, no scripts, no WebGL2, a window as low as at 400 % zoom) the two wrappers are
+   not there: title, mountain and chariot stand on the paper, and the banquet follows closely. */
 .way,
 .stage,
 .title {
@@ -13,7 +13,7 @@
 
 /* The stage: it begins on the ink of the night and stands for a screen and a half while the day breaks.
    Everything is laid out where it ends; the scroll brings Helios there. */
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 301px) {
 	.way:not([data-off]) {
 		display: block;
 		height: calc(100lvh + 150svh);
@@ -44,6 +44,8 @@
 	/* Written by the sunrise, not by the place of the heading in the window */
 	.way:not([data-off]) .title h2 {
 		--p: var(--title, 0) !important;
+		/* Forced colours put a plate behind the letters, seen or not */
+		opacity: clamp(0, calc(var(--title, 0) * 100), 1);
 	}
 	.way:not([data-off]) .scene {
 		position: absolute;
@@ -83,7 +85,7 @@
 /* A narrow window: title, mountain and chariot one under the other, his wheel at the left edge and the front
    horses' heads inside the right one */
 @media (max-aspect-ratio: 4 / 5) {
-	@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+	@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 301px) {
 		.way:not([data-off]) {
 			height: calc(100lvh + 128svh);
 		}

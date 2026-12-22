@@ -1,14 +1,20 @@
-// The sky of the daybreak as one fragment shader. The ink of the night is cut away in engraved lines round the
-// sun's head: each a stroke of the burin, full and then long in its taper, so that tone is made by width alone.
-// Lines split as they spread, to keep the same pitch at every distance; how far each carries follows the sheaves
-// (sheaves.ts). The clouds and the mountain stand in the night in white line, the plate printed the other way
-// round, and where the light has come they are printed as by day. Every pixel is ink, paper or the edge between.
+// The daybreak as one fragment shader. The night is ink over the whole sky, and the sun cuts it away in engraved
+// strokes round the head of the god. Nothing is ever printed the other way round: the clouds and the mountain
+// stand before the sky, unseen in the dark, and the light catches them from its side as they are printed by day.
+//
+// The ink is a field of straight strokes on the rays of the sun. Each has a point towards the head, swells
+// outwards over its own length and, where it is full, touches its neighbours: there it is night. Strokes start at
+// very different distances, short and long in turn inside the flames of sheaves.ts, so that paper and ink run
+// into each other in points both ways. Further out, where they spread, a new stroke begins between two, which
+// keeps the pitch. As the day grows the strokes draw back from the head until all is paper. What is never cut
+// away is a crown of hairlines round the god: the day at rest is still a sunrise.
 
-import { STEP } from './field';
 import { ROUND } from './sheaves';
 
-/** Clouds in the night; the mountain comes after them in the list of rectangles. */
-export const BANKS = 5;
+/** Clouds; the mountain comes after them in the list of rectangles. */
+export const BANKS = 3;
+/** Times the strokes double outwards. */
+const LEVELS = 6;
 
 export const VERTEX = `#version 300 es
 void main(){ gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1., 0., 1.); }`;
@@ -16,160 +22,116 @@ void main(){ gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1
 export const FRAGMENT = `#version 300 es
 precision highp float;
 precision highp int;
-uniform sampler2D uRound, uCloud, uMount, uByCloud, uByMount, uByGod;
-uniform vec4 uSun; // where its head stands in pixels from the upper left, how far its rays carry, how much they swell
-uniform vec4 uDay; // how full the wedges of night are, how far the light has taken the plates, its core, the ring
-uniform vec4 uRect[${BANKS + 1}]; // left, top, width and height of the banks of cloud and of the mountain
+uniform sampler2D uRound, uCloud, uMount, uByGod;
+uniform vec4 uSun; // where the head stands in pixels from the upper left, how far the light reaches, how far the day is
+uniform vec4 uCut; // radius of the halo, strokes round it, device pixels to a pixel of the page, canvas height
+uniform vec4 uSpike; // how far the spikes of the halo reach, half their width at the root, breath, time
+uniform float uCrown; // share of its full size the crown has room for under the title
+uniform vec4 uRect[${BANKS + 1}]; // left, top, width and height of the clouds and of the mountain
 uniform vec4 uGod; // the same for the plate of the god, who is drawn above the sky
-uniform vec4 uCut; // canvas height, pitch of the lines, half width of a spike, device pixels to a pixel of the page
-uniform float uHalo, uTime, uBreath;
 out vec4 color;
 const vec3 INK = vec3(10., 105., 56.) / 255.;
 const vec3 PAPER = vec3(252. / 255.);
+const float PI = 3.14159265;
 const float TAU = 6.28318531;
-const float LINES = 96.; // round the sun at the innermost circle
-const int SPLITS = 6; // times the lines double outwards
 
 float chance(int n, uint salt){
 	uint x = (uint(n) * 2654435761u) ^ (salt * 1274126177u);
 	x = (x ^ (x >> 15)) * 2246822519u;
 	return float((x ^ (x >> 13)) & 65535u) / 65535.;
 }
-/** Paper where a line of this half width lies this far off, with a one pixel edge. A line thinner than a pixel is
- *  not drawn pale: it has come to its point. */
-float needle(float off, float wide){ return wide < .42 ? 0. : clamp(wide - off + .5, 0., 1.); }
+/** How much of this pixel a stroke of this half width covers, this far off its middle. */
+float needle(float off, float wide){ return clamp(wide - off + .5, 0., 1.) * min(1., 2. * wide); }
 
 vec4 at(float turn, int row){ return texelFetch(uRound, ivec2(int(fract(turn) * ${ROUND}.), row), 0); }
 
-/** How full the line with this number is at distance r: 0 past its point, 1 where it touches its neighbours. */
-float fill(int id, float turn, float r, float open){
-	vec4 line = at(turn, 0);
-	float own = chance(id, 1u);
-	float carry = uSun.z * max(line.r, uDay.x * .6) * (.93 + .14 * own);
-	carry *= 1. + .014 * uBreath * sin(uTime * (.7 + .6 * own) + own * TAU);
-	float u = r / carry;
-	// the stroke of a burin: it swells, is full, and runs out long
-	float burin = u < .3 ? mix(.8, 1., u / .3) : pow(clamp((1. - u) / .7, 0., 1.), .8);
-	float full = mix(line.g, 1., uDay.x) * uSun.w * burin * (.9 + .2 * chance(id, 3u));
-	full += 1.5 * (1. - smoothstep(uDay.z * .4, uDay.z, r));
-	// a line that stands alone ends short of a figure; a sky that is already full stays full
-	return clamp(mix(full * open, full, smoothstep(.8, 1.15, full)), 0., 1.25);
+/** Half width of one stroke at distance r, in cells: 0 past its point, above 1 where it closes with its neighbours.
+ *  near: how much is left of a fine line close to the god. */
+float stroke(int id, int all, float r, float near){
+	int base = all / int(uCut.y);
+	float turn = float(id) / float(all);
+	float flame = at(turn, 0).r, own = chance(id, 1u);
+	// of the strokes that start at the head, every second one is a long one
+	float beat = id % base == 0 ? ((id / base & 1) == 0 ? .78 : .08) + .22 * chance(id, 2u) : chance(id, 2u);
+
+	// the night: its point, and the length over which it swells to its full width
+	float reach = uSun.z * (1. + .016 * uSpike.z * sin(uSpike.w * (.6 + .5 * own) + own * TAU));
+	float from = reach * (.06 + .58 * flame * flame + .2 * beat + .1 * own);
+	float over = reach * (.16 + .46 * flame + .2 * beat);
+	float night = clamp((r - from) / over, 0., 1.) * 1.25;
+	night = mix(night * near, night, smoothstep(.75, 1., night));
+
+	// the crown: a fine line that swells and ends in a point, long in the flames and short between them
+	float r0 = uCut.x;
+	float end = r0 * (1.2 + (.25 + 1.25 * flame + .7 * beat * beat + .3 * own) * uCrown);
+	float start = r0 * (1.1 + .25 * own);
+	float crown = clamp((r - start) / (r0 * .5), 0., 1.) * clamp((end - r) / max(end - start, 1.) * 2.2, 0., 1.);
+	crown *= (.3 + .34 * flame + .1 * beat) * smoothstep(.12, .34, uSun.w) * near;
+	return max(night, crown);
 }
 
-/** Paper from the engraved rays at distance r; open is less than 1 close to a figure, where they end. */
-float rays(float turn, float r, float open){
-	float px = uCut.w;
-	// every second sheaf flickers like a flame
-	vec4 line = at(turn, 0);
-	float wave = 7. * px * smoothstep(60. * px, 420. * px, r) * sin(r / (22. * px) - line.a * 40. - uTime * 1.3);
-	turn = fract(turn + line.b * wave / (TAU * r));
-
-	float inner = LINES * uCut.y / TAU;
-	float level = clamp(log2(r / inner), 0., float(SPLITS) - .001), f = fract(level);
+/** Ink of the night and of the crown at this place. */
+float ink(float turn, float r, float near){
+	float level = clamp(log2(r / uCut.x), 0., float(${LEVELS}) - .001), f = fract(level);
 	int L = int(level);
-	int count = int(LINES) << L; // lines at this distance; as many again are splitting from them
-	float v = turn * float(2 * count), cell = TAU * .5 * r / float(count); // how wide half a spacing is here
-	int stride = 1 << (SPLITS - L); // number of the lines of this level, counted as on the outermost circle
-	int all = int(LINES) << (SPLITS + 1);
-
-	// the two lines that were there before, on both sides of this pixel
-	int k = int(floor(v * .5)) * 2;
-	float full[2];
-	for(int n = 0; n < 2; n++){
-		int id = ((k + 2 * n) * stride) % all;
-		full[n] = fill(id, float(id) / float(all), r, open);
-	}
-	// and the one that splits from one of them, further out, as the arm of a Y
-	int m = k + 1;
-	int fresh = (m * stride) % all;
-	float born = chance(fresh, 5u) * .55;
-	float sep = smoothstep(born, born + .22, f), grown = smoothstep(born, born + .45, f);
-	float side = chance(fresh, 9u) < .5 ? -1. : 1.;
-	float spot = float(m) + side * (1. - sep);
-	float young = fill(fresh, float(fresh) / float(all), r, open);
-	// each parent gives half of its weight to its neighbours as they grow
-	float shrink = 1. - .5 * grown;
-	float lit = max(needle((v - float(k)) * cell, full[0] * cell * shrink),
-		needle((float(k + 2) - v) * cell, full[1] * cell * shrink));
-	lit = max(lit, needle(abs(v - spot) * cell, young * cell * .5 * grown));
-	// Night left thinner than a pixel would be a grey thread or a row of crumbs: where the sky is nearly full it
-	// closes, once for each wedge, at its own distance
-	return max(lit, smoothstep(.82, .84, .25 * (full[0] + full[1]) + .5 * young));
+	int count = int(uCut.y) << L, all = int(uCut.y) << ${LEVELS};
+	int stride = 1 << (${LEVELS} - L);
+	// v counts half spacings: strokes that were there before stand at even v, the new ones at odd
+	float v = turn * float(2 * count), cell = PI * r / float(count);
+	int k = int(floor(v * .5));
+	int left = (k * stride) % all, right = ((k + 1) * stride) % all;
+	int fresh = left + stride / 2;
+	float born = chance(fresh, 5u) * .5, grown = smoothstep(born, born + .5, f);
+	// the old ones give half of their width to the new one as it grows
+	float shrink = cell * (1. - .5 * grown);
+	float s = needle((v - float(2 * k)) * cell, stroke(left, all, r, near) * shrink)
+		+ needle((float(2 * k + 2) - v) * cell, stroke(right, all, r, near) * shrink);
+	if(grown > 0.) s += needle(abs(v - float(2 * k + 1)) * cell, stroke(fresh, all, r, near) * cell * .5 * grown);
+	return min(s, 1.);
 }
 
-/** The long spikes of the halo, grown out into the sky, each in a channel of night that closes as the day fills. */
-float spikes(float lit, float turn, float r, float open){
+/** Paper from the spikes of the halo, grown out into the night: long thin triangles. */
+float spikes(float turn, float r){
 	vec4 s = at(turn, 1);
 	float axis = (s.r * 65280. + s.g * 255.) / 65535.;
 	float off = abs(fract(turn - axis + .5) - .5) * TAU * r;
-	float reach = s.b * (1. + .014 * uBreath * sin(uTime * .8 + axis * 40.));
-	float far = clamp(1. - r / (uSun.z * reach * 1.2), 0., 1.);
-	float thick = uCut.z * s.a * far * open * min(1., uSun.w * 1.6) * smoothstep(0., uCut.z * 14., r);
-	float around = clamp((1. - r / (uSun.z * reach)) * uSun.w, 0., 1.); // how full the sky is round this spike
-	float channel = uCut.y * .5 * (1. - smoothstep(.55, .9, around)) * smoothstep(0., .8, thick);
-	if(channel > 0.) lit *= 1. - needle(off, thick + channel);
-	return max(lit, needle(off, thick));
-}
-
-/** Every second bank is the plate seen the other way round. */
-bool mirrored(int i){ return (i & 1) == 1; }
-
-/** Distance from the figure of a plate, in pixels of the canvas; scale: pixels to a texel of its field. */
-float apart(sampler2D near, vec2 p, vec4 rect, out float scale){
-	vec2 q = (p - rect.xy) / rect.zw, c = clamp(q, 0., 1.);
-	scale = rect.z / float(textureSize(near, 0).x);
-	return textureLod(near, c, 0.).r * ${255 / STEP} * scale + length((q - c) * rect.zw);
-}
-
-/** Lays one plate on the sky, printed in white line while it is night there, and as by day where the light is. */
-void lay(sampler2D plate, vec2 p, vec4 rect, bool mirrored, float day){
-	vec2 q = (p - rect.xy) / rect.zw;
-	if(any(lessThan(q, vec2(0.))) || any(greaterThan(q, vec2(1.)))) return;
-	if(mirrored) q.x = 1. - q.x;
-	vec2 s = textureGrad(plate, q, vec2(.7 / rect.z, 0.), vec2(0., .7 / rect.w)).ra;
-	float light = clamp((s.x - .04) / .95, 0., 1.);
-	color.rgb = mix(color.rgb, mix(INK, PAPER, mix(1. - light, light, day)), s.y);
+	float reach = uSpike.x * s.b * (1. + .016 * uSpike.z * sin(uSpike.w * .8 + axis * 40.));
+	float wide = uSpike.y * s.a * clamp(1. - r / max(reach, 1.), 0., 1.);
+	return needle(off, wide);
 }
 
 void main(){
-	vec2 p = vec2(gl_FragCoord.x, uCut.x - gl_FragCoord.y);
+	vec2 p = vec2(gl_FragCoord.x, uCut.w - gl_FragCoord.y);
 	vec2 d = p - uSun.xy;
-	float r = max(length(d), 1.), turn = fract(atan(-d.y, d.x) / TAU), px = uCut.w;
+	float r = max(length(d), 1.), turn = fract(atan(-d.y, d.x) / TAU), px = uCut.z;
 
-	// the light takes the plates in pointed tongues, those of the sheaves
-	float front = uDay.y * (.86 + .26 * at(turn, 2).r);
-	float day = clamp(front - r + .5, 0., 1.);
-	if(uSun.w >= 3.4) day = 1.;
-
-	// how open the sky is here: the rays end in points before every figure, and a margin is left round it
-	float open = 1., scale, dist;
+	// The light catches the clouds and the mountain from the side of the sun: across each one the drawing comes out,
+	// its open, bright places a little ahead of the shaded ones
+	vec3 figure = vec3(0.);
+	float body = 0.;
+	float front = 1.6 - 3. * smoothstep(.24, .56, uSun.w);
 	for(int i = 0; i < ${BANKS + 1}; i++){
-		dist = i < ${BANKS} ? apart(uByCloud, mirrored(i) ? vec2(2. * uRect[i].x + uRect[i].z - p.x, p.y) : p, uRect[i], scale)
-			: apart(uByMount, p, uRect[i], scale);
-		// wide in the night, close by day: the lines behind a lit figure run up to its margin
-		open = min(open, smoothstep(6. * px, min(mix(15., 12., day) * px, 31. * scale), dist));
-	}
-	dist = apart(uByGod, p, uGod, scale);
-	float halo = smoothstep(uHalo * 1.1, uHalo * 1.7, r); // round his head the rays pass between the spikes
-	open = min(open, mix(1., smoothstep(3. * px, min(30. * px, 31. * scale), dist), halo));
-
-	// as the last wedges of night fill, the margins fill with them
-	open = mix(open, 1., smoothstep(0., .6, uDay.x));
-
-	float lit = 0.;
-	if(uSun.w > 0.) lit = spikes(rays(turn, r, open), turn, r, open);
-	if(uSun.w >= 3.4) lit = 1.;
-	color = vec4(mix(INK, PAPER, lit), 1.);
-
-	// a ring of short strokes stays drawn round his head when all is light
-	if(uDay.w > .3 && r > uHalo && r < uHalo * 2.4){
-		float v = turn * 84., u = (r - uHalo * 1.24) / (uHalo * (mod(floor(v), 2.) < 1. ? .62 : .34) * uDay.w);
-		if(u > 0. && u < 1.){
-			float off = abs(fract(v) - .5) / 84. * TAU * r;
-			color.rgb = mix(color.rgb, INK, needle(off, 1.5 * px * uDay.w * sin(3.14159 * pow(u, .65))));
-		}
+		vec2 q = (p - uRect[i].xy) / uRect[i].zw;
+		if(any(lessThan(q, vec2(0.))) || any(greaterThan(q, vec2(1.)))) continue;
+		bool mount = i == ${BANKS};
+		float ahead = 2. * dot(-d / r, q - .5);
+		if(i == 1) q.x = 1. - q.x; // one cloud is the plate seen the other way round
+		vec2 dx = vec2(.7 / uRect[i].z, 0.), dy = vec2(0., .7 / uRect[i].w);
+		vec2 s = mount ? textureGrad(uMount, q, dx, dy).ra : textureGrad(uCloud, q, dx, dy).ra;
+		float size = mount ? float(textureSize(uMount, 0).x) : float(textureSize(uCloud, 0).x);
+		float soft = log2(max(1., 14. * px * size / uRect[i].z));
+		float open = mount ? textureLod(uMount, q, soft).r : textureLod(uCloud, q, soft).r;
+		float cover = s.y * clamp((ahead + .3 * open - front) * 24. + .5, 0., 1.);
+		figure = mix(figure, mix(INK, PAPER, clamp((s.x - .04) / .95, 0., 1.)), cover);
+		body = cover + body * (1. - cover);
 	}
 
-	for(int i = 0; i < ${BANKS}; i++) lay(uCloud, p, uRect[i], mirrored(i), day);
-	lay(uMount, p, uRect[${BANKS}], false, day);
+	// close to the god fine lines taper away, so that none tangles with his outline
+	vec2 g = (p - uGod.xy) / uGod.zw, held = clamp(g, 0., 1.);
+	float scale = uGod.z / float(textureSize(uByGod, 0).x);
+	float far = textureLod(uByGod, held, 0.).r * ${255 / 8} * scale + length((g - held) * uGod.zw);
+	float near = mix(1., smoothstep(2. * px, min(34. * px, 30. * scale), far), smoothstep(uCut.x * 1.05, uCut.x * 1.6, r));
+
+	float night = ink(turn, r, near) * (1. - spikes(turn, r));
+	color = vec4(mix(mix(PAPER, INK, night), figure / max(body, 1e-3), body), 1.);
 }`;

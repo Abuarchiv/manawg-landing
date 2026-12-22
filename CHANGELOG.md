@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 - Let the ship sail out over a real sea. The water is drawn live as engraved lines, Poseidon rises from it with his sea horses, and the wave he raises breaks over the whole window and becomes the green ground of the procession, where a dolphin leaps after it. With reduced motion, and without WebGL, the ship stays on its printed waves.
-- Let the day break behind Helios. Clouds and Olympus lie in the night in white line, he drives up between them, and from the halo round his head sheaves of engraved rays cut the ink away until the window is paper and every plate is printed as by day.
+- Let the day break behind Helios. He drives in over the night, and from the halo round his head hundreds of engraved strokes cut the ink away and catch the clouds and Olympus, until the window is paper.
 - Let Nyx draw the night up over the page. She rises from under the questions, as wide as the window, with a star-strewn cloth in both hands, and the footer lies in its ink. The star chart behind the rider below her is now a whole circle.
 - Carve Athena on the column in the round. She turns while the page is scrolled past her, and the engraved shadow on her cloak and shield moves with the light.
 - Bring the engravings of the home page to life. Cloaks, hair, wings and sails stir in the wind, the sea rolls under the ship, the ladder of Olympus swings and the wheel of the sun's chariot turns. Scrolling makes a gust, the pointer pushes the lines aside, and when nobody stirs the wind lies down. The pictures stay as they were without WebGL and with reduced motion.

@@ -1,5 +1,5 @@
-// How far every point round a figure lies from it, as a small picture. The rays end short of the clouds, the
-// mountain and the god by it, as an engraver leaves a margin round a figure.
+// How far every point round a figure lies from it, as a small picture. The fine lines of the crown taper away
+// short of the god by it, as an engraver leaves a margin round a figure.
 
 /** Width of a field in texels; a value of 255 is 255 / STEP texels or more away. */
 const WIDE = 256;
