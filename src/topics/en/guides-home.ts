@@ -38,14 +38,14 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			after: 'Cleaning rota generator: a plan in one minute',
 			kind: 'rota-generator',
 		},
-		updated: '2026-11-08',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Make a cleaning rota or chore chart for flatmates | ManaWG',
 		description:
 			'Make a cleaning rota or chore chart in five steps: tasks by room and rhythm, a weekly plan as a table, a points system and a free generator for roommates.',
 		h1: 'Make a cleaning rota, step by step, for a home or flat share',
 		intro:
-			'A cleaning rota rarely fails because people are lazy. It fails because the tasks are vague and nobody keeps the plan up to date. In five steps you get to a rota for a household or flat share: collect tasks by room, estimate the effort, spread them over the week, share them fairly and make the plan visible.',
+			'A cleaning rota often fails because the tasks are vague and nobody keeps the plan up to date. In five steps you get to a rota for a household or flat share: collect tasks by room, estimate the effort, spread them over the week, share them fairly and make the plan visible.',
 		sections: [
 			[
 				'Five steps to a cleaning rota',
@@ -57,19 +57,19 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Step 1: collect tasks by room',
-				'Write down what comes up regularly and assign it to a room. The more concrete the task, the less there is to discuss: “clean the bathroom” beats “hygiene”. Decide what it includes, for example sink, shower, toilet and floor. Give each task a rhythm: daily, weekly, every two weeks or monthly. The table shows an example for a typical shared flat, so strike out whatever does not apply to you.',
+				'Write down what comes up regularly and assign it to a room. The more concrete the task, the less there is to discuss: write “clean the bathroom”, not “hygiene”. Decide what it includes, for example sink, shower, toilet and floor. Give each task a rhythm: daily, weekly, every two weeks or monthly. The table shows an example for a typical shared flat, so strike out whatever does not apply to you.',
 			],
 			[
 				'Fridge and dishwasher',
-				'These two corners of the kitchen tend to get missed because they belong to nobody. Give them their own lines in the plan. Go through the fridge every two weeks: bin anything out of date and wipe the shelves. Empty the dishwasher daily and clean its filter now and then. If someone notices that something has run out, they add it to the list. In ManaWG the supplies show what is running low and suggest what to buy. More on that on the [shared shopping list](/shopping-list) page.',
+				'These two corners of the kitchen tend to get missed because they belong to nobody. Give them their own lines in the plan. Go through the fridge every two weeks: bin anything out of date and wipe the shelves. Empty the dishwasher daily and clean its filter now and then. If someone notices that something has run out, they add it to the list. In ManaWG, when a supply reaches its threshold, it goes on the shopping list automatically. More on that on the [shared shopping list](/shopping-list) page.',
 			],
 			[
 				'Step 2: estimate the effort',
-				'Fair does not mean everyone has the same number of tasks. It means everyone cleans for roughly the same amount of time. Estimate the times for your flat once, together, and there will be fewer arguments about uneven loads later. Whoever takes the bins can also get the hallway or the fridge.',
+				'Share the work so that everyone cleans for roughly the same amount of time. Estimate the times for your flat once, together, and there will be fewer arguments about uneven loads later. Whoever takes the bins can also get the hallway or the fridge.',
 			],
 			[
 				'How much time does the rota cost per person?',
-				'Before you start, work out once what the rota costs. The four weekly tasks in the guide values above (bathroom, kitchen, floors, and bins and deposit bottles) add up to about 90 to 125 minutes a week. Shared between four people that is roughly 22 to 31 minutes each, with three people 30 to 42 and as a pair 45 to 63 minutes. Daily jobs and rare tasks come on top. If the sum for your flat looks clearly higher, cut tasks or stretch the rhythm rather than trying to save the rota with willpower.',
+				'Before you start, work out once what the rota costs. The four weekly tasks in the guide values above (bathroom, kitchen, floors, and bins and deposit bottles) add up to about 90 to 125 minutes a week. Shared between four people that is roughly 22 to 31 minutes each, with three people 30 to 42 and as a pair 45 to 63 minutes. Daily jobs and rare tasks come on top. If the sum for your flat looks clearly higher, cut tasks or stretch the rhythm.',
 			],
 			[
 				'Step 3: spread them over the week',
@@ -80,7 +80,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 				'A cleaning rota works on three levels: daily, weekly and less often. Everyone deals with daily jobs as they go, so only shared appliances such as the dishwasher belong in the plan. Weekly jobs make up the weekly plan proper and rotate between people. Anything less frequent is shared out separately, otherwise the week gets too full.',
 			],
 			[
-				'Rarely, but not forgotten: quarterly, half-yearly, yearly',
+				'Less often: quarterly, half-yearly, yearly',
 				'Tasks that only come up now and then still belong in the plan, otherwise they get forgotten or stick to one person. Give them their own rhythms: quarterly, half-yearly and yearly. Do not put these in the weekly plan. Hand them out in turn instead, say one a month. That keeps the weekly plan slim, and every rare task still has a date and a name. Each person normally washes their own towels and bedding, but agree a shared rhythm for that too. The table shows examples. The intervals are rough guides and depend on your flat and habits.',
 			],
 			[
@@ -105,7 +105,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Ready-made instead of building your own',
-				'The [cleaning rota template to print](/cleaning-rota-template) comes as a table, as a PDF and an Excel file, and as a CSV download. It has ready rotations for two, three, four and five people and a generator for your names.\nThe [cleaning rota in ManaWG](/cleaning-rota) repeats tasks every few days or months and works out who is next based on workload: assigned and overdue tasks count, overdue ones more. Anyone who is away is skipped, and ManaWG sends a push reminder for assigned tasks that are due. If you used OurHome before, the [OurHome alternative](/ourhome-alternative) shows what replaces it.',
+				'The [cleaning rota template to print](/cleaning-rota-template) comes as a table, as a PDF and an Excel file, and as a CSV download. It has ready rotations for two, three, four and five people and a generator for your names.\nThe [cleaning rota in ManaWG](/cleaning-rota) repeats tasks every few days or months and works out who is next by workload: assigned tasks count by effort and frequency, and overdue ones count more. Anyone who is away is skipped. ManaWG sends a push reminder for an assigned task on the due day and the day after, and the day before if you choose. If you used OurHome before, the [OurHome alternative](/ourhome-alternative) shows what replaces it.',
 			],
 		],
 		tables: [
@@ -197,7 +197,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 				],
 			},
 			{
-				after: 'Rarely, but not forgotten: quarterly, half-yearly, yearly',
+				after: 'Less often: quarterly, half-yearly, yearly',
 				title: 'Example: rare tasks',
 				header: ['Rhythm', 'Examples', 'How to share them'],
 				rows: [
@@ -404,60 +404,15 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 	},
 	'house-rules': {
 		link: 'House rules',
-		updated: '2026-12-15',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Roommate agreement template: 10 house rules | ManaWG',
 		description:
-			'Roommate agreement template with ten house rules on quiet hours, guests, cleaning, the fridge and money, with space for signatures.',
+			'Roommate agreement template with ten house rules on quiet hours, guests, cleaning, the fridge and money, plus consequences for breaking them.',
 		h1: 'Roommate agreement for a flat share: template with ten house rules',
 		intro:
-			'Many flat shares have either no rules at all or a long list that nobody keeps to. A roommate agreement, also called house rules, works when it is short, concrete and agreed by everyone, and ten rules on one page are usually enough. Below is a template with ten rules to copy, then a fill-in-the-blanks sheet, the individual areas and examples of the consequences you can agree if rules are broken.',
+			'Many flat shares have either no rules at all or a long list that nobody keeps to. A roommate agreement, also called house rules, works when it is short, concrete and agreed by everyone, and ten rules on one page are usually enough. Below is a template with ten rules to copy, then the individual areas and examples of the consequences you can agree if rules are broken.',
 		tables: [
-			{
-				after: 'Template: ten house rules to copy',
-				title: 'Rules with room to flex',
-				header: ['Area', 'Default in the template', 'Room to flex'],
-				rows: [
-					[
-						'Quiet hours',
-						'from 10 pm on weekdays, from midnight at weekends',
-						'announce parties a day ahead, agree an end time',
-					],
-					[
-						'Guests',
-						'overnight guests welcome, agree in advance from the fourth night',
-						'a quiet period by agreement during exam time',
-					],
-					[
-						'Dishes',
-						'wash up or load the dishwasher on the same day',
-						'the next morning after an evening with guests',
-					],
-					[
-						'Fridge',
-						'one shelf per person',
-						'shared food on its own shelf, other people’s food only after asking',
-					],
-					['Purchases', 'agree anything over €30 beforehand', 'adjust the amount to your budget'],
-					[
-						'Cleaning rota',
-						'swap every week, skip anyone who is away',
-						'swapping allowed if agreed beforehand',
-					],
-					[
-						'Shared costs',
-						'everyone pays for cleaning supplies, toilet paper and washing-up liquid',
-						'private food stays private',
-					],
-					[
-						'Settling up',
-						'enter expenses at once, settle up on the first of the month',
-						'small amounts every two months is fine',
-					],
-					['Flat meeting', 'once a month', 'less often after the trial period'],
-				],
-				note: 'The values are examples, not a requirement. Your tenancy agreement and the building’s house rules (Hausordnung) take precedence.',
-			},
 			{
 				after: 'When someone breaks the rules repeatedly',
 				title: 'Consequences you can agree in advance',
@@ -497,16 +452,8 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 				'1. Quiet from 10 pm on weekdays and from midnight at weekends.\n2. Parties are announced at least a day ahead.\n3. Overnight guests are welcome, and anyone staying longer than three nights is agreed in advance.\n4. Dishes are washed up or loaded into the dishwasher on the same day.\n5. The cleaning rota rotates weekly, and anyone who is away is skipped and does not catch up.\n6. Everyone has their own shelf in the fridge, and other people’s food is only eaten after asking.\n7. Cleaning supplies, toilet paper and washing-up liquid are paid for together, private food by each person.\n8. Purchases for the flat over €30 are agreed beforehand.\n9. Expenses are entered at once and settled up on the first of the month.\n10. Once a month there is a short flat meeting where the rules can be adjusted.',
 			],
 			[
-				'Fill-in-the-blanks sheet: the template with gaps',
-				'1. Quiet from ____ on weekdays and from ____ at weekends.\n2. We announce parties ____ days ahead and agree an end time.\n3. Overnight guests are welcome, and from the ____ night in a row we agree it in advance.\n4. Dishes are washed up or loaded by ____ at the latest.\n5. The cleaning rota changes every ____. Whoever cannot manage a task swaps beforehand or catches up.\n6. Everyone has a shelf in the fridge, and shared food goes on shelf ____.\n7. We pay for ____ together. Each person pays for ____ themselves.\n8. We agree purchases for the flat over €____ beforehand.\n9. We enter expenses at once and settle up on ____.\n10. The flat meeting is on the ____ of each month at ____.',
-			],
-			[
-				'Start date and signatures for your roommate agreement',
-				'Add underneath the sheet: These rules apply from ____, the trial period runs until ____. Signatures: ____',
-			],
-			[
 				'How to agree on house rules: an outline for the first evening',
-				'1. Collect topics: everyone writes down for ten minutes what matters in daily life or has already annoyed them.\n2. Sort: keep only what affects more than one person and match it to the areas of the template.\n3. Fix the numbers: write times, nights, amounts and deadlines concretely, not “late” or “longer”.\n4. Vote: a rule applies once everyone agrees. Anyone who does not agree gives the reason, then you look for a compromise.\n5. Put it up and test it: print the sheet or record it as a decision on the noticeboard, enter the start and end of the trial period and set the date of the first flat meeting. You settle the details there.',
+				'1. Collect topics: everyone writes down for ten minutes what matters in daily life or has already annoyed them.\n2. Sort: keep only what affects more than one person and match it to the areas of the template.\n3. Fix the numbers: write times, nights, amounts and deadlines concretely, not “late” or “longer”.\n4. Vote: a rule applies once everyone agrees. Anyone who does not agree gives the reason, then you look for a compromise.\n5. Put it up and test it: print the rules or record it as a decision on the noticeboard, enter the start and end of the trial period and set the date of the first flat meeting. You settle the details there.',
 			],
 			[
 				'Quiet hours and noise',
@@ -558,7 +505,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Rules for new flatmates',
-				'Someone who moves in does not know the agreements already in place. Show the rules before they move in, not at the first argument, and ask whether any of them do not suit. After a month a short chat is worthwhile: what feels unfamiliar, what should change? That way new people feel part of the flat and not a guest with duties.',
+				'Someone who moves in does not know the agreements already in place. Show the rules before they move in, not at the first argument, and ask whether any of them do not suit. After a month a short chat is worthwhile: what feels unfamiliar, what should change?',
 			],
 			[
 				'Trial period and review',
@@ -566,7 +513,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'How to keep the rules on record',
-				'Put them somewhere everyone sees them. In [ManaWG as a flat-share app](/flat-share-app), the noticeboard is a good fit. It has the post types Info, Question, Problem, Request and Decision. Record a rule as a Decision, and the card invites the others to react with “Works for me”. You can pin important posts and mark answered questions as resolved. A decision stands once everyone has agreed, and it can be adjusted at the monthly flat meeting.',
+				'Put them somewhere everyone sees them. In the [flat-share app ManaWG](/flat-share-app), the noticeboard is a good fit. It has the post types Info, Question, Problem, Request and Decision. Record a rule as a Decision, and the card invites the others to react with “Works for me”. You can pin important posts and mark answered questions as resolved. A decision stands once everyone has agreed, and it can be adjusted at the monthly flat meeting.',
 			],
 			[
 				'Raising conflicts',
@@ -588,23 +535,15 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Is there a free roommate agreement template?',
-				'Yes. This page has a template with ten rules and a fill-in sheet with gaps and room for a start date and signatures. It is free and needs no account. Take over only what suits your flat and adjust the figures.',
+				'Yes. This page has a template with ten rules. It is free and needs no account. Take over only what suits your flat and adjust the figures.',
 			],
 			[
 				'What should a roommate agreement include?',
 				'Quiet hours, guests, cleaning, the fridge, shared costs, how you settle up and how often you meet, plus a start date and a trial period. Put it on paper only once everyone has agreed to each point.',
 			],
 			[
-				'Which rules should every flat share have?',
-				'Quiet hours, how to handle guests, cleaning, shared expenses and a regular meeting to agree things. Usually nothing more is needed.',
-			],
-			[
 				'Where do you keep house rules?',
 				'Where everyone sees them: printed in the kitchen or on a digital noticeboard such as the one in ManaWG.',
-			],
-			[
-				'Is there a template for house rules?',
-				'Yes, at the top of this page are ten rules on quiet hours, guests, cleaning, the fridge and money. Take over only what suits your flat and adjust the figures.',
 			],
 			[
 				'Are house rules legally binding?',
@@ -628,20 +567,20 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'How can I print the house rules?',
-				'Copy the fill-in sheet from this page into a document, fill it in together and print it. Put it up where it is easy to see, for example on the kitchen door. Digitally, you record rules in ManaWG as a noticeboard post of the type Decision.',
+				'Copy the ten rules into a document, adjust the figures and print it. Put it up where it is easy to see, for example on the kitchen door. Digitally, you record rules in ManaWG as a noticeboard post of the type Decision.',
 			],
 		],
 	},
 	'flatmate-conflict': {
 		link: 'Flatmate conflict',
-		updated: '2026-10-29',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Flatmate conflict: cleaning, noise and money | ManaWG',
 		description:
 			'Rows with flatmates over cleaning, noise or money? How to raise conflicts, find rules that last and stop small irritations from escalating in a flat share.',
 		h1: 'Solving conflict between flatmates',
 		intro:
-			'Almost every flat share has a row sooner or later, usually about the same three things: cleaning, noise and money. It is rarely down to ill will. Mostly there are no clear agreements, or small irritations went unmentioned for too long. A few habits settle most conflicts before they spoil the atmosphere.',
+			'Almost every flat share has a row sooner or later, usually about the same three things: cleaning, noise and money. Mostly there are no clear agreements, or small irritations went unmentioned for too long. A few habits settle most conflicts before they spoil the atmosphere.',
 		sections: [
 			[
 				'Raise things early, do not save them up',
@@ -653,11 +592,11 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Rows about cleaning',
-				'Cleaning rows usually arise because it is unclear whose turn it is or because tasks are shared unevenly. A cleaning rota with a fixed rotation takes the discussion out: it is visible who is next and what is done. How to build one is in [making a cleaning rota](/make-a-cleaning-rota), and a [cleaning rota template to print](/cleaning-rota-template) helps you start. In the [flat-share app ManaWG](/flat-share-app), tasks move on automatically and anyone who is away is skipped. If one person still keeps not cleaning, that belongs at the flat meeting, not in passive-aggressive notes on the fridge.',
+				'Cleaning rows usually arise because it is unclear whose turn it is or because tasks are shared unevenly. With a fixed rotation, everyone can see who is next and what has been done. How to build one is in [making a cleaning rota](/make-a-cleaning-rota), and a [cleaning rota template to print](/cleaning-rota-template) helps you start. In the [flat-share app ManaWG](/flat-share-app), tasks move on automatically and anyone who is away is skipped. If one person still does not clean, raise it at the flat meeting, not in passive-aggressive notes on the fridge.',
 			],
 			[
 				'Rows about noise and guests',
-				'What helps here are [rules everyone has agreed beforehand](/house-rules): quiet hours on weekdays, announcing parties, how long guests may stay. Once something has been settled together, it does not need to be renegotiated each time. Put decisions in writing, for example on the noticeboard in ManaWG, so nobody later relies on a different memory.',
+				'What helps here are [rules everyone has agreed beforehand](/house-rules): quiet hours on weekdays, announcing parties, how long guests may stay. Once something has been settled together, it does not need to be renegotiated each time. Put decisions in writing, for example on the noticeboard in ManaWG, so it is clear later what was agreed.',
 			],
 			[
 				'Rows about money',
@@ -679,20 +618,20 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Does a cleaning rota help against rows in a flat share?',
-				'Yes, if it has a fixed rotation and everyone can see it. Then it is clear whose turn it is and the discussion about it falls away.',
+				'Yes, if it has a fixed rotation and everyone can see it. Then it is clear whose turn it is and there is nothing to argue about.',
 			],
 		],
 	},
 	'holidays-and-time-away': {
 		link: 'Holidays and time away',
-		updated: '2026-10-29',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Flat share and holidays: rota and costs while away | ManaWG',
 		description:
 			'What applies in a flat share when someone travels? Cleaning rota, rent, shared costs, a semester abroad and agreements for longer absences, settled fairly.',
 		h1: 'Holidays and time away in a flat share',
 		intro:
-			'When someone is gone for weeks, the others wonder who takes over the tasks and who bears which costs. Whether it is a holiday, an internship or a semester abroad, clear rules that are settled beforehand mean no rows.',
+			'When someone is gone for weeks, the others wonder who takes over the tasks and who bears which costs. Whether it is a holiday, an internship or a semester abroad, clear rules agreed beforehand prevent rows.',
 		sections: [
 			[
 				'Cleaning rota while someone is away',
@@ -700,7 +639,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Rent and fixed costs',
-				'The rent keeps running even if the room stands empty. With fixed costs such as internet, everyone normally keeps paying, because the contract costs the same regardless of use. With [usage-based costs](/utilities-and-internet) such as electricity, heating or shared food, you can agree that people who are away pay less. That is mainly worth it for longer periods. For two weeks of holiday, a special rule is usually more effort than saving.',
+				'The rent keeps running even if the room stands empty. With fixed costs such as internet, everyone normally keeps paying, because the contract costs the same regardless of use. With [usage-based costs](/utilities-and-internet) such as electricity, heating or shared food, you can agree that people who are away pay less. That is mainly worth it for longer periods. For two weeks of holiday, a special rule is usually more effort than it is worth.',
 			],
 			[
 				'Shared expenses while someone is away',
@@ -736,18 +675,18 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 	},
 	'wg-casting-questions': {
 		link: 'Flat interviews (WG-Casting)',
-		updated: '2026-10-29',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'WG-Casting explained: 53 questions, templates | ManaWG',
 		description:
 			'What is a WG-Casting and how does it work? 53 questions for flats and applicants, tips for the visit, templates for messages and replies, scoring sheet.',
 		h1: 'WG-Casting: how it works and what to ask, for the flat and for applicants',
 		intro:
-			'At a WG-Casting, the flat interview for a free room in a German shared flat, twenty minutes decide whether you will live well together for the next few years. Both sides check each other: the flat checks the newcomer, and the applicant checks the flat. With the right questions you learn what really counts, not just who seems the nicest. In short: plan 20 to 30 minutes per appointment, meet applicants one at a time and decide afterwards, separately from the applicants.',
+			'At a WG-Casting, the flat interview for a free room in a German shared flat, both sides check each other: the flat checks the newcomer, and the applicant checks the flat. Plan 20 to 30 minutes per appointment, meet applicants one at a time and decide afterwards, separately from the applicants.',
 		sections: [
 			[
 				'What is a WG-Casting and how does it work?',
-				'A WG-Casting is a get-to-know-you meeting at which a WG (shared flat) and people interested in a free room check whether they suit each other. Some call it a flat viewing or an introduction round. It is not an audition; it is about whether daily life and expectations fit. It usually takes place in the flat, often at the kitchen table, and lasts 20 to 30 minutes. At the end the flat says by when it will get back to you.',
+				'A WG-Casting is a get-to-know-you meeting at which a WG (shared flat) and people interested in a free room check whether they suit each other. Some call it a flat viewing or an introduction round. It usually takes place in the flat, often at the kitchen table, and lasts 20 to 30 minutes. At the end the flat says by when it will get back to you.',
 			],
 			[
 				'For newcomers to Germany: what to expect',
@@ -775,7 +714,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Questions about flat-share experience and conflicts',
-				'Have you lived in a WG before? What worked well there, and what was difficult?\nWhat matters most to you about living together today?\nWhat do you do when something about a flatmate bothers you?\nHow do you react when someone raises something with you?\nWhat would your former flatmates say about you?\nThese questions show how someone actually behaves, not just what they intend. Someone who talks about an earlier row calmly, without running the others down, makes a good impression.',
+				'Have you lived in a WG before? What worked well there, and what was difficult?\nWhat matters most to you about living together today?\nWhat do you do when something about a flatmate bothers you?\nHow do you react when someone raises something with you?\nWhat would your former flatmates say about you?\nThese questions show how someone actually behaves. Someone who talks about an earlier row calmly, without running the others down, makes a good impression.',
 			],
 			[
 				'Smoking, pets, instruments',
@@ -787,7 +726,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Preparing as an applicant',
-				'The ad: read it again and note what you like about the flat, then you have a concrete answer to “Why would you like to join us?”.\nAbout you: three sentences are enough: what you do, what your day looks like and how long you want to stay.\nYour own questions: prepare two or three, for example about the cleaning rota, the kitty and why the room is becoming available.\nBe on time: if you will be late, say so briefly.\nStay honest: anyone who pretends is noticed by the second month at the latest.',
+				'The ad: read it again and note what you like about the flat, then you have a concrete answer to “Why would you like to join us?”.\nAbout you: three sentences are enough: what you do, what your day looks like and how long you want to stay.\nYour own questions: prepare two or three, for example about the cleaning rota, the kitty and why the room is becoming available.\nBe on time: if you will be late, say so briefly.\nStay honest: if you put on an act, your flatmates will notice by the second month at the latest.',
 			],
 			[
 				'As an applicant on site: behaviour and clothes',
@@ -815,7 +754,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Deciding after the casting',
-				'Sit down together straight after the last meeting while impressions are fresh. Go through the points you set beforehand and ask yourselves honestly who you want to sit with in the kitchen on a rainy Sunday. Say yes quickly to the person chosen and decline the others politely. Anyone who hears nothing waits needlessly and does not keep looking.',
+				'Sit down together straight after the last meeting while impressions are fresh. Go through the points you set beforehand and decide who to offer the room to. Say yes quickly to the person chosen and decline the others politely. Anyone who hears nothing may wait and stop looking.',
 			],
 			[
 				'Accepting and declining: reply templates',
@@ -960,7 +899,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 	},
 	'subletting-a-room': {
 		link: 'Subletting a room',
-		updated: '2026-11-06',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Subletting a room in Germany: permission, contract | ManaWG',
 		description:
@@ -983,7 +922,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Rent and deposit',
-				'It is usual for the subtenant to take over the rent for the room, meaning their share of the Kaltmiete (rent excluding utilities), the utilities, electricity and internet. You keep paying the landlord or the flat as before and receive the money from the subtenant. A deposit (Kaution) of one to two months’ rent protects you against damage and open amounts. Anyone letting a furnished room may charge a reasonable supplement for it, but profit at the subtenant’s expense is not the point. If the sublet starts or ends in the middle of a billing period, the [split by days calculator](/split-bill-by-days-calculator) divides electricity, internet and back payments by days.',
+				'It is usual for the subtenant to take over the rent for the room, meaning their share of the Kaltmiete (rent excluding utilities), the utilities, electricity and internet. You keep paying the landlord or the flat as before and receive the money from the subtenant. A deposit (Kaution) of one to two months’ rent protects you against damage and open amounts. Anyone letting a furnished room may charge a reasonable supplement for it, but should not make a profit from the subtenant. If the sublet starts or ends in the middle of a billing period, the [split by days calculator](/split-bill-by-days-calculator) divides electricity, internet and back payments by days.',
 			],
 			[
 				'Address registration and formalities',

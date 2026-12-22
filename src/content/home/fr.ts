@@ -42,7 +42,7 @@ export const fr: HomeCopy = {
 		},
 		{
 			name: 'Planning ménage',
-			text: 'Chaque tâche va automatiquement à la personne qui a le moins de travail. Les absents sont sautés.',
+			text: 'Chaque tâche va automatiquement à la personne qui a le moins de travail. Les absents ne reçoivent pas de tâche.',
 		},
 		{
 			name: 'Tableau d’affichage',
@@ -50,11 +50,11 @@ export const fr: HomeCopy = {
 		},
 		{
 			name: 'Calendrier',
-			text: 'Il affiche les événements et les tâches et vous prévient la veille. Vous pouvez vous y abonner sur votre téléphone via iCal.',
+			text: 'Il affiche les événements et les tâches. L’appli vous rappelle les événements la veille, et vous pouvez vous y abonner sur votre téléphone via iCal.',
 		},
 		{
 			name: 'Bilan du mois',
-			text: 'À la fin du mois, vous recevez un récapitulatif de toutes les dépenses, aussi par e-mail. Vous notez les paiements dans l’appli.',
+			text: 'Au début du mois, vous recevez un récapitulatif de toutes les dépenses du mois précédent, aussi par e-mail. Vous notez les paiements dans l’appli.',
 		},
 	],
 	install: {
@@ -64,7 +64,7 @@ export const fr: HomeCopy = {
 			{
 				name: 'iPhone',
 				steps:
-					'Ouvrez app.manawg.com dans Safari. Touchez « Partager », faites défiler la liste, puis touchez « Sur l’écran d’accueil ».',
+					'Ouvrez app.manawg.com dans Safari. Dans le menu de la page, touchez « Partager », faites défiler la liste, puis touchez « Sur l’écran d’accueil ».',
 			},
 			{
 				name: 'Android',
@@ -104,7 +104,6 @@ export const fr: HomeCopy = {
 		questions: 'Questions',
 		guides: 'Guides',
 		account: 'Compte',
-		invite: 'Rejoindre une coloc',
 		login: 'Se connecter',
 		legal: 'Informations légales',
 		legalNotice: 'Mentions légales',

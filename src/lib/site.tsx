@@ -84,7 +84,7 @@ export const siteViewport: Viewport = {
 	initialScale: 1,
 	viewportFit: 'cover',
 	themeColor: '#fcfcfc',
-	colorScheme: 'light',
+	colorScheme: 'only light',
 };
 
 /** Preloads for the fonts of the first paint, then the two site-wide JSON-LD blocks. */

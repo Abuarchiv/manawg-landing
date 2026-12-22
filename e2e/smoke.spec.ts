@@ -65,6 +65,11 @@ for (const locale of LOCALES) {
 			await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S/);
 			await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', og);
 			await expect(page.locator('h1')).toHaveCount(1);
+			// "light" alone does not stop Safari 27.3 from recolouring the page on a dark phone
+			await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute(
+				'content',
+				'only light',
+			);
 			expect(pathOf(await page.locator('link[rel="canonical"]').getAttribute('href'))).toBe(
 				homePath(locale),
 			);

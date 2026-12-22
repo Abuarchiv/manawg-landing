@@ -101,12 +101,12 @@ export function TextPage({
 					<img
 						src={`/film/${art}-n-s.avif?v=${v}`}
 						srcSet={`/film/${art}-n-s.avif?v=${v} ${w / 2}w, /film/${art}-n.avif?v=${v} ${w}w`}
-						sizes="(min-width: 768px) min(46vw, 800px), 84vw"
+						sizes="(min-width: 768px) min(40vw, 700px), 84vw"
 						alt=""
 						width={w}
 						height={h}
 						fetchPriority="high"
-						className="pointer-events-none block h-auto w-[84vw] max-w-none ml-auto -mr-[10vw] -mb-[9vw] mt-4 md:absolute md:m-0 md:-right-[2vw] md:-bottom-[2vw] md:w-[min(46vw,800px)]"
+						className="pointer-events-none block h-auto w-[84vw] max-w-none ml-auto -mr-[10vw] -mb-[9vw] mt-4 md:absolute md:m-0 md:-right-[2vw] md:-bottom-[2vw] md:w-[min(40vw,700px)]"
 					/>
 				</div>
 				{children}
@@ -181,38 +181,29 @@ function TopicFooter({
 	return (
 		<footer className="night mt-24 md:mt-32 overflow-hidden">
 			<div className={`${gutter} pt-14 md:pt-20`}>
-				<div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-[auto_1fr] gap-x-6 gap-y-10">
-					{GROUPS.map((g) => {
-						// Slugs without data in this language are skipped; a group left empty is dropped.
-						const slugs = g.slugs.map(localSlug).filter((s): s is string => !!s && s in data);
-						if (slugs.length === 0) return null;
+				<div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
+					{/* The guides are many: they are listed on a page of their own */}
+					{GROUPS.filter((g) => g.id !== 'guides').map((g) => {
 						const name = groupName(locale, g.id);
+						// Slugs without data in this language are skipped.
+						const pages = g.slugs
+							.map(localSlug)
+							.filter((s): s is string => !!s && s in data)
+							.map((slug) => [localiseHref(locale, `/${slug}`), data[slug]?.link, slug]);
+						if (g.id === 'about') pages.push([PATHS[locale].guides, groupName(locale, 'guides')]);
 						return (
-							<nav
-								key={g.id}
-								aria-label={name}
-								// The guides are the long list: they run in two columns, across two of the grid
-								className={g.id === 'guides' ? 'max-md:order-last col-span-2 md:row-span-2' : ''}
-							>
-								<p className={`${mono} m-0 mb-4`}>
-									{g.id === 'guides' ? (
-										<Link href={PATHS[locale].guides} prefetch={false}>
-											{name}
-										</Link>
-									) : (
-										name
-									)}
-								</p>
-								<ul className={`list-none m-0 p-0 ${g.id === 'guides' ? 'columns-2 gap-x-6' : ''}`}>
-									{slugs.map((slug) => (
-										<li key={slug} className="break-inside-avoid">
+							<nav key={g.id} aria-label={name}>
+								<p className={`${mono} m-0 mb-4`}>{name}</p>
+								<ul className="list-none m-0 p-0">
+									{pages.map(([href = '', link, slug]) => (
+										<li key={href}>
 											<Link
-												href={localiseHref(locale, `/${slug}`)}
+												href={href}
 												prefetch={false}
-												aria-current={slug === active ? 'page' : undefined}
+												aria-current={slug && slug === active ? 'page' : undefined}
 												className="inline-block py-[7px] text-[14px] text-(--text) no-underline underline-offset-4 hover:underline aria-[current=page]:underline"
 											>
-												{data[slug]?.link}
+												{link}
 											</Link>
 										</li>
 									))}

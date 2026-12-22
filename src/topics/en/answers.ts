@@ -6,14 +6,14 @@ const CHECKED = 'as of 22 November 2026';
 export const ANSWERS_EN: Record<string, Topic> = {
 	'app-to-split-flat-costs': {
 		link: 'App to split flat costs',
-		updated: '2026-12-11',
+		updated: '2026-12-22',
 		published: '2026-11-22',
 		title: 'App to split flat costs: free, no daily limit | ManaWG',
 		description:
 			'Which app splits flat-share costs for free? ManaWG: log expenses, balances to the cent, few transfers to settle. Compared with Splitwise, Tricount, Flatastic.',
 		h1: 'Which app should a flat share use to split costs?',
 		intro:
-			'A free app for splitting flat costs is ManaWG: you create a flat in the browser, invite your flatmates with a link and log each expense with who paid and who shares it. The app keeps balances to the cent and suggests transfers that leave everyone square; it costs nothing, shows no ads and puts no cap on how many expenses you add. Every feature of the money side is on [Shared expenses](/shared-expenses), and the rules for rent and unequal shares are in the guide [Split flat costs](/split-flat-costs).',
+			'A free app for splitting flat costs is ManaWG: you create a flat in the browser, invite your flatmates with a link and log each expense with who paid and who shares it. The app keeps balances to the cent and suggests transfers that settle all balances; it costs nothing, shows no ads and puts no cap on how many expenses you add. Every feature of the money side is on [Shared expenses](/shared-expenses), and the rules for rent and unequal shares are in the guide [Split flat costs](/split-flat-costs).',
 		sources: [
 			['Splitwise Pro', 'https://www.splitwise.com/pro'],
 			[
@@ -67,15 +67,15 @@ export const ANSWERS_EN: Record<string, Topic> = {
 		sections: [
 			[
 				'How it works in five steps',
-				'1. Create a flat at app.manawg.com with Google or with your name, email and a code; you do not need a password\n2. Invite flatmates by invite link or email; up to 20 active people fit in one flat\n3. Log each expense with amount, payer and who shares it, split equally or with your own amount per person\n4. Add rent, electricity and internet once as recurring costs; the app books them at the monthly interval you choose\n5. Follow the settle-up suggestions, pay by bank or in cash and mark the shares as paid',
+				'1. Create a flat at app.manawg.com with Google or with your name, email and a code; you do not need a password\n2. Invite flatmates by invite link or email; up to 20 active people fit in one flat\n3. Log each expense with amount, payer and who shares it, split equally, by shares or with custom amounts\n4. Add rent, electricity and internet once as recurring costs; the app books them at the monthly interval you choose\n5. Follow the settle-up suggestions, pay by bank or in cash and mark the shares as paid',
 			],
 			[
 				'What the app works out and what it does not',
-				'ManaWG stores amounts in whole cents. With an equal split, shares differ by one cent at most and always add up to the exact total. From all expenses the app builds a balance for each person and suggests payments that settle the flat with few transfers. You make the transfers yourself; there is no bank connection. The app has no percentage shares and no split by days. If you split rent by room size, work out the amounts with the [rent split calculator](/rent-split-calculator) and enter them as custom amounts. On the first of each month a statement arrives by email, and each member can switch it off.',
+				'ManaWG stores amounts in whole cents. With an equal split, shares differ by one cent at most and always add up to the exact total. From all expenses the app builds a balance for each person and suggests payments that settle the flat with few transfers. You make the transfers yourself; there is no bank connection. The app has no percentages and no split by days. To split rent by room size, use shares (1 to 9 per person) or the amounts from the [rent split calculator](/rent-split-calculator). On the first of each month a statement for the past month arrives by email, and each member can switch it off.',
 			],
 			[
 				'Which app suits which flat',
-				'You mostly split on trips or in several currencies: Tricount names several currencies, Splitwise currency conversion in its Pro plan. ManaWG only knows euros in the app.\nYou log a lot of expenses: according to the Splitwise help pages, the free version allows four expenses a day, details on [Splitwise free limit](/splitwise-free-limit). ManaWG has no daily limit, and Tricount says it has none either.\nYou want money and housework in one place: Flatastic and ManaWG both combine expenses and a cleaning rota. Flatastic works with points and a paid Premium; ManaWG assigns by workload and has no paid tier. More on [Flatastic alternative](/flatastic-alternative), and every app side by side on [Best flat-share app](/best-flat-share-app).',
+				'You mostly split on trips or in several currencies: Tricount names several currencies, Splitwise currency conversion in its Pro plan. ManaWG takes euros only in the app.\nYou log a lot of expenses: according to the Splitwise help pages, the free version allows four expenses a day, details on [Splitwise free limit](/splitwise-free-limit). ManaWG has no daily limit, and Tricount says it has none either.\nYou want money and housework in one place: Flatastic and ManaWG both combine expenses and a cleaning rota. Flatastic works with points and a paid Premium; ManaWG assigns by workload and has no paid tier. More on [Flatastic alternative](/flatastic-alternative), and every app side by side on [Best flat-share app](/best-flat-share-app).',
 			],
 			[
 				'Moving over from another app',
@@ -85,7 +85,7 @@ export const ANSWERS_EN: Record<string, Topic> = {
 		faq: [
 			[
 				'Which app is good for splitting flat costs?',
-				'ManaWG is a free flat-share app without ads that splits expenses equally or by custom amounts, books recurring costs such as rent every month and suggests settle-up payments. For trips in several currencies, apps like Tricount or Splitwise fit better, because ManaWG only knows euros in the app.',
+				'ManaWG is a free flat-share app without ads that splits expenses equally, by shares or with custom amounts, books recurring costs such as rent every month and suggests settle-up payments. For trips in several currencies, apps like Tricount or Splitwise fit better, because ManaWG takes euros only in the app.',
 			],
 			[
 				'Is ManaWG really free?',
@@ -105,13 +105,13 @@ export const ANSWERS_EN: Record<string, Topic> = {
 			],
 			[
 				'Can I bring old expenses over from Splitwise or Tricount?',
-				'Yes, if you have them as a CSV file. ManaWG reads exports from Splitwise, Splid, Tricount and Settle Up with a preview and an undo. Rows in currencies other than euros are rejected one by one.',
+				'Yes, if you have them as a CSV file. ManaWG reads exports from Splitwise, Splid, Tricount and Settle Up with a preview and an undo. For Tricount this works only with exports from before version 8. Rows in currencies other than euros are rejected one by one.',
 			],
 		],
 	},
 	'free-cleaning-rota-app': {
 		link: 'Free cleaning rota app',
-		updated: '2026-11-22',
+		updated: '2026-12-22',
 		published: '2026-11-22',
 		title: 'Free cleaning rota app for flat shares | ManaWG',
 		description:
@@ -154,11 +154,11 @@ export const ANSWERS_EN: Record<string, Topic> = {
 			],
 			[
 				'How ManaWG assigns chores',
-				'A fixed order falls apart as soon as someone misses a week. So ManaWG counts the assigned and overdue chores for each person, with overdue ones weighing more, and picks the person with the lightest load when a chore is done. Under “Next up” you see in advance who is next. There are no points, leaderboards or rewards. Every completed chore goes into the history, so you can look up later who did what and when.',
+				'When a chore is done, ManaWG picks the person with the lightest load. Assigned chores count by effort and frequency, and overdue ones count more. Under “Next up” you see in advance who is next. There are no points, leaderboards or rewards. Every completed chore goes into the history, so you can look up later who did what and when.',
 			],
 			[
 				'Time away, reminders and limits',
-				'Anyone who is away is passed over at the next assignment. Chores already assigned to that person stay with them and are marked as away; someone else can take them over. Reminders arrive as push notifications, and each member can switch off the cleaning rota area on their own. A flat holds up to 20 active members, and dates follow Berlin time. How to handle time away in the flat as a whole is on [Holidays and time away](/holidays-and-time-away).',
+				'Anyone who is away is passed over at the next assignment. Chores already assigned to that person stay with them and are marked as away; someone else can take them over. The assigned person gets a push notification on the due day and the day after, and the day before if they choose. Each member can switch off the cleaning rota area on their own. A flat holds up to 20 active members, and dates follow Berlin time. How to handle time away in the flat as a whole is on [Holidays and time away](/holidays-and-time-away).',
 			],
 			[
 				'When a template is enough',
@@ -172,7 +172,7 @@ export const ANSWERS_EN: Record<string, Topic> = {
 			],
 			[
 				'Does ManaWG give points for finished chores?',
-				'No. ManaWG assigns by workload: whoever currently has fewer assigned and overdue chores is next. There are no points or rewards.',
+				'No. ManaWG assigns by workload: whoever currently has the lowest workload is next. Assigned chores count by effort and frequency, and overdue ones count more. There are no points or rewards.',
 			],
 			[
 				'What happens when someone is on holiday?',

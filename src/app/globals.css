@@ -94,7 +94,8 @@ a:hover {
 	--ink: #0a6938;
 	--text: #0a0a0a;
 	--ink-rgb: 10 105 56;
-	color-scheme: light;
+	/* only: without it Safari 27.3 (Adaptive Dark Mode) and Chrome on Android recolour the page on a dark phone */
+	color-scheme: only light;
 }
 /* A block of ink: green, with white on it */
 .night {
@@ -227,10 +228,6 @@ a:hover {
 .topic-page *::after {
 	box-sizing: border-box;
 }
-.topic-page .divider {
-	border: 0 solid rgb(var(--ink-rgb) / 0.14);
-	border-top-width: 1px;
-}
 /* Headings break evenly and paragraphs avoid a lone last word */
 .topic-page :is(h1, h2, h3) {
 	text-wrap: balance;
@@ -250,8 +247,8 @@ a:hover {
 .topic-page .table-scroll {
 	overflow-x: auto;
 	background:
-		linear-gradient(to right, var(--paper) 30%, transparent) left center / 28px 100% no-repeat local,
-		linear-gradient(to left, var(--paper) 30%, transparent) right center / 28px 100% no-repeat local,
+		linear-gradient(to right, var(--paper) 50%, transparent) left center / 28px 100% no-repeat local,
+		linear-gradient(to left, var(--paper) 50%, transparent) right center / 28px 100% no-repeat local,
 		linear-gradient(to right, rgb(var(--ink-rgb) / 0.22), transparent) left center / 14px 100%
 		no-repeat scroll,
 		linear-gradient(to left, rgb(var(--ink-rgb) / 0.22), transparent) right center / 14px 100%
@@ -275,6 +272,14 @@ a:hover {
 		position: sticky;
 		left: 0;
 		background: var(--paper);
+	}
+}
+@media (max-width: 399.98px) {
+	.topic-page .table-scroll table.fits {
+		hyphenate-limit-chars: 8 3 3;
+	}
+	.topic-page .table-scroll table.fits :is(th, td) {
+		padding-right: 6px;
 	}
 }
 

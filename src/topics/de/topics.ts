@@ -6,14 +6,14 @@ import { COMPARISON_ROWS, comparisonTable, MANAWG_CELLS, NOT_CHECKED } from './c
 export const TOPICS_DE_CORE: Record<string, Topic> = {
 	'wg-app': {
 		link: 'WG-App',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-10',
 		title: 'WG-App kostenlos, ohne Werbung: Kasse, Putzplan | ManaWG',
 		description:
 			'Kostenlose WG-App ohne Werbung und ohne Abo, im Browser statt App Store: Ausgaben teilen, Putzplan, Einkaufsliste, Kalender. Demo ohne Konto testen.',
 		h1: 'Die WG-App für Geld, Putzen, Einkauf und Termine',
 		intro:
-			'Ein Zettel am Kühlschrank und eine WhatsApp-Gruppe, in der Wichtiges untergeht: So läuft der Alltag in vielen WGs. ManaWG bündelt Ausgaben, Putzplan, Einkauf, Vorräte, Kalender, Chat und Pinnwand in einer kostenlosen App auf Deutsch, Englisch und Spanisch.',
+			'ManaWG bündelt Ausgaben, Putzplan, Einkauf, Vorräte, Kalender, Chat und Pinnwand in einer kostenlosen App auf Deutsch, Englisch und Spanisch.',
 		sections: [
 			[
 				'Warum eine App statt Zettel und WhatsApp',
@@ -25,7 +25,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Ausgaben teilen und Schulden ausgleichen',
-				'[Gemeinsame Ausgaben](/wg-kasse) teilt ihr gleichmäßig oder mit eigenen Beträgen pro Person und ordnet sie einer von sechs Kategorien zu, etwa Lebensmittel oder Wohnen und Nebenkosten. Die Anteile ergeben immer genau den Betrag. ManaWG schlägt Ausgleiche mit wenigen Überweisungen vor. Ihr markiert sie als bezahlt, die App überweist selbst nichts. Wer für jemand anderen erfasst, trägt dabei selbst einen Anteil. Wie ihr [WG-Kosten mit einer App teilt](/wg-kosten-teilen-app), zeigt die kurze Übersicht.',
+				'[Gemeinsame Ausgaben](/wg-kasse) teilt ihr gleichmäßig, nach Anteilen oder mit eigenen Beträgen und ordnet sie einer von sechs Kategorien zu, etwa Lebensmittel oder Wohnen und Nebenkosten. Die Anteile ergeben immer genau den Betrag. ManaWG schlägt Ausgleiche mit wenigen Überweisungen vor. Ihr markiert sie als bezahlt, die App überweist selbst nichts. Tragt ihr eine Ausgabe ein, die jemand anderes bezahlt hat, müsst ihr selbst daran beteiligt sein. Wie ihr [WG-Kosten mit einer App teilt](/wg-kosten-teilen-app), zeigt die kurze Übersicht.',
 			],
 			[
 				'Fixkosten und Monatsabrechnung',
@@ -33,7 +33,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Putzplan, Einkauf und Vorräte',
-				'Die [Putzplan-App](/putzplan) wiederholt Aufgaben in Tagen oder Monaten und bestimmt nach der Auslastung, wer als Nächstes dran ist. Wer verreist ist, trägt eine Abwesenheit ein und wird bei der nächsten Zuweisung übergangen. Mehr dazu steht auf der Seite zur [kostenlosen Putzplan-App für die WG](/putzplan-wg-app-kostenlos). Auf der [gemeinsamen Einkaufsliste](/einkaufsliste) hakt ihr ab und könnt den Einkauf danach als Ausgabe erfassen. Die Vorräte zeigen, was knapp wird, und schlagen vor, was ihr nachkaufen solltet. Erinnerungen an fällige Aufgaben kommen als Push.',
+				'Die [Putzplan-App](/putzplan) wiederholt Aufgaben in Tagen oder Monaten und bestimmt nach der Auslastung, wer als Nächstes dran ist. Wer verreist ist, trägt eine Abwesenheit ein und wird bei der nächsten Zuweisung übergangen. Mehr dazu steht auf der Seite zur [kostenlosen Putzplan-App für die WG](/putzplan-wg-app-kostenlos). Auf der [gemeinsamen Einkaufsliste](/einkaufsliste) hakt ihr ab und könnt den Einkauf danach als Ausgabe erfassen. Erreicht ein Vorrat den Schwellwert, setzt ManaWG ihn auf die Einkaufsliste. Erinnerungen an fällige Aufgaben kommen als Push.',
 			],
 			[
 				'Kalender, Pinnwand und Chat',
@@ -68,8 +68,8 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 				rows: [
 					[
 						'Ausgaben',
-						'gleichmäßig oder mit eigenen Eurobeträgen teilen, Fixkosten automatisch buchen, Überweisungsvorschläge, Monatsabrechnung als PDF',
-						'Beträge in Euro, keine Prozentanteile, ihr überweist selbst',
+						'gleichmäßig, nach Anteilen oder mit eigenen Beträgen teilen, Fixkosten automatisch buchen, Überweisungsvorschläge, Monatsabrechnung als PDF',
+						'Beträge in Euro, ihr überweist selbst',
 					],
 					[
 						'Putzplan',
@@ -120,7 +120,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Kann ich von Splitwise, Splid, Tricount oder Settle Up wechseln?',
-				'Ja, per CSV-Import aus Splitwise, Splid, Tricount oder Settle Up, mit Vorschau und Rückgängig-Funktion. Übernommen werden Zeilen in Euro, andere Währungen lehnt ManaWG zeilenweise ab, ohne den ganzen Import zu stoppen.',
+				'Ja, per CSV-Import aus Splitwise, Splid, Tricount oder Settle Up, mit Vorschau und Rückgängig-Funktion. Bei Tricount geht das nur mit Exporten aus Versionen vor 8. Übernommen werden Zeilen in Euro, andere Währungen lehnt ManaWG zeilenweise ab, ohne den ganzen Import zu stoppen.',
 			],
 			[
 				'Funktioniert ManaWG ohne Internet?',
@@ -142,14 +142,14 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	putzplan: {
 		link: 'WG-Putzplan-App',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-09',
 		title: 'WG-Putzplan-App: fair verteilt, kostenlos | ManaWG',
 		description:
 			'Kostenlose WG-Putzplan-App: Aufgaben wiederholen sich im festen Rhythmus, die App verteilt fair, überspringt Abwesende und erinnert, wer dran ist.',
 		h1: 'WG-Putzplan-App: Aufgaben, faire Verteilung und Abwesenheit',
 		intro:
-			'Ihr legt die Aufgaben einmal an, ManaWG rechnet Termine, Zuständigkeit und Abwesenheit selbst aus. Kostenlos und im Browser, ohne Zettel am Kühlschrank, der schnell veraltet. Wer einen Plan zum Ausdrucken sucht, findet ihn in der [Putzplan-Vorlage](/putzplan-vorlage), die Schritte zum eigenen Plan stehen unter [Putzplan erstellen](/putzplan-erstellen). Die Kurzantwort mit App-Vergleich steht unter [Putzplan-App kostenlos](/putzplan-wg-app-kostenlos).',
+			'Ihr legt die Aufgaben einmal an, ManaWG berechnet Termine und Zuständigkeit und berücksichtigt Abwesenheiten. Kostenlos und im Browser. Wer einen Plan zum Ausdrucken sucht, findet ihn in der [Putzplan-Vorlage](/putzplan-vorlage), die Schritte zum eigenen Plan stehen unter [Putzplan erstellen](/putzplan-erstellen). Die Kurzantwort mit App-Vergleich steht unter [Putzplan-App kostenlos](/putzplan-wg-app-kostenlos).',
 		sections: [
 			[
 				'Aufgaben mit festem Rhythmus',
@@ -157,7 +157,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Rotation nach Fairness',
-				'Eine starre Reihenfolge nach dem Muster „diese Woche A, nächste Woche B“ kippt, sobald jemand aussetzt. ManaWG wählt beim Erledigen die Person mit der geringsten Auslastung. Gezählt werden zugewiesene und überfällige Aufgaben, überfällige zählen stärker. Dieselbe Vorhersage zeigt die App vorab unter „Danach“ an, ihr wisst also im Voraus, wer als Nächstes dran ist. Wer bisher mit Flatastic putzt, sieht den Unterschied auf der Seite [Flatastic-Alternative ohne Werbung](/flatastic-alternative).',
+				'Eine starre Reihenfolge nach dem Muster „diese Woche A, nächste Woche B“ kippt, sobald jemand aussetzt. ManaWG wählt beim Erledigen die Person mit der geringsten Auslastung. Gezählt werden die zugewiesenen Aufgaben nach Aufwand und Häufigkeit, überfällige zählen stärker. Dieselbe Vorhersage zeigt die App vorab unter „Danach“ an, ihr wisst also im Voraus, wer als Nächstes dran ist. Wer bisher mit Flatastic putzt, sieht den Unterschied auf der Seite [Flatastic-Alternative ohne Werbung](/flatastic-alternative).',
 			],
 			[
 				'Abwesenheit eintragen',
@@ -165,7 +165,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Erinnerung aufs Handy',
-				'Täglich schickt ManaWG eine Push-Nachricht für zugewiesene Aufgaben am Fälligkeitstag und am Tag danach. Pro Aufgabe kommt sie höchstens alle 18 Stunden. Danach bleibt die Aufgabe ohne weitere Push im Plan sichtbar. Den Kanal Putzplan schaltet jedes Mitglied einzeln ab, wenn es keine Hinweise möchte. Die App fragt vorher um Erlaubnis für Push. Aufgaben ohne zugewiesene Person kündigt ManaWG der ganzen WG an, ebenfalls am Fälligkeitstag und am Tag danach.',
+				'Täglich schickt ManaWG eine Push-Nachricht für zugewiesene Aufgaben am Fälligkeitstag und am Tag danach, auf Wunsch auch am Tag davor. Pro Aufgabe kommt sie höchstens alle 18 Stunden. Danach bleibt die Aufgabe ohne weitere Push im Plan sichtbar. Den Kanal Putzplan schaltet jedes Mitglied einzeln ab, wenn es keine Hinweise möchte. Die App fragt vorher um Erlaubnis für Push. Aufgaben ohne zugewiesene Person kündigt ManaWG der ganzen WG an, ebenfalls am Fälligkeitstag und am Tag danach.',
 			],
 			[
 				'Vorlage oder App',
@@ -183,7 +183,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Wie funktioniert die faire Rotation?',
-				'Beim Erledigen einer Aufgabe wählt ManaWG die Person mit der geringsten Auslastung. Gezählt werden zugewiesene und überfällige Aufgaben (überfällige zählen stärker); wer abwesend ist, wird übergangen. In der Oberfläche seht ihr diese Vorhersage vorab unter „Danach“.',
+				'Beim Erledigen einer Aufgabe wählt ManaWG die Person mit der geringsten Auslastung. Gezählt werden die zugewiesenen Aufgaben nach Aufwand und Häufigkeit, überfällige zählen stärker. Wer abwesend ist, wird übergangen. In der Oberfläche seht ihr diese Vorhersage vorab unter „Danach“.',
 			],
 			[
 				'Was passiert, wenn jemand im Urlaub ist?',
@@ -224,15 +224,15 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 		sections: [
 			[
 				'Ausgaben teilen in der WG',
-				'Ihr erfasst Betrag, Bezahler und Beteiligte und wählt eine von sechs Kategorien, etwa Lebensmittel oder Haushalt. Geteilt wird gleichmäßig oder mit eigenen Beträgen pro Person. ManaWG rechnet in ganzen Cent: Bei gleicher Teilung unterscheiden sich die Anteile höchstens um einen Cent, die Summe stimmt immer exakt. Ein Foto vom Beleg hängt ihr direkt an die Ausgabe.',
+				'Ihr erfasst Betrag, Bezahler und Beteiligte und wählt eine von sechs Kategorien, etwa Lebensmittel oder Haushalt. Geteilt wird gleichmäßig, nach Anteilen oder mit eigenen Beträgen. ManaWG rechnet in ganzen Cent: Bei gleicher Teilung unterscheiden sich die Anteile höchstens um einen Cent, die Summe stimmt immer exakt. Ein Foto vom Beleg hängt ihr direkt an die Ausgabe.',
 			],
 			[
 				'WG-Abrechnung per App: wer wem was schuldet',
-				'Für jede Person zählt eine Zahl: was sie bezahlt hat, minus ihr Anteil. Ist der Saldo positiv, bekommt sie Geld, ist er negativ, zahlt sie. ManaWG führt die Salden laufend mit. Ein erfundenes Beispiel für einen Monat mit vier Personen: Mia kauft für 100 Euro Lebensmittel, Sam zahlt 40 Euro Internet, Ben kauft für 20 Euro Putzmittel, Ali zahlt nichts. Alles wird gleichmäßig geteilt. Das sind 160 Euro, also 40 Euro pro Person. Mia steht bei plus 60 Euro, Sam bei null, Ben bei minus 20 und Ali bei minus 40 Euro. Zum Ausgleich überweist Ben 20 Euro an Mia und Ali 40 Euro an Mia. Nach zwei Überweisungen sind alle quitt. Genau diese Vorschläge stehen in der Monatsabrechnung, die am Monatsersten per Mail kommt. Ihr überweist selbst, per Bank oder bar, und markiert den Ausgleich danach als bezahlt. Weitere Beispiele und Regeln für unterschiedliche Anteile findet ihr im Ratgeber [WG-Kosten aufteilen](/wg-kosten-aufteilen).',
+				'Für jede Person zählt eine Zahl: was sie bezahlt hat, minus ihr Anteil. Ist der Saldo positiv, bekommt sie Geld, ist er negativ, zahlt sie. ManaWG führt die Salden laufend mit. Ein erfundenes Beispiel für einen Monat mit vier Personen: Mia kauft für 100 Euro Lebensmittel, Sam zahlt 40 Euro Internet, Ben kauft für 20 Euro Putzmittel, Ali zahlt nichts. Alles wird gleichmäßig geteilt. Das sind 160 Euro, also 40 Euro pro Person. Mia steht bei plus 60 Euro, Sam bei null, Ben bei minus 20 und Ali bei minus 40 Euro. Zum Ausgleich überweist Ben 20 Euro an Mia und Ali 40 Euro an Mia. Nach zwei Überweisungen sind alle quitt. Genau diese Vorschläge stehen in der Monatsabrechnung, die am Monatsersten per Mail kommt. Ihr zahlt selbst, per Überweisung oder bar, und markiert den Ausgleich danach als bezahlt. Weitere Beispiele und Regeln für unterschiedliche Anteile findet ihr im Ratgeber [WG-Kosten aufteilen](/wg-kosten-aufteilen).',
 			],
 			[
 				'Ausgleich mit wenigen Überweisungen',
-				'ManaWG berechnet für jede Person den Saldo und schlägt Zahlungen vor, mit denen die WG mit wenigen Überweisungen quitt ist. Überwiesen wird außerhalb der App, per Bank oder bar. Danach markiert ihr einen Anteil oder mehrere gemeinsam als bezahlt. Eine Bankanbindung gibt es nicht, auch kein SEPA.',
+				'ManaWG berechnet für jede Person den Saldo und schlägt Zahlungen vor, mit denen die WG mit wenigen Überweisungen quitt ist. Ihr könnt einen Anteil oder mehrere gemeinsam als bezahlt markieren. Eine Bankanbindung gibt es nicht, auch kein SEPA.',
 			],
 			[
 				'Fixkosten automatisch buchen',
@@ -243,12 +243,12 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 				'Die Abrechnung zeigt Gesamtsumme, einzelne Positionen und die Ausgaben je Kategorie mit Prozentanteil. Pro Mitglied steht dort, was gezahlt wurde, wie hoch der Anteil war und wie der Saldo aussieht. Dazu kommen die Überweisungsvorschläge und der Hinweis, ob alles beglichen ist. Sie kommt am Monatsersten per E-Mail, jedes Mitglied kann das abschalten.',
 			],
 			[
-				'Erinnern ohne Streit',
+				'Zahlungserinnerungen',
 				'Auf der Seite Erinnerungen löst ein Mitglied per Erinnern-Button eine Zahlungserinnerung aus. Eine Abkühlzeit begrenzt, wie oft das hintereinander möglich ist, und zu viele Anfragen in kurzer Zeit werden gebremst. Der Saldo bleibt für alle jederzeit einsehbar, etwa in der Monatsabrechnung. Wie ihr offene Beträge ohne Streit ansprecht, steht unter [Schulden unter Mitbewohnern](/schulden-mitbewohner).',
 			],
 			[
 				'Umzug aus Splitwise, Splid, Tricount oder Settle Up',
-				'Falls eure bisherigen Abrechnungen als CSV-Datei vorliegen, übernehmt ihr sie per Import in eurer WG, die Schritte stehen im [Umstieg](/splitwise-splid-wechseln). Ihr seht vorher eine Vorschau, ein Importverlauf zeigt frühere Läufe, und ein Import lässt sich rückgängig machen. Übernommen werden nur Euro-Beträge, andere Währungen lehnt ManaWG zeilenweise ab. Auch ein Foto oder Bildschirmfoto einer Ausgabenliste lässt sich einlesen und vor dem Speichern korrigieren. Der Import liest CSV-Dateien aus Splitwise, Splid, Tricount und Settle Up. Wer von Tricount kommt, findet die Unterschiede unter [Tricount-Alternative](/tricount-alternative).',
+				'Falls eure bisherigen Abrechnungen als CSV-Datei vorliegen, übernehmt ihr sie per Import in eurer WG, die Schritte stehen im [Umstieg](/splitwise-splid-wechseln). Ihr seht vorher eine Vorschau, ein Importverlauf zeigt frühere Läufe, und ein Import lässt sich rückgängig machen. Übernommen werden nur Euro-Beträge, andere Währungen lehnt ManaWG zeilenweise ab. Auch ein Foto oder Bildschirmfoto einer Ausgabenliste lässt sich einlesen und vor dem Speichern korrigieren. Wer von Tricount kommt, findet die Unterschiede unter [Tricount-Alternative](/tricount-alternative).',
 			],
 			[
 				'Was ManaWG nicht ist',
@@ -261,8 +261,8 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 				title: 'In drei Schritten zur gemeinsamen WG-Kasse',
 				header: ['Schritt', 'So geht’s'],
 				rows: [
-					['1', 'Erstelle eine WG in ManaWG.'],
-					['2', 'Schick deinen Mitbewohnern den Einladungslink.'],
+					['1', 'Erstellt eine WG in ManaWG.'],
+					['2', 'Schickt euren Mitbewohnern den Einladungslink.'],
 					[
 						'3',
 						'Sobald sie beigetreten sind, könnt ihr gemeinsam Ausgaben eintragen und eure Salden sehen.',
@@ -319,37 +319,37 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	einkaufsliste: {
 		link: 'Einkaufsliste',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-09',
 		title: 'Gemeinsame Einkaufsliste App für die WG | ManaWG',
 		description:
 			'Die gemeinsame Einkaufsliste für die WG: alle tragen ein, Vorräte melden Nachschub, und aus dem Einkauf wird direkt eine geteilte Ausgabe. Kostenlos.',
 		h1: 'Eine Einkaufsliste für die ganze WG',
 		intro:
-			'Drei Leute, drei Zettel, zweimal Milch gekauft. ManaWG gibt eurer WG eine gemeinsame Einkaufsliste, die auf jedem Handy gleich aussieht, dazu Vorräte und die Übernahme des Einkaufs in die WG-Kasse.',
+			'ManaWG gibt eurer WG eine gemeinsame Einkaufsliste, die auf jedem Handy gleich aussieht, dazu Vorräte und die Übernahme des Einkaufs in die WG-Kasse.',
 		sections: [
 			[
 				'Alle schreiben mit',
-				'Jede Person in der WG trägt ein, was fehlt, auf Wunsch mit Menge wie „2 Packungen“ oder „1 kg“. Wer einkaufen geht, hakt Artikel ab, und alle anderen sehen den Stand. ManaWG merkt sich, wer abgehakt hat, und erkennt Duplikate, bevor derselbe Artikel zweimal auf der Liste steht. Die Liste gehört der WG, nicht einer einzelnen Person. Welche Einkäufe ihr gemeinsam plant und was privat bleibt, klärt ihr mit der Anleitung [WG-Einkauf organisieren](/wg-einkauf-organisieren).',
+				'Jede Person in der WG trägt ein, was fehlt, auf Wunsch mit Menge wie „2 Packungen“ oder „1 kg“. Wer einkaufen geht, hakt Artikel ab, und alle anderen sehen den Stand. ManaWG merkt sich, wer abgehakt hat, und erkennt Duplikate, bevor derselbe Artikel zweimal auf der Liste steht. Welche Einkäufe ihr gemeinsam plant und was privat bleibt, klärt ihr mit der Anleitung [WG-Einkauf organisieren](/wg-einkauf-organisieren).',
 			],
 			[
 				'Vorschläge und Aufräumen',
-				'Beim Eintragen macht ManaWG Vorschläge, damit ihr nicht jeden Artikel neu tippt. Abgehakte Einträge bleiben zunächst stehen, so sieht man, was schon besorgt ist. Ist die Liste unübersichtlich, räumt ihr alle abgehakten Einträge über einen Dialog in einem Schritt weg. Die Vorschläge sparen vor allem bei Dingen Zeit, die jede Woche auf der Liste stehen.',
+				'Beim Eintragen macht ManaWG Vorschläge, damit ihr nicht jeden Artikel neu tippt. Abgehakte Einträge bleiben zunächst stehen, so sieht man, was schon besorgt ist. Ist die Liste unübersichtlich, räumt ihr alle abgehakten Einträge über einen Dialog in einem Schritt weg.',
 			],
 			[
-				'Vorräte statt Notizen im Kopf',
-				'Für Dinge, die nie ausgehen sollen, führt ihr Vorräte mit Name, Menge, Einheit und Schwellwert. Wer etwas verbraucht, trägt es ein, ManaWG führt ein Verbrauchslog. „Schnell nachfüllen“ schlägt fast leere Vorräte vor und solche, die in den letzten 30 Tagen oft verbraucht wurden. So steht der Nachschub auf dem Zettel, bevor die letzte Packung leer ist.',
+				'Vorräte',
+				'Für Dinge, die nie ausgehen sollen, führt ihr Vorräte mit Name, Menge, Einheit und Schwellwert. Wer etwas verbraucht, trägt es ein, ManaWG führt ein Verbrauchslog. „Schnell nachfüllen“ schlägt fast leere Vorräte vor und solche, die in den letzten 30 Tagen oft verbraucht wurden. Erreicht ein Vorrat den Schwellwert, setzt ManaWG ihn auf die Einkaufsliste.',
 			],
 			[
 				'Vom Einkauf zur Ausgabe',
-				'Nach dem Abhaken erscheint bei der Person, die gerade gekauft hat, ein Hinweis, die Artikel direkt als Ausgabe zu erfassen. Er gilt 12 Stunden. Die Ausgabe landet in der [WG-Kasse](/wg-kasse), bekommt die Kategorie Lebensmittel oder Haushalt, und ein Belegfoto könnt ihr anhängen. So muss später niemand rekonstruieren, was im Einkaufswagen lag.',
+				'Nach dem Abhaken erscheint bei der Person, die gerade gekauft hat, ein Hinweis, die Artikel direkt als Ausgabe zu erfassen. Er gilt 12 Stunden. Die Ausgabe landet in der [WG-Kasse](/wg-kasse), bekommt die Kategorie Lebensmittel oder Haushalt, und ein Belegfoto könnt ihr anhängen.',
 			],
 			[
-				'Aufteilen ohne Rundungsstreit',
-				'Beträge speichert ManaWG in ganzen Cent. Bei gleichmäßiger Aufteilung ergibt die Summe der Anteile genau den Betrag, die Anteile weichen höchstens um einen Cent voneinander ab. Mit eigenen Beträgen pro Person zahlt nur, wer wirklich mitgegessen hat. Die Salden zeigen danach, wer wem etwas schuldet. Ihr tragt die Beträge in Euro ein, Wechselkurse gibt es nicht.',
+				'Centgenau aufteilen',
+				'Beträge speichert ManaWG in ganzen Cent. Bei gleichmäßiger Aufteilung ergibt die Summe der Anteile genau den Betrag, die Anteile weichen höchstens um einen Cent voneinander ab. Ihr könnt auch nach Anteilen teilen (1 bis 9 pro Person) oder eigene Beträge eintragen. Die Salden zeigen danach, wer wem etwas schuldet. Ihr tragt die Beträge in Euro ein, Wechselkurse gibt es nicht.',
 			],
 			[
-				'Im Supermarkt auch ohne gutes Netz',
+				'Ohne Netz',
 				'ManaWG läuft im Browser unter app.manawg.com und lässt sich ohne App Store auf den Home-Bildschirm legen. Fehlt unterwegs das Netz, merkt die App Aktionen lokal und sendet sie später nach. Nach etwa sieben Tagen werden liegen gebliebene Aktionen nicht mehr automatisch gesendet, sondern euch zur Prüfung angezeigt. Push-Meldungen für Einkauf und Vorräte schaltet jede Person selbst ein oder aus. Was die App sonst noch kann, steht auf der Seite [ManaWG als WG-App](/wg-app).',
 			],
 		],
@@ -372,17 +372,17 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Wie funktionieren die Vorräte?',
-				'Ihr legt Vorräte mit Menge, Einheit und Schwellwert an und tragt den Verbrauch ein. „Schnell nachfüllen“ schlägt fast leere und oft verbrauchte Vorräte zum Nachkaufen vor.',
+				'Ihr legt Vorräte mit Menge, Einheit und Schwellwert an und tragt den Verbrauch ein. Erreicht ein Vorrat den Schwellwert, setzt ManaWG ihn auf die Einkaufsliste. „Schnell nachfüllen“ schlägt fast leere und oft verbrauchte Vorräte zum Nachkaufen vor.',
 			],
 		],
 	},
 	'beste-wg-app': {
 		link: 'Beste WG-App',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'Beste WG-App 2026: Flatastic, Splitwise, Splid | ManaWG',
 		description:
-			'Welche WG-App passt zu euch? Vergleich nach Ausgaben, Putzplan, Einkauf, Kalender und Preis: ManaWG, Flatastic, Splitwise, Splid, Tricount und OurHome.',
+			'Welche WG-App passt zu euch? Vergleich nach Ausgaben, Putzplan, Einkauf, Kalender und Preis: ManaWG, Flatastic, Splitwise, Splid, Tricount.',
 		h1: 'Die beste WG-App: 7 Kriterien für die Auswahl',
 		intro:
 			'Es gibt viele Apps für Wohngemeinschaften, und keine ist für jede WG die beste. Manche rechnen nur Geld, andere organisieren nur den Haushalt. Diese Seite ist kein unabhängiges Ranking, sondern die Sicht des Anbieters ManaWG. Mit diesen sieben Kriterien findet ihr die App, die zu eurem Alltag passt, bevor ihr alle Mitbewohner zum Umstieg bewegt.',
@@ -402,7 +402,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			{
 				after: 'intro',
 				title: 'WG-Apps im Vergleich',
-				header: ['Merkmal', 'Flatastic', 'ManaWG', 'OurHome', 'Splid', 'Splitwise', 'Tricount'],
+				header: ['Merkmal', 'Flatastic', 'ManaWG', 'Splid', 'Splitwise', 'Tricount'],
 				// Columns are alphabetical so the table does not suggest a ranking.
 				rows: COMPARISON_ROWS.map((row, i) => [
 					row,
@@ -417,7 +417,6 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 							'Premium kostenpflichtig laut Anbieter',
 						],
 						MANAWG_CELLS,
-						[],
 						[
 							'ja, in Gruppen',
 							NOT_CHECKED,
@@ -446,18 +445,18 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 							'kostenlos laut Anbieter',
 						],
 					].map((column) => column[i] ?? NOT_CHECKED),
-				]),
-				note: 'Angaben zu anderen Anbietern laut deren Seiten, Stand 14. Oktober 2026 (Tricount: 27. Oktober 2026). Was die Quellen nicht belegen, steht als „nicht geprüft“ da. Die Spalten sind alphabetisch sortiert, kein Ranking. OurHome ist nicht mehr im App Store und bei Google Play erhältlich (geprüft am 1. November 2026).',
+				]).filter((row) => row.some((c, i) => i !== 0 && i !== 2 && c !== NOT_CHECKED)),
+				note: 'Angaben zu anderen Anbietern laut deren Seiten, Stand 14. Oktober 2026 (Tricount: 27. Oktober 2026). Was die Quellen nicht belegen, steht als „nicht geprüft“ da. Die Spalten sind alphabetisch sortiert, kein Ranking. OurHome fehlt, weil es nicht mehr im App Store und bei Google Play erhältlich ist (geprüft am 1. November 2026).',
 			},
 		],
 		sections: [
 			[
-				'1. Was kostet die App wirklich?',
-				'Prüft, ob Funktionen erst im Abo freigeschaltet werden, ob Werbung erscheint und ob es Grenzen bei der Zahl der Einträge gibt. Tarife ändern sich, schaut deshalb bei jedem Anbieter selbst nach. Die [kostenlose WG-App ManaWG](/wg-app) kommt ohne Werbung und ohne Bezahlstufe aus. Splitwise Pro nennt laut Anbieter unter anderem unbegrenzte Ausgaben, keine Werbung, das Scannen von Belegen und die Umrechnung von Währungen. Was die [kostenlose Version von Splitwise](/splitwise-kostenlos) begrenzt, steht auf einer eigenen Seite. Splid nennt auf seiner deutschen Seite über 150 Währungen, Offline-Nutzung sowie PDF- und Excel-Exporte. Flatastic organisiert laut Anbieter Aufgaben, Einkäufe, Finanzen und Pinnwand und bietet ein kostenpflichtiges Premium, unter anderem ohne Werbung und mit Verläufen. ManaWG ist kostenlos und werbefrei und verbindet Kasse, Putzplan, Einkaufsliste, Kalender, Pinnwand und Chat. Beträge tragt ihr in Euro ein, die App ist auf Deutsch, Englisch und Spanisch verfügbar und für höchstens 20 aktive Mitglieder pro WG gedacht.',
+				'1. Was kostet die App?',
+				'Prüft, ob Funktionen erst im Abo freigeschaltet werden, ob Werbung erscheint und ob es Grenzen bei der Zahl der Einträge gibt. Tarife ändern sich, schaut deshalb bei jedem Anbieter selbst nach. Die [kostenlose WG-App ManaWG](/wg-app) kommt ohne Werbung und ohne Bezahlstufe aus. Splitwise Pro nennt laut Anbieter unter anderem unbegrenzte Ausgaben, keine Werbung, das Scannen von Belegen und die Umrechnung von Währungen. Was die [kostenlose Version von Splitwise](/splitwise-kostenlos) begrenzt, steht auf einer eigenen Seite. Splid nennt auf seiner deutschen Seite über 150 Währungen, Offline-Nutzung sowie PDF- und Excel-Exporte. Flatastic organisiert laut Anbieter Aufgaben, Einkäufe, Finanzen und Pinnwand und bietet ein kostenpflichtiges Premium, unter anderem ohne Werbung und mit Verläufen.',
 			],
 			[
 				'2. Deckt sie Geld und Haushalt ab?',
-				'Reine Ausgaben-Apps lösen das Geldproblem, Haushalts-Apps organisieren Aufgaben. Wollt ihr Geld und Haushalt wirklich an einem Ort regeln, braucht ihr eine App mit Kasse, Putzplan und Einkaufsliste, zum Beispiel ManaWG. ManaWG deckt beides ab: Ausgaben, Fixkosten und Monatsabrechnung auf der einen Seite, Putzplan mit Abwesenheiten, Einkaufsliste mit Vorräten, Kalender, Pinnwand und Chat auf der anderen.',
+				'Reine Ausgaben-Apps lösen das Geldproblem, Haushalts-Apps organisieren Aufgaben. Wollt ihr Geld und Haushalt an einem Ort regeln, braucht ihr eine App mit Kasse, Putzplan und Einkaufsliste. ManaWG hat beides: Ausgaben, Fixkosten und Monatsabrechnung auf der einen Seite, Putzplan mit Abwesenheiten, Einkaufsliste mit Vorräten, Kalender, Pinnwand und Chat auf der anderen.',
 			],
 			[
 				'3. Wie gut ist die Kasse?',
@@ -513,7 +512,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'splitwise-alternative': {
 		link: 'Splitwise-Alternative',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-09',
 		title: 'Splitwise-Alternative ohne Werbung und Paywall | ManaWG',
 		description:
@@ -538,7 +537,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 					'Umrechnung im Pro-Tarif laut Anbieter',
 					'kostenlos vier Ausgaben pro Tag, unbegrenzt im Pro-Tarif, laut Anbieter',
 				],
-				'Angaben zu Splitwise laut Pro-Seite des Anbieters, Stand 14. Oktober 2026. Was die Quellen nicht belegen, steht als „nicht geprüft“ da.',
+				'Angaben zu Splitwise laut Pro-Seite des Anbieters, Stand 14. Oktober 2026.',
 			),
 		],
 		sections: [
@@ -551,7 +550,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 				'In ManaWG stehen alle Funktionen jeder WG offen. Es gibt keine Anzeigen, kein Pro-Abo und keine Funktion, die erst nach einem Kauf freigeschaltet wird. Eine Grenze gibt es trotzdem: Eine WG fasst höchstens 20 aktive Mitglieder. Für Wohngemeinschaften reicht das, für große Gruppen nicht. Ausgezogene Mitglieder zählen nicht mit, ihre Historie bleibt erhalten. ManaWG ist außerdem Open Source unter der Apache-Lizenz 2.0, und ihr könnt eine eigene Kopie betreiben, siehe [Open-Source-WG-App](/open-source-wg-app). Wie ManaWG neben Spliit, SplitPro, Cospend, IHateMoney und Abrechnung dasteht, zeigt der Vergleich [Open-Source-Splitwise-Alternativen](/open-source-splitwise-alternativen).',
 			],
 			[
-				'Fotos lesen, aber kein Kassenbon-Scanner',
+				'Ausgabenlisten per Foto importieren',
 				'Im Import wählt ihr die Quelle Screenshot. ManaWG liest ein Foto oder Bildschirmfoto einer Ausgabenliste per Texterkennung im Browser und zeigt eine Vorschau zum Korrigieren. Erkannt werden nur Eurobeträge, das Lesen kann bis zu 30 Sekunden dauern. Am einzelnen Beleg hängt ihr ein Foto nur an, es wird dort nicht ausgewertet.',
 			],
 			[
@@ -564,7 +563,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Mehr als eine Kasse',
-				'Ihr teilt gleichmäßig oder mit eigenen Beträgen, legt Fixkosten wie Miete an und bekommt Überweisungsvorschläge. Dazu gibt es Monatsabrechnung, Putzplan mit fairer Rotation, Einkaufsliste mit Übernahme als Ausgabe, Kalender-Abo, Pinnwand und Chat. Das Geld überweist ihr selbst, in ManaWG markiert ihr einzelne Anteile oder alles auf einmal als bezahlt. Eine Bankanbindung gibt es nicht. Die Kasse im Detail beschreibt die Seite [WG-Kasse](/wg-kasse), den Putzplan die Seite [WG-Putzplan-App](/putzplan). Splitwise, Splid, Tricount und Flatastic nebeneinander seht ihr unter [alle WG-Apps im Vergleich](/beste-wg-app).',
+				'Ihr teilt gleichmäßig, nach Anteilen oder mit eigenen Beträgen, legt Fixkosten wie Miete an und bekommt Überweisungsvorschläge. Dazu gibt es Monatsabrechnung, Putzplan mit fairer Rotation, Einkaufsliste mit Übernahme als Ausgabe, Kalender-Abo, Pinnwand und Chat. Das Geld überweist ihr selbst, in ManaWG markiert ihr einzelne Anteile oder alles auf einmal als bezahlt. Eine Bankanbindung gibt es nicht. Die Kasse im Detail beschreibt die Seite [WG-Kasse](/wg-kasse), den Putzplan die Seite [WG-Putzplan-App](/putzplan). Splitwise, Splid, Tricount und Flatastic nebeneinander seht ihr unter [alle WG-Apps im Vergleich](/beste-wg-app).',
 			],
 		],
 		faq: [
@@ -592,14 +591,14 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'splid-alternative': {
 		link: 'Splid-Alternative',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-10',
 		title: 'Splid-Alternative mit Putzplan und Einkaufsliste | ManaWG',
 		description:
 			'ManaWG ist eine kostenlose Splid-Alternative für WGs: Ausgaben teilen plus Putzplan, Einkaufsliste, Fixkosten und Monatsabrechnung, ohne Werbung.',
 		h1: 'Eine Splid-Alternative mit Putzplan und Einkaufsliste',
 		intro:
-			'Splid teilt Ausgaben in Gruppen und nennt auf seiner deutschen Seite unter anderem über 150 Währungen, Offline-Nutzung sowie PDF- und Excel-Exporte. Für eine WG reicht eine reine Kasse oft nicht lange, denn der Haushalt besteht aus mehr als Rechnungen. ManaWG verbindet die Kasse mit dem Rest.',
+			'Splid teilt Ausgaben in Gruppen und nennt auf seiner deutschen Seite unter anderem über 150 Währungen, Offline-Nutzung sowie PDF- und Excel-Exporte. ManaWG hat zusätzlich Putzplan und Einkaufsliste.',
 		sources: [
 			['Splid auf Deutsch', 'https://splid.app/german'],
 			['ManaWG WG-App', 'https://manawg.com/wg-app'],
@@ -616,21 +615,21 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 					'über 150 laut Anbieter',
 					NOT_CHECKED,
 				],
-				'Angaben zu Splid laut deutscher Seite des Anbieters, Stand 14. Oktober 2026. Was die Quellen nicht belegen, steht als „nicht geprüft“ da.',
+				'Angaben zu Splid laut deutscher Seite des Anbieters, Stand 14. Oktober 2026.',
 			),
 		],
 		sections: [
 			[
 				'Was Splid laut Anbieter kann',
-				'Die deutsche Splid-Seite nennt unter anderem über 150 Währungen, Gruppen vor Ort und online sowie den Export als PDF und Excel. Details zum Funktionsumfang stehen dort mit Stand 14. Oktober 2026. In ManaWG meldet sich dagegen jede Person mit Google oder per E-Mail-Code an, ein Passwort ist optional. Dafür gehören Ausgaben, Salden und Verlauf fest zu eurer WG, und Mitbewohner kommen per Einladungslink dazu. Einladungen könnt ihr jederzeit widerrufen.',
+				'Die deutsche Splid-Seite nennt unter anderem über 150 Währungen, Gruppen vor Ort und online sowie den Export als PDF und Excel. In ManaWG meldet sich jede Person mit Google oder per E-Mail-Code an, ein Passwort ist optional. Ausgaben, Salden und Verlauf gehören zu eurer WG, und Mitbewohner kommen per Einladungslink dazu. Einladungen könnt ihr jederzeit widerrufen.',
 			],
 			[
 				'Kasse plus Haushalt in einer App',
-				'ManaWG verbindet die Kasse mit dem Rest: Aufgaben wiederholen sich in Tagen oder Monaten und gehen fair an die Person mit der geringsten Auslastung, die Einkaufsliste sieht jeder auf dem Handy, und Fixkosten werden automatisch als Ausgabe gebucht. Zusätzlich gibt es Vorräte, Kalender, Pinnwand und Chat, falls ihr sie braucht. Wie die Kasse arbeitet, zeigt die Seite [WG-Kasse](/wg-kasse). Wie der Putzplan Aufgaben verteilt, steht bei der [WG-Putzplan-App](/putzplan).',
+				'Aufgaben wiederholen sich in Tagen oder Monaten und gehen fair an die Person mit der geringsten Auslastung, die Einkaufsliste sieht jeder auf dem Handy, und Fixkosten werden automatisch als Ausgabe gebucht. Zusätzlich gibt es Vorräte, Kalender, Pinnwand und Chat. Wie die Kasse arbeitet, zeigt die Seite [WG-Kasse](/wg-kasse). Wie der Putzplan Aufgaben verteilt, steht bei der [WG-Putzplan-App](/putzplan).',
 			],
 			[
 				'Fixkosten und Monatsabrechnung',
-				'Miete, Internet oder Strom legt ihr einmal als Fixkosten an. Das Intervall zählt in ganzen Monaten, eine Vorlage lässt sich pausieren. Am Monatsende zeigt die Abrechnung Gesamtsumme, Ausgaben je Kategorie und Überweisungsvorschläge. Sie kommt am 1. des Monats per Mail, und jedes Mitglied kann das einzeln abschalten. Bei gleichmäßig geteilten Fixkosten wandert der Cent-Rest zur nächsten Person.',
+				'Miete, Internet oder Strom legt ihr einmal als Fixkosten an. Das Intervall zählt in ganzen Monaten, eine Vorlage lässt sich pausieren. Die Monatsabrechnung zeigt Gesamtsumme, Ausgaben je Kategorie und Überweisungsvorschläge. Sie kommt am 1. des Monats per Mail, und jedes Mitglied kann das einzeln abschalten. Bei gleichmäßig geteilten Fixkosten wandert der Cent-Rest zur nächsten Person.',
 			],
 			[
 				'Umzug per CSV-Import',
@@ -638,7 +637,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Aufteilen und ausgleichen',
-				'Ausgaben teilt ihr gleichmäßig oder mit eigenen Beträgen pro Person. Die Cent gehen exakt auf. ManaWG schlägt vor, wer wem wie viel überweist, mit wenigen Zahlungen. Die Überweisung selbst macht ihr außerhalb der App und markiert den Betrag danach als bezahlt. Eine Erinnerung an Offenes gibt es auch, mit Abkühlzeit, damit niemand genervt wird.',
+				'Ausgaben teilt ihr gleichmäßig, nach Anteilen oder mit eigenen Beträgen. Die Cent gehen exakt auf. ManaWG schlägt vor, wer wem wie viel überweist, mit wenigen Zahlungen. Die Überweisung selbst macht ihr außerhalb der App und markiert den Betrag danach als bezahlt. An offene Beträge könnt ihr erinnern, für dieselben zwei Personen höchstens alle 48 Stunden.',
 			],
 			[
 				'Grenzen von ManaWG',
@@ -670,7 +669,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'flatastic-alternative': {
 		link: 'Flatastic-Alternative',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-10',
 		title: 'Flatastic-Alternative ohne Werbung und Premium | ManaWG',
 		description:
@@ -716,21 +715,21 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 					],
 					['Bilder an Ausgaben', 'Premium', 'Foto am Beleg, wird angehängt, nicht ausgewertet'],
 				],
-				note: 'Angaben zu Flatastic laut Premium-Seite des Anbieters, Stand 27. Oktober 2026. Nicht Belegtes steht als „nicht geprüft“ da.',
+				note: 'Angaben zu Flatastic laut Premium-Seite des Anbieters, Stand 27. Oktober 2026.',
 			},
 		],
 		sections: [
 			[
 				'Kostenlos, ohne Werbung, ohne Premium',
-				'ManaWG zeigt keine Werbung und kennt keine Bezahlstufe: Jede WG nutzt Ausgaben, Putzplan, Einkauf, Vorräte, Kalender, Chat und Pinnwand. Ob ihr zu zweit oder zu zehnt seid, ändert daran nichts, solange die WG in das Limit von 20 aktiven Mitgliedern passt. Ausgezogene Personen zählen nicht mit, ihre Historie bleibt erhalten.',
+				'ManaWG zeigt keine Werbung und kennt keine Bezahlstufe: Jede WG nutzt Ausgaben, Putzplan, Einkauf, Vorräte, Kalender, Chat und Pinnwand. Eine WG fasst bis zu 20 aktive Mitglieder. Ausgezogene Personen zählen nicht mit, ihre Historie bleibt erhalten.',
 			],
 			[
 				'Was Flatastic Premium freischaltet',
 				'Flatastic ist kostenlos nutzbar und bietet ein kostenpflichtiges Premium. Die Premium-Seite des Anbieters nennt unter anderem den Verzicht auf Werbung, den Verlauf des Putzplans, Zugriff auf frühere Budgetauswertungen im Archiv, Bilder an Ausgaben und einen CSV-Export der Finanzeinträge (abgerufen am 27. Oktober 2026). Preise nennen wir nicht, sie ändern sich; ihr findet sie beim Anbieter. In ManaWG sind alle Bereiche ohne Bezahlstufe offen.',
 			],
 			[
-				'Erinnerungen, die ihr selbst steuert',
-				'Jedes Mitglied schaltet Push-Benachrichtigungen pro Bereich einzeln ab: Ankündigungen, Putzplan, Ausgaben, Einkauf, Vorräte, Erinnerungen, Chat und Termine. Der Putzplan erinnert an zugewiesene Aufgaben am Fälligkeitstag und am Tag danach, höchstens alle 18 Stunden pro Aufgabe. Aufgaben ohne zugewiesene Person gehen an die ganze WG. Termine melden sich am Tag davor, auch Serientermine. Mails wie die Monatsabrechnung oder Zahlungserinnerungen lassen sich ebenfalls abschalten.',
+				'Erinnerungen',
+				'Jedes Mitglied schaltet Push-Benachrichtigungen pro Bereich einzeln ab: Ankündigungen, Putzplan, Ausgaben, Einkauf, Vorräte, Erinnerungen, Chat und Termine. Der Putzplan erinnert an zugewiesene Aufgaben am Fälligkeitstag und am Tag danach, auf Wunsch auch am Tag davor, höchstens alle 18 Stunden pro Aufgabe. Aufgaben ohne zugewiesene Person gehen an die ganze WG. Termine melden sich am Tag davor, auch Serientermine. Mails wie die Monatsabrechnung oder Zahlungserinnerungen lassen sich ebenfalls abschalten.',
 			],
 			[
 				'Putzplan mit fairer Rotation',
@@ -738,11 +737,11 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'WG-Kasse und Umstieg',
-				'Ausgaben teilt ihr gleichmäßig oder mit eigenen Beträgen, auf den Cent genau. ManaWG zeigt Salden und schlägt Ausgleiche mit wenigen Überweisungen vor. Dazu kommen Fixkosten und eine Monatsabrechnung. Falls eure Ausgaben aus Splitwise, Splid, Tricount oder Settle Up als CSV-Datei vorliegen, lassen sie sich mit Vorschau importieren, siehe [Umstieg](/splitwise-splid-wechseln). Einen Flatastic-Import gibt es nicht, Altdaten legt ihr bei Bedarf von Hand neu an. Die Kasse im Überblick beschreibt die Seite [WG-Kasse](/wg-kasse).',
+				'Ausgaben teilt ihr gleichmäßig, nach Anteilen oder mit eigenen Beträgen, auf den Cent genau. ManaWG zeigt Salden und schlägt Ausgleiche mit wenigen Überweisungen vor. Dazu kommen Fixkosten und eine Monatsabrechnung. Falls eure Ausgaben aus Splitwise, Splid, Tricount oder Settle Up als CSV-Datei vorliegen, lassen sie sich mit Vorschau importieren, siehe [Umstieg](/splitwise-splid-wechseln). Einen Flatastic-Import gibt es nicht, Altdaten legt ihr bei Bedarf von Hand neu an. Die Kasse im Überblick beschreibt die Seite [WG-Kasse](/wg-kasse).',
 			],
 			[
 				'Einkauf, Pinnwand und Chat',
-				'Die Einkaufsliste erkennt Duplikate und schlägt nach dem Abhaken vor, den Einkauf direkt als Ausgabe zu erfassen. Vorräte zeigen eine Menge und einen Schwellwert, und „Schnell nachfüllen“ schlägt fast Leeres vor. Die Pinnwand sammelt Infos und Entscheidungen der WG, im Chat antwortet ihr, reagiert mit Emojis und erwähnt Mitbewohner mit @.',
+				'Die Einkaufsliste erkennt Duplikate und schlägt nach dem Abhaken vor, den Einkauf direkt als Ausgabe zu erfassen. Erreicht ein Vorrat den Schwellwert, setzt ManaWG ihn auf die Einkaufsliste. „Schnell nachfüllen“ schlägt fast Leeres vor. Die Pinnwand sammelt Infos und Entscheidungen der WG, im Chat antwortet ihr, reagiert mit Emojis und erwähnt Mitbewohner mit @.',
 			],
 			[
 				'Was ManaWG nicht kann',
@@ -782,7 +781,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'tricount-alternative': {
 		link: 'Tricount-Alternative',
-		updated: '2026-12-11',
+		updated: '2026-12-22',
 		published: '2026-10-27',
 		title: 'Tricount-Alternative für WG und feste Gruppen | ManaWG',
 		description:
@@ -828,7 +827,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Wann ManaWG besser passt',
-				'Ihr wohnt dauerhaft zusammen und teilt Ausgaben jeden Monat.\nMiete, Internet und Strom legt ihr einmal als Fixkosten an, im Rhythmus ganzer Monate. ManaWG bucht sie automatisch.\nDie Monatsabrechnung zeigt Gesamtsumme, Ausgaben je Kategorie und Überweisungsvorschläge mit wenigen Zahlungen.\nAn offene Beträge könnt ihr die Schuldner erinnern, mit Abkühlzeit gegen Dauerpiepen.\nPutzplan, Einkaufsliste und Kalender stehen in derselben App, dazu Pinnwand und Chat. Die Kasse im Detail beschreibt die Seite [WG-Kasse](/wg-kasse).',
+				'Ihr wohnt dauerhaft zusammen und teilt Ausgaben jeden Monat.\nMiete, Internet und Strom legt ihr einmal als Fixkosten an, im Rhythmus ganzer Monate. ManaWG bucht sie automatisch.\nDie Monatsabrechnung zeigt Gesamtsumme, Ausgaben je Kategorie und Überweisungsvorschläge mit wenigen Zahlungen.\nAn offene Beträge könnt ihr die Schuldner erinnern, frühestens wieder nach 48 Stunden.\nPutzplan, Einkaufsliste und Kalender stehen in derselben App, dazu Pinnwand und Chat. Die Kasse im Detail beschreibt die Seite [WG-Kasse](/wg-kasse).',
 			],
 			[
 				'Grenzen',
@@ -836,13 +835,13 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Umstieg von Tricount',
-				'Gleicht offene Beträge am besten in Tricount aus und startet in ManaWG ohne Altlasten. Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV-Datei, wählt im Import die Quelle Tricount CSV und prüft die Vorschau. Überweisungen zwischen Personen werden als Rückzahlungen markiert, Einnahmen und Zeilen in anderen Währungen als Euro stehen als nicht importiert in der Liste. Ohne so eine Datei lest ihr ein Bildschirmfoto der Ausgabenliste ein. Oder jemand trägt für jede Person, die noch Geld bekommt, eine Ausgabe mit ihr als Zahlerin ein und teilt sie von Hand auf die Schuldner auf. Wie ein Import abläuft, steht in der Anleitung zum [Umstieg](/splitwise-splid-wechseln).',
+				'Gleicht offene Beträge am besten in Tricount aus und beginnt in ManaWG mit leeren Salden. Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV-Datei, wählt im Import die Quelle Tricount CSV und prüft die Vorschau. Überweisungen zwischen Personen werden als Rückzahlungen markiert, Einnahmen und Zeilen in anderen Währungen als Euro stehen als nicht importiert in der Liste. Ohne so eine Datei lest ihr ein Bildschirmfoto der Ausgabenliste ein. Oder jemand trägt für jede Person, die noch Geld bekommt, eine Ausgabe mit ihr als Zahlerin ein und teilt sie von Hand auf die Schuldner auf. Wie ein Import abläuft, steht in der Anleitung zum [Umstieg](/splitwise-splid-wechseln).',
 			],
 		],
 		faq: [
 			[
 				'Kann ich Daten aus Tricount in ManaWG importieren?',
-				'Nur mit einer alten Datei: Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV und wählt im Import die Quelle Tricount CSV. Sonst lest ihr ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein. Ihr seht vorher eine Vorschau, und der Import lässt sich rückgängig machen. Übernommen werden nur Euro-Zeilen. Überweisungen zwischen Personen werden als Rückzahlungen markiert, Einnahmen und Zeilen in anderen Währungen werden nicht importiert. Ein Bildschirmfoto der Ausgabenliste lässt sich ebenfalls einlesen und vor dem Speichern korrigieren.',
+				'Nur mit einer alten Datei: Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV und wählt im Import die Quelle Tricount CSV. Sonst lest ihr ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein. Ihr seht vorher eine Vorschau, und der Import lässt sich rückgängig machen. Übernommen werden nur Euro-Zeilen. Überweisungen zwischen Personen werden als Rückzahlungen markiert, Einnahmen und Zeilen in anderen Währungen werden nicht importiert.',
 			],
 			[
 				'Kann ManaWG Fremdwährungen?',
@@ -864,14 +863,14 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'ourhome-alternative': {
 		link: 'OurHome-Alternative',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-10',
 		title: 'OurHome nicht mehr verfügbar? Kostenlose Alternative | ManaWG',
 		description:
 			'OurHome gibt es nicht mehr im App Store und bei Google Play. ManaWG ist eine kostenlose Alternative für WGs: Putzplan, WG-Kasse und Einkauf im Browser.',
 		h1: 'Eine OurHome-Alternative für WGs',
 		intro:
-			'OurHome lässt sich nicht mehr installieren: Der App-Store-Link auf der OurHome-Website findet keinen Eintrag mehr, Google Play meldet die Seite als nicht vorhanden (geprüft am 1. November 2026). Apps mit ähnlichem Namen im App Store stammen von anderen Anbietern. Im Folgenden beschreiben wir, wie ManaWG Putzplan und Kasse für WGs löst.',
+			'OurHome lässt sich nicht mehr installieren: Der App-Store-Link auf der OurHome-Website findet keinen Eintrag mehr, Google Play meldet die Seite als nicht vorhanden (geprüft am 1. November 2026). Apps mit ähnlichem Namen im App Store stammen von anderen Anbietern.',
 		sources: [
 			[
 				'OurHome bei Google Play (nicht mehr vorhanden)',
@@ -879,25 +878,18 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			['ManaWG WG-App', 'https://manawg.com/wg-app'],
 		],
-		tables: [
-			comparisonTable(
-				'OurHome',
-				[NOT_CHECKED, NOT_CHECKED, NOT_CHECKED, NOT_CHECKED, NOT_CHECKED, NOT_CHECKED, NOT_CHECKED],
-				'OurHome ist nicht mehr erhältlich, für den letzten Funktionsumfang gibt es keine aktuelle Quelle. Deshalb steht dort überall „nicht geprüft“. Die ManaWG-Spalte stammt aus der App.',
-			),
-		],
 		sections: [
 			[
-				'Fairness statt Punkte',
-				'Wenn jemand eine Aufgabe erledigt, schaut ManaWG, wer gerade am wenigsten ausgelastet ist, und weist diese Person zu. Gezählt werden zugewiesene und überfällige Aufgaben, Überfälliges zählt stärker. Wer schon viel zu tun hat, bekommt nicht noch mehr dazu. In der App steht unter „Danach“, wer dran ist. Wer verreist ist, trägt eine Abwesenheit ein und wird bei der nächsten Zuweisung übergangen. Schon zugewiesene Aufgaben bleiben bei der Person. Ein Belohnungssystem gibt es nicht. Die Funktion im Detail steht auf der Seite [WG-Putzplan-App](/putzplan).',
+				'Verteilung nach Auslastung',
+				'Wenn jemand eine Aufgabe erledigt, schaut ManaWG, wer gerade am wenigsten ausgelastet ist, und weist diese Person zu. Gezählt werden die zugewiesenen Aufgaben nach Aufwand und Häufigkeit, überfällige zählen stärker. In der App steht unter „Danach“, wer dran ist. Wer verreist ist, trägt eine Abwesenheit ein und wird bei der nächsten Zuweisung übergangen. Schon zugewiesene Aufgaben bleiben bei der Person. Punkte oder Belohnungen gibt es nicht. Die Funktion im Detail steht auf der Seite [WG-Putzplan-App](/putzplan).',
 			],
 			[
 				'Putzplan mit festem Rhythmus',
-				'Aufgaben wiederholen sich in Tagen oder Monaten und sind einem Mitglied zugewiesen. Ob Bad, Küche oder Müll: Ihr entscheidet, wie oft eine Aufgabe wiederkommt. Monatsintervalle bleiben kalendertreu. Erledigte Aufgaben bleiben als Historie sichtbar. Wer zuständig ist, bekommt morgens eine Push-Erinnerung, am Fälligkeitstag und am Tag danach.',
+				'Aufgaben wiederholen sich in Tagen oder Monaten und sind einem Mitglied zugewiesen. Ob Bad, Küche oder Müll: Ihr entscheidet, wie oft eine Aufgabe wiederkommt. Monatsintervalle bleiben kalendertreu. Erledigte Aufgaben bleiben als Historie sichtbar. Wer zuständig ist, bekommt morgens eine Push-Erinnerung, am Fälligkeitstag und am Tag danach, auf Wunsch auch am Tag davor.',
 			],
 			[
 				'Kasse und Putzplan in einer App',
-				'Ausgaben teilt ihr gleichmäßig oder mit eigenen Beträgen pro Person. ManaWG rechnet in Cent, die Anteile ergeben immer genau den Betrag. Jede Ausgabe bekommt eine von sechs Kategorien, etwa Lebensmittel oder Haushalt. Die App zeigt Salden und schlägt Überweisungen vor, damit wenige nötig sind. Bezahlt markiert ihr per Hand, ManaWG selbst überweist kein Geld. Mehr zur Abrechnung unter [WG-Kasse](/wg-kasse).',
+				'Ausgaben teilt ihr gleichmäßig, nach Anteilen oder mit eigenen Beträgen. ManaWG rechnet in Cent, die Anteile ergeben immer genau den Betrag. Jede Ausgabe bekommt eine von sechs Kategorien, etwa Lebensmittel oder Haushalt. Die App zeigt Salden und schlägt Überweisungen vor, damit wenige nötig sind. Bezahlt markiert ihr per Hand, ManaWG selbst überweist kein Geld. Mehr zur Abrechnung unter [WG-Kasse](/wg-kasse).',
 			],
 			[
 				'Fixkosten und Monatsabrechnung',
@@ -908,14 +900,14 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 				'Die Einkaufsliste gehört der ganzen WG. Wer einkauft, sieht, was schon abgehakt ist. Nach dem Abhaken fragt ManaWG, ob ihr den Einkauf direkt als Ausgabe erfassen wollt. Dazu kommen eine Vorratsübersicht, ein Kalender mit Abo für Apple oder Google Kalender, Pinnwand und Chat.',
 			],
 			[
-				'Web statt Store',
-				'ManaWG läuft unter app.manawg.com und lässt sich auf dem Home-Bildschirm installieren. Die Daten liegen zentral auf dem Server, nicht auf einem einzelnen Gerät. Aktionen ohne Netz merkt sich die App und sendet sie später nach. Anmelden könnt ihr euch mit Google oder per E-Mail-Code, ein Passwort ist nicht nötig. Beitreten geht per Einladungslink oder E-Mail-Einladung. Wer noch andere Apps prüfen will, findet [alle WG-Apps im Vergleich](/beste-wg-app).',
+				'Im Browser',
+				'ManaWG läuft unter app.manawg.com und lässt sich auf dem Home-Bildschirm installieren. Die Daten liegen auf dem Server. Aktionen ohne Netz merkt sich die App und sendet sie später nach. Anmelden könnt ihr euch mit Google oder per E-Mail-Code, ein Passwort ist nicht nötig. Beitreten geht per Einladungslink oder E-Mail-Einladung. Wer noch andere Apps prüfen will, findet [alle WG-Apps im Vergleich](/beste-wg-app).',
 			],
 		],
 		faq: [
 			[
 				'Gibt es in ManaWG Punkte oder Belohnungen?',
-				'Nein. ManaWG verteilt Aufgaben nach Auslastung: Je Person zählen zugewiesene und überfällige Aufgaben, Abwesenheiten werden berücksichtigt. Punkte oder Belohnungen gibt es nicht.',
+				'Nein. ManaWG verteilt Aufgaben nach Auslastung: Gezählt werden die zugewiesenen Aufgaben nach Aufwand und Häufigkeit, überfällige zählen stärker. Wer abwesend ist, wird übergangen. Punkte oder Belohnungen gibt es nicht.',
 			],
 			[
 				'Kostet ManaWG etwas?',
@@ -937,7 +929,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	faq: {
 		link: 'Häufige Fragen',
-		updated: '2026-12-13',
+		updated: '2026-12-22',
 		published: '2026-10-09',
 		title: 'Häufige Fragen zu ManaWG: Kosten, Anmeldung, Datenort',
 		description:
@@ -965,11 +957,11 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Wie werden Ausgaben aufgeteilt?',
-				'Bei jeder Ausgabe wählt ihr, wer beteiligt ist, und teilt gleichmäßig oder mit eigenen Beträgen pro Person, auf den Cent genau. Die [WG-Kasse](/wg-kasse) zeigt den Saldo pro Person und schlägt Ausgleiche mit wenigen Überweisungen vor. Überwiesen wird außerhalb der App, ihr markiert den Betrag danach als bezahlt.',
+				'Bei jeder Ausgabe wählt ihr, wer beteiligt ist, und teilt gleichmäßig, nach Anteilen oder mit eigenen Beträgen, auf den Cent genau. Die [WG-Kasse](/wg-kasse) zeigt den Saldo pro Person und schlägt Ausgleiche mit wenigen Überweisungen vor. Überwiesen wird außerhalb der App, ihr markiert den Betrag danach als bezahlt.',
 			],
 			[
 				'Wie funktioniert der Putzplan?',
-				'Im [Putzplan](/putzplan) hat jede Aufgabe einen Rhythmus in Tagen oder Monaten. Beim Erledigen wählt ManaWG die Person mit der geringsten Auslastung; gezählt werden zugewiesene und überfällige Aufgaben. Wer abwesend ist, wird übergangen. Punkte oder Belohnungen gibt es nicht.',
+				'Im [Putzplan](/putzplan) hat jede Aufgabe einen Rhythmus in Tagen oder Monaten. Beim Erledigen wählt ManaWG die Person mit der geringsten Auslastung. Gezählt werden die zugewiesenen Aufgaben nach Aufwand und Häufigkeit, überfällige zählen stärker. Wer abwesend ist, wird übergangen. Punkte oder Belohnungen gibt es nicht.',
 			],
 			[
 				'Was passiert, wenn jemand verreist ist?',
@@ -1033,20 +1025,20 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Hat ManaWG etwas mit WireGuard zu tun?',
-				'Nein. WireGuard ist ein VPN-Protokoll. ManaWG steht für Wohngemeinschaft (WG) und ist eine Haushalts-App.',
+				'Nein. WireGuard ist ein VPN-Protokoll. ManaWG ist eine Haushalts-App, WG steht für Wohngemeinschaft.',
 			],
 		],
 	},
 	'ueber-manawg': {
 		link: 'Über ManaWG',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'Was ist ManaWG? Die kostenlose WG-App im Überblick',
 		description:
 			'ManaWG ist eine kostenlose Open-Source-WG-App für Ausgaben, Einkauf, Putzplan, Kalender, Pinnwand und Chat. Fakten, Betreiber, Abgrenzung zu WireGuard.',
 		h1: 'Was ist ManaWG?',
 		intro:
-			'ManaWG ist eine kostenlose Open-Source-Web-App für Wohngemeinschaften, auf Deutsch, Englisch und Spanisch. Sie bündelt Ausgaben teilen, Einkaufsliste, Putzplan, Kalender, Pinnwand und Chat. ManaWG hat nichts mit dem VPN-Protokoll WireGuard zu tun.',
+			'ManaWG ist eine kostenlose Open-Source-Web-App für Wohngemeinschaften, auf Deutsch, Englisch und Spanisch. Sie bündelt Ausgaben teilen, Einkaufsliste, Putzplan, Kalender, Pinnwand und Chat.',
 		sources: [
 			['Impressum', '/impressum'],
 			['Datenschutz', '/datenschutz'],
@@ -1063,15 +1055,11 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Funktionen',
-				'Ausgaben gleichmäßig oder mit eigenen Beträgen teilen, Fixkosten und Monatsabrechnung, Import von CSV-Dateien aus Splitwise, Splid, Tricount und Settle Up, Einkaufsliste mit Vorräten, Putzplan mit fairer Rotation und Abwesenheiten, Kalender mit Kalender-Abo, Pinnwand, Chat und Push-Erinnerungen. Eine Bankanbindung und Überweisungen aus der App gibt es nicht. Die Einzelheiten stehen unter [WG-App](/wg-app), der Vergleich mit Splitwise unter [Splitwise-Alternative](/splitwise-alternative), häufige Fragen unter [Häufige Fragen](/faq).',
+				'Ausgaben gleichmäßig, nach Anteilen oder mit eigenen Beträgen teilen, Fixkosten und Monatsabrechnung, Import von CSV-Dateien aus Splitwise, Splid, Tricount und Settle Up, Einkaufsliste mit Vorräten, Putzplan mit fairer Rotation und Abwesenheiten, Kalender mit Kalender-Abo, Pinnwand, Chat und Push-Erinnerungen. Eine Bankanbindung und Überweisungen aus der App gibt es nicht. Die Einzelheiten stehen unter [WG-App](/wg-app), der Vergleich mit Splitwise unter [Splitwise-Alternative](/splitwise-alternative), häufige Fragen unter [Häufige Fragen](/faq).',
 			],
 			[
 				'Betreiber und Kontakt',
 				'Betreiber ist Abubakar Abditube. ManaWG wird privat und nicht kommerziell betrieben. Kontakt: info@manawg.com.',
-			],
-			[
-				'Abgrenzung: ManaWG und WireGuard',
-				'Der Name wird manchmal mit WireGuard verwechselt, einem VPN-Protokoll. Beide haben nichts miteinander zu tun. ManaWG steht für eine Wohngemeinschaft (WG), nicht für WireGuard.',
 			],
 			[
 				'Für wen die App gedacht ist',

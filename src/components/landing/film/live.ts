@@ -240,7 +240,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	);
 	await Promise.all(
 		pictures.map(async (img) => {
-			// The plates of the first scenes get their addresses one after the other (Film.tsx)
+			// The banquet gets its address only once the opening is there (Film.tsx)
 			while (!img.src && !gone.aborted) await new Promise((done) => setTimeout(done, 100));
 			await img.decode().catch(() => {});
 		}),

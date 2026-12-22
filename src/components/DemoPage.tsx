@@ -3,6 +3,8 @@ import { LanguageLinks } from '@/components/LanguageLinks';
 import { PLATES } from '@/components/landing/film/plates';
 import { appUrl } from '@/lib/app-origin';
 import { type FullLocale, localiseHref } from '@/lib/locale';
+import { LEGAL_PAGES } from '@/lib/page-metadata';
+import { ui } from '@/topics/registry';
 import s from './DemoPage.module.css';
 
 const TEXT = {
@@ -10,8 +12,6 @@ const TEXT = {
 		home: '/',
 		frame: '/app-demo/index.html',
 		heading: 'WG-App-Demo ohne Anmeldung',
-		example:
-			'Seht an Beispieldaten, wer „Blumen für den Balkon“ bezahlt hat und wer wem etwas schuldet.',
 		start: 'Erstellt eure WG in der App und ladet die anderen per Link ein.',
 		cta: 'WG erstellen',
 		frameTitle: 'ManaWG-Demo mit Beispieldaten',
@@ -20,7 +20,6 @@ const TEXT = {
 		home: '/en',
 		frame: '/app-demo-en/index.html',
 		heading: 'Try ManaWG without an account',
-		example: 'See with sample data who paid for “Flowers for the balcony” and who owes what.',
 		start: 'Create your own flat in the app, then invite a flatmate with a link.',
 		cta: 'Create your flat',
 		frameTitle: 'ManaWG demo with sample data',
@@ -43,7 +42,6 @@ export function DemoPage({ locale }: { locale: FullLocale }) {
 			<main className="contents">
 				<section className={s.words}>
 					<h1>{t.heading}</h1>
-					<p>{t.example}</p>
 					<p className={s.start}>{t.start}</p>
 				</section>
 				{/* The one primary action of the page */}
@@ -66,6 +64,13 @@ export function DemoPage({ locale }: { locale: FullLocale }) {
 				/>
 				<iframe src={t.frame} title={t.frameTitle} className={s.app} />
 			</main>
+			<footer className={s.legal}>
+				{(['notice', 'privacy'] as const).map((page) => (
+					<Link key={page} href={LEGAL_PAGES[page][locale].path} prefetch={false}>
+						{ui(locale).legal[page]}
+					</Link>
+				))}
+			</footer>
 		</div>
 	);
 }

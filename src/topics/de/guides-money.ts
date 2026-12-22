@@ -1,6 +1,5 @@
 // Guides about money, shopping and finding flatmates. General tips, not legal advice.
 // Only name features that really exist in manawg-app.
-import type { FullLocale } from '../../lib/locale.ts';
 import {
 	dayShares,
 	EXAMPLE_BILL_CENT,
@@ -10,7 +9,6 @@ import {
 	personDays,
 } from '../day-split.ts';
 import { euro, rentShares } from '../rent-calculator.ts';
-import { balances, EXAMPLE_NAMES, EXAMPLE_PAID_CENT, settle } from '../settle-up.ts';
 import type { Topic } from '../types.ts';
 
 // Rent example of the calculator page: values come from rentShares, not from hand.
@@ -28,16 +26,6 @@ const LICENCE_FEE_QUARTER_CENT = LICENCE_FEE_MONTH_CENT * 3;
 // Free expenses per day according to the Splitwise help centre (kb.splitwise.com/pro/what-is-splitwise-pro, as of 27 Oct 2026).
 const SPLITWISE_DAILY_LIMIT = 4;
 
-// Example of the settle-up page: the numbers come from the same functions as the calculator.
-const SETTLE_NAMES = EXAMPLE_NAMES;
-const SETTLE_TOTAL = EXAMPLE_PAID_CENT.reduce((a, b) => a + b, 0);
-const SETTLE_BALANCE = balances(EXAMPLE_PAID_CENT);
-const SETTLE_TRANSFERS = settle(SETTLE_BALANCE);
-const signed = (cent: number, locale: FullLocale = 'de') =>
-	`${cent > 0 ? '+' : ''}${euro(cent, locale)}`;
-const list = (items: string[], and: string) =>
-	items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`;
-
 // Example of the by-days page: the numbers come from the same functions as the calculator.
 const DAY_DAYS = EXAMPLE_PEOPLE.map((p) => personDays(EXAMPLE_PERIOD, p.from, p.to) ?? 0);
 const DAY_ALL = DAY_DAYS.reduce((a, b) => a + b, 0);
@@ -51,18 +39,18 @@ const DAY_NAMES = EXAMPLE_PEOPLE.map((p) => p.name);
 export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	'wg-kosten-aufteilen': {
 		link: 'WG-Kosten aufteilen',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'WG-Kosten fair aufteilen: drei Modelle mit Beispiel | ManaWG',
 		description:
-			'So teilt ihr in der WG Miete und gemeinsame Einkäufe fair auf: drei Modelle mit Beispielrechnung, Ausgleich ohne Überweisungschaos und Regeln gegen Streit.',
+			'So teilt ihr in der WG Miete und gemeinsame Einkäufe fair auf: drei Modelle mit Beispielrechnung, Ausgleich am Monatsende und feste Regeln.',
 		h1: 'WG-Kosten fair aufteilen',
 		intro:
-			'Geld ist der häufigste Streitpunkt in Wohngemeinschaften, und selten geht es um große Summen. Meist fehlt eine Regel, auf die sich alle geeinigt haben. Hier steht, welche Kosten es gibt, welche Aufteilung sich bewährt hat und wie ihr den Überblick behaltet.',
+			'Hier steht, welche Kosten es gibt, welche Aufteilung sich bewährt hat und wie ihr den Überblick behaltet.',
 		sections: [
 			[
 				'Welche Kosten in einer WG anfallen',
-				'Es gibt drei Gruppen. Erstens die festen Kosten, die jeden Monat gleich sind: Miete, Nebenkosten-Vorauszahlung, Internet, Strom. Zweitens die gemeinsamen laufenden Ausgaben für die [Haushaltskasse](/wg-haushaltskasse) wie Spülmittel, Klopapier, Putzmittel und gemeinsame Lebensmittel. Drittens Einmaliges, etwa ein neuer Staubsauger oder die Küchenausstattung. Wer die drei Gruppen trennt, streitet seltener, weil für jede eine eigene Regel gelten kann.',
+				'Es gibt drei Gruppen. Erstens die festen Kosten, die jeden Monat gleich sind: Miete, Nebenkosten-Vorauszahlung, Internet, Strom. Zweitens die gemeinsamen laufenden Ausgaben für die [Haushaltskasse](/wg-haushaltskasse) wie Spülmittel, Klopapier, Putzmittel und gemeinsame Lebensmittel. Drittens Einmaliges, etwa ein neuer Staubsauger oder die Küchenausstattung. Für jede Gruppe könnt ihr eine eigene Regel festlegen.',
 			],
 			[
 				'Modell 1: Alles gleich teilen',
@@ -70,15 +58,15 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Modell 2: Miete nach Zimmergröße, Rest gleich',
-				'Bei sehr unterschiedlichen Zimmern ist ein gleicher Mietanteil selten fair. Eine gängige Möglichkeit ist, die Miete nach Quadratmetern zu verteilen und Gemeinschaftskosten wie Internet und Strom gleich zu teilen. Beispiel: Ein Zimmer mit 20 m² in einer Wohnung mit 80 m² Gesamtfläche trägt 25 Prozent der Miete. Gemeinschaftsflächen wie Küche und Bad rechnet ihr dabei nach Köpfen oder anteilig zu den Zimmern dazu. Wie das geht, zeigt [WG-Miete nach Zimmergröße aufteilen](/wg-miete-rechner) mit Rechner. Wichtig ist, dass alle die Rechnung gesehen und zugestimmt haben.',
+				'Bei sehr unterschiedlichen Zimmern ist ein gleicher Mietanteil selten fair. Eine gängige Möglichkeit ist, die Miete nach Quadratmetern zu verteilen und Gemeinschaftskosten wie Internet und Strom gleich zu teilen. Küche, Bad und Flur könnt ihr dabei gleichmäßig auf alle Personen verteilen. Formel, Beispiel und Rechner stehen unter [WG-Miete nach Zimmergröße aufteilen](/wg-miete-rechner). Wichtig ist, dass alle die Rechnung gesehen und zugestimmt haben.',
 			],
 			[
 				'Modell 3: Jeder zahlt, was er verursacht',
-				'Für Einkäufe und Einzelnes passt es oft besser, nur die Beteiligten zahlen zu lassen. Wer Bier für den eigenen Geburtstag kauft, teilt diese Ausgabe nicht mit der ganzen WG. In der [WG-Kasse von ManaWG](/wg-kasse) legt ihr bei jeder Ausgabe fest, wer beteiligt ist, und teilt gleichmäßig oder mit eigenen Beträgen pro Person. Die Anteile ergeben immer genau den Betrag.',
+				'Für Einkäufe und Einzelnes passt es oft besser, nur die Beteiligten zahlen zu lassen. Wer Bier für den eigenen Geburtstag kauft, teilt diese Ausgabe nicht mit der ganzen WG. In der [WG-Kasse von ManaWG](/wg-kasse) legt ihr bei jeder Ausgabe fest, wer beteiligt ist, und teilt gleichmäßig, nach Anteilen oder mit eigenen Beträgen. Die Anteile ergeben immer genau den Betrag.',
 			],
 			[
-				'Ausgleichen ohne Überweisungschaos',
-				'Wenn jeder mal für alle zahlt, entstehen [Schulden in alle Richtungen](/schulden-mitbewohner). Sinnvoll ist, nicht jede Ausgabe einzeln zu begleichen, sondern am Monatsende den Saldo zu betrachten. Aus den Salden lässt sich ableiten, wer wem etwas überweisen sollte, und zwar mit wenigen Überweisungen. ManaWG berechnet diese Vorschläge automatisch, überweist aber selbst nichts: Ihr markiert Ausgleiche als bezahlt. Den Ausgleich probiert ihr mit dem [Rechner „Wer schuldet wem?“](/wer-schuldet-wem-rechner) ohne Konto aus.',
+				'Ausgleichen am Monatsende',
+				'Wenn jeder mal für alle zahlt, entstehen [Schulden in alle Richtungen](/schulden-mitbewohner). Sinnvoll ist, nicht jede Ausgabe einzeln zu begleichen, sondern am Monatsende den Saldo zu betrachten. Aus den Salden lässt sich ableiten, wer wem etwas überweisen sollte, und zwar mit wenigen Überweisungen. ManaWG berechnet diese Vorschläge automatisch, überweist aber selbst nichts: Ihr markiert Ausgleiche als bezahlt. Die Überweisungen könnt ihr ohne Konto mit dem [Rechner „Wer schuldet wem?“](/wer-schuldet-wem-rechner) berechnen.',
 			],
 			[
 				'Regeln, die Streit vermeiden',
@@ -177,7 +165,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'wg-nebenkosten': {
 		link: 'WG-Nebenkosten',
-		updated: '2026-11-26',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'WG-Nebenkosten, Strom und Internet fair aufteilen | ManaWG',
 		description:
@@ -196,11 +184,11 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Beispiel: Nachzahlung bei Wechsel in der WG',
-				'Beispiel für eine vereinbarte gleiche Verteilung nach Wohndauer, ohne individuelle Verbrauchsdaten: Die Abrechnung für das Vorjahr ergibt 360 Euro Nachzahlung. A und B haben das ganze Jahr in der WG gewohnt, C ist nach acht Monaten ausgezogen, D für die letzten vier Monate eingezogen. Zusammen sind das 12 + 12 + 8 + 4 = 36 Personenmonate, also 10 Euro pro Monat: A und B zahlen je 120 Euro, C 80 Euro und D 40 Euro. Ein Guthaben verteilt ihr genauso. Wollt ihr nicht nach Monaten, sondern tagesgenau rechnen, nimmt euch der [Rechner für Nebenkosten nach Tagen](/nebenkosten-tagesgenau-rechner) die Zählarbeit ab.',
+				'Beispiel für eine vereinbarte gleiche Verteilung nach Wohndauer, ohne individuelle Verbrauchsdaten: Die Abrechnung für das Vorjahr ergibt 360 Euro Nachzahlung. A und B haben das ganze Jahr in der WG gewohnt, C ist nach acht Monaten ausgezogen, D für die letzten vier Monate eingezogen. Zusammen sind das 12 + 12 + 8 + 4 = 36 Personenmonate, also 10 Euro pro Monat: A und B zahlen je 120 Euro, C 80 Euro und D 40 Euro. Ein Guthaben verteilt ihr genauso. Für eine tagesgenaue Aufteilung gibt es den [Rechner für Nebenkosten nach Tagen](/nebenkosten-tagesgenau-rechner).',
 			],
 			[
 				'Nach Köpfen oder nach Zimmergröße?',
-				'Nach Köpfen ist einfach. Alternativ könnt ihr nach Zimmerfläche aufteilen, etwa wenn die Zimmer unterschiedlich groß sind. Beispiel: Zimmer mit 20, 16 und 14 Quadratmetern ergeben Anteile von 40, 32 und 28 Prozent. Bei 300 Euro Nebenkosten zahlen die drei 120, 96 und 84 Euro. Ihr könnt auch verschiedene Schlüssel vereinbaren; die Heizkostenabrechnung des Vermieters kann eigene Vorgaben haben. Wie ihr die Miete selbst nach Zimmergröße teilt, rechnet der [WG-Mietrechner](/wg-miete-rechner) vor.',
+				'Nach Köpfen ist einfach. Alternativ könnt ihr nach Zimmerfläche aufteilen, etwa wenn die Zimmer unterschiedlich groß sind. Ihr könnt auch verschiedene Schlüssel vereinbaren; die Heizkostenabrechnung des Vermieters kann eigene Vorgaben haben. Wie ihr die Miete selbst nach Zimmergröße teilt, rechnet der [WG-Mietrechner](/wg-miete-rechner) vor.',
 			],
 			[
 				'Strom und Gas',
@@ -212,7 +200,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Rundfunkbeitrag',
-				'Der Rundfunkbeitrag wird pro Wohnung erhoben, nicht pro Person. In einer WG zahlt ihn daher nur eine Person, und die Kosten werden unter allen aufgeteilt. Beachtet, dass sich Regelungen ändern können, und prüft die aktuelle Lage beim Beitragsservice. Mehr dazu steht im Ratgeber [Rundfunkbeitrag in der WG](/rundfunkbeitrag-wg).',
+				'Der Rundfunkbeitrag wird pro Wohnung erhoben, nicht pro Person. In einer WG zahlt ihn daher nur eine Person, und die Kosten werden unter allen aufgeteilt. Mehr dazu steht im Ratgeber [Rundfunkbeitrag in der WG](/rundfunkbeitrag-wg).',
 			],
 			[
 				'Monatsabrechnung als Überblick',
@@ -251,7 +239,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'rundfunkbeitrag-wg': {
 		link: 'Rundfunkbeitrag in der WG',
-		updated: '2026-10-27',
+		updated: '2026-12-22',
 		published: '2026-10-27',
 		title: 'Rundfunkbeitrag in der WG: wer zahlt, wie teilen | ManaWG',
 		description:
@@ -266,7 +254,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Jemand zahlt bereits: So meldet ihr euch ab',
-				'Zahlt in eurer WG schon jemand, braucht ihr kein eigenes Beitragskonto. Meldet in diesem Fall euer Konto ab. Haltet dafür am besten Name und Beitragsnummer der Person bereit, die den Beitrag zahlt, und fragt sie zuerst danach. Eure eigene steht auf den Schreiben des Beitragsservice, etwa auf der Anmeldebestätigung oder dem Kontoauszug, und hat neun Stellen. Die Abmeldung läuft über das Formular „Wohnung abmelden“ auf rundfunkbeitrag.de und ist nur unter bestimmten Voraussetzungen möglich. Welche Angaben das Formular verlangt, seht ihr dort. Reagiert auf Briefe des Beitragsservice, damit für dieselbe Wohnung kein zweites Konto stehen bleibt.',
+				'Zahlt in eurer WG schon jemand, braucht ihr kein eigenes Beitragskonto. Meldet in diesem Fall euer Konto ab. Haltet dafür am besten Name und Beitragsnummer der Person bereit, die den Beitrag zahlt, und fragt sie zuerst danach. Eure eigene steht auf den Schreiben des Beitragsservice, etwa auf der Anmeldebestätigung oder dem Kontoauszug, und hat neun Stellen. Die Abmeldung läuft über das Formular „Wohnung abmelden“ auf rundfunkbeitrag.de und ist nur unter bestimmten Voraussetzungen möglich. Reagiert auf Briefe des Beitragsservice, damit für dieselbe Wohnung kein zweites Konto stehen bleibt.',
 			],
 			[
 				'Den Beitrag teilen',
@@ -313,7 +301,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Wie melde ich mich ab, wenn mein Mitbewohner zahlt?',
-				'Über das Formular „Wohnung abmelden“ auf rundfunkbeitrag.de. Ihr braucht eure eigene Beitragsnummer, und die Abmeldung ist nur unter bestimmten Voraussetzungen möglich. Haltet außerdem Name und Beitragsnummer der zahlenden Person bereit. Welche Angaben das Formular verlangt, seht ihr dort.',
+				'Über das Formular „Wohnung abmelden“ auf rundfunkbeitrag.de. Ihr braucht eure eigene Beitragsnummer, und die Abmeldung ist nur unter bestimmten Voraussetzungen möglich. Haltet außerdem Name und Beitragsnummer der zahlenden Person bereit.',
 			],
 			[
 				'Wer haftet, wenn der Beitrag nicht bezahlt wird?',
@@ -350,14 +338,14 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'wg-haushaltskasse': {
 		link: 'WG-Haushaltskasse',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'WG-Haushaltskasse: Bargeld, Konto oder App? | ManaWG',
 		description:
 			'Gemeinsame Haushaltskasse in der WG: Bargeldkasse, Gemeinschaftskonto oder App? Vor- und Nachteile, Beispielrechnung, Regeln und Abrechnung ohne Streit.',
 		h1: 'Die WG-Haushaltskasse: drei Wege',
 		intro:
-			'Klopapier, Putzmittel, Spülmaschinentabs: Kleinkram summiert sich und sorgt für Reibung. Eine gemeinsame Kasse kann das lösen, wenn klar ist, wie sie geführt wird. Hier stehen die drei üblichen Wege mit ihren Vor- und Nachteilen, eine Beispielrechnung und die Regeln, die bei jedem Weg gelten sollten.',
+			'Klopapier, Putzmittel und Spülmaschinentabs könnt ihr über eine gemeinsame Kasse bezahlen, wenn klar ist, wie sie geführt wird. Hier stehen die drei üblichen Wege mit ihren Vor- und Nachteilen, eine Beispielrechnung und die Regeln, die bei jedem Weg gelten sollten.',
 		sections: [
 			[
 				'Was in die Haushaltskasse gehört',
@@ -373,7 +361,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Weg 3: Ausgaben erfassen und ausgleichen',
-				'Statt Geld vorzuhalten, zahlt jeder, was gerade fehlt, und trägt den Betrag ein, zum Beispiel direkt nach dem Einkauf von der [gemeinsamen Einkaufsliste](/wg-einkauf-organisieren). Am Monatsende zeigen die Salden, wer wem etwas schuldet. Wie ihr offene Salden fair ausgleicht, steht unter [Schulden unter Mitbewohnern](/schulden-mitbewohner). Es gibt keinen Bestand, den jemand verwalten muss, und niemand streckt dauerhaft Geld vor. In [ManaWG als WG-Kasse](/wg-kasse) teilt ihr gleichmäßig oder mit eigenen Beträgen pro Person, ordnet jede Ausgabe einer Kategorie zu und seht, wofür das Geld geht. Die App schlägt Ausgleiche mit wenigen Überweisungen vor. Ihr überweist selbst und markiert als bezahlt. Wer bisher Splitwise oder Splid nutzt, übernimmt die Altdaten per CSV-Import, siehe [Umstieg](/splitwise-splid-wechseln). Was ManaWG im Vergleich zu Splid zusätzlich abdeckt, zeigt die [Splid-Alternative](/splid-alternative).',
+				'Statt Geld vorzuhalten, zahlt jeder, was gerade fehlt, und trägt den Betrag ein, zum Beispiel direkt nach dem Einkauf von der [gemeinsamen Einkaufsliste](/wg-einkauf-organisieren). Am Monatsende zeigen die Salden, wer wem etwas schuldet. Wie ihr offene Salden fair ausgleicht, steht unter [Schulden unter Mitbewohnern](/schulden-mitbewohner). Es gibt keinen Bestand, den jemand verwalten muss, und niemand streckt dauerhaft Geld vor. In der [WG-Kasse von ManaWG](/wg-kasse) teilt ihr gleichmäßig, nach Anteilen oder mit eigenen Beträgen, ordnet jede Ausgabe einer Kategorie zu und seht, wofür das Geld geht. Die App schlägt Ausgleiche mit wenigen Überweisungen vor. Ihr überweist selbst und markiert als bezahlt.',
 			],
 			[
 				'Beispielrechnung',
@@ -401,38 +389,38 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'schulden-mitbewohner': {
 		link: 'Schulden in der WG',
-		updated: '2026-11-06',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'Schulden unter Freunden und Mitbewohnern klären | ManaWG',
 		description:
 			'Geld unter Freunden oder Mitbewohnern geschuldet? So haltet ihr Schulden fest, sprecht sie an, gleicht sie aus und wisst, wann sie verjähren. Mit Beispiel.',
 		h1: 'Schulden unter Mitbewohnern und Freunden ausgleichen',
 		intro:
-			'Kleine Beträge vergisst man leicht, und genau deshalb stauen sie sich auf. Nach ein paar Monaten weiß niemand mehr, wer wem was schuldet, und die Stimmung leidet. Das gilt unter Freunden genauso wie in der WG. Hier steht, wie ihr Schulden festhaltet, ansprecht und ausgleicht, was bei geliehenem Geld gilt und wann Schulden verjähren. Die Seite gibt einen Überblick und ersetzt keine Rechtsberatung.',
+			'Hier steht, wie ihr Schulden festhaltet, ansprecht und ausgleicht, was bei geliehenem Geld gilt und wann Schulden verjähren. Die Seite gibt einen Überblick und ersetzt keine Rechtsberatung.',
 		sections: [
 			[
 				'Warum Schulden entstehen',
-				'Jeder bezahlt mal für alle: Pizza, Einkauf, Reparatur, die Nachzahlung beim Strom. Ohne Aufzeichnung wissen nach einem Monat weder Gläubiger noch Schuldner, wie viel offen ist. Wer häufiger zahlt, fühlt sich ausgenutzt, wer seltener zahlt, merkt es oft gar nicht. Das Problem ist selten böser Wille, sondern fehlender Überblick.',
+				'Jeder bezahlt mal für alle: Pizza, Einkauf, Reparatur, die Nachzahlung beim Strom. Ohne Aufzeichnung weiß nach einem Monat niemand mehr, wie viel offen ist.',
 			],
 			[
 				'Sofort erfassen',
-				'Tragt jede Ausgabe direkt ein, solange der Beleg da ist. In [ManaWG als WG-Kasse](/wg-kasse) seht ihr jederzeit den Saldo pro Person. Die Anteile ergeben immer genau den Betrag. Bei gleichmäßiger Teilung wandert ein übrig bleibender Cent von Buchung zu Buchung weiter, damit nicht immer dieselbe Person ihn trägt.',
+				'Tragt jede Ausgabe direkt ein, solange der Beleg da ist. In der [WG-Kasse von ManaWG](/wg-kasse) seht ihr jederzeit den Saldo pro Person. Die Anteile ergeben immer genau den Betrag. Bei gleichmäßiger Teilung wandert ein übrig bleibender Cent von Buchung zu Buchung weiter, damit nicht immer dieselbe Person ihn trägt.',
 			],
 			[
 				'Ausgleichen mit wenigen Überweisungen',
-				'Wenn mehrere Personen einander Geld schulden, lassen sich die Salden verrechnen. Statt dass jeder jedem einzeln etwas überweist, reichen meist wenige Zahlungen. ManaWG schlägt Überweisungen vor, die mit wenigen Zahlungen alles ausgleichen. Überwiesen wird außerhalb der App, ihr markiert nur als bezahlt.',
+				'Wenn mehrere Personen einander Geld schulden, lassen sich die Salden verrechnen. Statt dass jeder jedem einzeln etwas überweist, reichen meist wenige Zahlungen. ManaWG schlägt diese Überweisungen vor. Überwiesen wird außerhalb der App, ihr markiert nur als bezahlt.',
 			],
 			[
 				'Beispiel mit vier Personen',
 				'In einer Vierer-WG hat Lea 120 Euro mehr bezahlt, als ihr Anteil war, Tim 20 Euro mehr. Jonas hat 80 Euro zu wenig gezahlt, Mia 60 Euro. Einzeln abgerechnet wären bis zu sechs Überweisungen nötig. Verrechnet reichen drei: Jonas überweist 80 Euro an Lea, Mia 40 Euro an Lea und 20 Euro an Tim. Danach stehen alle auf null. Mit euren eigenen Zahlen rechnet das der [Rechner „Wer schuldet wem?“](/wer-schuldet-wem-rechner).',
 			],
 			[
-				'Feste Termine statt ständiger Erinnerungen',
-				'Niemand mag es, wegen 4,50 Euro nachzufragen. Ein fester Ausgleichstag, etwa am Monatsersten, nimmt die Peinlichkeit heraus: Dann wird ausgeglichen, egal wie hoch der Betrag ist. ManaWG schickt am Monatsanfang eine Abrechnung per Mail mit den Überweisungsvorschlägen. Jede Person kann diese Mail abschalten.',
+				'Feste Ausgleichstermine',
+				'Vereinbart einen festen Ausgleichstag, etwa den Monatsersten. Dann wird ausgeglichen, egal wie hoch der Betrag ist, und niemand muss einzeln nachfragen. ManaWG schickt am Monatsanfang eine Abrechnung per Mail mit den Überweisungsvorschlägen. Jede Person kann diese Mail abschalten.',
 			],
 			[
 				'Wenn jemand mit offenen Beträgen auszieht',
-				'Beim [Auszug](/wg-auszug-checkliste) ist der einfachste Moment, alles zu klären, und der letzte, an dem alle noch in einer Wohnung sind. Bringt den Saldo der ausziehenden Person vor dem letzten Tag auf null. Steht noch eine [Nebenkostenabrechnung](/wg-nebenkosten) aus, vereinbart schriftlich, wie Nachzahlung oder Guthaben später verteilt werden, und tauscht Kontaktdaten aus. Wer danach erst hinterherschreibt, wartet oft lange.',
+				'Bringt den Saldo der ausziehenden Person vor dem [Auszug](/wg-auszug-checkliste) auf null. Steht noch eine [Nebenkostenabrechnung](/wg-nebenkosten) aus, vereinbart schriftlich, wie Nachzahlung oder Guthaben später verteilt werden, und tauscht Kontaktdaten aus.',
 			],
 			[
 				'Wenn alle gemeinsam haften',
@@ -506,7 +494,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	'wer-schuldet-wem-rechner': {
 		link: 'Wer-schuldet-wem-Rechner',
 		widget: { after: 'Rechner', kind: 'settle-up' },
-		updated: '2026-11-06',
+		updated: '2026-12-22',
 		published: '2026-11-06',
 		title: 'Wer schuldet wem? Rechner für WG und Freunde | ManaWG',
 		description:
@@ -524,21 +512,12 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 				'1. Alle Beträge werden in ganze Cent umgerechnet, es gibt keine Rundungsfehler.\n2. Die Summe wird durch die Zahl der Personen geteilt. Bleiben Cent übrig, tragen die ersten Personen der Liste je einen Cent mehr.\n3. Der Saldo einer Person ist ihr bezahlter Betrag minus ihr Anteil. Plus heißt, sie bekommt Geld, minus heißt, sie zahlt.\n4. Der Rechner sucht die kleinste Zahl an Überweisungen, die alle Salden auf null bringt. Bis 16 Personen probiert er dafür alle Möglichkeiten durch.\n5. Gibt es mehrere gleich gute Lösungen, entscheidet die Reihenfolge der Liste. Dieselben Eingaben ergeben immer dieselben Überweisungen, und sie gleichen jeden Saldo auf den Cent aus.',
 			],
 			[
-				'Beispiel mit vier Personen',
-				`${SETTLE_NAMES.map((name, i) => `${name} zahlt ${euro(EXAMPLE_PAID_CENT[i] ?? 0)}`).join(', ')}. Zusammen sind das ${euro(SETTLE_TOTAL)}, jeder Anteil liegt bei ${euro(SETTLE_TOTAL / SETTLE_NAMES.length)}. Die Salden: ${SETTLE_NAMES.map((name, i) => `${name} ${signed(SETTLE_BALANCE[i] ?? 0)}`).join(', ')}. ${SETTLE_TRANSFERS.length} Überweisungen reichen: ${list(
-					SETTLE_TRANSFERS.map(
-						(t) => `${SETTLE_NAMES[t.from]} zahlt ${SETTLE_NAMES[t.to]} ${euro(t.cent)}`,
-					),
-					'und',
-				)}. Danach steht jede Person auf null. Wie ihr solche Salden im Alltag klärt, steht unter [Schulden unter Mitbewohnern](/schulden-mitbewohner).`,
-			],
-			[
 				'Was der Rechner nicht kann',
 				'Er teilt immer gleichmäßig auf alle in der Liste. Ungleiche Anteile, Ausgaben nur für einen Teil der Gruppe, andere Währungen als Euro und Rückzahlungen, die schon geflossen sind, kennt er nicht. Wollt ihr die Miete nach Zimmergröße teilen, hilft der [WG-Mietrechner](/wg-miete-rechner), weitere Modelle stehen unter [WG-Kosten fair aufteilen](/wg-kosten-aufteilen). Für Ausgaben, die sich über Wochen ansammeln, ist ein Rechner mühsam, weil ihr alles immer wieder neu eintragen müsst.',
 			],
 			[
 				'Wie ManaWG das dauerhaft erledigt',
-				'In ManaWG tragt ihr jede Ausgabe ein, wenn sie anfällt: wer bezahlt hat, wer beteiligt ist, gleichmäßig oder mit eigenen Beträgen pro Person. Die App führt den Saldo jeder Person mit und schlägt daraus Überweisungen vor, nach demselben Verfahren wie dieser Rechner. Bis 16 offene Salden sucht sie die kleinste Zahl an Überweisungen unter allen Möglichkeiten, darüber nimmt sie ein einfacheres Verfahren, das mehr Überweisungen brauchen kann. ManaWG überweist nichts selbst: Ihr zahlt per Bank, bar oder wie ihr wollt und markiert den Ausgleich als bezahlt. Am Monatsanfang kommt eine Abrechnung per Mail mit den Vorschlägen, jede Person kann sie abschalten. Wie das aussieht, zeigt die [Demo ohne Anmeldung](/demo). Mehr zur Funktion steht unter [WG-Kasse](/wg-kasse).',
+				'In ManaWG tragt ihr jede Ausgabe ein, wenn sie anfällt: wer bezahlt hat, wer beteiligt ist, gleichmäßig, nach Anteilen oder mit eigenen Beträgen. Die App führt den Saldo jeder Person mit und schlägt daraus Überweisungen vor, nach demselben Verfahren wie dieser Rechner. Bis 16 offene Salden sucht sie die kleinste Zahl an Überweisungen unter allen Möglichkeiten, darüber nimmt sie ein einfacheres Verfahren, das mehr Überweisungen brauchen kann. ManaWG überweist nichts selbst: Ihr zahlt per Bank, bar oder wie ihr wollt und markiert den Ausgleich als bezahlt. Am Monatsanfang kommt eine Abrechnung per Mail mit den Vorschlägen, jede Person kann sie abschalten. Wie das aussieht, zeigt die [Demo ohne Anmeldung](/demo). Mehr zur Funktion steht unter [WG-Kasse](/wg-kasse).',
 			],
 			[
 				'Open Source',
@@ -567,7 +546,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	'nebenkosten-tagesgenau-rechner': {
 		link: 'Tagesgenau-Rechner',
 		widget: { after: 'Rechner', kind: 'day-split' },
-		updated: '2026-11-06',
+		updated: '2026-12-22',
 		published: '2026-11-06',
 		title: 'Nebenkosten tagesgenau aufteilen: Rechner | ManaWG',
 		description:
@@ -582,7 +561,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'So wird gerechnet',
-				'1. Der Betrag wird in ganze Cent umgerechnet, es gibt keine Rundungsfehler.\n2. Für jede Person werden die Tage gezählt, an denen sie im Zeitraum dort gewohnt hat. Der erste und der letzte Tag zählen beide mit: Vom 1. bis 31. Mai sind es 31 Tage, „von“ und „bis“ am selben Tag ergibt 1 Tag. Tage außerhalb des Zeitraums zählen nicht.\n3. Der Anteil einer Person ist der Betrag mal ihre Tage, geteilt durch die Summe der Tage aller Personen in der Liste. Wer doppelt so lange dort gewohnt hat, zahlt doppelt so viel.\n4. Der Kalender stimmt: Ein Schaltjahr hat 366 Tage, der 29. Februar zählt nur in einem Schaltjahr, und die Sommerzeit verschiebt keinen Tag.\n5. Jeder Anteil wird auf ganze Cent abgerundet. Die übrigen Cent bekommen einzeln die Personen mit den größten Nachkommastellen (Größte-Reste-Verfahren), bei Gleichstand die Person weiter oben in der Liste. So ergeben die Anteile immer genau die Rechnung, und kein Anteil weicht um einen Cent oder mehr vom genauen Wert ab.',
+				'1. Der Betrag wird in ganze Cent umgerechnet, es gibt keine Rundungsfehler.\n2. Für jede Person werden die Tage gezählt, an denen sie im Zeitraum dort gewohnt hat. Der erste und der letzte Tag zählen beide mit: Vom 1. bis 31. Mai sind es 31 Tage, „von“ und „bis“ am selben Tag ergibt 1 Tag. Tage außerhalb des Zeitraums zählen nicht.\n3. Der Anteil einer Person ist der Betrag mal ihre Tage, geteilt durch die Summe der Tage aller Personen in der Liste. Wer doppelt so lange dort gewohnt hat, zahlt doppelt so viel.\n4. Ein Schaltjahr hat 366 Tage, der 29. Februar zählt nur in einem Schaltjahr, und die Sommerzeit verschiebt keinen Tag.\n5. Jeder Anteil wird auf ganze Cent abgerundet. Die übrigen Cent bekommen einzeln die Personen mit den größten Nachkommastellen (Größte-Reste-Verfahren), bei Gleichstand die Person weiter oben in der Liste. So ergeben die Anteile immer genau die Rechnung, und kein Anteil weicht um einen Cent oder mehr vom genauen Wert ab.',
 			],
 			[
 				'Ein- und Auszugstag',
@@ -598,7 +577,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Was der Rechner nicht kann',
-				'Er verteilt die ganze Rechnung auf die eingetragenen Personentage. Tage, an denen niemand eingetragen ist, trägt deshalb keine Person allein, sie verteilen sich auf alle. Verbrauch pro Person, ungleiche Gewichte und andere Währungen als Euro kennt er nicht. Er ersetzt weder die Abrechnung des Vermieters noch eine Rechtsberatung.',
+				'Er verteilt die ganze Rechnung auf die eingetragenen Personentage. Verbrauch pro Person, ungleiche Gewichte und andere Währungen als Euro kennt er nicht. Er ersetzt weder die Abrechnung des Vermieters noch eine Rechtsberatung.',
 			],
 			[
 				'Ergebnis in ManaWG eintragen',
@@ -636,7 +615,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Was ist mit Tagen, an denen niemand im Zimmer wohnt?',
-				'Der Rechner verteilt die ganze Rechnung auf die eingetragenen Personentage. Leere Tage trägt dadurch keine Person allein, sie verteilen sich auf alle. Wollt ihr das anders regeln, rechnet den Betrag für die leeren Tage vorher selbst heraus.',
+				'Der Rechner verteilt die ganze Rechnung auf die eingetragenen Personentage, die Kosten für leere Tage tragen also alle mit. Wollt ihr das anders regeln, rechnet den Betrag für die leeren Tage vorher selbst heraus.',
 			],
 			[
 				'Werden meine Eingaben gespeichert?',
@@ -644,7 +623,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Kann ManaWG Kosten nach Tagen teilen?',
-				'Nein. In ManaWG teilt ihr eine Ausgabe gleichmäßig oder tragt für jede Person einen eigenen Betrag ein. Die Beträge aus dem Rechner übernehmt ihr von Hand.',
+				'Nein. In ManaWG teilt ihr eine Ausgabe gleichmäßig, nach Anteilen oder mit eigenen Beträgen. Die Beträge aus dem Rechner übernehmt ihr von Hand.',
 			],
 		],
 	},
@@ -721,7 +700,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'splitwise-kostenlos': {
 		link: 'Splitwise kostenlos',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-27',
 		title: 'Splitwise kostenlos: Tageslimit und Pro | ManaWG',
 		description:
@@ -740,7 +719,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Wann das Limit in der WG stört',
-				'Wer jeden Einkauf gleich einträgt, kommt in einer WG schnell auf mehrere Einträge am Tag, etwa nach einem Großeinkauf mit getrennten Belegen. Ob das Limit für euch zählt, hängt davon ab, wie oft ihr eintragt.',
+				'Wer jeden Einkauf gleich einträgt, kommt in einer WG schnell auf mehrere Einträge am Tag, etwa nach einem Großeinkauf mit getrennten Belegen.',
 			],
 			[
 				'Was ihr tun könnt',
@@ -792,14 +771,14 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'wg-einkauf-organisieren': {
 		link: 'WG-Einkauf organisieren',
-		updated: '2026-10-21',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'Einkaufen in der WG: gemeinsam oder getrennt? | ManaWG',
 		description:
 			'Gemeinsame Kasse, geteilte Einkaufsliste oder jeder für sich: So organisiert ihr den Einkauf in der WG ohne Streit um Lebensmittel und Haushaltsbedarf.',
 		h1: 'Einkaufen in der WG organisieren',
 		intro:
-			'Wer isst wessen Butter? Wer kauft Klopapier? Der Einkauf gehört zu den Dingen, die in WGs ständig Reibung erzeugen. Dabei gibt es drei bewährte Modelle, die sich auch kombinieren lassen.',
+			'Für den Einkauf in der WG gibt es drei bewährte Modelle, die sich auch kombinieren lassen.',
 		sections: [
 			[
 				'Modell 1: Alles getrennt',
@@ -831,11 +810,11 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Vorräte im Blick behalten',
-				'Doppelt gekaufte Nudeln und leere Gewürzdosen sind Zeichen fehlender Übersicht. Ein Vorratsbereich zeigt, was knapp wird. In ManaWG schlagen die Vorräte vor, was ihr nachkaufen solltet, und übernehmen es in die Einkaufsliste.',
+				'In ManaWG führt ihr eine Vorratsliste. Erreicht ein Vorrat den Schwellwert, setzt ManaWG ihn automatisch auf die Einkaufsliste.',
 			],
 			[
-				'Abrechnen ohne Zettelwirtschaft',
-				'Kassenzettel in der Küche gehen verloren. Besser: Beträge sofort in die App eintragen. Beim Import lässt sich ein Foto oder Bildschirmfoto einer Ausgabenliste per Texterkennung einlesen und vor dem Speichern korrigieren. Am Monatsende zeigt der Saldo, wer wem wie viel schuldet. Wie eine gemeinsame Kasse funktioniert, steht unter [WG-Haushaltskasse](/wg-haushaltskasse).',
+				'Einkäufe abrechnen',
+				'Tragt Einkäufe gleich in die App ein, dann müsst ihr keine Kassenzettel sammeln. Am Monatsende zeigt der Saldo, wer wem wie viel schuldet. Wie eine gemeinsame Kasse funktioniert, steht unter [WG-Haushaltskasse](/wg-haushaltskasse).',
 			],
 		],
 		faq: [
@@ -859,14 +838,14 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'mitbewohner-finden': {
 		link: 'Mitbewohner finden',
-		updated: '2026-12-11',
+		updated: '2026-12-22',
 		published: '2026-10-19',
 		title: 'Mitbewohner gesucht: Textvorlage für die WG-Anzeige | ManaWG',
 		description:
 			'WG-Anzeige aufgeben: Textvorlage „Mitbewohner gesucht“, Titel mit Beispielen, alle Angaben als Tabelle, Konto bei WG-Gesucht, Fotos und Zeitplan.',
 		h1: 'Mitbewohner finden: WG-Anzeige schreiben und aufgeben',
 		intro:
-			'Ein Zimmer wird frei, und in wenigen Wochen soll jemand Neues einziehen. Damit es passt, kommt es auf eine ehrliche Anzeige, eine gute Auswahl und klare Absprachen vor dem Einzug an. Hier steht der Ablauf von der Anzeige bis zum ersten gemeinsamen Monat.',
+			'Ein Zimmer wird frei, und in wenigen Wochen soll jemand Neues einziehen. Hier steht der Ablauf von der Anzeige bis zum ersten gemeinsamen Monat.',
 		sections: [
 			[
 				'Vorher klären: Vermieter und Vertrag',
@@ -886,7 +865,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Was in eine gute WG-Anzeige gehört',
-				'Die Fakten zuerst: Größe des Zimmers, Warmmiete mit allen Nebenkosten, Einzugsdatum, Befristung, Lage und Verkehrsanbindung. Was Kürzel wie WM, KM und NK bedeuten, steht unter [WG-Anzeigen-Abkürzungen](/wg-abkuerzungen). Dann die WG selbst: Wie viele Personen, welches Alter, was macht ihr, wie viel Gemeinsames gibt es? Gute Fotos von Zimmer, Küche und Bad bei Tageslicht. Und ein ehrlicher Satz dazu, wie ihr Haushalt und Geld organisiert, etwa mit Putzplan und gemeinsamer Abrechnung in einer App. Das filtert Bewerber, die etwas ganz anderes suchen.',
+				'Die Fakten zuerst: Größe des Zimmers, Warmmiete mit allen Nebenkosten, Einzugsdatum, Befristung, Lage und Verkehrsanbindung. Was Kürzel wie WM, KM und NK bedeuten, steht unter [WG-Anzeigen-Abkürzungen](/wg-abkuerzungen). Dann die WG selbst: Wie viele seid ihr, wie alt, was macht ihr und wie viel macht ihr gemeinsam? Gute Fotos von Zimmer, Küche und Bad bei Tageslicht. Und ein Satz dazu, wie ihr Haushalt und Geld organisiert, etwa mit Putzplan und gemeinsamer Abrechnung in einer App. Das filtert Bewerber, die etwas ganz anderes suchen.',
 			],
 			[
 				'Kosten, Ablöse und Vertragsart angeben',
@@ -894,7 +873,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Der Anzeigentitel: Formel und Beispiele',
-				'Der Titel entscheidet, ob jemand die Anzeige öffnet. Nennt in dieser Reihenfolge Zimmergröße, Lage, Warmmiete und Einzugsdatum. Drei Beispiele: „16 m² in Dreier-WG, Leipzig-Connewitz, 420 Euro warm, ab 1.12.“, „12 m² Zimmer nahe der Uni, Göttingen, 340 Euro warm, ab sofort“, „20 m² mit Balkon, Köln-Ehrenfeld, 560 Euro warm, ab 1.3., befristet bis August“. Lasst Floskeln wie „tolle Lage“ weg, die Zahlen überzeugen mehr.',
+				'Der Titel entscheidet, ob jemand die Anzeige öffnet. Nennt in dieser Reihenfolge Zimmergröße, Lage, Warmmiete und Einzugsdatum. Drei Beispiele: „16 m² in Dreier-WG, Leipzig-Connewitz, 420 Euro warm, ab 1.12.“, „12 m² Zimmer nahe der Uni, Göttingen, 340 Euro warm, ab sofort“, „20 m² mit Balkon, Köln-Ehrenfeld, 560 Euro warm, ab 1.3., befristet bis August“. Lasst Floskeln wie „tolle Lage“ weg.',
 			],
 			[
 				'Mitbewohner gesucht: Textvorlage für die WG-Anzeige',
@@ -913,8 +892,8 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 				'Teilt den Link in WhatsApp-Gruppen, in Hochschul- und Stadtgruppen und über Instagram, und bittet Freunde, ihn weiterzuleiten. Nach dem Aufgeben bietet WG-Gesucht an, die Anzeige mit wenigen Klicks auf Facebook zu teilen; laut WG-Gesucht bringt ein Like im Schnitt 25 Prozent mehr Aufrufe (Angabe des Portals). Gebt beim Teilen immer den Link zur Anzeige mit, nicht nur ein Foto, damit Interessierte Preis, Termin und Bedingungen selbst nachlesen können. Antwortet auf Nachrichten, die daraus entstehen, genauso zügig wie auf die aus dem Portal.',
 			],
 			[
-				'Auswählen ohne Chaos',
-				'Bei beliebten Zimmern kommen schnell Dutzende Nachrichten, deshalb legt ihr fest, wer antwortet, und ladet nur Personen zum Casting ein, deren Nachricht zur WG passt. Entscheidet nach den Terminen zeitnah gemeinsam, sagt allen Eingeladenen ab, die es nicht geworden sind, und nutzt fürs Gespräch den [Ratgeber zum WG-Casting](/wg-casting-fragen).',
+				'Bewerber auswählen',
+				'Bei beliebten Zimmern kommen schnell Dutzende Nachrichten, deshalb legt ihr fest, wer antwortet, und ladet nur Personen zum Casting ein, deren Nachricht zur WG passt. Entscheidet nach den Terminen zeitnah gemeinsam und sagt allen Eingeladenen ab, die es nicht geworden sind.',
 			],
 			[
 				'Vor dem Einzug',
@@ -960,13 +939,13 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 						'Rückmeldung innerhalb von zwei Tagen',
 					],
 				],
-				note: 'Die Werte sind Beispiele, die Angaben zu Zimmer, Miete, Einzug und WG stammen aus dem Mustertext. Maßgeblich ist euer Mietvertrag.',
+				note: 'Die Werte sind Beispiele. Maßgeblich ist euer Mietvertrag.',
 			},
 		],
 		faq: [
 			[
 				'Was gehört in eine WG-Anzeige?',
-				'Zimmergröße, Warmmiete mit Nebenkosten, Einzugsdatum, Befristung, Lage, Fotos bei Tageslicht und eine ehrliche Beschreibung der WG und ihres Alltags.',
+				'Zimmergröße, Warmmiete mit Nebenkosten, Einzugsdatum, Befristung, Lage, Fotos bei Tageslicht und eine Beschreibung der WG und ihres Alltags.',
 			],
 			[
 				'Braucht man für einen neuen Mitbewohner die Erlaubnis des Vermieters?',
@@ -1002,14 +981,14 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'wg-kaution': {
 		link: 'Kaution in der WG',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'WG-Kaution: Höhe, Raten, Auszug und Rückzahlung | ManaWG',
 		description:
 			'Kaution in der WG: höchstens drei Nettokaltmieten, drei Raten, wer sie zahlt und verwahrt, was beim Auszug passiert und wie lange die Rückzahlung dauern darf.',
 		h1: 'Kaution in der WG: Höhe, Raten, Auszug und Rückzahlung',
 		intro:
-			'Die Kaution ist oft der größte Betrag, den ihr beim Einzug in eine WG auf einmal zahlt. Wohin sie geht und wer sie zurückzahlt, hängt davon ab, wie euer [Mietvertrag](/wg-mietvertrag) aufgebaut ist. Beim Auszug einer Person sorgt das regelmäßig für Fragen. Diese Seite fasst die Regeln aus § 551 BGB und die gängige Praxis zusammen und ersetzt keine Rechtsberatung. Bei konkreten Streitfällen helfen Mietervereine.',
+			'Die Kaution ist oft der größte Betrag, den ihr beim Einzug in eine WG auf einmal zahlt. Wohin sie geht und wer sie zurückzahlt, hängt davon ab, wie euer [Mietvertrag](/wg-mietvertrag) aufgebaut ist. Diese Seite fasst die Regeln aus § 551 BGB und die gängige Praxis zusammen und ersetzt keine Rechtsberatung. Bei konkreten Streitfällen helfen Mietervereine.',
 		sections: [
 			[
 				'Höhe: höchstens drei Nettokaltmieten',
@@ -1049,7 +1028,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Was ManaWG dabei kann und was nicht',
-				'ManaWG hat keine eigene Funktion für die Kaution, hilft aber an anderer Stelle. Legt Kaltmiete und Nebenkosten als getrennte Fixkosten in der [WG-Kasse](/wg-kasse) an, dann seht ihr jederzeit, welche Kaltmiete der Kaution zugrunde liegt. Streckt eine Person die Kaution für andere vor, könnt ihr den Betrag als einmalige Ausgabe eintragen und nur die Beteiligten auswählen. Der Saldo zeigt dann, wer wem etwas schuldet. Beträge tragt ihr in Euro ein. Wer welchen Anteil eingezahlt hat, haltet ihr außerhalb der App schriftlich fest.',
+				'ManaWG hat keine eigene Funktion für die Kaution. Streckt eine Person die Kaution für andere vor, könnt ihr den Betrag in der [WG-Kasse](/wg-kasse) als einmalige Ausgabe eintragen und nur die Beteiligten auswählen. Der Saldo zeigt dann, wer wem etwas schuldet. Wer welchen Anteil eingezahlt hat, haltet ihr außerhalb der App schriftlich fest.',
 			],
 		],
 		tables: [

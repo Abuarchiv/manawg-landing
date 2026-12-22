@@ -50,11 +50,11 @@ export const de: HomeCopy = {
 		},
 		{
 			name: 'Kalender',
-			text: 'Zeigt Termine und Putzaufgaben und erinnert am Vortag. Ihr könnt ihn per iCal auf dem Handy abonnieren.',
+			text: 'Zeigt Termine und Putzaufgaben. An Termine erinnert euch die App am Vortag, und ihr könnt sie per iCal auf dem Handy abonnieren.',
 		},
 		{
 			name: 'Monatsabrechnung',
-			text: 'Am Monatsende bekommt ihr eine Übersicht aller Ausgaben, auch per E-Mail. Zahlungen tragt ihr in der App ein.',
+			text: 'Am Monatsanfang bekommt ihr eine Übersicht aller Ausgaben des Vormonats, auch per E-Mail. Zahlungen tragt ihr in der App ein.',
 		},
 	],
 	install: {
@@ -104,7 +104,6 @@ export const de: HomeCopy = {
 		questions: 'Fragen',
 		guides: 'Ratgeber',
 		account: 'Konto',
-		invite: 'WG beitreten',
 		login: 'Anmelden',
 		legal: 'Rechtliches',
 		legalNotice: 'Impressum',

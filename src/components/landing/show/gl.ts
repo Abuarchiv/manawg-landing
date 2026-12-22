@@ -38,8 +38,6 @@ export interface Slab extends Pose {
 	back: Face;
 	/** Share of the shadow this slab throws on the column. */
 	shade?: number;
-	/** Makes room for the words (Plate). */
-	ends?: boolean;
 	/** Made of glass and metal, with a black frame round the screen. */
 	phone?: boolean;
 	/** What has been taken off the screen of a phone and left an empty place there: middle (from the middle of the screen, to
@@ -867,7 +865,7 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			gl.uniform1f(u.uThick as WebGLUniformLocation, t.d);
 			gl.uniform1i(u.uPhone as WebGLUniformLocation, t.phone ? 1 : 0);
 			gl.uniform2f(u.uMode as WebGLUniformLocation, fm, bm);
-			part(u, t.ends);
+			part(u);
 			const gaps = (t.gone ?? []).slice(0, GAPS);
 			gl.uniform1i(u.uGaps as WebGLUniformLocation, gaps.length);
 			if (gaps.length) {

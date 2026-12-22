@@ -82,7 +82,7 @@ const SHOWS: readonly (readonly [Screen, Screen?, number?, number?])[] = [
 	['chores'],
 	['pinboard', 'chat', 3.11, 3.2],
 	['calendar'],
-	['statement', 'settled', 5.1, 5.2],
+	['statement'],
 ];
 /** The phone at a place of the way, seen by the eye that s stands for. */
 export function lead(q: number, s: Stage): Phone {
@@ -214,8 +214,14 @@ const calendar: Station = (t, out, _, on, lang) => {
 	);
 };
 
-/** The month is added up; then nobody owes anybody anything. So it stays: this is the end of the way. */
-const settling: Station = (t, out, _, on, lang) =>
-	lift(out, UI[lang], on, 'even', ease(0.2, 0.32, t), 0.8, 1.14);
+/** The month is added up, and so it stays: this is the end of the way. */
+const statement: Station = () => {};
 
-export const STATIONS: readonly Station[] = [expenses, shopping, chores, board, calendar, settling];
+export const STATIONS: readonly Station[] = [
+	expenses,
+	shopping,
+	chores,
+	board,
+	calendar,
+	statement,
+];

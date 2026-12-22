@@ -30,14 +30,14 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 	'putzplan-erstellen': {
 		link: 'Putzplan erstellen',
 		widget: { after: 'Putzplan-Generator: in einer Minute zum Plan', kind: 'rota-generator' },
-		updated: '2026-11-08',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'Putzplan selber erstellen: Wochenplan & Generator | ManaWG',
 		description:
 			'Putzplan selber erstellen in fünf Schritten: Aufgaben nach Raum und Rhythmus, Wochenplan als Tabelle, Punktesystem und kostenloser Generator für eure Namen.',
 		h1: 'Putzplan erstellen: Schritt für Schritt für Haushalt und WG',
 		intro:
-			'Ein Putzplan scheitert selten an der Faulheit, sondern an unklaren Aufgaben und an Plänen, die niemand pflegt. In fünf Schritten kommt ihr zu einem Plan für Haushalt oder WG: Aufgaben nach Räumen sammeln, Aufwand schätzen, auf die Woche verteilen, fair zuteilen und sichtbar machen.',
+			'In fünf Schritten kommt ihr zu einem Plan für Haushalt oder WG: Aufgaben nach Räumen sammeln, Aufwand schätzen, auf die Woche verteilen, fair zuteilen und sichtbar machen.',
 		sections: [
 			[
 				'In fünf Schritten zum Putzplan',
@@ -49,19 +49,19 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Schritt 1: Aufgaben nach Räumen sammeln',
-				'Schreibt auf, was regelmäßig anfällt, und ordnet es den Räumen zu. Je konkreter die Aufgabe, desto weniger Diskussion: „Bad putzen“ ist besser als „Hygiene“. Legt fest, was dazugehört, etwa Waschbecken, Dusche, WC und Boden. Jede Aufgabe bekommt einen Rhythmus: täglich, wöchentlich, alle 14 Tage oder monatlich. Die Tabelle zeigt ein Beispiel für eine typische WG-Wohnung. Streicht darin, was bei euch nicht anfällt.',
+				'Schreibt auf, was regelmäßig anfällt, und ordnet es den Räumen zu. Je konkreter die Aufgabe, desto weniger Diskussion: Schreibt „Bad putzen“, nicht „Hygiene“. Legt fest, was dazugehört, etwa Waschbecken, Dusche, WC und Boden. Jede Aufgabe bekommt einen Rhythmus: täglich, wöchentlich, alle 14 Tage oder monatlich. Die Tabelle zeigt ein Beispiel für eine typische WG-Wohnung. Streicht darin, was bei euch nicht anfällt.',
 			],
 			[
 				'Kühlschrank und Spülmaschine',
-				'Diese beiden Ecken der Küche fallen gern durch, weil sie keinem gehören. Gebt ihnen eigene Zeilen im Plan. Der Kühlschrank wird alle zwei Wochen durchgesehen: Abgelaufenes entsorgen, Fächer abwischen. Die Spülmaschine wird täglich ausgeräumt und ab und zu am Sieb gereinigt. Wer dabei merkt, dass etwas fehlt, trägt es ein: In ManaWG zeigen die Vorräte, was knapp wird, und schlagen vor, was ihr nachkaufen solltet, mehr dazu bei der [gemeinsamen Einkaufsliste](/einkaufsliste).',
+				'Beide werden leicht vergessen, weil sie niemandem gehören. Gebt ihnen eigene Zeilen im Plan. Der Kühlschrank wird alle zwei Wochen durchgesehen: Abgelaufenes entsorgen, Fächer abwischen. Die Spülmaschine wird täglich ausgeräumt und ab und zu am Sieb gereinigt. Wer dabei merkt, dass etwas fehlt, trägt es ein: Erreicht in ManaWG ein Vorrat den Schwellwert, kommt er automatisch auf die [gemeinsame Einkaufsliste](/einkaufsliste).',
 			],
 			[
 				'Schritt 2: Aufwand schätzen',
-				'Fair heißt nicht, dass alle gleich viele Aufgaben haben, sondern ungefähr gleich viel Zeit putzen. Schätzt die Zeiten für eure Wohnung einmal gemeinsam, dann gibt es später weniger Streit über ungleiche Lasten. Wer den Müll übernimmt, kann deshalb zusätzlich den Flur oder den Kühlschrank bekommen.',
+				'Verteilt die Arbeit so, dass alle ungefähr gleich lange putzen. Schätzt die Zeiten für eure Wohnung einmal gemeinsam, dann gibt es später weniger Streit über ungleiche Lasten. Wer den Müll übernimmt, kann deshalb zusätzlich den Flur oder den Kühlschrank bekommen.',
 			],
 			[
 				'Wie viel Zeit kostet der Plan pro Person?',
-				'Rechnet vor dem Start einmal nach, was der Plan kostet. Die vier Wochenaufgaben aus den Richtwerten oben (Bad, Küche, Böden sowie Müll und Pfand) summieren sich auf etwa 90 bis 125 Minuten pro Woche. Verteilt auf vier Personen sind das rund 22 bis 31 Minuten, bei drei Personen 30 bis 42 und zu zweit 45 bis 63 Minuten. Täglich Anfallendes und seltene Aufgaben kommen dazu. Zeigt die Rechnung für eure Wohnung deutlich mehr, streicht Aufgaben oder verlängert den Rhythmus, statt den Plan mit Disziplin zu retten.',
+				'Rechnet vor dem Start einmal nach, was der Plan kostet. Die vier Wochenaufgaben aus den Richtwerten oben (Bad, Küche, Böden sowie Müll und Pfand) summieren sich auf etwa 90 bis 125 Minuten pro Woche. Verteilt auf vier Personen sind das rund 22 bis 31 Minuten, bei drei Personen 30 bis 42 und zu zweit 45 bis 63 Minuten. Täglich Anfallendes und seltene Aufgaben kommen dazu. Zeigt die Rechnung für eure Wohnung deutlich mehr, streicht Aufgaben oder verlängert den Rhythmus.',
 			],
 			[
 				'Schritt 3: Auf die Woche verteilen',
@@ -72,7 +72,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 				'Ein Putzplan arbeitet mit drei Ebenen: täglich, wöchentlich und seltener. Was täglich anfällt, erledigt jede Person nebenbei, in den Plan gehören davon nur gemeinsam genutzte Geräte wie die Spülmaschine. Was wöchentlich anfällt, bildet den eigentlichen Wochenplan und wechselt zwischen den Personen. Alles, was seltener ansteht, verteilt ihr getrennt davon, sonst wird die Woche zu voll.',
 			],
 			[
-				'Selten, aber nicht vergessen: Quartal, Halbjahr, Jahr',
+				'Seltener: Quartal, Halbjahr, Jahr',
 				'Was nur selten anfällt, gehört trotzdem in den Plan, sonst wird es vergessen oder bleibt an einer Person hängen. Legt dafür eigene Rhythmen fest: vierteljährlich, halbjährlich und jährlich. Verteilt diese Aufgaben nicht in die Woche, sondern reihum, etwa eine pro Monat. So bleibt der Wochenplan schlank, und trotzdem hat jede seltene Aufgabe einen Termin und einen Namen. Handtücher und Bettwäsche wäscht in der Regel jede Person für sich, haltet aber auch dafür einen gemeinsamen Rhythmus fest. Die Tabelle zeigt Beispiele, die Abstände sind Richtwerte und hängen von Wohnung und Gewohnheiten ab.',
 			],
 			[
@@ -81,7 +81,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Punktesystem: Aufwand fair zählen',
-				'Beim Punktesystem zählt nicht die Zahl der Aufgaben, sondern der Aufwand. Legt fest, wie viel Zeit ein Punkt ist, etwa fünf Minuten, und gebt jeder Aufgabe Punkte nach den Richtwerten aus Schritt 2. Am Monatsende sollten alle ungefähr gleich viele Punkte haben. Das ist genauer als eine reine Rotation, verlangt aber, dass jemand mitzählt. Beispiel für drei Personen: Anna übernimmt das Bad mit 8 Punkten, Ben die Böden mit 7, Cem Küche und Müll mit zusammen 7. In der nächsten Woche tauscht ihr, damit niemand dauerhaft beim Bad bleibt. Wer die Aufgaben lieber ohne Punkte nach Auslastung verteilen lässt, findet den Vergleich bei der [Flatastic-Alternative ohne Punktesystem](/flatastic-alternative).',
+				'Beim Punktesystem zählt der Aufwand jeder Aufgabe. Legt fest, wie viel Zeit ein Punkt ist, etwa fünf Minuten, und gebt jeder Aufgabe Punkte nach den Richtwerten aus Schritt 2. Am Monatsende sollten alle ungefähr gleich viele Punkte haben. Das ist genauer als eine reine Rotation, verlangt aber, dass jemand mitzählt. Beispiel für drei Personen: Anna übernimmt das Bad mit 8 Punkten, Ben die Böden mit 7, Cem Küche und Müll mit zusammen 7. In der nächsten Woche tauscht ihr, damit niemand dauerhaft beim Bad bleibt. Wer die Aufgaben lieber ohne Punkte nach Auslastung verteilen lässt, findet den Vergleich bei der [Flatastic-Alternative ohne Punktesystem](/flatastic-alternative).',
 			],
 			[
 				'Schritt 5: Sichtbar machen und pflegen',
@@ -97,12 +97,12 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Fertig statt selbst bauen',
-				'Die [Putzplan-Vorlage zum Ausdrucken](/putzplan-vorlage) gibt es als Tabelle, als PDF und Excel-Datei und als CSV-Download. Sie enthält fertige Rotationen für zwei, drei, vier und fünf Personen und einen Generator für eure Namen.\nDie [Putzplan-App](/putzplan) von ManaWG wiederholt Aufgaben in Tagen oder Monaten und bestimmt nach Auslastung, wer als Nächstes dran ist: Zugewiesene und überfällige Aufgaben zählen, überfällige stärker. Abwesende werden übersprungen, und an fällige zugewiesene Aufgaben erinnert ManaWG per Push. Wer früher OurHome genutzt hat, findet Ersatz unter [OurHome-Alternative](/ourhome-alternative).',
+				'Die [Putzplan-Vorlage zum Ausdrucken](/putzplan-vorlage) gibt es als Tabelle, als PDF und Excel-Datei und als CSV-Download. Sie enthält fertige Rotationen für zwei, drei, vier und fünf Personen und einen Generator für eure Namen.\nDie [Putzplan-App](/putzplan) von ManaWG wiederholt Aufgaben in Tagen oder Monaten und bestimmt nach Auslastung, wer als Nächstes dran ist: Zugewiesene Aufgaben zählen nach Aufwand und Häufigkeit, überfällige stärker. Abwesende werden übersprungen, und an fällige zugewiesene Aufgaben erinnert ManaWG per Push. Wer früher OurHome genutzt hat, findet Ersatz unter [OurHome-Alternative](/ourhome-alternative).',
 			],
 		],
 		tables: [
 			{
-				after: 'Selten, aber nicht vergessen: Quartal, Halbjahr, Jahr',
+				after: 'Seltener: Quartal, Halbjahr, Jahr',
 				title: 'Beispiel: seltene Aufgaben',
 				header: ['Rhythmus', 'Beispiele', 'So verteilt ihr es'],
 				rows: [
@@ -239,7 +239,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Wie verteile ich Aufgaben fair?',
-				'Nach Zeitaufwand, nicht nach der Zahl der Aufgaben. Schätzt die Zeiten gemeinsam, und lasst die Aufgaben rotieren, damit niemand dauerhaft beim unbeliebten Bad bleibt. Wer eine kurze Aufgabe wie den Müll hat, bekommt eine zweite dazu.',
+				'Verteilt nach Zeitaufwand. Schätzt die Zeiten gemeinsam, und lasst die Aufgaben rotieren, damit niemand dauerhaft beim unbeliebten Bad bleibt. Wer eine kurze Aufgabe wie den Müll hat, bekommt eine zweite dazu.',
 			],
 			[
 				'Wie funktioniert ein Putzplan mit Punkten?',
@@ -270,7 +270,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			kind: 'rota-generator',
 			csv: '/putzplan-vorlage.csv',
 		},
-		updated: '2026-11-08',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'WG-Putzplan-Vorlage: PDF & Excel, 2 bis 5 Personen | ManaWG',
 		description:
@@ -293,7 +293,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Putzplan-Generator: Namen eintragen, Plan drucken',
-				'Tragt zwei bis sechs Namen ein, wählt die Aufgaben und die Zahl der Wochen, und der Plan steht da. Er lässt sich drucken, auch als PDF speichern, oder als CSV herunterladen. Die fertigen Dateien oben sind für zwei bis fünf Personen mit den Standardaufgaben. Nichts wird gespeichert, ihr braucht kein Konto. Der Generator rotiert der Reihe nach. Die App verteilt zusätzlich nach überfälligen Aufgaben und überspringt Abwesende.',
+				'Tragt zwei bis sechs Namen ein, wählt die Aufgaben und die Zahl der Wochen, dann erscheint der Plan. Er lässt sich drucken, auch als PDF speichern, oder als CSV herunterladen. Die fertigen Dateien oben sind für zwei bis fünf Personen mit den Standardaufgaben. Nichts wird gespeichert, ihr braucht kein Konto. Der Generator rotiert der Reihe nach. Die App verteilt dagegen nach Auslastung und überspringt Abwesende.',
 			],
 			[
 				'Vorlage für drei und fünf Personen',
@@ -400,60 +400,15 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 	},
 	'wg-regeln': {
 		link: 'WG-Regeln',
-		updated: '2026-12-15',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'WG-Regeln: Vorlage mit 10 Regeln zum Übernehmen | ManaWG',
 		description:
-			'Vorlage mit zehn WG-Regeln für Ruhezeiten, Besuch, Putzen, Kühlschrank und Geld. Mit Spielraum, Folgen bei Verstößen und Aushang zum Ausfüllen.',
-		h1: 'WG-Regeln: Vorlage mit zehn Regeln, die funktionieren',
+			'Vorlage mit zehn WG-Regeln für Ruhezeiten, Besuch, Putzen, Kühlschrank und Geld, mit Folgen bei Verstößen.',
+		h1: 'WG-Regeln: Vorlage mit zehn Regeln',
 		intro:
-			'Viele WGs haben entweder gar keine Regeln oder einen langen Katalog, an den sich niemand hält. Gute WG-Regeln sind kurz, konkret und von allen beschlossen, meist reichen zehn auf einer Seite. Unten steht eine Vorlage mit zehn Regeln zum Übernehmen, danach ein Aushang mit Lücken zum Ausfüllen, die einzelnen Bereiche und Beispiele, welche Folgen ihr bei Verstößen vereinbaren könnt.',
+			'Viele WGs haben entweder gar keine Regeln oder einen langen Katalog, an den sich niemand hält. Gute WG-Regeln sind kurz, konkret und von allen beschlossen, meist reichen zehn auf einer Seite. Unten steht eine Vorlage mit zehn Regeln zum Übernehmen, danach die einzelnen Bereiche und Beispiele, welche Folgen ihr bei Verstößen vereinbaren könnt.',
 		tables: [
-			{
-				after: 'Vorlage: zehn WG-Regeln zum Übernehmen',
-				title: 'Regeln mit Spielraum',
-				header: ['Bereich', 'Standard aus der Vorlage', 'Spielraum'],
-				rows: [
-					[
-						'Ruhezeiten',
-						'unter der Woche ab 22 Uhr, am Wochenende ab Mitternacht',
-						'in Prüfungsphasen gilt eine Leise-Zeit nach Absprache',
-					],
-					[
-						'Besuch',
-						'Übernachtungsgäste willkommen, ab der vierten Nacht vorher absprechen',
-						'Feiern einen Tag vorher ankündigen, Endzeit absprechen',
-					],
-					[
-						'Geschirr',
-						'am selben Tag spülen oder einräumen',
-						'nach einem Abend mit Gästen am nächsten Morgen',
-					],
-					[
-						'Kühlschrank',
-						'ein eigenes Fach je Person',
-						'Gemeinsames im extra Fach, Fremdes nur nach Frage',
-					],
-					['Anschaffungen', 'über 30 Euro vorher absprechen', 'Betrag an euer Budget anpassen'],
-					[
-						'Putzplan',
-						'Wechsel jede Woche, Abwesende werden übersprungen',
-						'Tauschen erlaubt, wenn es vorher abgesprochen ist',
-					],
-					[
-						'Gemeinsame Kosten',
-						'Putzmittel, Klopapier und Spülmittel zahlen alle',
-						'private Lebensmittel bleiben privat',
-					],
-					[
-						'Abrechnung',
-						'Ausgaben sofort eintragen, am Monatsersten ausgleichen',
-						'kleine Beträge auch alle zwei Monate',
-					],
-					['WG-Runde', 'einmal im Monat', 'nach der Testphase auch seltener'],
-				],
-				note: 'Die Werte sind Beispiele, keine Vorschrift. Mietvertrag und Hausordnung gehen vor.',
-			},
 			{
 				after: 'Wenn jemand Regeln wiederholt bricht',
 				title: 'Folgen, die ihr vorher vereinbaren könnt',
@@ -489,16 +444,8 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 				'1. Unter der Woche ist ab 22 Uhr Ruhe, am Wochenende ab Mitternacht.\n2. Partys werden mindestens einen Tag vorher angekündigt.\n3. Übernachtungsgäste sind willkommen, mehr als drei Nächte sprechen wir vorher ab.\n4. Geschirr wird am selben Tag gespült oder in die Spülmaschine geräumt.\n5. Der Putzplan rotiert wöchentlich, wer verreist ist, wird übersprungen und holt nichts nach.\n6. Jede Person hat ein eigenes Fach im Kühlschrank, Fremdes wird nur nach Frage gegessen.\n7. Putzmittel, Klopapier und Spülmittel zahlen alle gemeinsam, private Lebensmittel jede Person selbst.\n8. Anschaffungen über 30 Euro für die WG werden vorher abgesprochen.\n9. Ausgaben werden sofort eingetragen und am Monatsersten ausgeglichen.\n10. Einmal im Monat gibt es eine kurze WG-Runde, in der Regeln angepasst werden können.',
 			],
 			[
-				'Aushang zum Ausfüllen: die Vorlage mit Lücken',
-				'1. Ruhe ist unter der Woche ab ____ Uhr, am Wochenende ab ____ Uhr.\n2. Partys kündigen wir ____ Tage vorher an und sprechen die Endzeit ab.\n3. Übernachtungsgäste sind willkommen, ab der ____. Nacht in Folge sprechen wir es vorher ab.\n4. Geschirr wird spätestens ____ gespült oder eingeräumt.\n5. Der Putzplan wechselt jeden ____. Wer eine Aufgabe nicht schafft, tauscht vorher oder holt sie nach.\n6. Im Kühlschrank hat jede Person ein Fach, Gemeinsames liegt im Fach ____.\n7. Gemeinsam zahlen wir: ____. Selbst zahlt jede Person: ____.\n8. Anschaffungen für die WG über ____ Euro sprechen wir vorher ab.\n9. Ausgaben tragen wir sofort ein und gleichen sie am ____ aus.\n10. Die WG-Runde ist am ____ jedes Monats um ____ Uhr.',
-			],
-			[
-				'Geltung und Unterschriften',
-				'Ergänzt unter dem Aushang: Diese Regeln gelten ab ____, die Testphase läuft bis ____. Unterschriften: ____',
-			],
-			[
 				'So einigt ihr euch auf WG-Regeln: Ablauf für den ersten Abend',
-				'1. Themen sammeln: Jede Person schreibt zehn Minuten lang auf, was im Alltag wichtig ist oder schon genervt hat.\n2. Sortieren: Behaltet nur, was mehr als eine Person betrifft, und ordnet es den Bereichen der Vorlage zu.\n3. Zahlen festlegen: Uhrzeiten, Nächte, Beträge und Fristen schreibt ihr konkret auf, nicht „spät“ oder „länger“.\n4. Abstimmen: Eine Regel gilt, wenn alle zustimmen. Wer nicht zustimmt, nennt den Grund, dann sucht ihr einen Kompromiss.\n5. Aufhängen und testen: Druckt den Aushang aus oder haltet ihn als Entscheidung auf der Pinnwand fest, tragt Start und Ende der Testphase ein und legt den Termin der ersten WG-Runde fest. Feinheiten klärt ihr dort.',
+				'1. Themen sammeln: Jede Person schreibt zehn Minuten lang auf, was im Alltag wichtig ist oder schon genervt hat.\n2. Sortieren: Behaltet nur, was mehr als eine Person betrifft, und ordnet es den Bereichen der Vorlage zu.\n3. Zahlen festlegen: Uhrzeiten, Nächte, Beträge und Fristen schreibt ihr konkret auf, nicht „spät“ oder „länger“.\n4. Abstimmen: Eine Regel gilt, wenn alle zustimmen. Wer nicht zustimmt, nennt den Grund, dann sucht ihr einen Kompromiss.\n5. Aufhängen und testen: Druckt die Regeln als Aushang aus oder haltet sie als Entscheidung auf der Pinnwand fest, tragt Start und Ende der Testphase ein und legt den Termin der ersten WG-Runde fest. Feinheiten klärt ihr dort.',
 			],
 			[
 				'Ruhezeiten und Lärm',
@@ -514,7 +461,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Haushalt und Sauberkeit',
-				'Haltet fest, wer wann welche Aufgabe übernimmt, und was „sauber“ bedeutet. Ein Putzplan mit festen Aufgaben und Erinnerungen ersetzt Diskussionen. Wie er entsteht, steht unter [Putzplan erstellen](/putzplan-erstellen), und eine [Putzplan-Vorlage zum Ausdrucken](/putzplan-vorlage) ist ein guter Anfang. Geschirr gehört nicht über Nacht in die Spüle, Gemeinschaftsräume bleiben nutzbar: solche Mini-Regeln verhindern die meisten Konflikte.',
+				'Haltet fest, wer wann welche Aufgabe übernimmt, und was „sauber“ bedeutet. Dafür eignet sich ein Putzplan mit festen Aufgaben und Erinnerungen. Wie er entsteht, steht unter [Putzplan erstellen](/putzplan-erstellen), und eine [Putzplan-Vorlage zum Ausdrucken](/putzplan-vorlage) ist ein guter Anfang. Legt auch kleine Regeln fest, etwa dass Geschirr nicht über Nacht in der Spüle bleibt.',
 			],
 			[
 				'Was heißt „sauber genug“? Ein Mindeststandard',
@@ -546,19 +493,19 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Rauchen, Haustiere und Instrumente',
-				'Diese drei Punkte sorgen für den meisten Ärger, wenn sie vorher nicht besprochen sind. Klärt, ob in der Wohnung oder nur auf dem Balkon geraucht wird, ob Haustiere erlaubt sind (der Mietvertrag kann hier Grenzen setzen) und zu welchen Zeiten geübt werden darf. Am besten fragt ihr das schon beim [WG-Casting](/wg-casting-fragen).',
+				'Klärt vorher, ob in der Wohnung oder nur auf dem Balkon geraucht wird, ob Haustiere erlaubt sind (der Mietvertrag kann hier Grenzen setzen) und zu welchen Zeiten geübt werden darf. Am besten fragt ihr das schon beim [WG-Casting](/wg-casting-fragen).',
 			],
 			[
 				'Regeln für neue Mitbewohner',
-				'Wer neu einzieht, kennt die gewachsenen Absprachen nicht. Zeigt die Regeln vor dem Einzug, nicht erst beim ersten Streit, und fragt, ob etwas davon nicht passt. Nach einem Monat lohnt eine kurze Runde: Was ist ungewohnt, was soll sich ändern? So fühlen sich neue Leute als Teil der WG und nicht als Gast mit Pflichten.',
+				'Wer neu einzieht, kennt die gewachsenen Absprachen nicht. Zeigt die Regeln vor dem Einzug, nicht erst beim ersten Streit, und fragt, ob etwas davon nicht passt. Nach einem Monat lohnt eine kurze Runde: Was ist ungewohnt, was soll sich ändern?',
 			],
 			[
 				'Testphase und Überprüfung',
-				'Beschließt Regeln nicht für immer. Vereinbart eine Testphase von vier Wochen und einen festen Termin, an dem ihr besprecht, was nicht funktioniert hat. Danach reicht die monatliche WG-Runde, wie sie Regel 10 der Vorlage vorsieht.',
+				'Vereinbart eine Testphase von vier Wochen und einen festen Termin, an dem ihr besprecht, was nicht funktioniert hat. Danach reicht die monatliche WG-Runde, wie sie Regel 10 der Vorlage vorsieht.',
 			],
 			[
 				'Wie ihr Regeln festhaltet',
-				'Schreibt sie an einen Ort, den alle sehen. In [ManaWG als WG-App](/wg-app) eignet sich die Pinnwand. Sie kennt die Beitragsarten Info, Frage, Problem, Bitte und Entscheidung. Haltet eine Regel als Entscheidung fest; die Karte bittet die anderen um ein „Passt“. Wichtige Beiträge könnt ihr fixieren und geklärte Fragen als geklärt markieren. Ein Beschluss gilt, wenn alle zugestimmt haben, und lässt sich in der monatlichen WG-Runde anpassen.',
+				'Schreibt sie an einen Ort, den alle sehen. In der [WG-App ManaWG](/wg-app) eignet sich dafür die Pinnwand. Sie kennt die Beitragsarten Info, Frage, Problem, Bitte und Entscheidung. Haltet eine Regel als Entscheidung fest; die Karte bittet die anderen um ein „Passt“. Wichtige Beiträge könnt ihr fixieren und geklärte Fragen als geklärt markieren. Ein Beschluss gilt, wenn alle zugestimmt haben, und lässt sich in der monatlichen WG-Runde anpassen.',
 			],
 			[
 				'Konflikte ansprechen',
@@ -608,20 +555,20 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Wie kann ich WG-Regeln ausdrucken?',
-				'Kopiert den Aushang mit Lücken von dieser Seite in ein Dokument, füllt ihn gemeinsam aus und druckt ihn. Hängt ihn gut sichtbar auf, etwa an die Küchentür. Digital haltet ihr Regeln in ManaWG als Pinnwand-Beitrag der Art Entscheidung fest.',
+				'Kopiert die zehn Regeln in ein Dokument, passt die Zahlen an und druckt es aus. Hängt den Aushang gut sichtbar auf, etwa an die Küchentür. Digital haltet ihr Regeln in ManaWG als Pinnwand-Beitrag der Art Entscheidung fest.',
 			],
 		],
 	},
 	'wg-streit-loesen': {
 		link: 'Streit in der WG',
-		updated: '2026-10-27',
+		updated: '2026-12-22',
 		published: '2026-10-19',
 		title: 'Streit in der WG lösen: Putzen, Lärm, Geld | ManaWG',
 		description:
 			'Streit in der WG um Putzen, Lärm oder Geld? So sprecht ihr Konflikte an, findet Regeln, die halten, und verhindert, dass kleine Ärgernisse eskalieren.',
 		h1: 'Streit in der WG lösen',
 		intro:
-			'In fast jeder WG gibt es irgendwann Streit, meist um dieselben drei Dinge: Putzen, Lärm und Geld. Selten liegt es an bösem Willen. Meist fehlen klare Absprachen, oder kleine Ärgernisse wurden zu lange nicht angesprochen. Mit ein paar Gewohnheiten lassen sich die meisten Konflikte lösen, bevor sie die Stimmung kippen.',
+			'In fast jeder WG gibt es irgendwann Streit, meist um dieselben drei Dinge: Putzen, Lärm und Geld. Meist fehlen klare Absprachen, oder kleine Ärgernisse wurden zu lange nicht angesprochen. Mit ein paar Gewohnheiten lassen sich die meisten Konflikte früh lösen.',
 		sections: [
 			[
 				'Früh ansprechen, nicht sammeln',
@@ -633,19 +580,19 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Streit ums Putzen',
-				'Putzstreit entsteht meist, weil unklar ist, wer wann dran ist, oder weil die Aufgaben ungleich verteilt sind. Ein Putzplan mit fester Rotation nimmt die Diskussion heraus: Es ist sichtbar, wer dran ist und was erledigt wurde. Wie er entsteht, zeigt [Putzplan erstellen](/putzplan-erstellen), und eine [Putzplan-Vorlage zum Ausdrucken](/putzplan-vorlage) hilft beim Start. In der [WG-App ManaWG](/wg-app) wandern Aufgaben automatisch weiter, wer verreist ist, wird übersprungen. Wenn eine Person trotzdem dauerhaft nicht putzt, gehört das in die WG-Runde, nicht in passiv-aggressive Zettel am Kühlschrank.',
+				'Putzstreit entsteht meist, weil unklar ist, wer wann dran ist, oder weil die Aufgaben ungleich verteilt sind. Bei einem Putzplan mit fester Rotation ist sichtbar, wer dran ist und was erledigt wurde. Wie er entsteht, zeigt [Putzplan erstellen](/putzplan-erstellen), und eine [Putzplan-Vorlage zum Ausdrucken](/putzplan-vorlage) hilft beim Start. In der [WG-App ManaWG](/wg-app) werden Aufgaben nach Auslastung verteilt, wer verreist ist, wird übersprungen. Wenn eine Person trotzdem dauerhaft nicht putzt, sprecht das in der WG-Runde an.',
 			],
 			[
 				'Streit um Lärm und Gäste',
-				'Hier helfen [Regeln, die alle vorher vereinbart haben](/wg-regeln): Ruhezeiten unter der Woche, Ankündigung von Partys, wie lange Gäste bleiben dürfen. Was einmal gemeinsam festgelegt ist, muss nicht jedes Mal neu verhandelt werden. Haltet Beschlüsse schriftlich fest, etwa auf der Pinnwand in ManaWG, damit sich später niemand auf ein anderes Gedächtnis beruft.',
+				'Hier helfen [Regeln, die alle vorher vereinbart haben](/wg-regeln): Ruhezeiten unter der Woche, Ankündigung von Partys, wie lange Gäste bleiben dürfen. Was einmal gemeinsam festgelegt ist, muss nicht jedes Mal neu verhandelt werden. Haltet Beschlüsse schriftlich fest, etwa auf der Pinnwand in ManaWG, damit später klar ist, was vereinbart wurde.',
 			],
 			[
 				'Streit ums Geld',
-				'Geldstreit entsteht fast immer aus Unübersichtlichkeit: Wer hat was bezahlt, wer schuldet wem? Tragt Ausgaben sofort ein und gleicht zu einem festen Termin aus. Eine App, die Salden rechnet und Überweisungen vorschlägt, ersetzt Erinnerungen an Einzelbeträge. Wie das mit wenigen Überweisungen geht, zeigt der Ratgeber zu [Schulden unter Mitbewohnern](/schulden-mitbewohner). Klärt außerdem vorher, was gemeinsam gekauft wird und ab welchem Betrag gefragt werden muss.',
+				'Geldstreit entsteht oft, weil unklar ist: Wer hat was bezahlt, wer schuldet wem? Tragt Ausgaben sofort ein und gleicht zu einem festen Termin aus. Eine App, die Salden rechnet und Überweisungen vorschlägt, ersetzt Erinnerungen an Einzelbeträge. Wie das mit wenigen Überweisungen geht, zeigt der Ratgeber zu [Schulden unter Mitbewohnern](/schulden-mitbewohner). Klärt außerdem vorher, was gemeinsam gekauft wird und ab welchem Betrag gefragt werden muss.',
 			],
 			[
 				'Die WG-Runde',
-				'Ein regelmäßiges kurzes Treffen, etwa einmal im Monat, gibt allen einen festen Ort für Themen. Jede Person darf etwas einbringen, Entscheidungen werden festgehalten. Wenn es trotz Gesprächen nicht besser wird, ist es kein Scheitern, zu überlegen, ob die Konstellation passt. Manchmal ist ein [Auszug](/wg-auszug-checkliste) die fairste Lösung für alle. Wer wem kündigen darf, hängt am Vertrag, siehe [Mitbewohner kündigen](/mitbewohner-kuendigen).',
+				'Ein regelmäßiges kurzes Treffen, etwa einmal im Monat, gibt allen einen festen Ort für Themen. Jede Person darf etwas einbringen, Entscheidungen werden festgehalten. Wird es trotz Gesprächen nicht besser, überlegt, ob die Konstellation noch passt. Manchmal ist ein [Auszug](/wg-auszug-checkliste) die fairste Lösung für alle. Wer wem kündigen darf, hängt am Vertrag, siehe [Mitbewohner kündigen](/mitbewohner-kuendigen).',
 			],
 		],
 		faq: [
@@ -659,13 +606,13 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Hilft ein Putzplan gegen Streit in der WG?',
-				'Ja, wenn er feste Rotation hat und für alle sichtbar ist. Dann ist klar, wer dran ist, und die Diskussion darüber entfällt.',
+				'Ja, wenn er eine feste Rotation hat und für alle sichtbar ist. Dann ist klar, wer dran ist.',
 			],
 		],
 	},
 	'wg-abwesenheit-urlaub': {
 		link: 'WG im Urlaub',
-		updated: '2026-10-27',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'WG und Urlaub: Putzplan und Kosten bei Abwesenheit | ManaWG',
 		description:
@@ -676,7 +623,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 		sections: [
 			[
 				'Putzplan bei Abwesenheit',
-				'Wer nicht da ist, kann nicht putzen. In den [Putzplan](/putzplan-erstellen) gehört deshalb eine Regel dafür. Üblich ist, dass Abwesende übersprungen werden und danach nicht alles nachholen müssen. Manche WGs vereinbaren, dass vor einer längeren Reise die eigene Aufgabe noch erledigt wird, damit niemand ein ungeputztes Bad übernimmt. In [ManaWG als Putzplan-App](/putzplan) tragt ihr eine Abwesenheit mit Zeitraum ein. Beim Erledigen einer Aufgabe wird die Person dann bei der nächsten Zuweisung übergangen. Schon zugewiesene Aufgaben bleiben bei ihr, die App markiert sie als abwesend, und jemand anderes kann sie übernehmen.',
+				'Wer nicht da ist, kann nicht putzen. In den [Putzplan](/putzplan-erstellen) gehört deshalb eine Regel dafür. Üblich ist, dass Abwesende übersprungen werden und danach nicht alles nachholen müssen. Manche WGs vereinbaren, dass vor einer längeren Reise die eigene Aufgabe noch erledigt wird, damit niemand ein ungeputztes Bad übernimmt. In der [Putzplan-App von ManaWG](/putzplan) tragt ihr eine Abwesenheit mit Zeitraum ein. Beim Erledigen einer Aufgabe wird die Person dann bei der nächsten Zuweisung übergangen. Schon zugewiesene Aufgaben bleiben bei ihr, die App markiert sie als abwesend, und jemand anderes kann sie übernehmen.',
 			],
 			[
 				'Miete und Fixkosten',
@@ -716,18 +663,18 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 	},
 	'wg-casting-fragen': {
 		link: 'WG-Casting',
-		updated: '2026-10-29',
+		updated: '2026-12-22',
 		published: '2026-10-19',
 		title: 'WG-Casting-Fragen: 53 Fragen, Ablauf, Mustertexte | ManaWG',
 		description:
 			'WG-Casting-Fragen für WG und Bewerber: 53 Fragen mit Hintergrund, Ablauf, Tipps vor Ort, Mustertexte für Nachricht, Zu- und Absage, Bewertungsbogen.',
 		h1: 'WG-Casting: Ablauf und Fragen für WG und Bewerber',
 		intro:
-			'Beim WG-Casting entscheidet sich in zwanzig Minuten, ob ihr die nächsten Jahre gut zusammenlebt. Beide Seiten prüfen einander: die WG die neue Person, die Bewerberin oder der Bewerber die WG. Mit den richtigen Fragen erfahrt ihr, was wirklich zählt, und nicht nur, wer am sympathischsten wirkt. Kurz gesagt: Plant pro Termin 20 bis 30 Minuten, führt Einzeltermine und entscheidet erst danach, getrennt von den Bewerbern.',
+			'Beim WG-Casting prüfen beide Seiten, ob sie zusammenpassen. Plant pro Termin 20 bis 30 Minuten, führt Einzeltermine und entscheidet danach ohne die Bewerber.',
 		sections: [
 			[
 				'Was ist ein WG-Casting und wie läuft es ab?',
-				'Ein WG-Casting ist ein Kennenlerntermin, bei dem eine WG und Interessenten für ein freies Zimmer prüfen, ob sie zueinander passen. Manche sagen auch WG-Besichtigung oder Vorstellungsrunde. Es geht nicht um ein Vorsprechen, sondern darum, ob Alltag und Erwartungen zusammenpassen. Meist findet es in der Wohnung statt, oft am Küchentisch, und dauert 20 bis 30 Minuten. Am Ende sagt die WG, bis wann sie sich meldet.',
+				'Ein WG-Casting ist ein Kennenlerntermin, bei dem eine WG und Interessenten für ein freies Zimmer prüfen, ob sie zueinander passen. Manche sagen auch WG-Besichtigung oder Vorstellungsrunde. Meist findet es in der Wohnung statt, oft am Küchentisch, und dauert 20 bis 30 Minuten. Am Ende sagt die WG, bis wann sie sich meldet.',
 			],
 			[
 				'Die zehn wichtigsten Fragen',
@@ -743,7 +690,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Fragen zu Geld und Einkauf',
-				'Gibt es Dinge, die du auf keinen Fall teilen möchtest?\nWie sollen Internet, Strom und Putzmittel aufgeteilt werden?\nWürdest du Ausgaben in einer gemeinsamen [WG-Kasse](/wg-kasse) eintragen und am Monatsende ausgleichen?\nWas kaufst du für alle mit, und was kaufst du für dich?\nBeim Grundbedarf wie Spülmittel und Klopapier: Zahlt ihr aus einer Kasse oder reihum?\nSagst du Bescheid, wenn es mal eng wird?\nErzählt dabei offen, wie eure WG bisher abrechnet, siehe [WG-Kosten aufteilen](/wg-kosten-aufteilen). Wer schon beim Casting weiß, wie abgerechnet wird, hat später keine Überraschungen.',
+				'Gibt es Dinge, die du auf keinen Fall teilen möchtest?\nWie sollen Internet, Strom und Putzmittel aufgeteilt werden?\nWürdest du Ausgaben in einer gemeinsamen [WG-Kasse](/wg-kasse) eintragen und am Monatsende ausgleichen?\nWas kaufst du für alle mit, und was kaufst du für dich?\nBeim Grundbedarf wie Spülmittel und Klopapier: Zahlt ihr aus einer Kasse oder reihum?\nSagst du Bescheid, wenn es mal eng wird?\nErzählt dabei offen, wie eure WG bisher abrechnet, siehe [WG-Kosten aufteilen](/wg-kosten-aufteilen).',
 			],
 			[
 				'Fragen zu Besuch, Partner und Feiern',
@@ -751,11 +698,11 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Fragen zu WG-Erfahrung und Konflikten',
-				'Hast du schon in einer WG gewohnt? Was hat dort gut funktioniert, was war schwierig?\nWas ist dir im Zusammenleben heute besonders wichtig?\nWas machst du, wenn dich etwas an einer Mitbewohnerin oder einem Mitbewohner stört?\nWie reagierst du, wenn dich jemand auf etwas anspricht?\nWas würden frühere Mitbewohner über dich sagen?\nDiese Fragen zeigen, wie jemand tatsächlich handelt, nicht nur, was die Person sich vornimmt. Wer von einem früheren Streit sachlich erzählt, ohne die anderen schlechtzumachen, macht einen guten Eindruck.',
+				'Hast du schon in einer WG gewohnt? Was hat dort gut funktioniert, was war schwierig?\nWas ist dir im Zusammenleben heute besonders wichtig?\nWas machst du, wenn dich etwas an einer Mitbewohnerin oder einem Mitbewohner stört?\nWie reagierst du, wenn dich jemand auf etwas anspricht?\nWas würden frühere Mitbewohner über dich sagen?\nWer von einem früheren Streit sachlich erzählt, ohne die anderen schlechtzumachen, macht einen guten Eindruck.',
 			],
 			[
 				'Rauchen, Haustiere, Instrumente',
-				'Darf in der Wohnung geraucht werden, oder nur auf dem Balkon?\nWelche Haustiere hast du oder planst du, und wer kümmert sich im Urlaub?\nSpielst du ein Instrument, und wann übst du?\nStört dich Rauch oder Tiergeruch in den Gemeinschaftsräumen?\nDiese Punkte sorgen für den meisten Ärger, wenn sie vorher nicht besprochen sind. Der Mietvertrag kann Haustieren Grenzen setzen, klärt das vorher.',
+				'Darf in der Wohnung geraucht werden, oder nur auf dem Balkon?\nWelche Haustiere hast du oder planst du, und wer kümmert sich im Urlaub?\nSpielst du ein Instrument, und wann übst du?\nStört dich Rauch oder Tiergeruch in den Gemeinschaftsräumen?\nDer Mietvertrag kann Haustieren Grenzen setzen, klärt das vorher.',
 			],
 			[
 				'Fragen von Bewerbern an die WG',
@@ -767,7 +714,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Als Bewerber vor Ort: Verhalten und Kleidung',
-				'Kleidung: Zieht an, worin ihr euch wohlfühlt, normal und gepflegt reicht. Ihr besucht eine Wohnung, kein Vorstellungsgespräch.\nAuftreten: Legt das Handy weg und merkt euch die Namen. Schaut euch die Wohnung ohne Bewertung an und lobt nichts, was ihr nicht meint.\nGespräch: Antwortet in zwei, drei Sätzen und stellt zwischendurch selbst eine Frage, damit ein Gespräch entsteht.\nSchwächen: Gebt zu, wo ihr nicht perfekt seid, und nennt, was ihr dafür verlässlich tut.\nAbschluss: Fragt, bis wann sich die WG meldet, und bedankt euch kurz.',
+				'Kleidung: Zieht an, worin ihr euch wohlfühlt, normal und gepflegt reicht. Es ist kein Vorstellungsgespräch.\nAuftreten: Legt das Handy weg und merkt euch die Namen. Schaut euch die Wohnung ohne Bewertung an und lobt nichts, was ihr nicht meint.\nGespräch: Antwortet in zwei, drei Sätzen und stellt zwischendurch selbst eine Frage, damit ein Gespräch entsteht.\nSchwächen: Gebt zu, wo ihr nicht perfekt seid, und nennt, was ihr dafür verlässlich tut.\nAbschluss: Fragt, bis wann sich die WG meldet, und bedankt euch kurz.',
 			],
 			[
 				'Als Bewerber: erste Nachricht und Nachfassen',
@@ -775,7 +722,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Fragen, die nicht ins Casting gehören',
-				'Fragen nach Herkunft, Religion, Gesundheit, Schwangerschaft oder Kinderwunsch und sexueller Orientierung sind übergriffig und sagen nichts darüber, ob jemand in den Alltag der WG passt.\nWer so etwas freiwillig erzählt, darf das. Ihr fragt aber nicht danach und bewertet es nicht.\nFragt stattdessen nach dem, was im Alltag zählt: Ruhezeiten, Essgewohnheiten, Besuch und wie lange jemand bleiben möchte.',
+				'Fragen nach Herkunft, Religion, Gesundheit, Schwangerschaft oder Kinderwunsch und sexueller Orientierung sind übergriffig und sagen nichts darüber, ob jemand in den Alltag der WG passt.\nWer so etwas freiwillig erzählt, darf das. Ihr fragt aber nicht danach und bewertet es nicht.\nFragt stattdessen nach dem Alltag: Ruhezeiten, Essgewohnheiten, Besuch und wie lange jemand bleiben möchte.',
 			],
 			[
 				'Heikle Fragen besser stellen',
@@ -791,7 +738,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Nach dem Casting entscheiden',
-				'Setzt euch direkt nach dem letzten Termin zusammen, solange die Eindrücke frisch sind. Geht die Punkte durch, die ihr vorher festgelegt habt, und fragt euch ehrlich, mit wem ihr an einem verregneten Sonntag in der Küche sitzen wollt. Sagt der gewählten Person schnell zu und den anderen höflich ab. Wer nichts hört, wartet unnötig und sucht nicht weiter.',
+				'Setzt euch direkt nach dem letzten Termin zusammen, solange die Eindrücke frisch sind. Geht die Punkte durch, die ihr vorher festgelegt habt. Sagt der gewählten Person schnell zu und den anderen höflich ab. Wer nichts hört, wartet vielleicht und sucht nicht weiter.',
 			],
 			[
 				'Zusage und Absage: Mustertexte',
@@ -802,7 +749,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			{
 				after: 'Die zehn wichtigsten Fragen',
 				title: 'Typische Fragen und was dahintersteckt',
-				header: ['Frage', 'Was die WG wissen will', 'Eine ehrliche Antwort'],
+				header: ['Frage', 'Was die WG wissen will', 'Beispielantwort'],
 				rows: [
 					[
 						'Wie sieht ein normaler Tag bei dir aus?',
@@ -930,14 +877,14 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 	},
 	'wg-zwischenmiete': {
 		link: 'Zwischenmiete',
-		updated: '2026-11-06',
+		updated: '2026-12-22',
 		published: '2026-10-19',
 		title: 'Zwischenmiete in der WG: Ablauf, Vertrag, Kosten | ManaWG',
 		description:
 			'WG-Zimmer zwischenvermieten für Auslandssemester oder Praktikum: Erlaubnis des Vermieters, Zwischenmietvertrag, Miete, Kaution, Anmeldung und Übergabe.',
 		h1: 'Zwischenmiete in der WG',
 		intro:
-			'Ein Auslandssemester, ein Praktikum in einer anderen Stadt oder ein paar Monate auf Reisen: Wer das WG-Zimmer behalten will, aber keine Miete für ein leeres Zimmer zahlen möchte, sucht eine Zwischenmiete. Damit das für alle gut geht, braucht es die Erlaubnis des Vermieters, einen klaren Vertrag und die Zustimmung der Mitbewohner. Diese Seite gibt einen Überblick und ersetzt keine Rechtsberatung.',
+			'Ein Auslandssemester, ein Praktikum in einer anderen Stadt oder ein paar Monate auf Reisen: Wer das WG-Zimmer behalten will, aber keine Miete für ein leeres Zimmer zahlen möchte, sucht eine Zwischenmiete. Dafür braucht es die Erlaubnis des Vermieters, einen klaren Vertrag und die Zustimmung der Mitbewohner. Diese Seite gibt einen Überblick und ersetzt keine Rechtsberatung.',
 		sections: [
 			[
 				'Erst fragen: Vermieter und WG',
@@ -945,7 +892,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Den Zwischenmieter finden',
-				'Zwischenmieter suchen oft kurzfristig und für feste Zeiträume, etwa Austauschstudierende oder Praktikanten. Gebt in der Anzeige genau an, von wann bis wann das Zimmer frei ist, was es warm kostet und was im Zimmer bleibt. Kürzel wie WM, KM und ZW erklärt das Glossar [WG-Anzeigen-Abkürzungen](/wg-abkuerzungen). Ein kurzes Kennenlernen mit der WG, notfalls per Videocall, verhindert böse Überraschungen. Wie ihr Bewerbungen sortiert und auswählt, steht unter [Mitbewohner finden](/mitbewohner-finden).',
+				'Zwischenmieter suchen oft kurzfristig und für feste Zeiträume, etwa Austauschstudierende oder Praktikanten. Gebt in der Anzeige genau an, von wann bis wann das Zimmer frei ist, was es warm kostet und was im Zimmer bleibt. Kürzel wie WM, KM und ZW erklärt das Glossar [WG-Anzeigen-Abkürzungen](/wg-abkuerzungen). Vereinbart ein kurzes Kennenlernen mit der WG, notfalls per Videocall. Wie ihr Bewerbungen sortiert und auswählt, steht unter [Mitbewohner finden](/mitbewohner-finden).',
 			],
 			[
 				'Der Zwischenmietvertrag',
@@ -953,7 +900,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Miete und Kaution',
-				'Üblich ist, dass der Zwischenmieter die Miete für das Zimmer übernimmt, also den Anteil an Kaltmiete, Nebenkosten, Strom und Internet. Ihr selbst zahlt an Vermieter oder WG weiter wie bisher und bekommt das Geld vom Zwischenmieter. Eine Kaution von ein bis zwei Monatsmieten schützt euch vor Schäden und offenen Beträgen. Wer möbliert vermietet, darf dafür einen angemessenen Aufschlag nehmen, ein Gewinn auf Kosten des Zwischenmieters ist aber nicht der Sinn. Beginnt oder endet die Zwischenmiete mitten im Abrechnungszeitraum, teilt der [Tagesgenau-Rechner](/nebenkosten-tagesgenau-rechner) Strom, Internet und Nachzahlungen nach Tagen auf.',
+				'Üblich ist, dass der Zwischenmieter die Miete für das Zimmer übernimmt, also den Anteil an Kaltmiete, Nebenkosten, Strom und Internet. Ihr selbst zahlt an Vermieter oder WG weiter wie bisher und bekommt das Geld vom Zwischenmieter. Eine Kaution von ein bis zwei Monatsmieten schützt euch vor Schäden und offenen Beträgen. Wer möbliert vermietet, darf dafür einen angemessenen Aufschlag nehmen, sollte aber am Zwischenmieter nichts verdienen. Beginnt oder endet die Zwischenmiete mitten im Abrechnungszeitraum, teilt der [Tagesgenau-Rechner](/nebenkosten-tagesgenau-rechner) Strom, Internet und Nachzahlungen nach Tagen auf.',
 			],
 			[
 				'Anmeldung und Formalitäten',

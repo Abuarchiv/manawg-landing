@@ -50,11 +50,11 @@ export const it: HomeCopy = {
 		},
 		{
 			name: 'Calendario',
-			text: 'Mostra appuntamenti e pulizie e vi avvisa il giorno prima. Potete abbonarvi dal telefono tramite iCal.',
+			text: 'Mostra appuntamenti e pulizie. L’app vi ricorda gli appuntamenti il giorno prima, e potete abbonarvi dal telefono tramite iCal.',
 		},
 		{
 			name: 'Rendiconto mensile',
-			text: 'A fine mese ricevete un riepilogo di tutte le spese, anche per e-mail. I pagamenti li inserite nell’app.',
+			text: 'A inizio mese ricevete un riepilogo di tutte le spese del mese precedente, anche per e-mail. I pagamenti li inserite nell’app.',
 		},
 	],
 	install: {
@@ -69,7 +69,7 @@ export const it: HomeCopy = {
 			{
 				name: 'Android',
 				steps:
-					'Aprite app.manawg.com in Chrome. Toccate «Altro», poi «Installa e crea scorciatoia» (o «Installa») e seguite le istruzioni.',
+					'Aprite app.manawg.com in Chrome. Toccate «Altro», poi «Installa e crea scorciatoia» e confermate con «Installa».',
 			},
 			{
 				name: 'Computer',
@@ -104,7 +104,6 @@ export const it: HomeCopy = {
 		questions: 'Domande',
 		guides: 'Guide',
 		account: 'Account',
-		invite: 'Entra in una casa',
 		login: 'Accedi',
 		legal: 'Informazioni legali',
 		legalNotice: 'Note legali',
