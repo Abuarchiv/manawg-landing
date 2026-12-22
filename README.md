@@ -20,16 +20,15 @@
 </p>
 
 <p align="center">
-  <a href="https://manawg.com/en"><img src=".github/readme/home.jpg" alt="Home page: the title The flat app that counts and the button Create a flat, between green line engravings of a house, a winged horse, a ship and a procession on white"></a>
+  <a href="https://manawg.com/en"><img src=".github/readme/home.jpg" alt="Home page: the title The free app for shared flats and the button Create a flat, between green line engravings of a house, a winged horse, a ship and a procession on white"></a>
 </p>
 <p align="center">
-  <img src=".github/readme/column.jpg" alt="The noticeboard of the app: three cards float over a phone in front of the engraved column of the home page">
+  <img src=".github/readme/column.jpg" alt="The noticeboard of the app: a note comes off the screen of a phone in front of the engraved column of the home page">
 </p>
 
-The home page is an art page: green line engravings on white with black type. It opens on engraved
-motifs, sits down at the table of the gods, shows the app on an engraved column drawn in WebGL, and
-goes on with a ship, a house and the way onto a phone. Then a sphinx answers the questions, and the
-night is drawn up over the footer.
+The home page sets plain words beside green line engravings. It says how ManaWG works, shows six parts
+of the app in front of an engraved column drawn in WebGL, and goes on with the import from other apps,
+splitting the rent, installing the app and three common questions.
 The site speaks nine languages. German and English have every page: topic pages, guides, calculators,
 the demo and the legal pages. The other seven have the home page.
 

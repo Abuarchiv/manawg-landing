@@ -34,7 +34,7 @@ const MOTIFS: readonly (readonly [number, number, number, number, number, number
 	[2, 2.15, 43.75, 37.5, 15, -50, 4], // the procession
 	[3, 15.63, 19.92, 16.99, 4, -42, -18], // the sun
 	[4, 15.82, 33.79, 13.87, 9, -52, -4], // the shrub under it
-	[5, 16.21, 0, 26.17, 11, -46, -30], // the victory
+	[5, 15.6, 0, 25, 11, -46, -30], // the victory
 	[6, 41.21, -3, 33.59, 17, 0, -34], // the garland
 	[7, 39.1, 44.81, 29, 13, 0, 2], // the lemon tree
 	[8, 69.34, 13.67, 20.31, 8, 46, -24], // the ground under the horse
@@ -109,13 +109,11 @@ const scene = (h: number, focus = 50, narrow = 1.75) =>
 	({ '--h': h, '--focus': focus, '--narrow': narrow }) as CSSProperties;
 
 /** The title of a picture and what there is to say beside it. */
-function Head({ title, text }: { title: string; text?: string }) {
+function Head({ title, text }: { title: string; text: string }) {
 	return (
 		<div className={s.head}>
-			<h2 className={`display ${s.line}`} style={fit(23, title)}>
-				{title}
-			</h2>
-			{text && <p className={s.note}>{text}</p>}
+			<h2 className={`display ${s.line}`}>{title}</h2>
+			<p className={s.note}>{text}</p>
 		</div>
 	);
 }
@@ -221,8 +219,8 @@ export function Film() {
 							ManaWG
 						</p>
 						<h1
-							className={`display ${s.title}`}
-							style={fit(12, ...hero.title)}
+							className={`display display--caps ${s.title}`}
+							style={fit(11, ...hero.title)}
 							aria-label={`ManaWG. ${hero.title.join('')}`}
 						>
 							{hero.title.map((row) => (
@@ -259,11 +257,10 @@ export function Film() {
 
 			{/* The kitchen of the gods: the table on the clouds, and a rope ladder down from it */}
 			<section id="bild-1" tabIndex={-1} className={s.act}>
-				<Head title={film.banquet.title} />
+				<Head {...film.banquet} />
 				<div className={s.scene} data-p="" data-live="" style={scene(70, 50, 1.3)}>
 					<Art held={!opened} name="banquet" w={104} x={-2} y={0} narrow={1.3} />
 				</div>
-				<p className={s.say}>{film.banquet.text}</p>
 			</section>
 
 			{/* The app on the column */}
@@ -291,7 +288,7 @@ export function Film() {
 
 			{/* On the phone: the winged sandal carries the household; beside it the ways onto a home screen */}
 			<section id="handy" tabIndex={-1} className={s.act}>
-				<Head title={install.title} />
+				<Head title={install.title} text={install.lead} />
 				<Install />
 			</section>
 		</div>

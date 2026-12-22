@@ -89,7 +89,7 @@ for (const locale of LOCALES) {
 			);
 			expect(overflow).toBeLessThanOrEqual(0);
 			// The stage of the column clips its titles, so a title too long for the window shows up only here
-			const cut = await page.locator('#bild-2 h3 span').evaluateAll((titles) =>
+			const cut = await page.locator('#bild-2 h2 span').evaluateAll((titles) =>
 				titles.flatMap((title) => {
 					const text = document.createRange();
 					text.selectNodeContents(title);

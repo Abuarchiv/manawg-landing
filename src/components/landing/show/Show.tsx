@@ -20,8 +20,11 @@ import { SIDES } from './stations';
 /** Largest area the canvas draws in pixels: a 5K window gets a smaller density. */
 const MOST_PIXELS = 8e6;
 
+/** One up whenever a sheet is laid out anew: a browser may keep the old one for a week, and sheets.ts would cut it wrong. */
+const EDITION = 2;
+
 const load = async (name: string, small: boolean) => {
-	const reply = await fetch(`/show/${name}${small ? '-s' : ''}.avif`, {
+	const reply = await fetch(`/show/${name}${small ? '-s' : ''}.avif?v=${EDITION}`, {
 		priority: 'low', // the plates before the column come first
 	});
 	return createImageBitmap(await reply.blob(), {
@@ -74,11 +77,11 @@ export function Show() {
 				].map((n) => load(n, small)),
 			]);
 			if (off || !lines || !depth || !ui || !art || !sheet || !back) return;
-			// the screens lie six by two on their sheet, all as large as the back of the phone
+			// the screens lie three by three on their sheet, all as large as the back of the phone
 			const { width, height } = back;
 			const screens = await Promise.all(
 				SCREENS.slice(0, -1).map((_, i) =>
-					createImageBitmap(sheet, (i % 6) * width, Math.floor(i / 6) * height, width, height, {
+					createImageBitmap(sheet, (i % 3) * width, Math.floor(i / 3) * height, width, height, {
 						premultiplyAlpha: 'none',
 						colorSpaceConversion: 'none',
 					}),
@@ -187,9 +190,9 @@ export function Show() {
 			<div ref={stage} className={s.stage}>
 				{show.map(({ name, text }, i) => (
 					<div key={name} data-fact={SIDES[i] === 1 ? 'left' : 'right'} className={s.fact}>
-						<h3 style={fit(15.5, name)}>
+						<h2 style={fit(14, name)}>
 							<span>{name}</span>
-						</h3>
+						</h2>
 						<p>
 							<span>{text}</span>
 						</p>

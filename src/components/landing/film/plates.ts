@@ -35,7 +35,7 @@ export const PLATES = {
 	scales: [2200, 1467, '06d777e7'],
 	loom: [2200, 1467, 'c8b29429'],
 	'wave-1': [2880, 326, '1cda04fe'],
-	'wave-2': [2880, 354, '9165a4ea'],
+	'wave-2': [2880, 354, '94d81489'],
 } as const;
 
 export type Plate = keyof typeof PLATES;

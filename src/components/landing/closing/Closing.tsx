@@ -40,7 +40,7 @@ export function Closing() {
 			</div>
 			<div className={`night ${s.night}`}>
 				<section id="bild-5" tabIndex={-1} className={s.finale}>
-					<h2 className={`display ${s.invite}`}>{finale.title.join(' ')}</h2>
+					<h2 className={`display display--caps ${s.invite}`}>{finale.title.join(' ')}</h2>
 					<div className={s.go} data-go="">
 						<a href={appUrl(links.create)} data-cta="finale_create" className="btn btn--big">
 							{finale.create}

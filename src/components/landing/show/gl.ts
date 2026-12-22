@@ -1,7 +1,7 @@
 // Draws the column and everything that circles it: a small WebGL 2 renderer for exactly four kinds of things.
 //
 //   column   a turned stone with a spiral band of figures, shaded by engraved lines whose width is the light
-//   slab     a sheet with round corners, two faces and an edge: a card of the app, a coin, a phone
+//   slab     a sheet with round corners, two faces and an edge: a card of the app, a phone
 //   plate    a cut-out engraving
 //   relief   the statue: her engraving on a net as deep as what it shows, carved of the same stone (relief.ts)
 //
@@ -13,14 +13,13 @@ export type Vec3 = [number, number, number];
 /** A piece of a sheet of pictures: left, top, width, height as shares of the sheet. */
 export type Rect = readonly [number, number, number, number];
 
-/** Where a thing is and how it is turned: position, turn about y, x and z (radians), size, bend about the axis behind it. */
+/** Where a thing is and how it is turned: position, turn about y, x and z (radians), size. */
 export interface Pose {
 	at: Vec3;
 	ry?: number;
 	rx?: number;
 	rz?: number;
 	size?: number;
-	bend?: number;
 	/** Lies on top of what has less of it, whatever is nearer to the eye: a card in front of its phone. */
 	above?: number;
 	/** The turns are meant within this frame (three columns) instead of the world: that of the eye. */
@@ -34,7 +33,7 @@ export interface Slab extends Pose {
 	/** Radius of the corners and thickness of the edge. */
 	r: number;
 	d: number;
-	/** Pictures of the two faces: a piece of the app sheet, a piece of the art sheet (printed in ink) or plain ink. */
+	/** Pictures of the two faces. */
 	front: Face;
 	back: Face;
 	/** Share of the shadow this slab throws on the column. */
@@ -52,8 +51,6 @@ export interface Plate extends Pose {
 	w: number;
 	h: number;
 	art: Rect;
-	/** Out of focus by this many halvings of the picture. */
-	blur?: number;
 	/** Runs out towards the top together with the stone, and round the words. */
 	ends?: boolean;
 }
@@ -66,8 +63,8 @@ export interface Relief extends Pose {
 	/** Runs out towards the top together with the stone, and round the words. */
 	ends?: boolean;
 }
-/** A piece of the app, an engraving, or a screen of the app that is pushed aside by the next one. */
-export type Face = { ui: Rect } | { art: Rect } | { screen: number; next?: number; slide?: number };
+/** A piece of the app, or a screen of the app that is pushed aside by the next one. */
+export type Face = { ui: Rect } | { screen: number; next?: number; slide?: number };
 export type Thing = Slab | Plate | Relief;
 
 export interface Shot {
@@ -130,7 +127,7 @@ const SHADE = `
 uniform int uCount;
 uniform vec4 uAt[${SHADOWS}]; // place, share of the shadow
 uniform mat3 uRot[${SHADOWS}];
-uniform vec4 uBox[${SHADOWS}]; // half width, half height, radius of the corners, bend
+uniform vec3 uBox[${SHADOWS}]; // half width, half height, radius of the corners
 float shadow(vec3 p,float least){
 	float dark=0.;
 	for(int i=0;i<uCount;i++){
@@ -270,14 +267,13 @@ void main(){
 const SHEET_VS = `${HEAD}
 layout(location=0) in vec4 aAt; // place on the sheet (shares of the half size), or direction of a corner
 layout(location=1) in vec2 aSide; // 0 front, 1 back, 2 edge; side of the edge
-uniform mat3 uTurnBy; uniform vec3 uPlace; uniform vec2 uHalf; uniform float uR, uThick, uCurve, uScale;
+uniform mat3 uTurnBy; uniform vec3 uPlace; uniform vec2 uHalf; uniform float uR, uThick, uScale;
 out vec2 vL; out vec3 vN, vP; out float vEdge; flat out float vSide;
 void main(){
 	vec3 p, n;
 	if(aSide.x<1.5){ float z=aSide.x<.5?1.:-1.; p=vec3(aAt.xy*uHalf,z*uThick*.5); n=vec3(0.,0.,z); }
 	else { p=vec3(aAt.xy*(uHalf-uR)+aAt.zw*uR,aSide.y*uThick*.5); n=vec3(aAt.zw,0.); }
 	vL=p.xy; vSide=aSide.x; vEdge=aSide.y;
-	if(abs(uCurve)>1e-4){ float a=p.x*uCurve, R=1./uCurve+p.z, s=sin(a), c=cos(a); p=vec3(R*s,p.y,R*c-1./uCurve); n=vec3(n.x*c+n.z*s,n.y,n.z*c-n.x*s); }
 	vN=uTurnBy*n; vP=uTurnBy*(p*uScale)+uPlace;
 	gl_Position=uCam*vec4(vP,1.);
 }`;
@@ -287,8 +283,8 @@ in vec2 vL; in vec3 vN, vP; in float vEdge; flat in float vSide;
 uniform sampler2D uUi, uArt; uniform sampler2DArray uScreens;
 uniform mat3 uTurnBy; uniform vec3 uEye; uniform float uThick, uScale;
 ${SHADE}
-uniform vec2 uHalf; uniform float uR, uCoin, uBlur;
-uniform vec4 uFace[2]; uniform vec2 uMode; // 0 app, 1 engraving on a round, 3 cut-out, 4 screen
+uniform vec2 uHalf; uniform float uR; uniform bool uPhone;
+uniform vec4 uFace[2]; uniform vec2 uMode; // 0 app, 3 cut-out, 4 screen
 ${PARTING}
 uniform int uGaps; uniform vec4 uGap[${GAPS}]; uniform float uFrom[${GAPS}]; // empty places on the screen
 out vec4 o;
@@ -306,18 +302,15 @@ float turning(vec2 p,vec3 n){
 }
 void main(){
 	vec3 n=normalize(vN); float light=dot(n,LIGHT);
-	if(vSide>1.5&&uCoin<0.){ // the band round the phone is round itself
+	if(vSide>1.5&&uPhone){ // the band round the phone is round itself
 		o=vec4(vec3(metal(normalize(n*sqrt(1.-.75*vEdge*vEdge)+uTurnBy[2]*vEdge*.86))),1.); return;
 	}
-	if(vSide>1.5){
-		float lum=uCoin>0.?smoothstep(.2,.32,abs(fract(atan(vL.y,vL.x)*14.)-.5)):0.;
-		o=vec4(mix(INK,PAPER,lum),1.); return;
-	}
+	if(vSide>1.5){ o=vec4(INK,1.); return; }
 	bool back=vSide>.5; vec4 f=back?uFace[1]:uFace[0]; float mode=back?uMode.y:uMode.x;
 	vec2 uv=vL/uHalf*.5+.5; if(back) uv.x=1.-uv.x; uv.y=1.-uv.y;
 	vec2 at=f.xy+uv*f.zw; float crisp=max(1.,.8/(length(fwidth(at))*float(textureSize(uArt,0).x)));
 	if(mode>2.5&&mode<3.5){
-		vec2 t=texture(uArt,at,uBlur).rg; if(uBlur<.1) t=clamp((t-.5)*crisp+.5,0.,1.);
+		vec2 t=texture(uArt,at,-.4).rg; t=clamp((t-.5)*crisp+.5,0.,1.);
 		if(t.g<.004) discard;
 		float lum=clamp(t.r/max(t.g,.01),0.,1.), a=t.g, bare=bared(gl_FragCoord.xy);
 		if(bare>0.){ // as an engraver lets a picture end: the strokes get thinner until they are gone
@@ -347,10 +340,8 @@ void main(){
 			for(int i=0;i<uGaps;i++) if(abs(uFrom[i]-shown)<.5){
 				vec2 g=abs(vec2(x-next-.5,.5-at.y)*vec2(390.,844.)-uGap[i].xy)-uGap[i].zw+6.;
 				float e=length(max(g,0.))+min(max(g.x,g.y),0.)-7.5;
-				// a bubble of the chat leaves the bare ground of the screen, anything else its hollow
-				bool bubble=fract(uFrom[i])>.1;
-				vec3 ground=bubble?texture(uScreens,vec3(5./390.,at.y,shown)).rgb:vec3(.955,.965,.96)-.05*smoothstep(-7.,0.,e);
-				c=mix(c,ground,1.-smoothstep(-w,w,bubble?e-6.:e));
+				vec3 ground=vec3(.955,.965,.96)-.05*smoothstep(-7.,0.,e); // an empty hollow
+				c=mix(c,ground,1.-smoothstep(-w,w,e));
 			}
 			c*=1.-.1*smoothstep(26.,0.,abs(x-1.)*390.)*step(.001,f.z)*(1.-next); // the next screen lies above
 			c*=mix(.95,1.,band);
@@ -358,13 +349,9 @@ void main(){
 		}
 		c*=1.-.13*shadow(vP,uThick*uScale);
 		c=mix(c,vec3(metal(normalize(n+uTurnBy*vec3(normalize(vL),0.)))),smoothstep(-3.2,-2.2,d/uHalf.x*206.));
-	} else if(mode<.5){
+	} else {
 		c=texture(uUi,at,-.6).rgb; c*=mix(vec3(.93,.95,.94),vec3(1.),smoothstep(.45,.82,facing))*(1.-.16*shadow(vP,.12));
 		c=mix(c,INK,(1.-smoothstep(px*1.1,px*2.1,-d))*.55);
-	} else {
-		float lum=clamp((texture(uArt,at,-.4).r-.5)*crisp+.5,0.,1.);
-		vec3 h=normalize(LIGHT+vec3(0.,0.,1.)); float glint=pow(max(dot(n,h),0.),60.);
-		c=mix(INK,PAPER,lum); c=mix(c,PAPER,.35*glint*(1.-lum)); c*=mix(vec3(.78,.86,.82),vec3(1.),smoothstep(.4,.8,facing));
 	}
 	o=vec4(c*a,a);
 }`;
@@ -721,7 +708,6 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 
 	const pictureOf = (f: Face): readonly [Rect, number] => {
 		if ('ui' in f) return [f.ui, 0];
-		if ('art' in f) return [f.art, 1];
 		return [[f.screen, f.next ?? f.screen, f.slide ?? 0, 0], 4];
 	};
 
@@ -757,13 +743,13 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			casting.flatMap((t) => [...of(t, t.size ?? 1)]);
 		const places = flat((t) => [...t.at, t.shade ?? 1]);
 		const turns = flat(turned);
-		const boxes = flat((t, k) => [(t.w / 2) * k, (t.h / 2) * k, t.r * k, t.bend ?? 0]);
+		const boxes = flat((t, k) => [(t.w / 2) * k, (t.h / 2) * k, t.r * k]);
 		const cast = ({ u }: Program) => {
 			gl.uniform1i(u.uCount as WebGLUniformLocation, casting.length);
 			if (!casting.length) return;
 			gl.uniform4fv(u.uAt as WebGLUniformLocation, places);
 			gl.uniformMatrix3fv(u.uRot as WebGLUniformLocation, false, turns);
-			gl.uniform4fv(u.uBox as WebGLUniformLocation, boxes);
+			gl.uniform3fv(u.uBox as WebGLUniformLocation, boxes);
 		};
 		cast(column);
 		gl.bindVertexArray(stoneMesh.vao);
@@ -863,12 +849,10 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			gl.uniformMatrix3fv(u.uTurnBy as WebGLUniformLocation, false, turned(t));
 			gl.uniform3f(u.uPlace as WebGLUniformLocation, ...t.at);
 			gl.uniform2f(u.uHalf as WebGLUniformLocation, t.w / 2, t.h / 2);
-			gl.uniform1f(u.uCurve as WebGLUniformLocation, t.bend ?? 0);
 			gl.uniform1f(u.uScale as WebGLUniformLocation, t.size ?? 1);
 			if (t.kind === 'plate') {
 				gl.uniform1f(u.uR as WebGLUniformLocation, 0);
 				gl.uniform1f(u.uThick as WebGLUniformLocation, 0);
-				gl.uniform1f(u.uBlur as WebGLUniformLocation, (t.blur ?? 0) - 0.4);
 				gl.uniform2f(u.uMode as WebGLUniformLocation, 3, 3);
 				gl.uniform4fv(u.uFace as WebGLUniformLocation, [...t.art, ...t.art]);
 				part(u, t.ends);
@@ -881,7 +865,7 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			const [ba, bm] = pictureOf(t.back);
 			gl.uniform1f(u.uR as WebGLUniformLocation, t.r);
 			gl.uniform1f(u.uThick as WebGLUniformLocation, t.d);
-			gl.uniform1f(u.uCoin as WebGLUniformLocation, fm === 1 ? 1 : t.phone ? -1 : 0);
+			gl.uniform1i(u.uPhone as WebGLUniformLocation, t.phone ? 1 : 0);
 			gl.uniform2f(u.uMode as WebGLUniformLocation, fm, bm);
 			part(u, t.ends);
 			const gaps = (t.gone ?? []).slice(0, GAPS);

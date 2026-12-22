@@ -1,6 +1,6 @@
 /* The way down the column: a tall stretch of page with one window standing in it. */
 .way {
-	height: 880svh; /* 58svh of them hold the statue while she turns (scene.ts) */
+	height: 830svh; /* 31svh of them hold the statue while she turns (scene.ts) */
 	contain: layout;
 }
 .stage {
@@ -35,7 +35,7 @@
 	right: var(--margin);
 	width: calc(31 * var(--u));
 }
-.fact h3,
+.fact h2,
 .fact p {
 	overflow-x: visible;
 	overflow-y: clip;
@@ -53,7 +53,7 @@
 .fact[data-leap] span {
 	transition: none;
 }
-.fact h3 {
+.fact h2 {
 	font-family: var(--font-display);
 	font-size: calc(max(22px, 4.4 * var(--u)) * var(--fit));
 	font-weight: 400;
@@ -71,7 +71,7 @@
 
 @media (max-aspect-ratio: 6 / 5) {
 	.way {
-		height: 820svh;
+		height: 775svh;
 	}
 	.fact,
 	.fact[data-fact="right"] {
@@ -81,10 +81,10 @@
 		width: auto;
 		transform: none;
 	}
-	.fact h3 {
+	.fact h2 {
 		font-size: calc(
 			min(10vw, 64px) *
-			min(1, var(--fit) * 1.22)
+			min(1, var(--fit) * 1.36)
 		); /* the whole width: room for 19 letters */
 	}
 	.fact p {

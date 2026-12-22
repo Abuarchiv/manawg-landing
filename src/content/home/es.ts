@@ -7,59 +7,59 @@ export const es: HomeCopy = {
 		description:
 			'La app gratis y sin publicidad para pisos compartidos, en español: dividid gastos, montad el plan de limpieza y haced la compra juntos. En el navegador.',
 		imageAlt:
-			'La app que lleva las cuentas del piso: el título en el claro de un jardín grabado en verde, con dioses, una casa y un barco',
+			'La app gratuita para el piso: título y botón entre grabados verdes de una casa, figuras y un barco',
 	},
 	skip: 'Saltar al contenido',
 	header: { cta: 'Crear piso' },
 	hero: {
-		title: ['La app que lleva ', 'las cuentas'],
-		sub: 'Gastos, compra y plan de limpieza para vuestro piso. Gratis y sin publicidad.',
+		title: ['La app gratuita ', 'para el piso'],
+		sub: 'Gestionad juntos los gastos, la compra y la limpieza. Sin publicidad, directamente en el navegador.',
 		create: 'Crear piso',
-		next: 'Ir a la primera imagen',
+		next: 'Ir a la siguiente sección',
 	},
 	film: {
 		banquet: {
-			title: 'Hasta los dioses comparten cocina',
-			text: 'Zeus paga el aceite de oliva, Hera compra el queso, Dioniso se olvida de bajar el vidrio. Apuntarlo ya es cosa vuestra. A fin de mes se ve quién le debe qué a quién.',
+			title: 'Cómo funciona ManaWG',
+			text: 'Una persona crea el piso y envía un enlace de invitación. Después, todos ven y editan los mismos gastos, la misma lista de la compra y las mismas tareas.',
 		},
 		house: {
-			title: 'Una casa para todos',
-			text: 'Los gastos se reparten a partes iguales, por partes o por importe. La próxima tarea le toca a quien menos tenga encima.',
+			title: 'Repartir el alquiler y los gastos',
+			text: 'A partes iguales, por partes o con importes fijos. Por ejemplo, la habitación más grande puede pagar más alquiler.',
 		},
 		ship: {
-			title: 'Vuestras listas también se mudan',
-			text: 'ManaWG importa los gastos de Splitwise, Splid y Settle Up desde un CSV.',
+			title: 'Importar gastos de otras apps',
+			text: 'Exportad vuestros datos de Splitwise, Splid o Settle Up como archivo CSV y subidlos a ManaWG.',
 		},
 	},
 	show: [
 		{
-			name: 'Los gastos',
-			text: 'Quien ha pagado lo apunta. ManaWG calcula quién debe cuánto a quién y apunta cada mes los gastos fijos, como el alquiler.',
+			name: 'Gastos',
+			text: 'Apuntad quién ha pagado qué. ManaWG calcula quién debe cuánto a quién. Los gastos fijos, como el alquiler, se añaden cada mes.',
 		},
 		{
-			name: 'La lista de la compra',
-			text: 'Todo el piso escribe en ella. ManaWG propone lo que compráis a menudo, y lo que se acaba se apunta solo.',
+			name: 'Lista de la compra',
+			text: 'Todos pueden añadir productos y marcarlos como comprados. Cuando algo se está acabando, ManaWG lo pone en la lista.',
 		},
 		{
-			name: 'El plan de limpieza',
-			text: 'ManaWG tiene en cuenta el esfuerzo y pasa cada tarea al siguiente sin que nadie lo pida. Al que está ausente se le salta.',
+			name: 'Plan de limpieza',
+			text: 'Cada tarea pasa automáticamente a la persona con menos trabajo. A quien está ausente se le salta.',
 		},
 		{
-			name: 'El tablón',
-			text: 'Aquí quedan las peticiones, preguntas y avisos hasta que se resuelven. Para todo lo demás está el chat.',
+			name: 'Tablón',
+			text: 'Para preguntas, peticiones y avisos a todo el piso. Para conversar está el chat.',
 		},
 		{
-			name: 'El calendario',
-			text: 'Veis las citas y las tareas de limpieza, recibís un aviso el día antes y podéis añadirlo todo al móvil por iCal.',
+			name: 'Calendario',
+			text: 'Muestra los eventos y las tareas de limpieza y avisa el día antes. Podéis suscribiros desde el móvil por iCal.',
 		},
 		{
-			name: 'El resumen mensual',
-			text: 'Llega cada mes, también por correo. Pagáis en efectivo o por transferencia y la app anota el pago.',
+			name: 'Resumen mensual',
+			text: 'A final de mes recibís un resumen de todos los gastos, también por correo. Los pagos los apuntáis en la app.',
 		},
 	],
 	install: {
-		title: 'Así llega ManaWG al móvil',
-		lead: 'ManaWG no necesita tienda de aplicaciones. Abrís app.manawg.com y ponéis la app en la pantalla de inicio.',
+		title: 'Instalar ManaWG',
+		lead: 'ManaWG funciona en el navegador. También podéis añadir la app a la pantalla de inicio, sin tienda de aplicaciones.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -83,28 +83,20 @@ export const es: HomeCopy = {
 	},
 	faq: [
 		[
-			'¿Cómo entran los demás en el piso?',
-			'Con un enlace de invitación. Una persona crea el piso y manda el enlace. Los demás inician sesión con Google o con un código por correo y ya están dentro.',
-		],
-		[
-			'¿Tenemos que descargar algo de una tienda?',
-			'No. ManaWG funciona en el navegador, en app.manawg.com. Desde la pantalla de inicio la abrís como cualquier otra app. Ahora mismo ManaWG no está en App Store ni en Google Play.',
+			'¿Cómo iniciamos sesión?',
+			'Con Google o con un código que recibís por correo. Quien tiene una invitación abre el enlace e inicia sesión ahí.',
 		],
 		[
 			'¿Cuánto cuesta ManaWG?',
-			'Nada. ManaWG es gratis, sin suscripción y sin publicidad. El código fuente es abierto, y quien quiera puede alojar la app por su cuenta.',
+			'ManaWG es gratis, sin suscripción y sin publicidad. El código fuente es público y también podéis usar la app en vuestro propio servidor.',
 		],
 		[
-			'¿Quién limpia la próxima vez?',
-			'Quien menos tenga encima. ManaWG lo calcula según el esfuerzo. A quien figura como ausente se le salta. No hay un orden fijo.',
-		],
-		[
-			'¿Cómo saldamos cuentas?',
-			'Con el menor número de pagos posible. Apuntáis los gastos comunes y los repartís entre quienes participan. ManaWG muestra quién debe cuánto a quién, en euros, y propone cómo saldarlo. El pago se hace fuera de la app.',
+			'¿Cómo nos devolvemos el dinero?',
+			'En efectivo o por transferencia, fuera de la app. ManaWG propone quién paga cuánto a quién, en euros, con el menor número de pagos posible. Después apuntáis el pago en la app.',
 		],
 	],
-	faqTitle: 'Preguntad a la esfinge',
-	finale: { title: ['Mudaos', 'juntos'], create: 'Crear piso', invite: 'Unirse a un piso' },
+	faqTitle: 'Preguntas frecuentes',
+	finale: { title: ['Empezad', 'ahora'], create: 'Crear piso', invite: 'Unirse a un piso' },
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Idioma',

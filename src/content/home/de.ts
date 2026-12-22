@@ -7,59 +7,59 @@ export const de: HomeCopy = {
 		description:
 			'Die kostenlose, werbefreie WG-App auf Deutsch: Ausgaben teilen, Putzplan organisieren und gemeinsam einkaufen. Für eure WG im Browser, ohne App Store.',
 		imageAlt:
-			'Die WG-App, die mitzählt: der Titel in der Lichtung eines grün gestochenen Gartens mit Göttern, Haus und Schiff',
+			'Die kostenlose WG-App: Titel und Knopf zwischen grünen Kupferstichen mit Haus, Figuren und Schiff',
 	},
 	skip: 'Zum Inhalt springen',
 	header: { cta: 'WG erstellen' },
 	hero: {
-		title: ['Die WG-App, ', 'die mitzählt'],
-		sub: 'Ausgaben, Einkauf und Putzplan für eure WG. Kostenlos und ohne Werbung.',
+		title: ['Die kostenlose ', 'WG-App'],
+		sub: 'Ausgaben, Einkauf und Putzplan gemeinsam verwalten. Ohne Werbung, direkt im Browser.',
 		create: 'WG erstellen',
-		next: 'Zum ersten Bild',
+		next: 'Zum nächsten Abschnitt',
 	},
 	film: {
 		banquet: {
-			title: 'Auch Götter teilen sich die Küche',
-			text: 'Zeus zahlt das Olivenöl, Hera kauft den Käse, Dionysos vergisst das Altglas. Eintragen müsst ihr selbst. Am Monatsende steht fest, wer wem was schuldet.',
+			title: 'So funktioniert ManaWG',
+			text: 'Eine Person erstellt die WG und verschickt einen Einladungslink. Danach sehen und bearbeiten alle dieselben Ausgaben, Einkäufe und Aufgaben.',
 		},
 		house: {
-			title: 'Ein Haus für alle',
-			text: 'Ausgaben teilt ihr gleichmäßig, nach Anteilen oder nach Betrag. Aufgaben bekommt, wer gerade am wenigsten zu tun hat.',
+			title: 'Miete und Kosten aufteilen',
+			text: 'Gleichmäßig, nach Anteilen oder mit festen Beträgen. So zahlt zum Beispiel das größere Zimmer mehr Miete.',
 		},
 		ship: {
-			title: 'Eure alten Ausgaben kommen mit',
-			text: 'ManaWG liest Ausgaben aus Splitwise, Splid und Settle Up als CSV ein.',
+			title: 'Ausgaben aus anderen Apps importieren',
+			text: 'Exportiert eure Daten aus Splitwise, Splid oder Settle Up als CSV-Datei und ladet sie in ManaWG hoch.',
 		},
 	},
 	show: [
 		{
-			name: 'Die Ausgaben',
-			text: 'Wer bezahlt hat, trägt es ein. ManaWG rechnet aus, wer wem wie viel schuldet, und bucht Fixkosten wie die Miete jeden Monat selbst.',
+			name: 'Ausgaben',
+			text: 'Tragt ein, wer was bezahlt hat. ManaWG berechnet, wer wem wie viel schuldet. Fixkosten wie die Miete bucht die App jeden Monat.',
 		},
 		{
-			name: 'Die Einkaufsliste',
-			text: 'Alle in der WG schreiben mit. Was ihr oft kauft, schlägt ManaWG vor, und knappe Vorräte kommen von selbst dazu.',
+			name: 'Einkaufsliste',
+			text: 'Alle können Artikel eintragen und abhaken. Geht ein Vorrat zur Neige, setzt ManaWG ihn automatisch auf die Liste.',
 		},
 		{
-			name: 'Der Putzplan',
-			text: 'ManaWG zählt den Aufwand mit und gibt jede Aufgabe von selbst weiter. Wer abwesend ist, wird übersprungen.',
+			name: 'Putzplan',
+			text: 'Jede Aufgabe geht automatisch an die Person mit der wenigsten Arbeit. Wer abwesend ist, wird übersprungen.',
 		},
 		{
-			name: 'Die Pinnwand',
-			text: 'Hier stehen Bitten, Fragen und Ankündigungen, bis sie erledigt sind. Für alles andere habt ihr den Chat.',
+			name: 'Pinnwand',
+			text: 'Für Fragen, Bitten und Ankündigungen an die ganze WG. Für Gespräche gibt es den Chat.',
 		},
 		{
-			name: 'Der Kalender',
-			text: 'Ihr seht Termine und Putzaufgaben, werdet am Vortag erinnert und könnt alles per iCal auf dem Handy abonnieren.',
+			name: 'Kalender',
+			text: 'Zeigt Termine und Putzaufgaben und erinnert am Vortag. Ihr könnt ihn per iCal auf dem Handy abonnieren.',
 		},
 		{
-			name: 'Die Abrechnung',
-			text: 'Sie kommt zum Monatswechsel, auch per E-Mail. Ihr zahlt bar oder per Überweisung, und die App vermerkt den Ausgleich.',
+			name: 'Monatsabrechnung',
+			text: 'Am Monatsende bekommt ihr eine Übersicht aller Ausgaben, auch per E-Mail. Zahlungen tragt ihr in der App ein.',
 		},
 	],
 	install: {
-		title: 'So kommt ManaWG aufs Handy',
-		lead: 'ManaWG braucht keinen App Store. Ihr öffnet app.manawg.com und legt die App auf den Startbildschirm.',
+		title: 'ManaWG installieren',
+		lead: 'ManaWG läuft im Browser. Ihr könnt die App auch zum Startbildschirm hinzufügen, ohne App Store.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -83,28 +83,20 @@ export const de: HomeCopy = {
 	},
 	faq: [
 		[
-			'Wie kommen die anderen in die WG?',
-			'Per Einladungslink. Eine Person erstellt die WG und schickt den Link. Die anderen melden sich mit Google oder per E-Mail-Code an und sind drin.',
-		],
-		[
-			'Müssen wir etwas aus dem Store laden?',
-			'Nein. ManaWG läuft im Browser unter app.manawg.com. Vom Startbildschirm öffnet ihr es wie jede andere App. Im App Store und im Play Store gibt es ManaWG derzeit nicht.',
+			'Wie melden wir uns an?',
+			'Mit Google oder mit einem Code, den ihr per E-Mail bekommt. Wer eingeladen ist, öffnet den Einladungslink und meldet sich dort an.',
 		],
 		[
 			'Was kostet ManaWG?',
-			'Nichts. ManaWG ist kostenlos, ohne Abo und ohne Werbung. Der Quellcode ist offen, und wer will, betreibt die App selbst.',
+			'ManaWG ist kostenlos, ohne Abo und ohne Werbung. Der Quellcode ist öffentlich, und ihr könnt die App auch auf einem eigenen Server betreiben.',
 		],
 		[
-			'Wer putzt als Nächstes?',
-			'Wer am wenigsten zu tun hat. ManaWG rechnet dabei nach Aufwand. Wer als abwesend eingetragen ist, wird übersprungen. Eine feste Reihenfolge gibt es nicht.',
-		],
-		[
-			'Wie rechnen wir ab?',
-			'Mit möglichst wenigen Zahlungen. Ihr tragt gemeinsame Ausgaben ein und verteilt sie auf die Beteiligten. ManaWG zeigt, wer wem wie viel schuldet, und schlägt vor, wie ihr das ausgleicht. Gezahlt wird außerhalb der App.',
+			'Wie bezahlen wir unsere Schulden?',
+			'Bar oder per Überweisung, außerhalb der App. ManaWG schlägt vor, wer wem wie viel zahlt, mit möglichst wenigen Zahlungen. Danach tragt ihr die Zahlung in der App ein.',
 		],
 	],
-	faqTitle: 'Fragt die Sphinx',
-	finale: { title: ['Zieht', 'ein'], create: 'WG erstellen', invite: 'WG beitreten' },
+	faqTitle: 'Häufige Fragen',
+	finale: { title: ['Jetzt', 'starten'], create: 'WG erstellen', invite: 'WG beitreten' },
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Sprache',

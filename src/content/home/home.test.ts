@@ -39,7 +39,11 @@ for (const locale of LOCALES) {
 		for (const [path, s] of strings({ copy, system: SYSTEM[locale] })) {
 			assert.ok(s.trim(), `${path} is empty`);
 			assert.ok(!/[\u2013\u2014]/.test(s), `${path} contains a dash: ${s}`);
-			assert.equal(s, s.normalize('NFC'), `${path}: letters are animated one by one`);
+			assert.equal(
+				s,
+				s.normalize('NFC'),
+				`${path}: accents have to be one character with their letter`,
+			);
 		}
 	});
 

@@ -10,7 +10,7 @@ import { ART } from './sheets';
 import { clamp, ease, flight, type Lang, NARROW, stage, TAU } from './stage';
 import { type Figure, lead, plate, SIDES, STATIONS, statue } from './stations';
 
-const FIRST = -1.4;
+const FIRST = -1.2;
 const LAST = 5.45;
 
 // ---- the stone ----
@@ -77,7 +77,7 @@ export const STONE: Stone = {
 // Place; distance, height of the point looked at, angles, tilt, where the axis stands in the window, how wide the eye sees
 const WIDE: readonly (readonly number[])[] = [
 	[-2.2, 9, 0.6, 0.1, 0.12, 0, 0, -0.2, 0.62],
-	[-1, 5.6, 1.75, -0.12, -0.2, 0, 0, 0, 0.62],
+	[-1, 5.9, 2.2, -0.12, -0.2, 0, 0, 0, 0.62],
 	[0, 4.3, 0.6, 0.35, -0.72, -0.05, 0.36, -0.2, 0.86],
 	[1, 6.4, -0.8, -0.4, 1.02, 0.1, -0.36, 0.1, 0.9],
 	[2, 7.6, 0, 0.25, -0.4, -0.16, 0.45, 0, 0.88],
@@ -130,7 +130,7 @@ const SKY: readonly (readonly [Figure, number, number, number, number, number])[
 // as she takes to turn. Measured in window heights scrolled since the stage stuck: the pace falls over RAMP, stays at
 // CREEP for FLAT and comes back over RAMP. Show.module.css makes the way longer by what is held.
 const RAMP = 0.2;
-const FLAT = 0.45;
+const FLAT = 0.15;
 const CREEP = 0.1;
 const HELD = (1 - CREEP) * (RAMP + FLAT);
 
@@ -150,7 +150,7 @@ const held = (s: number) => {
 export const paced = (s: number, long: number) => ({
 	// until the stage sticks she comes in with the page, as every plate does
 	q: FIRST + (Math.max(0, s - held(s)) / (long - HELD)) * (LAST - FIRST),
-	turned: ease(-0.2, 0.78, s),
+	turned: ease(-0.2, 0.6, s),
 });
 
 /** Where the words stand beside the column the sky draws aside: a cloud on their side goes out of the window as they come
@@ -219,7 +219,7 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, turned = 1, 
 	};
 	const things: Thing[] = [];
 	const { frame } = gaze(shot);
-	const view = stage(shot, aspect, 1, low);
+	const view = stage(shot, aspect, low);
 	const foot = STONE.top + 1.87 + PITCH * turn;
 	if (q < 1.6) {
 		const w = 1.95;
@@ -238,8 +238,7 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, turned = 1, 
 	const main = lead(q, view);
 	STATIONS.forEach((station, i) => {
 		const t = q - i;
-		if (Math.abs(t) < 0.82)
-			station(t, things, stage(shot, aspect, SIDES[i] as number, low), main, lang);
+		if (Math.abs(t) < 0.82) station(t, things, view, main, lang);
 	});
 	things.push(main);
 	return { ...shot, things };

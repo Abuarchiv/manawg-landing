@@ -40,7 +40,7 @@ export default function NotFound() {
 							data-not-found={l}
 							className="flex flex-col items-center px-5"
 						>
-							<h1 className="font-display font-normal m-0 mb-5 text-[clamp(40px,7vw,112px)] leading-[0.96] tracking-[-0.02em] uppercase text-balance">
+							<h1 className="font-display font-normal m-0 mb-5 text-[clamp(40px,7vw,112px)] leading-[1.04] tracking-[-0.02em] text-balance">
 								{SYSTEM[l].notFound.title}
 							</h1>
 							<p className="m-0 mb-7 max-w-[44ch] text-[17px] leading-[1.5]">

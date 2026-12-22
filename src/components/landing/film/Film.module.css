@@ -40,17 +40,6 @@
 }
 
 /* The words under the banquet, beside the foot of its ladder */
-.say {
-	max-width: calc(50 * var(--u));
-	margin: 0;
-	padding: calc(2 * var(--u)) var(--margin) calc(4 * var(--u));
-	font-family: var(--font-display);
-	font-size: clamp(22px, calc(2.3 * var(--u)), 76px);
-	font-weight: 400;
-	line-height: 1.16;
-	letter-spacing: -0.012em;
-	text-wrap: pretty;
-}
 
 /* The opening. One drawing, cut into its motifs: each stands at its own edge of the window, so the
    wreath fits every wide window without a cut and the white between them holds the name, the title, the
@@ -281,14 +270,12 @@
 	gap: calc(1.7 * var(--u));
 	padding: calc(6.5 * var(--u)) var(--margin) calc(3.4 * var(--u));
 }
-.line,
 .title {
 	word-spacing: 0.07em;
 }
 .line {
 	max-width: calc(70 * var(--u));
-	font-size: max(26px, calc(3.9 * var(--u))); /* the floor is for a page zoomed in */
-	line-height: 1;
+	font-size: max(26px, calc(4.4 * var(--u))); /* the floor is for a page zoomed in */
 }
 /* The sentence of fact under a line: small, so that the line stays the only large thing beside the plate */
 .note {
@@ -303,6 +290,13 @@
 	position: absolute;
 	inset: 0 0 auto;
 }
+/* in two rows, clear of the lookout; and its text keeps clear of the gulls, however low the window is */
+.sail .line {
+	max-width: calc(46 * var(--u));
+}
+.sail .note {
+	max-width: calc(26 * var(--u));
+}
 @media (max-aspect-ratio: 4 / 5) {
 	.scene {
 		--f: var(--focus);
@@ -311,12 +305,17 @@
 	.sail .head {
 		position: static;
 	}
+
 	.sail .scene {
 		margin-top: calc(-10 * var(--u));
 	}
 	/* The same three steps as in the show and the questions: title, chapter or answer, text */
 	.line {
-		font-size: clamp(24px, calc(4.4 * var(--u)), 56px);
+		font-size: clamp(26px, 8.2vw, 60px);
+	}
+	.sail .line,
+	.sail .note {
+		max-width: 27em;
 	}
 	/* A narrow window looks at half of the house and walks along it while it passes */
 	.walk {
@@ -373,9 +372,6 @@
 		--q: clamp(0, var(--p, 0.5) * 2 - 1, 1);
 		margin-top: -37vw;
 		transform: translate3d(0, calc(var(--q) * 8vw), 0);
-	}
-	.say {
-		max-width: none;
 	}
 	.down {
 		margin-top: 4vw;

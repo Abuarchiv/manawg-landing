@@ -7,59 +7,59 @@ export const tr: HomeCopy = {
 		description:
 			'Ev arkadaşları için ücretsiz, reklamsız uygulama: giderleri bölüşün, temizlik çizelgesi ve alışveriş listesi tutun. Tarayıcıda çalışır, mağaza gerekmez.',
 		imageAlt:
-			'Evin hesabını tutan uygulama. Başlık, tanrıların, bir evin ve bir geminin yer aldığı yeşil gravür bir bahçenin açıklığında duruyor.',
+			'Ev arkadaşları için uygulama: ev, figürler ve gemi içeren yeşil gravürler arasında başlık ve düğme',
 	},
 	skip: 'İçeriğe geç',
 	header: { cta: 'Ortak ev kurun' },
 	hero: {
-		title: ['Evin hesabını ', 'tutan uygulama'],
-		sub: 'Ortak eviniz için giderler, alışveriş ve temizlik çizelgesi. Ücretsiz ve reklamsız.',
+		title: ['Ev arkadaşları ', 'için uygulama'],
+		sub: 'Giderleri, alışverişi ve temizliği birlikte yönetin. Ücretsiz, reklamsız ve doğrudan tarayıcıda.',
 		create: 'Ortak ev kurun',
-		next: 'İlk resme geç',
+		next: 'Sonraki bölüme geç',
 	},
 	film: {
 		banquet: {
-			title: 'Tanrılar da mutfağı paylaşır',
-			text: 'Zeus zeytinyağını öder, Hera peyniri alır, Dionysos cam şişeleri geri dönüşüme götürmeyi unutur. Kayıtları kendiniz girersiniz. Ay sonunda kimin kime ne kadar borcu olduğu ortadadır.',
+			title: 'ManaWG nasıl çalışır?',
+			text: 'Bir kişi ortak evi kurar ve davet bağlantısını gönderir. Ardından herkes aynı giderleri, alışveriş listesini ve görevleri görür ve düzenler.',
 		},
 		house: {
-			title: 'Herkes için bir ev',
-			text: 'Giderleri eşit, paya göre ya da tutara göre bölüştürürsünüz. Sıradaki görevi o anda en az işi olan üstlenir.',
+			title: 'Kirayı ve giderleri bölüşün',
+			text: 'Eşit olarak, paya göre ya da sabit tutarlarla. Örneğin büyük odada kalan daha fazla kira ödeyebilir.',
 		},
 		ship: {
-			title: 'Eski listeleriniz de taşınır',
-			text: 'Splitwise, Splid ve Settle Up’taki giderlerinizi CSV dosyasıyla ManaWG’ye aktarırsınız.',
+			title: 'Diğer uygulamalardan gider aktarın',
+			text: 'Verilerinizi Splitwise, Splid veya Settle Up’tan CSV dosyası olarak dışa aktarın ve ManaWG’ye yükleyin.',
 		},
 	},
 	show: [
 		{
 			name: 'Giderler',
-			text: 'Parayı ödeyen gideri kaydeder. Kimin kime ne kadar borcu olduğunu ManaWG hesaplar, kira gibi sabit giderleri de her ay kendisi kaydeder.',
+			text: 'Kimin ne ödediğini girin. ManaWG kimin kime ne kadar borcu olduğunu hesaplar. Kira gibi sabit giderler her ay otomatik eklenir.',
 		},
 		{
 			name: 'Alışveriş listesi',
-			text: 'Herkesindir. Sık aldıklarınızı ManaWG önerir, azalan ürünler listeye kendiliğinden eklenir.',
+			text: 'Herkes ürün ekleyebilir ve alınanları işaretleyebilir. Azalan ürünleri ManaWG listeye otomatik ekler.',
 		},
 		{
 			name: 'Temizlik çizelgesi',
-			text: 'İşin yükü de hesaba katılır, her görev kendiliğinden sıradakine geçer. Uzakta olarak işaretlenen atlanır.',
+			text: 'Her görev otomatik olarak iş yükü en az olan kişiye geçer. Uzakta olanlar atlanır.',
 		},
 		{
 			name: 'Pano',
-			text: 'İstekler, sorular ve duyurular halledilene kadar burada durur. Geri kalan her şey için sohbet var.',
+			text: 'Tüm eve yönelik sorular, istekler ve duyurular için. Yazışmalar için sohbet var.',
 		},
 		{
 			name: 'Takvim',
-			text: 'Etkinlikler ve temizlik işleri burada görünür, bir gün önce hatırlatılır ve iCal ile telefonunuzun takvimine gelir.',
+			text: 'Etkinlikleri ve temizlik görevlerini gösterir, bir gün önce hatırlatır. iCal ile telefonunuzun takvimine ekleyebilirsiniz.',
 		},
 		{
 			name: 'Aylık hesap özeti',
-			text: 'Her ayın sonunda gelir, e-postayla da. Nakit ya da havaleyle ödersiniz, uygulama ödemeyi kaydeder.',
+			text: 'Ay sonunda tüm giderlerin özetini alırsınız, e-postayla da. Ödemeleri uygulamaya siz girersiniz.',
 		},
 	],
 	install: {
-		title: 'ManaWG telefona böyle yüklenir',
-		lead: 'ManaWG için mağaza gerekmez. app.manawg.com adresini açar, uygulamayı ana ekrana eklersiniz.',
+		title: 'ManaWG’yi yükleyin',
+		lead: 'ManaWG tarayıcıda çalışır. Uygulamayı mağazaya gerek kalmadan ana ekrana da ekleyebilirsiniz.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -83,28 +83,20 @@ export const tr: HomeCopy = {
 	},
 	faq: [
 		[
-			'Diğerleri ortak eve nasıl katılır?',
-			'Davet bağlantısıyla. Biriniz ortak evi kurar ve bağlantıyı gönderir. Diğerleri Google hesabıyla ya da e-posta koduyla giriş yapar, hepsi bu.',
-		],
-		[
-			'Mağazadan bir şey indirmemiz gerekiyor mu?',
-			'Hayır. ManaWG, app.manawg.com adresinde tarayıcıda çalışır. Ana ekrandan her uygulama gibi açılır. ManaWG şu anda App Store’da ve Google Play’de yok.',
+			'Nasıl giriş yaparız?',
+			'Google hesabıyla ya da e-postayla gelen kodla. Davet edilenler davet bağlantısını açar ve oradan giriş yapar.',
 		],
 		[
 			'ManaWG’nin fiyatı ne?',
-			'Ücretsiz. Abonelik yok, reklam yok. Kaynak kodu açıktır, isteyen uygulamayı kendi sunucusunda çalıştırır. Uygulamanın dilleri şimdilik İngilizce, Almanca ve İspanyolca.',
+			'ManaWG ücretsizdir, abonelik ve reklam yoktur. Kaynak kodu herkese açıktır, uygulamayı kendi sunucunuzda da çalıştırabilirsiniz. Uygulamanın dilleri şimdilik İngilizce, Almanca ve İspanyolca.',
 		],
 		[
-			'Sıradaki temizliği kim yapar?',
-			'En az işi olan. ManaWG işin yüküne göre hesaplar. Evde olmadığını işaretleyen atlanır. Sabit bir sıra yoktur.',
-		],
-		[
-			'Borçları nasıl kapatırız?',
-			'En az sayıda ödemeyle. Ortak giderleri euro cinsinden girer ve katılanlar arasında bölüştürürsünüz. ManaWG kimin kime ne kadar borcu olduğunu gösterir ve nasıl kapatacağınızı önerir. Ödeme uygulamanın dışında yapılır.',
+			'Borçlarımızı nasıl öderiz?',
+			'Nakit ya da havaleyle, uygulamanın dışında. ManaWG kimin kime kaç euro ödeyeceğini, en az sayıda ödemeyle, önerir. Ödemeyi sonra uygulamaya girersiniz.',
 		],
 	],
-	faqTitle: 'Sfenks’e sorun',
-	finale: { title: ['Eve', 'taşının'], create: 'Ortak ev kurun', invite: 'Ortak eve katılın' },
+	faqTitle: 'Sık sorulan sorular',
+	finale: { title: ['Hemen', 'başlayın'], create: 'Ortak ev kurun', invite: 'Ortak eve katılın' },
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Dil',

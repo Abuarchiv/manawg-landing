@@ -13,9 +13,7 @@
 	outline: none;
 }
 .title {
-	font-size: max(26px, calc(3.9 * var(--u)));
-	line-height: 1;
-	word-spacing: 0.07em;
+	font-size: max(26px, calc(4.4 * var(--u)));
 }
 .list {
 	grid-column: 1;
@@ -74,7 +72,7 @@
 		padding: calc(6 * var(--u)) var(--margin) calc(6 * var(--u));
 	}
 	.title {
-		font-size: clamp(24px, calc(4.4 * var(--u)), 56px);
+		font-size: clamp(26px, 8.2vw, 60px);
 	}
 	.cup {
 		position: relative;

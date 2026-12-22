@@ -17,7 +17,6 @@ export function Install() {
 	return (
 		<div className={s.install}>
 			<div className={s.text}>
-				<p className={s.lead}>{install.lead}</p>
 				<div className={s.go}>
 					<a href={appUrl(links.open)} data-cta="install_open" className="btn btn--big">
 						{install.open}
@@ -55,13 +54,7 @@ export function Install() {
 			<dl className={s.ways}>
 				{install.ways.map((way) => (
 					<div key={way.name}>
-						{/* Turkish capitals would put a dot on the I of these two names */}
-						<dt
-							className={`display ${s.name}`}
-							lang={/^(iPhone|Android)$/.test(way.name) ? 'en' : undefined}
-						>
-							{way.name}
-						</dt>
+						<dt className={`display ${s.name}`}>{way.name}</dt>
 						<dd className={s.steps}>{way.steps}</dd>
 					</div>
 				))}

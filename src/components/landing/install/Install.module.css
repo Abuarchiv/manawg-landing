@@ -1,4 +1,4 @@
-/* On the phone: the words on the left, the sandal on the right, running off the edge of the window, and under both
+/* On the phone: the button on the left, the sandal on the right, running off the edge of the window, and under both
    the three ways side by side */
 .install {
 	position: relative;
@@ -13,15 +13,6 @@
 	min-height: calc(43 * var(--u));
 	margin-left: var(--margin);
 }
-.lead {
-	margin: 0;
-	font-family: var(--font-display);
-	font-size: clamp(19px, calc(1.85 * var(--u)), 60px);
-	font-weight: 400;
-	line-height: 1.16;
-	letter-spacing: -0.01em;
-	text-wrap: pretty;
-}
 .ways {
 	position: relative;
 	display: grid;
@@ -30,9 +21,8 @@
 	margin: 0 var(--margin);
 }
 .name {
-	font-size: max(18px, calc(1.7 * var(--u)));
-	line-height: 1;
-	letter-spacing: 0;
+	font-size: clamp(21px, calc(2.1 * var(--u)), 66px);
+	letter-spacing: -0.012em;
 }
 .steps {
 	max-width: 30em;
@@ -87,7 +77,6 @@
 	.text {
 		display: contents;
 	}
-	.lead,
 	.go {
 		margin-inline: var(--margin);
 	}
@@ -106,8 +95,9 @@
 		order: -1;
 		margin-left: calc(50% - var(--f) * var(--u));
 	}
-	/* On a phone the code would point at the phone itself */
-	.code {
+	/* On a phone the code would point at the phone itself, and nobody asks for the way onto a computer */
+	.code,
+	.ways > :last-child {
 		display: none;
 	}
 }
