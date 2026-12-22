@@ -282,6 +282,46 @@ test('the plates come to life in the window and let go of it again', async ({ pa
 	await expect(sea.locator('img').last()).toHaveCSS('visibility', 'visible');
 });
 
+test('the sea takes the place of the printed waves, and the page stands still while the wave rises', async ({
+	page,
+}) => {
+	await page.goto('/en?qa=1');
+	await homeReady(page);
+	const sea = page.locator('#bild-1 [data-sea]');
+	const to = (share: number) =>
+		sea.evaluate((el, share) => {
+			const way = (el.parentElement as HTMLElement).getBoundingClientRect();
+			scrollTo({ top: scrollY + way.bottom - innerHeight * share, behavior: 'instant' });
+		}, share);
+	await to(1.8);
+	await expect(sea.locator('canvas')).toHaveCount(1);
+	const foot = () =>
+		sea.evaluate((el) => Math.round(el.getBoundingClientRect().bottom - innerHeight));
+	await expect.poll(foot).toBe(0);
+	await to(1.2);
+	await expect.poll(foot).toBe(0);
+	await expect
+		.poll(() => sea.evaluate((el) => Number(el.style.getPropertyValue('--p'))))
+		.toBeGreaterThan(0.8);
+});
+
+test('Nyx spans the window and her cloth runs into the night without a seam', async ({ page }) => {
+	await page.goto('/en?qa=1');
+	await homeReady(page);
+	const [nyx, night, width] = await page.evaluate(() => {
+		const box = (el: Element | null) => (el as HTMLElement).getBoundingClientRect();
+		const plate = box(document.querySelector('[data-art="nyx"]'));
+		return [
+			{ left: plate.left, right: plate.right, bottom: plate.bottom },
+			{ top: box(document.getElementById('bild-6')).top },
+			document.documentElement.clientWidth,
+		] as const;
+	});
+	expect(nyx.left).toBeLessThanOrEqual(0);
+	expect(nyx.right).toBeGreaterThanOrEqual(width);
+	expect(nyx.bottom).toBeGreaterThanOrEqual(night.top - 1);
+});
+
 test('the lamp burns in the night house and the stars stay over it', async ({ page }) => {
 	await page.goto('/en?qa=1');
 	await homeReady(page);

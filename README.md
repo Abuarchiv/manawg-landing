@@ -91,16 +91,26 @@ The CSP allows only the configured endpoints.
   everything that travels or appears. `live.ts` draws the plates of a scene marked `data-live` a second
   time in WebGL, on a net that the wind bends: cloaks, wings and sails stir, the sea rolls, and the scroll
   and the pointer decide how hard it blows. Its `LIFE` table says what is cloth or water in which plate.
+- `film/dawn/` is the stage of the Olympus section, after the house, where the day breaks: Helios drives in
+  over the night, and from the halo round his head engraved strokes cut the ink away until the sky is paper,
+  leaving a crown of hairlines round him. `sheaves.ts` composes the flames of the sun, `rays.ts` draws them in
+  one WebGL shader and lets the light catch the clouds and Olympus, `field.ts` keeps the fine lines off the
+  god. `sunrise.ts` drives it by the scroll. Without WebGL 2, and with reduced motion, the plates stand on paper.
 - `show/` is the engraved column with the phone that shows the app. `gl.ts` draws it in WebGL,
   `scene.ts` is the way down it as one function of the scroll, `stations.ts` says what the phone and
   the pieces of the app do at each station, `stage.ts` how they are placed, and `sheets.ts` where they
   lie on their sheets. Without WebGL, and with reduced motion, one still picture stands in its place.
+  The statue of Athena is carved in the round (`relief.ts`): her engraving lies on a net as deep as a depth map says,
+  and burin strokes shade it, as wide as the lamp that goes round her makes them. `node scripts/depths.mjs` writes
+  both the map and the strokes (`scripts/hatch.mjs`) from the measures in `carved.ts`.
 - `house/`, `install/` and `closing/` are the house that goes dark room by room, where the visitor
   carries an oil lamp that shows the day (`lamp.ts` draws it in WebGL, `lantern.ts` moves it), the way onto a phone,
   and the questions, the night scene and the footer with the language menu. `shell/` is the header.
 - Behind the rider of the night scene lies an engraved star chart (`closing/Sky.tsx`, `closing/sky/`):
   drawn in code on canvas, turned round its pole by the scroll, with constellations of a shared home
   whose lines the scroll draws from star to star. The pointer makes a constellation draw them again.
+- Night rises with Nyx: between the questions and the rider she draws a star-strewn cloth up over the page. She is one
+  plate as wide as the window, moved by the same wind as the others.
 - `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
   [Lenis](https://lenis.darkroom.engineering), touch stays native, and with reduced motion Lenis is
   off.

@@ -1,0 +1,108 @@
+/* Without a stage (reduced motion, no scripts, no WebGL2, a window as low as at 400 % zoom) the two wrappers are
+   not there: title, mountain and chariot stand on the paper, and the banquet follows closely. */
+.way,
+.stage,
+.title {
+	display: contents;
+}
+.scene {
+	--h: 40;
+	--focus: 50;
+	--narrow: 1.3;
+}
+
+/* The stage: it begins on the ink of the night and stands for a screen and a half while the day breaks.
+   Everything is laid out where it ends; the scroll brings Helios there. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 301px) {
+	.way:not([data-off]) {
+		display: block;
+		height: calc(100lvh + 150svh);
+		background: var(--ink);
+	}
+	.way:not([data-off])[data-day] {
+		background: var(--paper);
+	}
+	.way:not([data-off]) .stage {
+		display: block;
+		position: sticky;
+		top: 0;
+		height: 100lvh;
+		overflow: clip;
+	}
+	.stage > canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.way:not([data-off]) .title {
+		display: block;
+		position: absolute;
+		z-index: 1;
+		inset: 0 0 auto;
+	}
+	/* Written by the sunrise, not by the place of the heading in the window */
+	.way:not([data-off]) .title h2 {
+		--p: var(--title, 0) !important;
+		/* Forced colours put a plate behind the letters, seen or not */
+		opacity: clamp(0, calc(var(--title, 0) * 100), 1);
+	}
+	.way:not([data-off]) .scene {
+		position: absolute;
+		inset: 0;
+		width: auto;
+		height: auto;
+		margin: 0;
+	}
+	.way:not([data-off]) .scene img {
+		display: block;
+		--sun: min(56vw, 88svh);
+		--mount: min(30vw, 60svh);
+	}
+	/* He ends just short of the mountain, which stands whole inside the window */
+	.way:not([data-off]) .scene img[data-art="helios"] {
+		left: calc(97vw - var(--mount) - var(--sun));
+		top: calc(94svh - 0.667 * var(--sun));
+		width: var(--sun);
+	}
+	/* The sky draws the mountain, in the night and by day (rays.ts): this is its place */
+	.way:not([data-off]) .scene img:not([data-art="helios"]) {
+		visibility: hidden;
+		left: calc(97vw - var(--mount));
+		top: calc(97svh - 1.5 * var(--mount));
+		width: var(--mount);
+	}
+	/* After a jump the sky takes a moment: till then the day shows the mountain as it is printed */
+	.way:not([data-off])[data-day] .stage:not(:has(> canvas)) .scene img:not([data-art="helios"]) {
+		visibility: visible;
+	}
+	/* A jump to the section lands on the finished day, with its title */
+	section:has(> .way:not([data-off])) {
+		scroll-margin-top: -140svh;
+	}
+}
+
+/* A narrow window: title, mountain and chariot one under the other, his wheel at the left edge and the front
+   horses' heads inside the right one */
+@media (max-aspect-ratio: 4 / 5) {
+	@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 301px) {
+		.way:not([data-off]) {
+			height: calc(100lvh + 128svh);
+		}
+		.way:not([data-off]) .scene img {
+			--sun: min(114vw, 62svh);
+			--mount: min(60vw, 29svh);
+		}
+		.way:not([data-off]) .scene img[data-art="helios"] {
+			left: calc(99vw - 0.98 * var(--sun));
+			top: calc(93svh - 0.667 * var(--sun));
+		}
+		.way:not([data-off]) .scene img:not([data-art="helios"]) {
+			left: calc(98vw - var(--mount));
+			top: 16svh;
+		}
+		section:has(> .way:not([data-off])) {
+			scroll-margin-top: -119svh;
+		}
+	}
+}

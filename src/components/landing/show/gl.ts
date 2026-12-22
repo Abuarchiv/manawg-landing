@@ -1,10 +1,13 @@
-// Draws the column and everything that circles it: a small WebGL 2 renderer for exactly three kinds of things.
+// Draws the column and everything that circles it: a small WebGL 2 renderer for exactly four kinds of things.
 //
 //   column   a turned stone with a spiral band of figures, shaded by engraved lines whose width is the light
 //   slab     a sheet with round corners, two faces and an edge: a card of the app, a coin, a phone
 //   plate    a cut-out engraving
+//   relief   the statue: her engraving on a net as deep as what it shows, carved of the same stone (relief.ts)
 //
 // Units: x to the right, y up, z towards the viewer; the axis of the column is x = z = 0.
+
+import { BOXES, net, plinthShaders, reliefShaders, ribbon, slab, strokeShaders } from './relief';
 
 export type Vec3 = [number, number, number];
 /** A piece of a sheet of pictures: left, top, width, height as shares of the sheet. */
@@ -52,10 +55,19 @@ export interface Plate extends Pose {
 	/** Runs out towards the top together with the stone, and round the words. */
 	ends?: boolean;
 }
+/** The statue carved in the round: her drawing on a net, as deep as scripts/depths.mjs made it. */
+export interface Relief extends Pose {
+	kind: 'relief';
+	w: number;
+	h: number;
+	art: Rect;
+	/** Runs out towards the top together with the stone, and round the words. */
+	ends?: boolean;
+}
 /** A piece of the app, an engraving, plain ink, or a screen of the app that is pushed aside by the next one. */
 export type Face =
 	{ ui: Rect } | { art: Rect } | 'ink' | { screen: number; next?: number; slide?: number };
-export type Thing = Slab | Plate;
+export type Thing = Slab | Plate | Relief;
 
 export interface Shot {
 	/** Turns of the column; the band at the front shows the frieze round(turn * per). */
@@ -136,6 +148,25 @@ float shadow(vec3 p,float least){
 	return dark;
 }`;
 
+/** Engraved light: lines along equal values of way, as wide as the shade is deep (open: 0 all ink, 1.2 bare paper) and
+ * always about as far apart on the screen: coming closer, a new line grows between every two. */
+const ENGRAVE = `
+uniform float uLine; // pixels to one engraved line
+float engraved(float way,float open,out float g,out float near){
+	float per=1./clamp(length(vec2(dFdx(way),dFdy(way))),1e-4,1.), level=clamp(log2(per/uLine),0.,7.), many=exp2(floor(level)), more=smoothstep(0.,1.,fract(level));
+	float q=way*many; near=many*(1.+more)/per; g=mix(abs(fract(q)-.5),abs(fract(q*2.)-.5),more)*2.;
+	float cut=smoothstep(-near*1.6,near*1.6,open*1.12-.06-g);
+	return mix(cut,open,smoothstep(.35,.9,near));
+}`;
+/** Where a picture runs out, the lines part until nothing is left: towards the top, and round the words. */
+const PARTING = `
+uniform vec2 uFade; uniform vec4 uWords; uniform float uRoom, uBare;
+float parted(){
+	float bare=max(uBare,uFade.y>uFade.x?smoothstep(uFade.x,uFade.y,gl_FragCoord.y):0.);
+	if(uRoom>0.){ vec2 q=abs(gl_FragCoord.xy-uWords.xy)/uWords.zw; bare=max(bare,uRoom*(1.-smoothstep(1.,1.75,length(q)))); }
+	return bare>0.?smoothstep(-.25,.25,abs(fract(gl_FragCoord.y/6.)-.5)*2.-bare*1.5+.25):1.;
+}`;
+
 const COLUMN_VS = `${HEAD}
 layout(location=0) in vec4 aAt; // share of a turn, height, radius, what the course carries (COURSE)
 layout(location=1) in vec3 aSlope; // normal in the plane of the profile: outwards, up; way along the profile
@@ -155,9 +186,10 @@ void main(){
 const COLUMN_FS = `${HEAD}
 in vec3 vP, vN; in vec2 vL; in vec3 vRun; in float vKind, vWay, vR;
 uniform sampler2DArray uBand;
-uniform float uPitch, uRadius, uLayers, uLine, uPer, uDawn;
+uniform float uPitch, uRadius, uLayers, uPer, uDawn;
 uniform vec2 uFade; // from here up to there (pixels from below) the engraving runs out
 ${SHADE}
+${ENGRAVE}
 out vec4 o;
 float line(float d,float w,float px){ return 1.-smoothstep(w-px,w+px,abs(d)); }
 float inside(float d,float px){ return 1.-smoothstep(-px,px,d); }
@@ -226,14 +258,7 @@ void main(){
 		float edge=min(vRun.x,vRun.y);
 		draw*=1.-line(edge,.012,fwidth(edge));
 	}
-	// Engraved light: lines across the stone, as wide as the shade is deep
-	// and always about as far apart on the screen: coming closer, a new line grows between every two
-	float per=1./clamp(length(vec2(dFdx(vWay),dFdy(vWay))),1e-4,1.), level=clamp(log2(per/uLine),0.,7.), many=exp2(floor(level)), more=smoothstep(0.,1.,fract(level));
-	float q=vWay*many, near=many*(1.+more)/per, g=mix(abs(fract(q)-.5),abs(fract(q*2.)-.5),more)*2.;
-	float open=clamp(tone,0.,1.3)*uDawn;
-	float cut=smoothstep(-near*1.6,near*1.6,open*1.12-.06-g);
-	cut=mix(cut,open,smoothstep(.35,.9,near));
-	float lum=min(cut,draw);
+	float g, near, lum=min(engraved(vWay,clamp(tone,0.,1.3)*uDawn,g,near),draw); // lines across the stone
 	if(uFade.y>uFade.x){ // the lines get thinner until the paper is bare, as engravers let a picture end
 		float bare=smoothstep(uFade.x,uFade.y,gl_FragCoord.y), a=smoothstep(-near*1.6,near*1.6,bare*1.2-.1-g);
 		if(bare>=1.) discard;
@@ -264,7 +289,7 @@ uniform mat3 uTurnBy; uniform vec3 uEye; uniform float uThick, uScale;
 ${SHADE}
 uniform vec2 uHalf; uniform float uR, uCoin, uBlur;
 uniform vec4 uFace[2]; uniform vec2 uMode; // 0 app, 1 engraving on a round, 2 ink, 3 cut-out, 4 screen
-uniform vec2 uFade; uniform vec4 uWords; uniform float uRoom, uBare;
+${PARTING}
 uniform int uGaps; uniform vec4 uGap[${GAPS}]; uniform float uFrom[${GAPS}]; // empty places on the screen
 out vec4 o;
 // Dark metal: two long lamps stand in it, and run along it as it turns
@@ -285,11 +310,7 @@ void main(){
 	if(mode>2.5&&mode<3.5){
 		vec2 t=texture(uArt,at,uBlur).rg; if(uBlur<.1) t=clamp((t-.5)*crisp+.5,0.,1.);
 		if(t.g<.004) discard;
-		float a=t.g;
-float bare=uFade.y>uFade.x?smoothstep(uFade.x,uFade.y,gl_FragCoord.y):0.;
-		bare=max(bare,uBare);
-		if(uRoom>0.){ vec2 q=abs(gl_FragCoord.xy-uWords.xy)/uWords.zw; bare=max(bare,uRoom*(1.-smoothstep(1.,1.75,length(q)))); }
-		if(bare>0.) a*=smoothstep(-.25,.25,abs(fract(gl_FragCoord.y/6.)-.5)*2.-bare*1.5+.25); // engraved: the lines part until nothing is left
+		float a=t.g*parted();
 		o=vec4(mix(INK,PAPER,clamp(t.r/max(t.g,.01),0.,1.))*a,a); return;
 	}
 	vec2 q=abs(vL)-uHalf+uR; float d=length(max(q,0.))+min(max(q.x,q.y),0.)-uR, px=max(fwidth(d),1e-4);
@@ -399,6 +420,9 @@ export interface Sheets {
 	art: ImageBitmap | HTMLImageElement;
 	bands: (ImageBitmap | HTMLImageElement)[];
 	screens: (ImageBitmap | HTMLImageElement)[];
+	/** How deep the statue is (public/show/athena-depth.avif) and the strokes that shade her (athena-lines.bin). */
+	depth: ImageBitmap | HTMLImageElement;
+	lines: Int16Array;
 }
 
 /** The next frame: shaders and textures are set up one at a time, so that the page keeps scrolling meanwhile. */
@@ -446,9 +470,13 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		}
 		return { at, u };
 	};
-	const [column, sheet] = await Promise.all([
+	const carving = `${ENGRAVE}${PARTING}`;
+	const [column, sheet, relief, base, burin] = await Promise.all([
 		program(COLUMN_VS, COLUMN_FS),
 		program(SHEET_VS, SHEET_FS),
+		program(...reliefShaders(HEAD, carving)),
+		program(...plinthShaders(HEAD, carving)),
+		program(...strokeShaders(HEAD, carving)),
 	]);
 
 	/** A mesh of floats: sizes are the lengths of its attributes. */
@@ -574,6 +602,39 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		return { ...mesh(data, [4, 2], index), faces };
 	})();
 
+	/** What the statue is made of: her slab, herself, and the strokes over both. */
+	const statuary = [base, relief, burin];
+	const statue = net();
+	const netMesh = mesh(statue.data, [2], statue.index);
+	const box = slab();
+	const slabMesh = mesh(box.data, [3, 3], box.index);
+	// the strokes lie layer by layer: one ribbon, drawn as often as a layer has strokes
+	const strip = ribbon();
+	const cuts = [0, 1, 2].map((layer) => {
+		let from = 0;
+		let n = 0;
+		for (let i = 0; i < sheets.lines.length; i += 10) {
+			const of = (sheets.lines[i + 8] as number) % 4;
+			if (of < layer) from = i + 10;
+			else if (of === layer) n++;
+		}
+		const vao = gl.createVertexArray();
+		gl.bindVertexArray(vao);
+		gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+		gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(strip), gl.STATIC_DRAW);
+		gl.enableVertexAttribArray(0);
+		gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+		gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+		gl.bufferData(gl.ARRAY_BUFFER, sheets.lines.subarray(from, from + n * 10), gl.STATIC_DRAW);
+		[4, 4, 2].forEach((size, i) => {
+			gl.enableVertexAttribArray(i + 1);
+			gl.vertexAttribPointer(i + 1, size, gl.SHORT, false, 20, i * 8);
+			gl.vertexAttribDivisor(i + 1, 1);
+		});
+		gl.bindVertexArray(null);
+		return { vao, n };
+	});
+
 	// ---- pictures ----
 	const sharp = gl.getExtension('EXT_texture_filter_anisotropic');
 	const finish = (target: number) => {
@@ -626,6 +687,13 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 	};
 	await stack(gl.TEXTURE2, gl.RG8, gl.RG, sheets.bands);
 	await stack(gl.TEXTURE3, gl.RGBA8, gl.RGBA, sheets.screens);
+	gl.activeTexture(gl.TEXTURE4);
+	gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+	gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, sheets.depth);
+	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+	gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+	await pause();
 
 	gl.enable(gl.DEPTH_TEST);
 	gl.depthFunc(gl.LEQUAL);
@@ -640,7 +708,8 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		return [[f.screen, f.next ?? f.screen, f.slide ?? 0, 0], 4];
 	};
 
-	function draw(shot: Shot) {
+	/** density: pixels of the canvas to one of the page. */
+	function draw(shot: Shot, density: number) {
 		const { width, height } = canvas;
 		const night = shot.night ? 1 : 0;
 		const { m, eye } = camera(shot, width / height);
@@ -664,7 +733,8 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		gl.uniform1f(column.u.uLayers as WebGLUniformLocation, sheets.bands.length);
 		gl.uniform1f(column.u.uDawn as WebGLUniformLocation, shot.dawn);
 		gl.uniform1i(column.u.uBand as WebGLUniformLocation, 2);
-		gl.uniform1f(column.u.uLine as WebGLUniformLocation, Math.max(4.6, height / 330)); // pixels to one engraved line
+		const line = Math.max(4.6, height / 330); // pixels to one engraved line, the same on the column and the statue
+		gl.uniform1f(column.u.uLine as WebGLUniformLocation, line);
 		const casting = shot.things
 			.filter((t): t is Slab => t.kind === 'slab' && (t.shade ?? 1) > 0 && t.at[2] > 0)
 			.sort((a, b) => b.w * b.h * (b.size ?? 1) ** 2 - a.w * a.h * (a.size ?? 1) ** 2)
@@ -685,6 +755,77 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		gl.bindVertexArray(stoneMesh.vao);
 		gl.drawElements(gl.TRIANGLES, stoneMesh.n, gl.UNSIGNED_SHORT, 0);
 
+		/** Where the stone runs out, what stands on it runs out with it, and makes room for the words. */
+		const part = (u: Uniforms, ends = false) => {
+			const [low, high] = ends ? shot.fade : [0, 0];
+			gl.uniform2f(u.uFade as WebGLUniformLocation, low * height, high * height);
+			const [wx, wy, ww, wh, room] = shot.words;
+			gl.uniform1f(u.uRoom as WebGLUniformLocation, ends ? room : 0);
+			gl.uniform1f(u.uBare as WebGLUniformLocation, ends ? 1 - shot.dawn : 0);
+			gl.uniform4f(
+				u.uWords as WebGLUniformLocation,
+				wx * width,
+				wy * height,
+				ww * width,
+				wh * height,
+			);
+		};
+		const carved = (t: Relief) => {
+			// how far she is turned from the eye says where her lamp stands: further round than she, so that the
+			// shadow crosses from one side of her body to the other
+			const turn = (t.ry ?? 0) - shot.yaw;
+			const by = shot.yaw - 0.1 - 2.4 * turn;
+			const flat = Math.hypot(LIGHT[0], LIGHT[2]);
+			for (const { at, u } of statuary) {
+				gl.useProgram(at);
+				gl.uniformMatrix4fv(u.uCam as WebGLUniformLocation, false, m);
+				gl.uniform1f(u.uLine as WebGLUniformLocation, line);
+				gl.uniform3f(
+					u.uLamp as WebGLUniformLocation,
+					flat * Math.sin(by),
+					LIGHT[1],
+					flat * Math.cos(by),
+				);
+				gl.uniformMatrix3fv(u.uTurnBy as WebGLUniformLocation, false, turned(t));
+				gl.uniform3f(u.uPlace as WebGLUniformLocation, ...t.at);
+				gl.uniform2f(u.uHalf as WebGLUniformLocation, t.w / 2, t.h / 2);
+				gl.uniform1f(u.uScale as WebGLUniformLocation, t.size ?? 1);
+				gl.uniform1i(u.uArt as WebGLUniformLocation, 1);
+				gl.uniform1i(u.uMap as WebGLUniformLocation, 4);
+				gl.uniform4f(u.uRect as WebGLUniformLocation, ...t.art);
+				part(u, t.ends);
+			}
+			gl.uniform1f(
+				burin.u.uGleam as WebGLUniformLocation,
+				Math.max(-1.2, Math.min(1.2, turn / 0.3)),
+			);
+			gl.uniform2f(burin.u.uView as WebGLUniformLocation, width, height);
+			gl.uniform1f(burin.u.uFine as WebGLUniformLocation, 0.75 * density);
+			// strokes are tested against the depth, the column can stand before her, but leave none of their own
+			const stroke = (layer: number) => {
+				const { vao, n } = cuts[layer] as (typeof cuts)[number];
+				gl.useProgram(burin.at);
+				gl.bindVertexArray(vao);
+				gl.depthMask(false);
+				gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, strip.length / 2, n);
+				gl.depthMask(true);
+			};
+			gl.useProgram(base.at);
+			gl.bindVertexArray(slabMesh.vao);
+			gl.drawElements(gl.TRIANGLES, slabMesh.n, gl.UNSIGNED_SHORT, 0);
+			stroke(2);
+			BOXES.forEach((over, layer) => {
+				gl.useProgram(relief.at);
+				gl.uniform1f(relief.u.uLayer as WebGLUniformLocation, layer);
+				gl.uniform4fv(relief.u.uOver as WebGLUniformLocation, over);
+				gl.bindVertexArray(netMesh.vao);
+				gl.drawElements(gl.TRIANGLES, netMesh.n, gl.UNSIGNED_SHORT, 0);
+				stroke(layer);
+			});
+			gl.useProgram(sheet.at);
+			gl.bindVertexArray(sheetMesh.vao);
+		};
+
 		// everything else, from the back to the front
 		const { u } = sheet;
 		gl.useProgram(sheet.at);
@@ -702,6 +843,10 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			.filter((t) => (t.size ?? 1) > 0.002)
 			.sort((a, b) => (a.above ?? 0) - (b.above ?? 0) || far(b) - far(a));
 		for (const t of solid) {
+			if (t.kind === 'relief') {
+				carved(t);
+				continue;
+			}
 			gl.uniformMatrix3fv(u.uTurnBy as WebGLUniformLocation, false, turned(t));
 			gl.uniform3f(u.uPlace as WebGLUniformLocation, ...t.at);
 			gl.uniform2f(u.uHalf as WebGLUniformLocation, t.w / 2, t.h / 2);
@@ -713,18 +858,7 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 				gl.uniform1f(u.uBlur as WebGLUniformLocation, (t.blur ?? 0) - 0.4);
 				gl.uniform2f(u.uMode as WebGLUniformLocation, 3, 3);
 				gl.uniform4fv(u.uFace as WebGLUniformLocation, [...t.art, ...t.art]);
-				const [low, high] = t.ends ? shot.fade : [0, 0];
-				gl.uniform2f(u.uFade as WebGLUniformLocation, low * height, high * height);
-				const [wx, wy, ww, wh, room] = shot.words;
-				gl.uniform1f(u.uRoom as WebGLUniformLocation, t.ends ? room : 0);
-				gl.uniform1f(u.uBare as WebGLUniformLocation, t.ends ? 1 - shot.dawn : 0);
-				gl.uniform4f(
-					u.uWords as WebGLUniformLocation,
-					wx * width,
-					wy * height,
-					ww * width,
-					wh * height,
-				);
+				part(u, t.ends);
 				gl.depthMask(false);
 				gl.drawElements(gl.TRIANGLES, sheetMesh.faces, gl.UNSIGNED_SHORT, 0);
 				gl.depthMask(true);
