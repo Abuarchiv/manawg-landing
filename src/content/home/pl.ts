@@ -10,17 +10,17 @@ export const pl: HomeCopy = {
 			'Aplikacja dla współlokatorów: tytuł i przycisk między zielonymi rycinami domu, postaci i statku',
 	},
 	skip: 'Przejdź do treści',
-	header: { cta: 'Załóżcie mieszkanie' },
+	header: { cta: 'Utwórzcie mieszkanie' },
 	hero: {
 		title: ['Aplikacja dla ', 'współlokatorów'],
 		sub: 'Wspólnie zarządzajcie wydatkami, zakupami i sprzątaniem. Za darmo i bez reklam, w przeglądarce.',
-		create: 'Załóżcie mieszkanie',
+		create: 'Utwórzcie mieszkanie',
 		next: 'Do następnej sekcji',
 	},
 	film: {
 		banquet: {
 			title: 'Jak działa ManaWG',
-			text: 'Jedna osoba zakłada mieszkanie i wysyła link z zaproszeniem. Potem wszyscy widzą i edytują te same wydatki, zakupy i obowiązki.',
+			text: 'Jedna osoba tworzy mieszkanie i wysyła link z zaproszeniem. Potem wszyscy widzą i edytują te same wydatki, zakupy i obowiązki.',
 		},
 		house: {
 			title: 'Podział czynszu i kosztów',
@@ -50,11 +50,11 @@ export const pl: HomeCopy = {
 		},
 		{
 			name: 'Kalendarz',
-			text: 'Pokazuje terminy i sprzątanie oraz przypomina o nich dzień wcześniej. Możecie go subskrybować na telefonie przez iCal.',
+			text: 'Pokazuje terminy i sprzątanie. Aplikacja przypomina o terminach dzień wcześniej, a na telefonie możecie je subskrybować przez iCal.',
 		},
 		{
 			name: 'Rozliczenie',
-			text: 'Na koniec miesiąca dostajecie zestawienie wszystkich wydatków, także e-mailem. Płatności wpisujecie w aplikacji.',
+			text: 'Na początku miesiąca dostajecie zestawienie wszystkich wydatków z poprzedniego miesiąca, także e-mailem. Płatności wpisujecie w aplikacji.',
 		},
 	],
 	install: {
@@ -64,7 +64,7 @@ export const pl: HomeCopy = {
 			{
 				name: 'iPhone',
 				steps:
-					'Otwórzcie app.manawg.com w Safari. Stuknijcie „Udostępnij”, przewińcie listę do „Dodaj do ekranu początkowego” i stuknijcie „Dodaj”.',
+					'Otwórzcie app.manawg.com w Safari. W menu strony stuknijcie „Udostępnij”, przewińcie listę do „Dodaj do ekranu początkowego” i stuknijcie „Dodaj”.',
 			},
 			{
 				name: 'Android',
@@ -98,7 +98,7 @@ export const pl: HomeCopy = {
 	faqTitle: 'Częste pytania',
 	finale: {
 		title: ['Załóżcie', 'konto'],
-		create: 'Załóżcie mieszkanie',
+		create: 'Utwórzcie mieszkanie',
 		invite: 'Mamy zaproszenie',
 	},
 	footer: {

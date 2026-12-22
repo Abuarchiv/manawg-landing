@@ -162,9 +162,9 @@ export function GuideIndex({ locale }: { locale: FullLocale }) {
 					{txt.intro}
 				</p>
 
-				<div className="mt-20 md:mt-32">
+				<div className="mt-10 md:mt-16">
 					{clusters.map(([name, list, art]) => (
-						<section key={name} className="divider py-10 md:py-14 md:grid md:grid-cols-12 md:gap-8">
+						<section key={name} className="py-10 md:py-14 md:grid md:grid-cols-12 md:gap-8">
 							{/* The plate stays beside its group while the list runs past */}
 							<div className="mb-8 md:mb-0 md:col-span-5 md:sticky md:top-10 md:self-start">
 								<h2 className="font-display font-normal m-0 text-[clamp(30px,3.3vw,50px)] leading-[1.04] tracking-[-0.018em]">
@@ -179,7 +179,7 @@ export function GuideIndex({ locale }: { locale: FullLocale }) {
 									className="pointer-events-none block h-auto w-[calc(100%+2.5rem)] max-w-none -ml-5 mt-4 md:w-[calc(100%+2rem)] md:-ml-8 lg:w-[calc(100%+4rem)] lg:-ml-16 md:mt-6"
 								/>
 							</div>
-							<ul className="list-none m-0 p-0 md:col-start-7 md:col-span-6 flex flex-col">
+							<ul className="list-none m-0 p-0 md:col-start-6 md:col-span-7 flex flex-col">
 								{list.map((slug) => {
 									const t = data[slug];
 									if (!t) return null;

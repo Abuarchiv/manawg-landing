@@ -50,11 +50,11 @@ export const nl: HomeCopy = {
 		},
 		{
 			name: 'Agenda',
-			text: 'Toont afspraken en schoonmaaktaken en herinnert jullie de dag ervoor. Via iCal staat alles ook in de agenda van de telefoon.',
+			text: 'Toont afspraken en schoonmaaktaken. De app herinnert jullie de dag ervoor aan afspraken, en via iCal staan die ook in de agenda van de telefoon.',
 		},
 		{
 			name: 'Maandafrekening',
-			text: 'Aan het eind van de maand krijgen jullie een overzicht van alle uitgaven, ook per e-mail. Betalingen voeren jullie in de app in.',
+			text: 'Aan het begin van de maand krijgen jullie een overzicht van alle uitgaven van de vorige maand, ook per e-mail. Betalingen voeren jullie in de app in.',
 		},
 	],
 	install: {
@@ -64,7 +64,7 @@ export const nl: HomeCopy = {
 			{
 				name: 'iPhone',
 				steps:
-					'Open app.manawg.com in Safari. Tik op “Deel”, scrol omlaag en kies “Zet op beginscherm”. Tik daarna op “Voeg toe”.',
+					'Open app.manawg.com in Safari. Tik in het paginamenu op “Deel”, scrol omlaag en kies “Zet op beginscherm”. Tik daarna op “Voeg toe”.',
 			},
 			{
 				name: 'Android',
@@ -74,7 +74,7 @@ export const nl: HomeCopy = {
 			{
 				name: 'Computer',
 				steps:
-					'In Chrome kiezen jullie “Meer”, dan “Casten, opslaan en delen” en “Pagina installeren als app”. In Edge staat het installatiesymbool in de adresbalk. In Safari kiezen jullie “Archief” en “Voeg toe aan Dock”.',
+					'In Chrome en Edge klikken jullie in de adresbalk op “Installeren”. In Safari kiezen jullie “Archief” en “Voeg toe aan Dock”.',
 			},
 		],
 		open: 'ManaWG openen',

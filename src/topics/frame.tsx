@@ -101,12 +101,12 @@ export function TextPage({
 					<img
 						src={`/film/${art}-n-s.avif?v=${v}`}
 						srcSet={`/film/${art}-n-s.avif?v=${v} ${w / 2}w, /film/${art}-n.avif?v=${v} ${w}w`}
-						sizes="(min-width: 768px) min(46vw, 800px), 84vw"
+						sizes="(min-width: 768px) min(42vw, 740px), 84vw"
 						alt=""
 						width={w}
 						height={h}
 						fetchPriority="high"
-						className="pointer-events-none block h-auto w-[84vw] max-w-none ml-auto -mr-[10vw] -mb-[9vw] mt-4 md:absolute md:m-0 md:-right-[2vw] md:-bottom-[2vw] md:w-[min(46vw,800px)]"
+						className="pointer-events-none block h-auto w-[84vw] max-w-none ml-auto -mr-[10vw] -mb-[9vw] mt-4 md:absolute md:m-0 md:-right-[2vw] md:-bottom-[2vw] md:w-[min(42vw,740px)]"
 					/>
 				</div>
 				{children}

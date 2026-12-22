@@ -42,7 +42,7 @@ export const tr: HomeCopy = {
 		},
 		{
 			name: 'Temizlik çizelgesi',
-			text: 'Her görev otomatik olarak iş yükü en az olan kişiye geçer. Uzakta olanlar atlanır.',
+			text: 'Her görev otomatik olarak iş yükü en az olan kişiye geçer. Evde olmayanlar atlanır.',
 		},
 		{
 			name: 'Pano',
@@ -50,11 +50,11 @@ export const tr: HomeCopy = {
 		},
 		{
 			name: 'Takvim',
-			text: 'Etkinlikleri ve temizlik görevlerini gösterir, bir gün önce hatırlatır. iCal ile telefonunuzun takvimine ekleyebilirsiniz.',
+			text: 'Etkinlikleri ve temizlik görevlerini gösterir. Uygulama etkinlikleri bir gün önce hatırlatır; iCal ile telefonunuzun takvimine ekleyebilirsiniz.',
 		},
 		{
 			name: 'Aylık hesap özeti',
-			text: 'Ay sonunda tüm giderlerin özetini alırsınız, e-postayla da. Ödemeleri uygulamaya siz girersiniz.',
+			text: 'Ay başında önceki ayın tüm giderlerinin özetini alırsınız, e-postayla da. Ödemeleri uygulamaya siz girersiniz.',
 		},
 	],
 	install: {
@@ -64,7 +64,7 @@ export const tr: HomeCopy = {
 			{
 				name: 'iPhone',
 				steps:
-					'app.manawg.com adresini Safari’de açın. “Paylaş” düğmesine dokunun, listede aşağı kaydırıp “Ana Ekrana Ekle”ye, ardından “Ekle”ye dokunun.',
+					'app.manawg.com adresini Safari’de açın. Sayfa menüsünde “Paylaş”a dokunun, listede aşağı kaydırıp “Ana Ekrana Ekle”ye, ardından “Ekle”ye dokunun.',
 			},
 			{
 				name: 'Android',
@@ -92,7 +92,7 @@ export const tr: HomeCopy = {
 		],
 		[
 			'Borçlarımızı nasıl öderiz?',
-			'Nakit ya da havaleyle, uygulamanın dışında. ManaWG kimin kime kaç euro ödeyeceğini, en az sayıda ödemeyle, önerir. Ödemeyi sonra uygulamaya girersiniz.',
+			'Nakit ya da havaleyle, uygulamanın dışında. ManaWG, en az sayıda ödemeyle kimin kime kaç euro ödeyeceğini önerir. Ödemeyi sonra uygulamaya girersiniz.',
 		],
 	],
 	faqTitle: 'Sık sorulan sorular',

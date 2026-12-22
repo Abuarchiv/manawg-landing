@@ -4,7 +4,7 @@ export const pt: HomeCopy = {
 	meta: {
 		title: 'App grátis para colegas de casa: despesas e tarefas | ManaWG',
 		description:
-			'A app grátis, sem anúncios e de código aberto para colegas de casa: dividir despesas, escala de limpezas e lista de compras. Corre no navegador.',
+			'A app grátis, sem anúncios e de código aberto para colegas de casa: dividir despesas, escala de limpezas e lista de compras. Corre no browser.',
 		imageAlt:
 			'A app gratuita para a casa: título e botão entre gravuras verdes de uma casa, figuras e um navio',
 	},
@@ -41,7 +41,7 @@ export const pt: HomeCopy = {
 		},
 		{
 			name: 'Escala de limpezas',
-			text: 'Cada tarefa passa automaticamente para a pessoa com menos trabalho. Quem está ausente é saltado.',
+			text: 'Cada tarefa passa automaticamente para a pessoa com menos trabalho. Quem está ausente fica de fora.',
 		},
 		{
 			name: 'Quadro de avisos',
@@ -49,11 +49,11 @@ export const pt: HomeCopy = {
 		},
 		{
 			name: 'Calendário',
-			text: 'Mostra eventos e tarefas e avisa na véspera. Podem subscrevê-lo no telemóvel por iCal.',
+			text: 'Mostra eventos e tarefas. A app lembra-vos dos eventos na véspera, e podem subscrevê-los no telemóvel por iCal.',
 		},
 		{
 			name: 'Resumo mensal',
-			text: 'No fim do mês recebem um resumo de todas as despesas, também por e-mail. Os pagamentos são anotados na app.',
+			text: 'No início do mês recebem um resumo de todas as despesas do mês anterior, também por e-mail. Os pagamentos são anotados na app.',
 		},
 	],
 	install: {
@@ -63,7 +63,7 @@ export const pt: HomeCopy = {
 			{
 				name: 'iPhone',
 				steps:
-					'Abram app.manawg.com no Safari. Toquem em “Partilhar”, deslizem pela lista e escolham “Adicionar ao ecrã principal”. Confirmem com “Adicionar”.',
+					'Abram app.manawg.com no Safari. No menu da página, toquem em “Partilhar”, deslizem pela lista e escolham “Adicionar ao ecrã principal”. Confirmem com “Adicionar”.',
 			},
 			{
 				name: 'Android',
@@ -112,7 +112,7 @@ export const pt: HomeCopy = {
 	},
 	schema: {
 		description:
-			'Com o ManaWG, vocês dividem despesas, mantêm a lista de compras e a escala de limpezas e planeiam no calendário. A app é grátis e corre no navegador.',
+			'Com o ManaWG, vocês dividem despesas, mantêm a lista de compras e a escala de limpezas e planeiam no calendário. A app é grátis e corre no browser.',
 		featureList: [
 			'Dividir despesas',
 			'Lista de compras',
@@ -121,6 +121,6 @@ export const pt: HomeCopy = {
 			'Calendário',
 			'Chat',
 		],
-		browserRequirements: 'Navegador atual, instalável como PWA',
+		browserRequirements: 'Browser atual, instalável como PWA',
 	},
 };

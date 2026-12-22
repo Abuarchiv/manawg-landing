@@ -55,7 +55,7 @@ export const UI_EN: TopicUi = {
 			household: 'Household',
 			together: 'Living together',
 			moving: 'Starting, moving in and out',
-			more: 'More',
+			more: 'Open source',
 		},
 	},
 };
