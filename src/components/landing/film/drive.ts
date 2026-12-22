@@ -1,6 +1,7 @@
 // Scroll driver of the home page. Every element marked data-p gets one number, --p: how far it has travelled
 // through the window (0 as its top edge enters at the bottom, 1 as its bottom edge leaves at the top),
-// optionally cut to a part of that way with data-p="from to". The style sheet turns the number into
+// optionally cut to a part of that way with data-p="from to". A scene that stands still for a while (data-p="stand") counts
+// from the moment it stands to the moment it is let go. The style sheet turns the number into
 // everything that moves: letters that appear, pictures that lag behind the page, pictures that travel.
 // Nothing here plays on its own; when the page stands, the picture stands.
 
@@ -9,7 +10,8 @@ import { onFrame } from '../core/loop';
 interface Mark {
 	el: HTMLElement;
 	top: number;
-	h: number;
+	/** How far the page is scrolled from 0 to 1 */
+	way: number;
 	a: number;
 	b: number;
 	p: number;
@@ -64,8 +66,15 @@ export function drive(root: HTMLElement): () => void {
 		const y = scrollY;
 		marks = [...root.querySelectorAll<HTMLElement>('[data-p]')].map((el) => {
 			const r = el.getBoundingClientRect();
+			if (el.dataset.p === 'stand') {
+				const stage = (el.parentElement as HTMLElement).getBoundingClientRect();
+				// On a phone the scene already stands while its title comes in: nothing leaves before the title is read
+				const act = (el.closest('section') as HTMLElement).getBoundingClientRect();
+				const top = Math.max(stage.top + r.height, act.top + H) + y;
+				return { el, top, way: Math.max(1, stage.bottom + y - top), a: 0, b: 1, p: -1 };
+			}
 			const [a, b] = (el.dataset.p || '0 1').split(' ').map(Number);
-			return { el, top: r.top + y, h: r.height, a: a ?? 0, b: b ?? 1, p: -1 };
+			return { el, top: r.top + y, way: H + r.height, a: a ?? 0, b: b ?? 1, p: -1 };
 		});
 		seen = -1;
 	};
@@ -75,7 +84,7 @@ export function drive(root: HTMLElement): () => void {
 		if (y === seen) return;
 		seen = y;
 		for (const m of marks) {
-			const t = (y + H - m.top) / (H + m.h);
+			const t = (y + H - m.top) / m.way;
 			const p = Math.round(Math.min(1, Math.max(0, (t - m.a) / (m.b - m.a))) * 1000) / 1000;
 			if (p === m.p) continue;
 			m.p = p;

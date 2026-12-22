@@ -4,7 +4,7 @@
 // stations, and while the eye sees its back the screen changes. Each station gets the phone and the place t in its own
 // stretch of the way, -0.5 to 0.5, and adds what floats, flies and falls round it.
 
-import type { Face, Plate, Pose, Slab, Thing } from './gl';
+import type { Face, Plate, Pose, Relief, Slab, Thing } from './gl';
 import { ART, UI } from './sheets';
 import {
 	between,
@@ -37,6 +37,11 @@ export type Figure = keyof typeof ART;
 export const plate = (name: Figure, w: number, pose: Pose, blur = 0): Plate => {
 	const [l, t, width, height, ratio] = ART[name];
 	return { kind: 'plate', w, h: w / ratio, art: [l, t, width, height], blur, ...pose };
+};
+/** The statue, carved in the round and as large as the plate of her would be. */
+export const statue = (w: number, pose: Pose): Relief => {
+	const [l, t, width, height, ratio] = ART.statue;
+	return { kind: 'relief', w, h: w / ratio, art: [l, t, width, height], ...pose };
 };
 const COIN = 1.7;
 function coin(name: Figure, pose: Seen, above = 0): Slab {

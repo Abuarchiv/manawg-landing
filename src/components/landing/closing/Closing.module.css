@@ -148,6 +148,14 @@
 	}
 }
 
+/* Nyx draws the night up behind her. Her cloth runs off both sides of the window and lies over the edge of the block
+   of ink below, and she rises a little faster than the page. */
+.nyx {
+	--u: 1.06vw;
+	z-index: 1;
+	margin-left: calc(50% - 50 * var(--u));
+	margin-top: calc(-4 * var(--u));
+}
 /* The night: the rider over the title, the footer in the same block of ink */
 .night {
 	display: flow-root;
