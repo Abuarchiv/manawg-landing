@@ -91,12 +91,11 @@ The CSP allows only the configured endpoints.
   everything that travels or appears. `live.ts` draws the plates of a scene marked `data-live` a second
   time in WebGL, on a net that the wind bends: cloaks, wings and sails stir, the sea rolls, and the scroll
   and the pointer decide how hard it blows. Its `LIFE` table says what is cloth or water in which plate.
-- `film/dawn/` is the stage under it where the day breaks: Helios drives up over the night, in which the
-  clouds and Olympus stand in white line, the plate printed the other way round. From the halo round his
-  head sheaves of engraved rays cut the ink away (`sheaves.ts` composes them, `rays.ts` draws them in one
-  WebGL shader, `field.ts` leaves them a margin round the figures), and where the light has come the plates
-  are printed as by day. `sunrise.ts` drives it by the scroll. Without WebGL 2, and with reduced motion,
-  the plates stand on paper.
+- `film/dawn/` is the stage under it where the day breaks: Helios drives in over the night, and from the halo
+  round his head engraved strokes cut the ink away until the sky is paper, leaving a crown of hairlines round
+  him. `sheaves.ts` composes the flames of the sun, `rays.ts` draws them in one WebGL shader and lets the light
+  catch the clouds and Olympus, `field.ts` keeps the fine lines off the god. `sunrise.ts` drives it by the
+  scroll. Without WebGL 2, and with reduced motion, the plates stand on paper.
 - `show/` is the engraved column with the phone that shows the app. `gl.ts` draws it in WebGL,
   `scene.ts` is the way down it as one function of the scroll, `stations.ts` says what the phone and
   the pieces of the app do at each station, `stage.ts` how they are placed, and `sheets.ts` where they

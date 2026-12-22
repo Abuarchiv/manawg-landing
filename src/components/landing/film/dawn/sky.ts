@@ -6,25 +6,28 @@ import { type Field, field } from './field';
 import { BANKS, FRAGMENT, VERTEX } from './rays';
 import { ROUND, round } from './sheaves';
 
-const MOST_PIXELS = 8e6;
-
-export type Rect = readonly [left: number, top: number, width: number, height: number];
+const MOST_PIXELS = 6e6;
 
 /** One picture of the daybreak, in pixels of the stage. */
 export interface Frame {
 	w: number;
 	h: number;
-	/** Where the head stands, how far its rays carry, how much they swell. */
-	sun: readonly [x: number, y: number, reach: number, swell: number];
-	/** How full the wedges of night are, how far the light has taken the plates, its core, the ring round the head. */
-	day: readonly [fill: number, front: number, core: number, ring: number];
-	/** The banks of cloud, then the mountain. */
-	rects: readonly Rect[];
-	god: Rect;
-	/** How far the long spikes of the halo reach. */
+	/** Where the head stands, how far the light reaches, how far the day is. */
+	hx: number;
+	hy: number;
+	reach: number;
+	day: number;
+	/** Radius of the halo, how far its spikes reach into the night, half their width at the root. */
 	halo: number;
-	time: number;
+	spike: number;
+	spikeWide: number;
+	/** The clouds, then the mountain: left, top, width, height of each. */
+	rects: Float32Array;
+	god: Float32Array;
+	/** Share of its full size the crown round the head has room for. */
+	crown: number;
 	breath: number;
+	time: number;
 }
 
 export interface Sky {
@@ -54,24 +57,23 @@ export async function sky(
 	if (document.readyState !== 'complete')
 		await new Promise((done) => addEventListener('load', done, { once: true, signal: gone }));
 	const mount = await bitmap(mountain.currentSrc || plate('olympus', '-s'));
-	await pause();
 	const cloud = await bitmap(plate('cloud', '-s'));
+	const close = () => {
+		mount.close();
+		cloud.close();
+		return null;
+	};
 	while (!god.src && !gone.aborted) await pause();
 	await god.decode().catch(() => {});
-	if (gone.aborted) return null;
-	// One field to a frame
-	const byMount = field(mount);
-	await pause();
-	const byCloud = field(cloud);
-	await pause();
+	if (gone.aborted) return close();
 	const byGod = field(god);
 	await pause();
-	if (gone.aborted) return null;
+	if (gone.aborted) return close();
 
 	const canvas = document.createElement('canvas');
 	canvas.setAttribute('aria-hidden', 'true');
 	const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false });
-	if (!gl) return null;
+	if (!gl) return close();
 	const free = () => gl.getExtension('WEBGL_lose_context')?.loseContext();
 	const program = gl.createProgram();
 	for (const [type, source] of [
@@ -93,7 +95,7 @@ export async function sky(
 	if (gone.aborted || !gl.getProgramParameter(program, gl.LINK_STATUS)) {
 		if (!gone.aborted) console.error(gl.getProgramInfoLog(program));
 		free();
-		return null;
+		return close();
 	}
 	gl.useProgram(program);
 	const u = (name: string) => gl.getUniformLocation(program, name);
@@ -114,7 +116,7 @@ export async function sky(
 		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 	};
 	texture('uRound', gl.NEAREST);
-	gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, ROUND, 3, 0, gl.RGBA, gl.UNSIGNED_BYTE, round());
+	gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, ROUND, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, round());
 	const print = (name: string, picture: ImageBitmap) => {
 		texture(name, gl.LINEAR_MIPMAP_LINEAR);
 		const kind = gl.LUMINANCE_ALPHA; // two colours in a plate: one channel for them, one for where it is
@@ -129,18 +131,14 @@ export async function sky(
 	const bank = cloud.height / cloud.width;
 	print('uMount', mount);
 	print('uCloud', cloud);
-	spread('uByMount', byMount);
-	spread('uByCloud', byCloud);
 	spread('uByGod', byGod);
 
 	const uSun = u('uSun');
-	const uDay = u('uDay');
+	const uCut = u('uCut');
+	const uSpike = u('uSpike');
+	const uCrown = u('uCrown');
 	const uRect = u('uRect[0]');
 	const uGod = u('uGod');
-	const uCut = u('uCut');
-	const uHalo = u('uHalo');
-	const uTime = u('uTime');
-	const uBreath = u('uBreath');
 	const rects = new Float32Array((BANKS + 1) * 4);
 
 	return {
@@ -157,20 +155,17 @@ export async function sky(
 				canvas.height = h;
 				gl.viewport(0, 0, w, h);
 			}
-			const [x, y, reach, swell] = frame.sun;
-			gl.uniform4f(uSun, x * dpr, y * dpr, reach * dpr, swell);
-			const [fill, front, core, ring] = frame.day;
-			gl.uniform4f(uDay, fill, front * dpr, core * dpr, ring);
-			for (let i = 0; i < rects.length; i++)
-				rects[i] = ((frame.rects[i >> 2] as Rect)[i & 3] as number) * dpr;
+			// Lines 3 to 7 pixels apart, a shade finer in a narrow window
+			const pitch = Math.min(3.8, Math.max(3, frame.w / 420));
+			const strokes = 2 * Math.round((Math.PI * frame.halo) / pitch);
+			gl.uniform4f(uSun, frame.hx * dpr, frame.hy * dpr, frame.reach * dpr, frame.day);
+			gl.uniform4f(uCut, frame.halo * dpr, strokes, dpr, h);
+			gl.uniform4f(uSpike, frame.spike * dpr, frame.spikeWide * dpr, frame.breath, frame.time);
+			gl.uniform1f(uCrown, frame.crown);
+			for (let i = 0; i < rects.length; i++) rects[i] = (frame.rects[i] as number) * dpr;
 			gl.uniform4fv(uRect, rects);
-			const [left, top, width, height] = frame.god;
+			const [left = 0, top = 0, width = 0, height = 0] = frame.god;
 			gl.uniform4f(uGod, left * dpr, top * dpr, width * dpr, height * dpr);
-			const pitch = Math.min(4.5, Math.max(3.2, frame.w / 360));
-			gl.uniform4f(uCut, h, pitch * dpr, width * 0.0062 * dpr, dpr);
-			gl.uniform1f(uHalo, frame.halo * dpr);
-			gl.uniform1f(uTime, frame.time);
-			gl.uniform1f(uBreath, frame.breath);
 			gl.drawArrays(gl.TRIANGLES, 0, 3);
 		},
 	};
