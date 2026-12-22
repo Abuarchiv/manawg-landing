@@ -39,27 +39,27 @@ export const en: HomeCopy = {
 		facts: [
 			{
 				name: 'Expenses',
-				text: 'are entered by whoever paid. ManaWG works out who owes whom how much, and books fixed costs such as the rent every month.',
+				text: 'Whoever paid enters it. ManaWG works out who owes whom how much, and books fixed costs such as the rent every month.',
 			},
 			{
 				name: 'The shopping list',
-				text: 'belongs to everyone. ManaWG suggests what you buy often, and low supplies put themselves on it.',
+				text: 'Everyone in the flat adds to it. ManaWG suggests what you buy often, and low supplies put themselves on the list.',
 			},
 			{
 				name: 'The cleaning rota',
-				text: 'weighs the effort and passes every task on by itself. Anyone marked as away is skipped.',
+				text: 'ManaWG weighs the effort and passes every task on by itself. Anyone marked as away is skipped.',
 			},
 			{
 				name: 'The noticeboard',
-				text: 'collects requests, questions and notices until they are dealt with. For everything else there is the chat.',
+				text: 'Requests, questions and notices stay here until they are dealt with. For everything else there is the chat.',
 			},
 			{
 				name: 'The calendar',
-				text: 'shows events and chores, reminds you the day before and reaches your phone through iCal.',
+				text: 'You see events and chores, get a reminder the day before and can subscribe on your phone through iCal.',
 			},
 			{
 				name: 'The monthly statement',
-				text: 'arrives when the month ends, by email too. You pay in cash or by transfer, and the app records it.',
+				text: 'It arrives when the month ends, by email too. You pay in cash or by transfer, and the app records it.',
 			},
 		],
 		end: {

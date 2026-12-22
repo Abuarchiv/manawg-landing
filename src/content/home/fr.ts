@@ -39,27 +39,27 @@ export const fr: HomeCopy = {
 		facts: [
 			{
 				name: 'Les dépenses',
-				text: 'sont notées par la personne qui a payé. ManaWG calcule qui doit combien à qui et enregistre chaque mois les frais fixes comme le loyer.',
+				text: 'La personne qui a payé note la dépense. ManaWG calcule qui doit combien à qui et enregistre chaque mois les frais fixes comme le loyer.',
 			},
 			{
 				name: 'La liste de courses',
-				text: 'appartient à tout le monde. ManaWG propose ce que vous achetez souvent, et les stocks qui baissent s’y ajoutent tout seuls.',
+				text: 'Toute la coloc y écrit. ManaWG propose ce que vous achetez souvent, et les stocks qui baissent s’y ajoutent tout seuls.',
 			},
 			{
 				name: 'Le planning ménage',
-				text: 'tient compte de l’effort et fait tourner chaque tâche tout seul. Les absents passent leur tour.',
+				text: 'ManaWG tient compte de l’effort et fait tourner chaque tâche tout seul. Les absents passent leur tour.',
 			},
 			{
 				name: 'Le tableau d’affichage',
-				text: 'réunit les demandes, les questions et les annonces jusqu’à ce qu’elles soient réglées. Pour tout le reste, il y a le chat.',
+				text: 'Les demandes, les questions et les annonces y restent jusqu’à ce qu’elles soient réglées. Pour tout le reste, il y a le chat.',
 			},
 			{
 				name: 'Le calendrier',
-				text: 'montre les événements et les tâches ménagères, vous prévient la veille et s’ajoute au calendrier de votre téléphone via iCal.',
+				text: 'Vous y voyez les événements et les tâches ménagères, vous êtes prévenus la veille et tout s’ajoute à votre téléphone via iCal.',
 			},
 			{
 				name: 'Le bilan du mois',
-				text: 'arrive à la fin de chaque mois, aussi par e-mail. Vous payez en espèces ou par virement, et l’appli enregistre le règlement.',
+				text: 'Il arrive à la fin de chaque mois, aussi par e-mail. Vous payez en espèces ou par virement, et l’appli enregistre le règlement.',
 			},
 		],
 		end: {

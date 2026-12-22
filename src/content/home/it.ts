@@ -39,27 +39,27 @@ export const it: HomeCopy = {
 		facts: [
 			{
 				name: 'Le spese',
-				text: 'le inserisce chi ha pagato. ManaWG calcola chi deve quanto a chi e registra ogni mese le spese fisse come l’affitto.',
+				text: 'Chi ha pagato inserisce la spesa. ManaWG calcola chi deve quanto a chi e registra ogni mese le spese fisse come l’affitto.',
 			},
 			{
 				name: 'La lista della spesa',
-				text: 'è di tutti. ManaWG suggerisce quello che comprate spesso, e le scorte in esaurimento ci finiscono da sole.',
+				text: 'Ci scrive tutta la casa. ManaWG suggerisce quello che comprate spesso, e le scorte in esaurimento ci finiscono da sole.',
 			},
 			{
 				name: 'Il piano pulizie',
-				text: 'tiene conto dell’impegno di ogni compito e lo passa da solo a chi tocca dopo. Chi è assente viene saltato.',
+				text: 'ManaWG tiene conto dell’impegno di ogni compito e lo passa da solo a chi tocca dopo. Chi è assente viene saltato.',
 			},
 			{
 				name: 'La bacheca',
-				text: 'raccoglie richieste, domande e avvisi finché non sono risolti. Per tutto il resto c’è la chat.',
+				text: 'Richieste, domande e avvisi restano qui finché non sono risolti. Per tutto il resto c’è la chat.',
 			},
 			{
 				name: 'Il calendario',
-				text: 'mostra appuntamenti e pulizie, ricorda il giorno prima e arriva sul calendario del telefono con iCal.',
+				text: 'Vedete appuntamenti e pulizie, ricevete un promemoria il giorno prima e con iCal li avete nel calendario del telefono.',
 			},
 			{
 				name: 'Il rendiconto',
-				text: 'arriva a ogni fine mese, anche per e-mail. Si paga in contanti o con bonifico, e l’app segna il conto come saldato.',
+				text: 'Arriva a ogni fine mese, anche per e-mail. Si paga in contanti o con bonifico, e l’app segna il conto come saldato.',
 			},
 		],
 		end: {

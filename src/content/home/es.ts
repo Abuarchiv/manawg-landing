@@ -39,27 +39,27 @@ export const es: HomeCopy = {
 		facts: [
 			{
 				name: 'Los gastos',
-				text: 'los apunta quien ha pagado. ManaWG calcula quién debe cuánto a quién y apunta cada mes los gastos fijos, como el alquiler.',
+				text: 'Quien ha pagado lo apunta. ManaWG calcula quién debe cuánto a quién y apunta cada mes los gastos fijos, como el alquiler.',
 			},
 			{
 				name: 'La lista de la compra',
-				text: 'es de todos. ManaWG propone lo que compráis a menudo, y lo que se acaba se apunta solo.',
+				text: 'Todo el piso escribe en ella. ManaWG propone lo que compráis a menudo, y lo que se acaba se apunta solo.',
 			},
 			{
 				name: 'El plan de limpieza',
-				text: 'tiene en cuenta el esfuerzo y pasa cada tarea al siguiente sin que nadie lo pida. Al que está ausente se le salta.',
+				text: 'ManaWG tiene en cuenta el esfuerzo y pasa cada tarea al siguiente sin que nadie lo pida. Al que está ausente se le salta.',
 			},
 			{
 				name: 'El tablón',
-				text: 'reúne peticiones, preguntas y avisos hasta que se resuelven. Para todo lo demás está el chat.',
+				text: 'Aquí quedan las peticiones, preguntas y avisos hasta que se resuelven. Para todo lo demás está el chat.',
 			},
 			{
 				name: 'El calendario',
-				text: 'muestra citas y tareas de limpieza, avisa el día antes y se suma al calendario del móvil por iCal.',
+				text: 'Veis las citas y las tareas de limpieza, recibís un aviso el día antes y podéis añadirlo todo al móvil por iCal.',
 			},
 			{
 				name: 'El resumen mensual',
-				text: 'llega cada mes, también por correo. Pagáis en efectivo o por transferencia y la app anota el pago.',
+				text: 'Llega cada mes, también por correo. Pagáis en efectivo o por transferencia y la app anota el pago.',
 			},
 		],
 		end: {

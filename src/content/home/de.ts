@@ -39,27 +39,27 @@ export const de: HomeCopy = {
 		facts: [
 			{
 				name: 'Die Ausgaben',
-				text: 'trägt ein, wer bezahlt hat. ManaWG rechnet aus, wer wem wie viel schuldet, und bucht Fixkosten wie die Miete jeden Monat selbst.',
+				text: 'Wer bezahlt hat, trägt es ein. ManaWG rechnet aus, wer wem wie viel schuldet, und bucht Fixkosten wie die Miete jeden Monat selbst.',
 			},
 			{
 				name: 'Die Einkaufsliste',
-				text: 'gehört allen. Was ihr oft kauft, schlägt ManaWG vor, und knappe Vorräte setzen sich selbst darauf.',
+				text: 'Alle in der WG schreiben mit. Was ihr oft kauft, schlägt ManaWG vor, und knappe Vorräte kommen von selbst dazu.',
 			},
 			{
 				name: 'Der Putzplan',
-				text: 'zählt den Aufwand mit und gibt jede Aufgabe von selbst weiter. Wer abwesend ist, wird übersprungen.',
+				text: 'ManaWG zählt den Aufwand mit und gibt jede Aufgabe von selbst weiter. Wer abwesend ist, wird übersprungen.',
 			},
 			{
 				name: 'Die Pinnwand',
-				text: 'sammelt Bitten, Fragen und Ankündigungen, bis sie erledigt sind. Für alles andere habt ihr den Chat.',
+				text: 'Hier stehen Bitten, Fragen und Ankündigungen, bis sie erledigt sind. Für alles andere habt ihr den Chat.',
 			},
 			{
 				name: 'Der Kalender',
-				text: 'zeigt Termine und Putzaufgaben, erinnert am Vortag und lässt sich per iCal auf dem Handy abonnieren.',
+				text: 'Ihr seht Termine und Putzaufgaben, werdet am Vortag erinnert und könnt alles per iCal auf dem Handy abonnieren.',
 			},
 			{
 				name: 'Die Abrechnung',
-				text: 'kommt zum Monatswechsel, auch per E-Mail. Gezahlt wird bar oder per Überweisung, die App vermerkt den Ausgleich.',
+				text: 'Sie kommt zum Monatswechsel, auch per E-Mail. Ihr zahlt bar oder per Überweisung, und die App vermerkt den Ausgleich.',
 			},
 		],
 		end: {

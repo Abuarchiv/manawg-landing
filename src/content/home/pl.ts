@@ -39,27 +39,27 @@ export const pl: HomeCopy = {
 		facts: [
 			{
 				name: 'Wydatki',
-				text: 'wpisuje ten, kto zapłacił. ManaWG liczy, kto komu ile wisi, i co miesiąc sam księguje stałe koszty, na przykład czynsz.',
+				text: 'Kto zapłacił, ten wpisuje wydatek. ManaWG liczy, kto komu ile wisi, i co miesiąc sam księguje stałe koszty, na przykład czynsz.',
 			},
 			{
 				name: 'Lista zakupów',
-				text: 'należy do wszystkich. ManaWG podpowiada to, co kupujecie najczęściej, a kończące się zapasy same na nią trafiają.',
+				text: 'Dopisuje do niej całe mieszkanie. ManaWG podpowiada to, co kupujecie najczęściej, a kończące się zapasy same na nią trafiają.',
 			},
 			{
 				name: 'Grafik sprzątania',
-				text: 'zlicza nakład pracy i sam przekazuje każde zadanie dalej. Kto jest nieobecny, zostaje pominięty.',
+				text: 'ManaWG zlicza nakład pracy i sam przekazuje każde zadanie dalej. Kto jest nieobecny, zostaje pominięty.',
 			},
 			{
 				name: 'Tablica ogłoszeń',
-				text: 'zbiera prośby, pytania i komunikaty, dopóki nie są załatwione. Na wszystko inne jest czat.',
+				text: 'Prośby, pytania i komunikaty wiszą tu, dopóki nie są załatwione. Na wszystko inne jest czat.',
 			},
 			{
 				name: 'Kalendarz',
-				text: 'pokazuje terminy i sprzątanie, przypomina dzień wcześniej i przez iCal trafia też do telefonu.',
+				text: 'Widzicie terminy i sprzątanie, dzień wcześniej dostajecie przypomnienie, a przez iCal wszystko trafia też do telefonu.',
 			},
 			{
 				name: 'Rozliczenie',
-				text: 'przychodzi po każdym miesiącu, także e-mailem. Płacicie gotówką albo przelewem, a aplikacja odnotowuje wyrównanie.',
+				text: 'Przychodzi po każdym miesiącu, także e-mailem. Płacicie gotówką albo przelewem, a aplikacja odnotowuje wyrównanie.',
 			},
 		],
 		end: {
