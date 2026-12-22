@@ -7,7 +7,7 @@ import { useDict } from '../dict';
 import f from '../film/Film.module.css';
 import { Art, Type } from '../film/parts';
 import s from './House.module.css';
-import { BACK, ROOMS } from './lamp';
+import { ROOMS } from './lamp';
 import { carry } from './lantern';
 
 // A house for everyone: the house stands in the window while the scroll turns the day into night. The night
@@ -20,11 +20,9 @@ import { carry } from './lantern';
  *  It lights the rooms where the canvas with the lamp (lamp.ts) cannot be had. */
 const lit = (from: number) =>
 	`polygon(${ROOMS.slice(from)
-		.map(([l, t, r, b], i) => {
-			const back = from + i ? [] : BACK;
-			const round = back.map(([x, y]) => `${x}% ${y}%`).join(', ');
-			const foot = back.length ? round : `${r}% ${b}%`;
-			return `0 0, ${l}% ${t}%, ${r}% ${t}%, ${foot}, ${l}% ${b}%, ${l}% ${t}%, 0 0`;
+		.map(({ walls }) => {
+			const round = walls.map(([x, y]) => `${x}% ${y}%`);
+			return `0 0, ${round.join(', ')}, ${round[0]}, 0 0`;
 		})
 		.join(', ')})`;
 

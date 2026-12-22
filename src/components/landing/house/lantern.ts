@@ -185,7 +185,7 @@ export function carry(root: HTMLElement, lights: HTMLElement) {
 			const cssW = w + 2 * bleed;
 			const cssH = h + 2 * bleed;
 			// Never more than five million pixels, and less where frames come slowly
-			const scale = Math.min(dpr, 2, Math.sqrt(5e6 / (cssW * cssH))) * loop.quality;
+			const scale = Math.min(dpr, Math.sqrt(5e6 / (cssW * cssH))) * loop.quality;
 			let all = q !== seen;
 			if (dirty || quality !== loop.quality) {
 				quality = loop.quality;
@@ -219,7 +219,7 @@ export function carry(root: HTMLElement, lights: HTMLElement) {
 				gx = (px / 100) * w;
 				gy = (py / 100) * h;
 			}
-			const [, , , , fx, fy] = ROOMS[ROOMS.length - 1] as (typeof ROOMS)[number];
+			const [fx, fy] = (ROOMS[ROOMS.length - 1] as (typeof ROOMS)[number]).light;
 			const fire = [(fx / 100) * w, (fy / 100) * h] as const;
 			// It stays in the window, under the title and over the house or just beside it
 			gx = Math.min(

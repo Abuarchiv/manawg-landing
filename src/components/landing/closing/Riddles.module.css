@@ -61,13 +61,6 @@ section.riddles[data-sec] {
 	text-wrap: pretty;
 }
 
-.wheel .cup {
-	position: sticky;
-	top: calc(50svh - var(--d) / 2);
-}
-.words .cup {
-	display: none;
-}
 .cup {
 	position: relative;
 	width: var(--d);
@@ -75,6 +68,13 @@ section.riddles[data-sec] {
 	border-radius: 50%;
 	background: var(--ink);
 	user-select: none;
+}
+.wheel .cup {
+	position: sticky;
+	top: calc(50svh - var(--d) / 2);
+}
+.words .cup {
+	display: none;
 }
 .rim {
 	position: absolute;

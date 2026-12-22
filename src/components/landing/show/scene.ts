@@ -7,7 +7,7 @@
 
 import { gaze, type Shot, type Stone, type Thing, type Vec3 } from './gl';
 import { ART } from './sheets';
-import { clamp, ease, flight, type Lang, settle, stage, TAU } from './stage';
+import { clamp, ease, flight, type Lang, NARROW, settle, stage, TAU } from './stage';
 import { type Figure, FLOOD, lead, plate, SIDES, STATIONS, statue } from './stations';
 
 const FIRST = -1.4;
@@ -158,7 +158,7 @@ export const paced = (s: number, long: number) => ({
  * is how far the statue has come round, from looking past the visitor (0) to looking back at him (1). lean is where
  * the pointer stands, -1 at the left edge and 1 at the right one: she turns a little after it. */
 export function at(q: number, aspect: number, lang: Lang, head = 0, turned = 1, lean = 0): Shot {
-	const narrow = aspect < 0.9;
+	const narrow = aspect < NARROW;
 	const low = narrow ? Math.max(0, head - 0.28) : 0;
 	const reach = ease(-0.8, -0.28, q); // before the first words the statue has the window to itself
 	const early = narrow ? 0.3 * (1 - ease(-2.2, -1.42, q)) : 0; // on a tall window she comes up right under the title
@@ -176,7 +176,8 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, turned = 1, 
 	const night = q >= 4 + FLOOD;
 	const next = Math.min(6, Math.max(0, Math.round(q)));
 	const side = SIDES[next] as number;
-	const there = 1 - ease(0.42, 0.5, next === 6 ? Math.max(0, 6 - q) : Math.abs(q - next));
+	// The sky makes room as the words roll in, and closes as they roll out (Show.tsx)
+	const there = ease(-0.5, -0.42, q - next) * (next === 6 ? 1 : 1 - ease(0.4, 0.5, q - next));
 	const shot: Omit<Shot, 'things'> = {
 		turn,
 		dist: narrow ? dist : dist * Math.max(1, 1.6 / aspect), // as wide beside the words in every window
@@ -193,10 +194,11 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, turned = 1, 
 		dawn: night ? settle(4 + FLOOD, 4.6, q) : 1,
 		words: narrow
 			? [0.5, 0.84 - low / 2, 0.46, 0.12 + low / 2, there]
-			: [0.5 - 0.335 * side, 0.5, 0.17, 0.22, there],
+			: [0.5 - 0.325 * side, 0.5, 0.165, 0.085 * aspect, there],
 	};
 	const things: Thing[] = [];
 	const { frame } = gaze(shot);
+	const view = stage(shot, aspect, 1, low);
 	const foot = STONE.top + 1.87 + PITCH * turn;
 	if (q < 1.6) {
 		const w = 1.95;
@@ -206,12 +208,17 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, turned = 1, 
 			ends: narrow,
 		});
 	}
+	if (night) {
+		const size = 60 * Math.max(1, aspect);
+		const sky = { w: size, h: size, r: 0, d: 0, front: 'stars', back: 'stars', shade: 0 } as const;
+		things.push({ kind: 'slab', ...sky, ...view.over(0, 0, 60), ends: true });
+	}
 	for (const [name, w, station, cx, cy, cz] of SKY)
 		if (Math.abs(q - station) < 1.7 && night === station > 4) {
 			const at: Vec3 = [cx * (narrow ? 0.7 : 1), cy + (q - station) * DOWN, cz];
 			things.push({ ...plate(name, w, { at, frame }), ends: true });
 		}
-	const main = lead(q, stage(shot, aspect, 1, low));
+	const main = lead(q, view);
 	STATIONS.forEach((station, i) => {
 		const t = q - i;
 		if (Math.abs(t) > 0.82 && !(i === 6 && t > 0)) return;

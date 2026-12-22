@@ -149,7 +149,9 @@ function lift(
 ) {
 	if (e <= 0) return;
 	const [, , , , w, h, x, y, screen] = ui[name];
-	on.gone?.push([x, y, name.startsWith('chat') ? w + 9 : w, h, screen]); // a bubble has a tail
+	// a bubble has a tail, and leaves no hollow
+	const bubble = name.startsWith('chat');
+	on.gone?.push([x, y, bubble ? w + 9 : w, h, bubble ? screen + 0.25 : screen]);
 	const pose = between(home(ui, on, name), to, e);
 	const { rx = 0, rz = 0, ...rest } = more;
 	out.push(card(ui, name, { ...pose, rx: pose.rx + rx, rz: pose.rz + rz }, rest));
@@ -301,7 +303,7 @@ const board: Station = (t, out, s, on, lang) => {
 			on,
 			name,
 			e,
-			afloat(s, on, mine ? 110 : -90, 210 - 130 * i, 0.8 + 0.25 * i, 1.45 * spring),
+			afloat(s, on, mine ? 96 : -76, ui[name][7], 0.5 + 0.16 * i, 1.1 * spring), // beside its own line, so that no other is hidden
 		);
 	});
 };
@@ -388,7 +390,7 @@ const calendar: Station = (t, out, s, on, lang) => {
 				w: grow(mix(day.w, cardW * 0.72, wide)),
 				h: grow(mix(day.h, (cardW * 0.72 * th) / tw, wide)),
 				r: mix(unit * mix(0.12, 0.22, wide), 0.3, over),
-				front: over > 0 ? 'ink' : day.front,
+				front: over > 0 ? 'night' : day.front,
 				back: { ui: [l, u, w, h] },
 				above: 2,
 			});
@@ -412,11 +414,11 @@ const settling: Station = (t, out, s, on, lang) => {
 		][i] as [number, number];
 		const spin = TAU * (1 - start) + TAU * together + TAU * 0.8 * go;
 		const apart = s.put(x * (1 + 1.6 * (1 - start)), y * (1 + 1.6 * (1 - start)), 1.7);
-		const one = hover(on, 0, -110, 1.3 + 0.17 * i);
+		const one = hover(on, 128, -330, 1.1 + 0.17 * i); // over the corner of the phone: the bill stays legible
 		const off = s.over(s.narrow ? 1.6 : -1.5, 2.6, 1.2 + 0.2 * i, { size: on.size });
 		const pose = between(
 			{ ...apart, size: s.fit(0.34, COIN, 1.7) },
-			{ ...one, size: on.size * 1.3 },
+			{ ...one, size: on.size * 0.95 },
 			together,
 		);
 		out.push(

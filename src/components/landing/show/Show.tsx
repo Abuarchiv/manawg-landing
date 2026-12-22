@@ -139,7 +139,7 @@ export function Show() {
 					// The last one waits for the coins and stays
 					const end = i === words.length - 1;
 					const t = q - i;
-					const roll = t < (end ? -0.14 : -0.42) ? '1' : t > 0.34 && !end ? '-1' : '0';
+					const roll = t < (end ? -0.14 : -0.42) ? '1' : t > 0.42 && !end ? '-1' : '0';
 					if (roll === word.style.getPropertyValue('--roll')) return;
 					// A word that was scrolled past in one leap changes sides without crossing the others
 					word.toggleAttribute(
@@ -198,7 +198,7 @@ export function Show() {
 				))}
 				{still ? (
 					<picture>
-						<source media="(max-aspect-ratio: 9/10)" srcSet={`/show/still-${app}-s.avif`} />
+						<source media="(max-aspect-ratio: 6/5)" srcSet={`/show/still-${app}-s.avif`} />
 						<img src={`/show/still-${app}.avif`} alt="" loading="lazy" draggable={false} />
 					</picture>
 				) : (

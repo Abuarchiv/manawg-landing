@@ -69,7 +69,7 @@
 	text-wrap: pretty;
 }
 
-@media (max-aspect-ratio: 9 / 10) {
+@media (max-aspect-ratio: 6 / 5) {
 	.way {
 		height: 1060svh;
 	}
@@ -125,7 +125,7 @@
 	width: auto;
 	transform: none;
 }
-@media (max-aspect-ratio: 9 / 10) {
+@media (max-aspect-ratio: 6 / 5) {
 	.way[data-still] .stage {
 		grid-template-columns: minmax(0, 1fr);
 	}

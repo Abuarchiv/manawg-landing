@@ -9,6 +9,7 @@
 // keeps the pitch. As the day grows the strokes draw back from the head until all is paper. What is never cut
 // away is a crown of hairlines round the god: the day at rest is still a sunrise.
 
+import { STARS } from '../../core/stars';
 import { ROUND } from './sheaves';
 
 /** Clouds; the mountain comes after them in the list of rectangles. */
@@ -35,13 +36,7 @@ const vec3 PAPER = vec3(252. / 255.);
 const float PI = 3.14159265;
 const float TAU = 6.28318531;
 
-float chance(int n, uint salt){
-	uint x = (uint(n) * 2654435761u) ^ (salt * 1274126177u);
-	x = (x ^ (x >> 15)) * 2246822519u;
-	return float((x ^ (x >> 13)) & 65535u) / 65535.;
-}
-/** How much of this pixel a stroke of this half width covers, this far off its middle. */
-float needle(float off, float wide){ return clamp(wide - off + .5, 0., 1.) * min(1., 2. * wide); }
+${STARS}
 
 vec4 at(float turn, int row){ return texelFetch(uRound, ivec2(int(fract(turn) * ${ROUND}.), row), 0); }
 
@@ -100,25 +95,6 @@ float spikes(float turn, float r){
 	return needle(off, wide);
 }
 
-/** Paper from the stars of the night: needles crossed, and the dust of the milky way between them. The light puts them
- *  out, the nearest to it first. */
-float star(vec2 p, float cell, uint salt, float most){
-	vec2 home = floor(p / cell);
-	int id = int(home.x) * 7919 + int(home.y) * 104729;
-	float own = chance(id, salt + 1u), size = chance(id, salt + 2u);
-	vec2 middle = (home + .3 + .4 * vec2(chance(id, salt + 3u), chance(id, salt + 4u))) * cell;
-	// The milky way runs from the lower left to the upper right
-	float off = dot(middle, vec2(.45, .89)) / uCut.w - .62 - .07 * sin(middle.x / uCut.w * 5.), band = exp(-off * off * 16.);
-	if(own > mix(.28, .92, band)) return 0.;
-	float arm = most * (.3 + .7 * size * size) * (1. + .22 * uSpike.z * sin(uSpike.w * (.9 + 1.6 * own) + size * TAU));
-	arm *= smoothstep(.75, 1.7, length(middle - uSun.xy) / max(uSun.z, 1.));
-	if(arm < .5) return 0.;
-	vec2 d = abs(p - middle), e = vec2(d.x + d.y, abs(d.x - d.y)) * .7071;
-	float wide = max(.17 * arm, .55), upright = needle(d.x, wide * max(0., 1. - d.y / arm)), across = needle(d.y, wide * max(0., 1. - d.x / arm));
-	float turned = .46 * arm;
-	return max(max(upright, across), max(needle(e.x, wide * max(0., 1. - e.y / turned)), needle(e.y, wide * max(0., 1. - e.x / turned))));
-}
-
 void main(){
 	vec2 p = vec2(gl_FragCoord.x, uCut.w - gl_FragCoord.y);
 	vec2 d = p - uSun.xy;
@@ -152,6 +128,6 @@ void main(){
 	float near = mix(1., smoothstep(2. * px, min(34. * px, 30. * scale), far), smoothstep(uCut.x * 1.05, uCut.x * 1.6, r));
 
 	float night = ink(turn, r, near) * (1. - spikes(turn, r));
-	if(uSun.w < .7) night *= 1. - max(star(p, 172. * px, 11u, 21. * px), star(p + 31. * px, 43. * px, 23u, 6. * px));
+	if(uSun.w < .7) night *= 1. - stars(p, px, uCut.w, uSun.xyz, uSpike.zw);
 	color = vec4(mix(mix(PAPER, INK, night), figure / max(body, 1e-3), body), 1.);
 }`;

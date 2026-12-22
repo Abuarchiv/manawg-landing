@@ -25,31 +25,67 @@ export interface Frame {
 	t: number;
 }
 
-/** The rooms in percent of the plate, in the order in which their light goes out: left, top, right, foot, and the
- *  point in the room its light draws back to. */
-export const ROOMS = [
-	[63.5, 60, 85.2, 80, 72, 68], // bath
-	[63.5, 43.9, 85.2, 58.9, 74, 52], // store
-	[39.9, 41.8, 60.7, 74, 45, 62], // courtyard
-	[55.2, 19, 85.4, 40.7, 67, 33], // dining room
-	[40, 19, 52.6, 34.9, 46, 28], // loggia
-	[30.8, 44, 36.5, 74.6, 34, 55], // stairs
-	[13.7, 20, 36.6, 41.7, 30, 32], // bedroom
-	[10.2, 44, 28, 74, 15.6, 61], // kitchen
-] as const;
+type Point = readonly [number, number];
+const outline = (points: string) =>
+	points.split(' ').map((p) => p.split(',').map(Number) as unknown as Point);
 
-/** The woman who scrubs the floor of the bath kneels half in front of the pillar: the light goes round her back. */
-export const BACK: readonly (readonly [number, number])[] = [
-	[85.2, 71],
-	[85.7, 71.5],
-	[86.5, 72.5],
-	[86.9, 73.5],
-	[87.4, 75.6],
-	[87.4, 76.8],
-	[87.9, 77.9],
-	[88.9, 79.3],
-	[88.8, 79.7],
-	[85.2, 80],
+/** The rooms in percent of the plate, in the order in which their light goes out: the point its light draws back to,
+ *  and the outline, traced along pillars, capitals and beams. */
+export const ROOMS: readonly { light: Point; walls: readonly Point[] }[] = [
+	// bath; the woman who scrubs its floor kneels half in front of the pillar, and the light goes round her back
+	{
+		light: [72, 68],
+		walls: outline(
+			'63.5,60 85.2,60 85.2,71 85.7,71.5 86.5,72.5 86.9,73.5 87.4,75.6 87.4,76.8 87.9,77.9 88.9,79.3 88.8,79.7 85.2,80 82,80.6 70,80.6 64.2,79.4 64.1,77.4 63.5,76.9',
+		),
+	},
+	// store
+	{
+		light: [74, 52],
+		walls: outline('64,43.2 84.8,43.2 84.8,44.3 85.2,45.4 85.2,58.9 63.5,58.9 63.5,45.4 64,44.3'),
+	},
+	// courtyard, its fig tree in front of the beam
+	{
+		light: [45, 62],
+		walls: outline(
+			'39.9,41.8 44.6,41.8 45.2,41 46.6,41.7 47.3,41 48.1,40.6 49,41 50.8,40.9 50.2,41.8 57.1,41.8 57.1,43.1 60.4,43.1 60.4,44.3 60.7,45.4 60.7,74 39.9,74 39.2,73.4 39.2,45.6 39.8,44',
+		),
+	},
+	// dining room
+	{
+		light: [67, 33],
+		walls: outline(
+			'56.4,19 84.3,19 85.2,20.2 85.4,22 85.4,40.7 55.2,40.7 55.2,21.4 55.5,20.6 56.4,19.8',
+		),
+	},
+	// loggia
+	{
+		light: [46, 28],
+		walls: outline(
+			'40.8,19 52,19 52.4,20.2 52.9,21.6 52.9,34.9 39.6,34.9 39.6,21.6 40.1,20.4 40.8,19.8',
+		),
+	},
+	// stairs
+	{
+		light: [34, 55],
+		walls: outline(
+			'31.2,44 36.4,44 36.4,45.6 36.9,46.8 36.9,73 36.5,74.6 31,74.6 30.7,73.4 30.7,46.4 31.2,45',
+		),
+	},
+	// bedroom
+	{
+		light: [30, 32],
+		walls: outline(
+			'13.8,20 36.6,20 36.6,22 37.1,23.4 37.1,40.4 36.6,41.7 14,41.7 12.6,40.8 12.6,22.6 13.2,21.8',
+		),
+	},
+	// kitchen
+	{
+		light: [15.6, 61],
+		walls: outline(
+			'10.2,44 27.7,44 27.7,45 28.1,46.6 28.1,73.6 27.4,75.3 18.6,75.4 16.2,75.4 16,74.2 10.2,73',
+		),
+	},
 ];
 
 const VERT = `#version 300 es
@@ -156,10 +192,13 @@ void main() {
 
 	// the rooms that are still lit; their light draws back to its source in level lines
 	float lit = 0.0;
-	int room = int(texture(uRooms, uv).r * 255.0 / 25.0 + 0.5) - 1;
-	if (on && room >= 0) {
+	vec4 map = texture(uRooms, uv);
+	int room = int(map.r * 255.0 / 25.0 + 0.5) - 1;
+	if (on && room >= 0 && map.a > 0.5) {
 		float far = length((uv - uSource[room]) * vec2(1.5, 1.0)) / uReach[room];
 		float w = clamp((uLevel[room] * 2.1 - far - 0.1) * 1.3, 0.0, 1.0);
+		// no lamp fills a room: towards the corners the dark comes in between the lines
+		w *= 1.0 - 0.72 * smoothstep(0.5, 1.02, far);
 		float pitch = 5.0 * uPx;
 		float line = abs(fract(p.y / pitch) - 0.5) * pitch;
 		lit = w > 0.999 ? 1.0 : clamp(w * pitch * 0.5 - line + 0.5, 0.0, 1.0) * step(0.001, w);
@@ -196,14 +235,10 @@ function roomMap(): HTMLCanvasElement {
 	const map = document.createElement('canvas');
 	[map.width, map.height] = SIZE;
 	const c = map.getContext('2d') as CanvasRenderingContext2D;
-	const x = (v: number) => Math.round((v / 100) * SIZE[0]);
-	const y = (v: number) => Math.round((v / 100) * SIZE[1]);
-	ROOMS.forEach(([l, t, r, b], i) => {
+	ROOMS.forEach(({ walls }, i) => {
 		c.fillStyle = `rgb(${(i + 1) * 25} 0 0)`;
-		c.fillRect(x(l), y(t), x(r) - x(l), y(b) - y(t));
-		if (i) return;
 		c.beginPath();
-		for (const [bx, by] of BACK) c.lineTo(x(bx), y(by));
+		for (const [x, y] of walls) c.lineTo((x / 100) * SIZE[0], (y / 100) * SIZE[1]);
 		c.fill();
 	});
 	return map;
@@ -252,13 +287,13 @@ export async function createLamp(canvas: HTMLCanvasElement, day: ImageBitmap, ni
 	gl.uniform1i(at('uRooms'), 2);
 	gl.uniform2fv(
 		at('uSource'),
-		ROOMS.flatMap(([, , , , sx, sy]) => [sx / 100, sy / 100]),
+		ROOMS.flatMap(({ light: [x, y] }) => [x / 100, y / 100]),
 	);
 	// The farthest corner of each room from its source, in heights of the plate
 	gl.uniform1fv(
 		at('uReach'),
-		ROOMS.map(([l, t, r, b, sx, sy]) =>
-			Math.hypot((Math.max(sx - l, r - sx) * 1.5) / 100, Math.max(sy - t, b - sy) / 100),
+		ROOMS.map(({ light: [x, y], walls }) =>
+			Math.max(...walls.map(([wx, wy]) => Math.hypot(((wx - x) * 1.5) / 100, (wy - y) / 100))),
 		),
 	);
 	const u = {

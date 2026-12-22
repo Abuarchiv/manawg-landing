@@ -13,6 +13,8 @@ import {
 import { SCREENS, type UI } from './sheets';
 
 export const TAU = Math.PI * 2;
+/** Below this width to height the words stand above the column, not beside it (Show.module.css says the same). */
+export const NARROW = 1.2;
 export const clamp = (x: number) => Math.min(1, Math.max(0, x));
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 /** From 0 at a to 1 at b, with a soft start and a soft end. */
@@ -89,7 +91,7 @@ export function stage(
 	side: number,
 	low: number,
 ): Stage {
-	const narrow = aspect < 0.9;
+	const narrow = aspect < NARROW;
 	const { frame, eye } = gaze(shot);
 	const half = Math.tan(shot.fov / 2);
 	const over: Stage['over'] = (x, y, depth, turns) => {
