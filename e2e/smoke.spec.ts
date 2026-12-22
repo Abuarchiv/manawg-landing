@@ -305,6 +305,23 @@ test('the sea takes the place of the printed waves, and the page stands still wh
 		.toBeGreaterThan(0.8);
 });
 
+test('Nyx spans the window and her cloth runs into the night without a seam', async ({ page }) => {
+	await page.goto('/en?qa=1');
+	await homeReady(page);
+	const [nyx, night, width] = await page.evaluate(() => {
+		const box = (el: Element | null) => (el as HTMLElement).getBoundingClientRect();
+		const plate = box(document.querySelector('[data-art="nyx"]'));
+		return [
+			{ left: plate.left, right: plate.right, bottom: plate.bottom },
+			{ top: box(document.getElementById('bild-6')).top },
+			document.documentElement.clientWidth,
+		] as const;
+	});
+	expect(nyx.left).toBeLessThanOrEqual(0);
+	expect(nyx.right).toBeGreaterThanOrEqual(width);
+	expect(nyx.bottom).toBeGreaterThanOrEqual(night.top - 1);
+});
+
 test('the lamp burns in the night house and the stars stay over it', async ({ page }) => {
 	await page.goto('/en?qa=1');
 	await homeReady(page);
