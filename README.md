@@ -93,7 +93,7 @@ The CSP allows only the configured endpoints.
   and the pointer decide how hard it blows. Its `LIFE` table says what is cloth or water in which plate.
   `sea.ts` is the water of the crossing: waves in perspective, drawn as an engraver's lines, out of which Poseidon
   raises the one that turns the page to ink.
-- `film/dawn/` is the stage under it where the day breaks: Helios drives up over the night, in which the
+- `film/dawn/` is the stage of the Olympus section, after the house, where the day breaks: Helios drives up over the night, in which the
   clouds and Olympus stand in white line, the plate printed the other way round. From the halo round his
   head sheaves of engraved rays cut the ink away (`sheaves.ts` composes them, `rays.ts` draws them in one
   WebGL shader, `field.ts` leaves them a margin round the figures), and where the light has come the plates

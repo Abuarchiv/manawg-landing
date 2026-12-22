@@ -449,7 +449,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 			colorSpaceConversion: 'none',
 		});
 		await pause(); // one plate to a frame
-		if (gone.aborted) {
+		if (gone.aborted || gl.isContextLost()) {
 			free();
 			return null;
 		}
@@ -491,6 +491,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	measure();
 	const resized = new ResizeObserver(measure);
 	resized.observe(scene);
+	addEventListener('resize', measure); // the height of the window alone moves the upper edge of the sea
 
 	const hand = { x: -9, y: -9, dx: 0, dy: 0, tx: 0, ty: 0 };
 	const point = (event: PointerEvent) => {
@@ -615,6 +616,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	const dark = () => {
 		stop();
 		resized.disconnect();
+		removeEventListener('resize', measure);
 		removeEventListener('pointermove', point);
 		canvas.remove();
 		delete scene.dataset.net;

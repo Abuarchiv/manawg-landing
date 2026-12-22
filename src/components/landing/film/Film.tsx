@@ -14,10 +14,10 @@ import { open } from './opening';
 import { Art, BLANK, fit, plate, Type, Words } from './parts';
 import { PLATES, type Plate } from './plates';
 
-// The home page: engraved plates printed large on the paper in one green ink, one after the other, with a line of type between
-// them. In a scene at most one picture travels across the others, and the type appears letter by letter as the
-// scroll reaches it (drive.ts); what is cloth, wing or water in a plate stirs in the wind (live.ts). The product has one
-// stage of its own: the column (show/), which the scroll turns.
+// The home page: engraved plates printed large on the paper in one green ink, one after the other, with a line of
+// type between them. The type appears letter by letter as the scroll reaches it (drive.ts); what is cloth, wing or
+// water in a plate stirs in the wind (live.ts). Three scenes stand still while the scroll plays them: the crossing with
+// its drawn sea (sea.ts), the column with the phone (show/) and the break of day (dawn/).
 
 declare global {
 	interface Window {
