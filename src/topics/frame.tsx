@@ -43,16 +43,18 @@ export function Interlude({ after }: { after: Plate }) {
 	const name = SECOND[after] ?? 'banquet';
 	const [w, h, v] = PLATES[name];
 	return (
-		<img
-			src={`/film/${name}-s.avif?v=${v}`}
-			srcSet={`/film/${name}-s.avif?v=${v} ${w / 2}w, /film/${name}.avif?v=${v} ${w}w`}
-			sizes="(min-width: 768px) min(76vw, 1120px), 116vw"
-			alt=""
-			width={w}
-			height={h}
-			loading="lazy"
-			className="no-print pointer-events-none block h-auto max-w-none w-[116vw] -mx-[calc(8vw+1.25rem)] my-4 md:w-[min(76vw,1120px)] md:mx-auto md:my-8"
-		/>
+		<div className="no-print pointer-events-none overflow-x-clip my-4 md:my-8 max-md:-mx-5">
+			<img
+				src={`/film/${name}-s.avif?v=${v}`}
+				srcSet={`/film/${name}-s.avif?v=${v} ${w / 2}w, /film/${name}.avif?v=${v} ${w}w`}
+				sizes="(min-width: 768px) min(76vw, 1120px), 116vw"
+				alt=""
+				width={w}
+				height={h}
+				loading="lazy"
+				className="block h-auto max-w-none w-[116vw] -ml-[8vw] md:w-[min(76vw,1120px)] md:mx-auto"
+			/>
+		</div>
 	);
 }
 
