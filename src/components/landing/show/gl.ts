@@ -168,9 +168,9 @@ float engraved(float way,float open,out float g,out float near){
 }`;
 /** Where a picture runs out, towards the top and round the words: bared says how far, parted lets the lines part. */
 const PARTING = `
-uniform vec2 uFade; uniform vec4 uWords; uniform float uRoom, uBare, uSoft;
+uniform vec2 uFade; uniform vec4 uWords; uniform float uRoom, uSoft;
 float bared(vec2 at){
-	float bare=max(uBare,uFade.y>uFade.x?smoothstep(uFade.x,uFade.y,at.y):0.);
+	float bare=uFade.y>uFade.x?smoothstep(uFade.x,uFade.y,at.y):0.;
 	if(uRoom>0.){ vec2 q=max(abs(at-uWords.xy)-uWords.zw,0.)/uSoft; bare=max(bare,uRoom*(1.-smoothstep(0.,1.,length(q)))); }
 	return bare;
 }
@@ -811,8 +811,8 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			const [low, high] = ends ? shot.fade : [0, 0];
 			gl.uniform2f(u.uFade as WebGLUniformLocation, low * height, high * height);
 			const [wx, wy, ww, wh, room] = shot.words;
-			gl.uniform1f(u.uRoom as WebGLUniformLocation, ends ? room : 0);
-			gl.uniform1f(u.uBare as WebGLUniformLocation, ends && !sky ? 1 - shot.dawn : 0);
+			// beside the words only the stars run out, the clouds have drawn aside (scene.ts)
+			gl.uniform1f(u.uRoom as WebGLUniformLocation, ends && (sky || high > 0) ? room : 0);
 			gl.uniform1f(u.uSoft as WebGLUniformLocation, 0.22 * height);
 			gl.uniform4f(
 				u.uWords as WebGLUniformLocation,

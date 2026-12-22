@@ -188,9 +188,11 @@ const expenses: Station = (t, out, s, on, lang) => {
 	const go = ease(0.2, 0.5, t);
 	COINS.forEach((name, i) => {
 		const a = (i * TAU) / 4 + 6 * t - 2.4 * (1 - come);
-		const r = 360 * come + 900 * go;
+		const r = 430 * come + 900 * go;
 		const front = Math.sin(a);
-		const pose = hover(on, Math.cos(a) * r, 30 - 290 * front - 1300 * go, front * 2.5 * come);
+		// before the phone they pass under its foot and not over the sums; behind it no higher than the words allow
+		const up = (s.narrow && front < 0 ? 290 : 500) * front;
+		const pose = hover(on, Math.cos(a) * r, 30 - up - 1300 * go, front * 2.5 * come);
 		out.push(
 			coin(
 				name,
@@ -219,7 +221,7 @@ const shopping: Station = (t, out, s, on, lang) => {
 		);
 	});
 	(['vorrat-papier', 'vorrat-oel', 'vorrat-beutel'] as const).forEach((name, i) => {
-		const e = stay(0.25 + i * 0.03, 0.34 + i * 0.03, 0.44, 0.54, t);
+		const e = stay(0.24 + i * 0.012, 0.32 + i * 0.012, 0.44, 0.54, t);
 		lift(out, ui, on, name, e, afloat(s, on, 96, 150 - 80 * i, 1.3 - 0.3 * i, 1.3));
 	});
 	const falls = [
@@ -274,7 +276,7 @@ const chores: Station = (t, out, s, on, lang) => {
 /** Hermes crosses the window, and behind him the news jump off the screen. */
 const board: Station = (t, out, s, on, lang) => {
 	const ui = UI[lang];
-	const f = (t + 0.56) / 0.62;
+	const f = (t + 0.6) / 0.46;
 	if (f > 0 && f < 1) {
 		// past the words: over them where they stand beside the stone, under them where they stand above it
 		const y = s.narrow ? mix(-1.1, 0, f) : mix(-1.1, 2.5, f ** 1.5);

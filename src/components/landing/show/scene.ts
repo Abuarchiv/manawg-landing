@@ -154,6 +154,35 @@ export const paced = (s: number, long: number) => ({
 	turned: ease(-0.2, 0.78, s),
 });
 
+/** Where the words stand beside the column the sky draws aside: a cloud on their side goes out of the window as they come
+ * up, one behind the stone goes further behind it. What hangs above or below the words stays where it is. */
+function aside(
+	shot: Omit<Shot, 'things'>,
+	aspect: number,
+	q: number,
+	w: number,
+	h: number,
+	at: Vec3,
+) {
+	const { frame, eye } = gaze(shot);
+	const along = (from: number) =>
+		at.reduce((sum, v, i) => sum + (v - (eye[i] as number)) * (frame[from + i] as number), 0);
+	const high = -along(6) * Math.tan(shot.fov / 2); // half the height of the window at that depth
+	if (high <= 0) return at;
+	const wide = high * aspect;
+	const x = along(0) / wide + shot.shift[0];
+	const y = along(3) / high + shot.shift[1];
+	let by = 0;
+	SIDES.forEach((side, i) => {
+		const there = ease(-0.72, -0.42, q - i) * (i === 6 ? 1 : 1 - ease(0.4, 0.7, q - i));
+		const level = 1 - ease(0, 0.4, Math.abs(y) - (0.4 * h) / high - 0.17 * aspect);
+		const [near, far] = [side * x - w / 2 / wide, side * x + w / 2 / wide]; // the words stand from -1 to -0.3
+		const room = at[0] * side < 0 ? Math.min(0, -1.05 - far) : Math.max(0, -0.3 - near);
+		by += side * room * there * level;
+	});
+	return at.map((v, i) => v + by * wide * (frame[i] as number)) as Vec3;
+}
+
 /** head is the share of a narrow window that the words above the column take: the more, the lower the column. turned
  * is how far the statue has come round, from looking past the visitor (0) to looking back at him (1). lean is where
  * the pointer stands, -1 at the left edge and 1 at the right one: she turns a little after it. */
@@ -215,7 +244,10 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, turned = 1, 
 	}
 	for (const [name, w, station, cx, cy, cz] of SKY)
 		if (Math.abs(q - station) < 1.7 && night === station > 4) {
-			const at: Vec3 = [cx * (narrow ? 0.7 : 1), cy + (q - station) * DOWN, cz];
+			// as the night falls its clouds draw in from the sides
+			const far = Math.sign(cx) * 14 * (1 - shot.dawn);
+			const place: Vec3 = [cx * (narrow ? 0.7 : 1) + far, cy + (q - station) * DOWN, cz];
+			const at = narrow ? place : aside(shot, aspect, q, w, w / ART[name][4], place);
 			things.push({ ...plate(name, w, { at, frame }), ends: true });
 		}
 	const main = lead(q, view);
