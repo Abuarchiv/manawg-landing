@@ -9,12 +9,11 @@ import f from '../film/Film.module.css';
 import { Art, Type } from '../film/parts';
 import type { Plate } from '../film/plates';
 import s from './Closing.module.css';
-import { Dusk } from './dusk/Dusk';
 import { Sky } from './Sky';
 
 // The end of the page. The questions stand in the colours of the page as rows of large type under the
 // sphinx, each with its answer in a few words beside it; an open row adds the full answer and a plate of its
-// own. Under them the night: the rider before an engraved star chart (Sky.tsx), the title and the button, and in the same block of ink the footer.
+// own. Then Nyx draws the night up over the page, a star-strewn cloth in both hands. In it the rider before an engraved star chart (Sky.tsx), the title and the button, and in the same block of ink the footer.
 // The page ends on an engraved band.
 // Questions: one button per question with aria-expanded and aria-controls, the answer is a region; the height
 // runs via grid-template-rows. Every row opens and closes on its own, so no row moves away under the pointer.
@@ -131,7 +130,9 @@ export function Closing() {
 				</div>
 			</section>
 
-			<Dusk />
+			<div className={`${f.scene} ${s.nyx}`} data-p="" data-live="" style={scene(64, 50, 1.4)}>
+				<Art name="nyx" w={100} x={0} y={20} to={[0, 0]} span={[0, 0.5]} narrow={1.4} />
+			</div>
 			<div className={`night ${s.night}`}>
 				<section id="bild-6" tabIndex={-1} className={s.finale}>
 					<Sky />

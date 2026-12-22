@@ -116,12 +116,11 @@ export function Sky() {
 				img.offsetTop;
 			const plateH = img.offsetWidth * (img.naturalHeight / img.naturalWidth || 0.667);
 			const u = Math.min(1.8, Math.max(0.78, W / 1440));
-			// The pole stands at her crescent, the circle reaches down to just above the words
+			// The circle stands whole behind the rider: from just above her plate to just above the words
 			const px = W / 2;
-			const py = plateTop + plateH * 0.1;
-			const reach = (b: Box) =>
-				Math.hypot(Math.max(b.x - px, 0, px - b.x - b.w), Math.max(b.y - py, 0));
-			const r = Math.min(...words.map(reach)) - 30 * u;
+			const head = plateTop - 0.03 * W;
+			const r = (Math.min(...words.map((b) => b.y)) - 30 * u - head) / 2;
+			const py = head + r;
 			const far = Math.hypot(Math.max(px, W - px), H - py);
 			const m = Math.ceil(far * SWEEP) + 4;
 			const cw = W + m * 2;

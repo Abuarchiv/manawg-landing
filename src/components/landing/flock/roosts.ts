@@ -22,9 +22,9 @@ export const WIDE: readonly Roost[] = [
 	['#film', 0.5, [0.32, 0.36], [0.67, 0.5], [0.34, 0.74]],
 	// the sky over the ship
 	['#bild-1', 0.3, [0.56, 0.3], [0.7, 0.44], [0.34, 0.4]],
-	['#bild-1', 0.6, [0.45, 0.3], [0.68, 0.2], [0.16, 0.34]],
-	// the ship has risen: beside it, not across it
-	['#bild-1', 0.92, [0.1, 0.24], [0.93, 0.34], [0.14, 0.46]],
+	// the sea rises: they flee before the wave
+	['#bild-1', 0.5, ...OUT],
+	['#bild-2', 0.1, ...OUT],
 	// over the procession, paper on ink
 	['#bild-2', 0.45, [0.55, 0.3], [0.74, 0.4], [0.4, 0.42]],
 	['#bild-2', 0.9, [0.6, 0.2], [0.84, 0.3], [0.3, 0.3]],
@@ -34,18 +34,19 @@ export const WIDE: readonly Roost[] = [
 	// the house goes dark: they are gone to roost
 	['#bild-4', 0, ...OUT],
 	['#bild-4', 0.72, ...OUT],
-	// beside the words in the night
-	['#bild-4', 0.95, [0.86, 0.22], [0.8, 0.7], [0.93, 0.45]],
-	// between the chariot and the table of the gods
-	['#bild-5', 0.3, [0.68, 0.24], [0.45, 0.4], [0.86, 0.46]],
-	['#bild-5', 0.65, [0.6, 0.2], [0.3, 0.28], [0.9, 0.3]],
+	// the day has broken: they are the first in its sky, between the chariot and the table of the gods
+	['#bild-5', 0.42, ...OUT],
+	['#bild-5', 0.6, [0.68, 0.24], [0.45, 0.4], [0.86, 0.46]],
+	['#bild-5', 0.8, [0.6, 0.2], [0.3, 0.28], [0.9, 0.3]],
 	// the sky over the winged sandal
 	['#handy', 0.45, [0.55, 0.2], [0.74, 0.15], [0.44, 0.4]],
 	// beside the sphinx
 	['#fragen', 0.08, [0.56, 0.22], [0.44, 0.34], [0.93, 0.6]],
 	// the rows of questions fill the window: they keep to its edges
 	['#fragen', 0.6, [0.99, 0.2], [0.01, 0.42], [0.97, 0.72]],
-	['#fragen', 0.95, [0.99, 0.3], [0.01, 0.55], [0.95, 0.85]],
+	// Nyx rises with the night: they make way for her
+	['#fragen', 0.9, ...OUT],
+	['#bild-6', 0.02, ...OUT],
 	// up into the chart
 	['#bild-6', 0.25, [0.12, 0.34], [0.88, 0.3], [0.84, 0.66]],
 	['#bild-6', 0.7, [0.11, 0.22], [0.89, 0.26], [0.16, 0.6]],
@@ -54,18 +55,21 @@ export const WIDE: readonly Roost[] = [
 export const NARROW: readonly Roost[] = [
 	['#film', 0.5, [0.1, 0.44], [0.9, 0.4], [0.82, 0.1]],
 	['#bild-1', 0.4, [0.18, 0.38], [0.78, 0.34], [0.5, 0.45]],
+	['#bild-1', 0.6, ...OUT],
+	['#bild-2', 0.15, ...OUT],
 	['#bild-2', 0.5, [0.25, 0.42], [0.8, 0.5], [0.6, 0.36]],
 	['#bild-3', 0.03, [0.14, 0.38], [0.86, 0.3], [0.8, 0.6]],
 	['#bild-3', 0.14, ...OUT],
 	['#bild-4', 0, ...OUT],
 	['#bild-4', 0.75, ...OUT],
-	['#bild-4', 0.96, [0.9, 0.18], [0.1, 0.8], [0.85, 0.85]],
-	['#bild-5', 0.4, [0.75, 0.28], [0.25, 0.4], [0.6, 0.45]],
+	['#bild-5', 0.42, ...OUT],
+	['#bild-5', 0.65, [0.75, 0.28], [0.25, 0.4], [0.6, 0.45]],
 	['#handy', 0.25, [0.8, 0.22], [0.2, 0.3], [0.62, 0.36]],
 	['#handy', 0.75, [0.92, 0.3], [0.08, 0.5], [0.9, 0.7]],
 	['#fragen', 0.12, [0.85, 0.22], [0.14, 0.14], [0.9, 0.55]],
 	['#fragen', 0.6, [1, 0.3], [0, 0.55], [0.98, 0.75]],
-	['#fragen', 0.95, [1, 0.3], [0, 0.55], [0.98, 0.75]],
+	['#fragen', 0.9, ...OUT],
+	['#bild-6', 0.02, ...OUT],
 	['#bild-6', 0.2, [0.2, 0.3], [0.8, 0.34], [0.5, 0.2]],
 	['#bild-6', 0.7, [0.14, 0.18], [0.86, 0.24], [0.5, 0.08]],
 ];
