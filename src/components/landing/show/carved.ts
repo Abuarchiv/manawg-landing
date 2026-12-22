@@ -1,75 +1,38 @@
-// The two engravings that are carved in the round, the statue of Athena and Hermes in flight, measured in pixels of
-// their pieces of the art sheet. scripts/depths.mjs carves their depth out of these measures, and relief.ts uses the
-// same ones to light them and to carry the drawing of Athena on behind the things that stand in front of her.
-
-/** An ellipse on a piece (middle and half axes) and the layer of the depth map it is on. */
-export interface Spot {
-	layer: number;
-	x: number;
-	y: number;
-	rx: number;
-	ry: number;
-}
-export interface Carved {
-	/** The piece of the sheet: width and height in its pixels. */
-	size: readonly [number, number];
-	/** The depth map: panels side by side, layers from the back to the front. With outlines, a second row says where
-	 * each layer is. */
-	map: { width: number; height: number; layers: number; outlines: boolean };
-	/** The depth that turns on the axis, in pixels of the piece (the map holds 0 to 255 of them). */
-	pivot: number;
-	/** The way the body lies (x to the right, y up): the lines of the stone run across it. */
-	axis: readonly [number, number];
-	/** How much of the shade of the stone it takes: where the drawing is rich already, less. */
-	shade: number;
-	/** Faces take few lines, more make them old or blind (up to three). */
-	calm: readonly Spot[];
-	/** What is of bronze and takes a gleam (up to two), and a layer that is bronze all over (-1: none). */
-	bronze: readonly Spot[];
-	shieldLayer: number;
-}
+// The statue of Athena, which is carved in the round, measured in pixels of her piece of the art sheet.
+// scripts/depths.mjs carves her depth out of these measures, and relief.ts uses the same ones to light her and to
+// carry her drawing on behind the things that stand in front of her.
 
 export const STATUE = {
 	/** The piece of the sheet: width and height in its pixels. */
 	size: [860, 1379],
+	/** The depth map: the four layers side by side (figure, spear, shield, owl, from the back to the front), and in
+	 * three rows the depth with the folds, the outline of the layer, and the smooth volume the light falls on. */
+	map: { width: 320, height: 512, layers: 4, rows: 3 },
+	/** A grey value v of the map stands this many pixels of the piece in front of the axis: v * step - zero. */
+	zero: 70,
+	step: 1.25,
+	/** The part of the piece each layer lies in: left, top, right, bottom. */
+	boxes: [
+		[40, 0, 860, 1334],
+		[80, 10, 170, 1140],
+		[500, 650, 860, 1336],
+		[0, 1096, 204, 1352],
+	],
 	/** The shield, an ellipse: middle, half of the long and of the short axis, and how far the top leans to the left. */
 	shield: { x: 687, y: 1038, long: 295, short: 173, lean: 0.118 },
 	/** The shaft of the spear: where its middle is at the height y, how that wanders, half its width, where it ends. */
 	spear: { x: 125, y: 200, slope: 0.019, half: 14, foot: 1125 },
-	/** The owl covers the left end of the plinth: from here down what she hides is plinth, further to the right. */
-	plinth: { top: 1333, right: 205 },
-	/** The helmet and the head on her breast; the whole shield is bronze as well. */
-	bronze: [
-		{ layer: 0, x: 372, y: 150, rx: 150, ry: 165 },
-		{ layer: 0, x: 392, y: 397, rx: 68, ry: 68 },
+	/** The stretches of the shaft that are hidden, under the fist and behind the owl, and where a free stretch of it
+	 * starts whose drawing is laid there again and again: top, bottom, from. */
+	covered: [
+		[250, 352, 205],
+		[1090, 1140, 1000],
 	],
-	shieldLayer: 2,
-	/** Her own face with the throat, the head on her breast and the one on the shield. */
-	calm: [
-		{ layer: 0, x: 405, y: 248, rx: 72, ry: 108 },
-		{ layer: 0, x: 392, y: 397, rx: 50, ry: 50 },
-		{ layer: 2, x: 712, y: 1040, rx: 88, ry: 135 },
-	],
-	/** The hand that holds the spear belongs to the figure: left, top, right, bottom. */
-	hand: [80, 255, 162, 350],
-	/** Figure, spear, shield and owl. */
-	map: { width: 320, height: 512, layers: 4, outlines: true },
-	pivot: 70,
-	axis: [0, 1],
-	shade: 1,
-} as const satisfies Carved & Record<string, unknown>;
-
-export const HERMES = {
-	size: [1900, 1041],
-	/** One surface from his cloak to the scroll: he turns only a little. */
-	map: { width: 512, height: 280, layers: 1, outlines: false },
-	pivot: 90,
-	axis: [0.93, 0.37],
-	shade: 0.62,
-	calm: [{ layer: 0, x: 1535, y: 245, rx: 80, ry: 100 }],
-	bronze: [{ layer: 0, x: 1440, y: 140, rx: 190, ry: 95 }],
-	shieldLayer: -1,
-} as const satisfies Carved;
+	/** How much of the shaft is free there. */
+	free: 36,
+	/** The slab she stands on, a box: its edges on the piece, and how far its front and back are from the axis. */
+	plinth: { left: 43, right: 787, top: 1332, bottom: 1379, front: 185, back: -120 },
+} as const;
 
 /** The shield as a conic over the piece (shares of its size): x·(A x + B y + D) + y·(C y + E) + F < 0 inside. */
 export function shieldConic(): [number, number, number, number, number, number] {

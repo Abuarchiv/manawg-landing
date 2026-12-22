@@ -1,128 +1,208 @@
-// The engravings carved in the round, as gl.ts draws them. The drawing lies on a net as deep as the depth map says,
-// layer by layer from the back to the front, and each layer only as far as its outline. The lines of the drawing stay,
-// but their width answers to the light, and on the side turned away lines across the stone, like those of the column,
-// close the shadow.
+// The statue of Athena carved in the round, as gl.ts draws her. Her drawing lies on a net as deep as the depth map
+// says, layer by layer from the back to the front, and she stands on a slab that is a real box. The lines of the
+// drawing stay, but their width answers to the lamp. On the side turned away more lines, like those of the column,
+// run round the form and swell into the shadow; the lit side stays bare paper, and on bronze a bare lozenge travels
+// as she turns.
 
-import { type Carved, HERMES, type Spot, STATUE, shieldConic } from './carved';
-
-export const CARVED = { athena: STATUE, hermes: HERMES } satisfies Record<string, Carved>;
-export type Figure = keyof typeof CARVED;
-
-/** Ellipses as the shader takes them, always as many as it has room for. */
-const spots = (list: readonly Spot[], room: number) => {
-	const all = Array.from(
-		{ length: room },
-		(_, i) => list[i] ?? { layer: -1, x: -1e5, y: 0, rx: 1, ry: 1 },
-	);
-	return { at: all.flatMap(({ x, y, rx, ry }) => [x, y, rx, ry]), on: all.map((s) => s.layer) };
-};
-/** The uniforms that say which figure is drawn. */
-export function measures(
-	gl: WebGL2RenderingContext,
-	u: Record<string, WebGLUniformLocation | null>,
-	name: Figure,
-) {
-	const { size, map, pivot, axis, shade, calm, bronze, shieldLayer }: Carved = CARVED[name];
-	gl.uniform4f(u.uGrid as WebGLUniformLocation, map.layers, map.outlines ? 2 : 1, pivot, shade);
-	gl.uniform4f(u.uSize as WebGLUniformLocation, ...size, ...axis);
-	// only the statue has things standing in front of her that the drawing goes on behind
-	gl.uniform2f(u.uMore as WebGLUniformLocation, name === 'athena' ? 1 : 0, shieldLayer);
-	const c = spots(calm, 3);
-	const b = spots(bronze, 2);
-	gl.uniform4fv(u.uCalm as WebGLUniformLocation, c.at);
-	gl.uniform1fv(u.uCalmOn as WebGLUniformLocation, c.on);
-	gl.uniform4fv(u.uBronze as WebGLUniformLocation, b.at);
-	gl.uniform1fv(u.uBronzeOn as WebGLUniformLocation, b.on);
-}
+import { STATUE, shieldConic } from './carved';
 
 const float = (x: number) => x.toFixed(5);
-const [SW, SH] = STATUE.size;
+const [W, H] = STATUE.size;
+const { map, shield, spear, plinth } = STATUE;
 const CONIC = shieldConic();
 
-/** Vertex and fragment shader: head opens both, chunks brings the shadows, the engraved lines and the parting. */
+/** Ellipses on the piece (middle, half axes) with the layer they are on. */
+type Spot = readonly [layer: number, x: number, y: number, rx: number, ry: number];
+/** Faces and hands take no added lines, more make them old or blind; the crest has all the lines it needs. */
+const CALM: readonly Spot[] = [
+	[0, 402, 262, 70, 128], // her face and throat
+	[0, 392, 397, 54, 54], // the head on her breast
+	[0, 122, 300, 48, 58], // the fist round the spear
+	[0, 292, 130, 62, 120],
+	[0, 410, 35, 90, 45],
+	[2, 705, 745, 72, 68], // the fingers on the shield
+	[2, 714, 1040, 66, 108], // the head on the shield
+	[3, 137, 1143, 52, 34], // the eyes of the owl
+];
+const spot = ([layer, x, y, rx, ry]: Spot) =>
+	`if(uLayer==${float(layer)}) d=min(d,length((p-vec2(${float(x)},${float(y)}))/vec2(${float(rx)},${float(ry)})));`;
+
+/** Vertex shared by net and box: a point of the piece, so many pixels of the piece in front of the axis. */
+const PLACE = `
+uniform mat3 uTurnBy; uniform vec3 uPlace; uniform vec2 uHalf; uniform float uScale;
+vec3 place(vec2 at,float z){
+	return vec3((at/vec2(${W}.,${H}.)*2.-1.)*uHalf*vec2(1.,-1.),z*uHalf.x*2./${W}.);
+}`;
+
+/** Vertex and fragment shader of the statue: head opens both, chunks brings the shadows, the engraved lines and the
+ * parting. */
 export const reliefShaders = (head: string, chunks: string): [string, string] => [
 	`${head}
 layout(location=0) in vec2 aUv;
-uniform sampler2D uMap; uniform float uLayer;
-uniform vec4 uGrid, uSize; // panels across and down, the depth on the axis, the share of shade; the piece and the way it lies
-uniform mat3 uTurnBy; uniform vec3 uPlace; uniform vec2 uHalf; uniform float uScale;
-out vec2 vUv; out vec3 vP, vN, vObj;
-float deep(vec2 uv){ // units in front of the axis
-	vec2 half_=.5*uGrid.xy/vec2(textureSize(uMap,0));
-	return (textureLod(uMap,(clamp(uv,half_,1.-half_)+vec2(uLayer,0.))/uGrid.xy,0.).r*255.-uGrid.z)*uHalf.x*2./uSize.x;
+uniform sampler2D uMap; uniform float uLayer; uniform vec4 uOver;
+${PLACE}
+out vec2 vUv; out vec3 vP, vN; out float vDeep;
+float deep(vec2 uv,float row){ // pixels of the piece in front of the axis
+	vec2 h=.5/vec2(${map.width}.,${map.height}.);
+	return textureLod(uMap,(clamp(uv,h,1.-h)+vec2(uLayer,row))/vec2(${map.layers}.,${map.rows}.),0.).r*${float(255 * STATUE.step)}-${float(STATUE.zero)};
 }
 void main(){
-	vec3 p=vec3((aUv*2.-1.)*uHalf*vec2(1.,-1.),deep(aUv));
-	vec2 by=3.*uGrid.xy/vec2(textureSize(uMap,0));
-	float gx=(deep(aUv+vec2(by.x,0.))-deep(aUv-vec2(by.x,0.)))/(4.*by.x*uHalf.x);
-	float gy=(deep(aUv-vec2(0.,by.y))-deep(aUv+vec2(0.,by.y)))/(4.*by.y*uHalf.y);
-	vN=uTurnBy*vec3(-2.4*gx,-2.4*gy,1.); // a shallow relief under a raking lamp: every slope counts for more
-	vUv=aUv; vObj=p; vP=uTurnBy*(p*uScale)+uPlace;
+	vec2 uv=mix(uOver.xy,uOver.zw,aUv), by=vec2(4./${map.width}.,4./${map.height}.);
+	// the light falls on the smooth volume, not on every fold: that would break its lines into ticks
+	float e=deep(uv+vec2(by.x,0.),2.), w=deep(uv-vec2(by.x,0.),2.), n=deep(uv-vec2(0.,by.y),2.), s=deep(uv+vec2(0.,by.y),2.);
+	float gx=(e-w)/(2.*by.x*${W}.), gy=(n-s)/(2.*by.y*${H}.);
+	vec3 p=place(uv*vec2(${W}.,${H}.),deep(uv,0.));
+	// a mean of five: the steps of the map would set the lines of the stone trembling
+	vDeep=(deep(uv,2.)+e+w+n+s)*.2*uHalf.x*2./${W}.;
+	vN=uTurnBy*vec3(-1.25*gx,-1.25*gy,1.);
+	vUv=uv; vP=uTurnBy*(p*uScale)+uPlace;
 	gl_Position=uCam*vec4(vP,1.);
 }`,
 	`${head}
-in vec2 vUv; in vec3 vP, vN, vObj;
+in vec2 vUv; in vec3 vP, vN; in float vDeep;
 uniform sampler2D uArt, uMap; uniform float uLayer;
-uniform vec4 uRect; uniform vec3 uEye, uLamp;
-uniform vec4 uGrid, uSize; uniform vec2 uMore; // whether the drawing goes on behind, and the layer that is all bronze
-uniform vec4 uCalm[3], uBronze[2]; uniform float uCalmOn[3], uBronzeOn[2];
+uniform vec4 uRect; uniform vec3 uLamp; uniform vec2 uHalf; uniform float uGleam; // -1 to 1 as she turns
 ${chunks}
 out vec4 o;
-// behind what stands in front of her the drawing goes on: her robe mirrored in the edge of the shield and of the spear
+// behind what stands in front of her the drawing goes on: her robe mirrored in the edge of the shield and of the
+// spear, and the shaft of the spear under her fist and behind the owl
 vec2 behind(vec2 s){
+	vec2 p=s*vec2(${W}.,${H}.);
+	if(uLayer==1.){
+		${STATUE.covered
+			.map(
+				([top, bottom, from]) =>
+					`if(p.y>${float(top)}&&p.y<${float(bottom)}){ float y=${float(from)}+mod(p.y-${float(top)},${float(STATUE.free)}); return vec2(p.x+(y-p.y)*${float(spear.slope)},y)/vec2(${W}.,${H}.); }`,
+			)
+			.join('\n\t\t')}
+		return s;
+	}
+	if(uLayer!=0.) return s;
 	float b=${float(CONIC[1])}*s.y+${float(CONIC[3])}, c=s.y*(${float(CONIC[2])}*s.y+${float(CONIC[4])})+${float(CONIC[5])};
 	float disc=b*b-4.*${float(CONIC[0])}*c;
 	if(disc>0.){
-		float left=(-b-sqrt(disc))/${float(2 * CONIC[0])}-${float(7 / SW)}, right=(-b+sqrt(disc))/${float(2 * CONIC[0])}+${float(12 / SW)};
-		if(s.x>left&&s.x<right) return vec2(2.*left-${float(52 / SW)}-s.x,s.y); // past the shadow the shield throws
+		float left=(-b-sqrt(disc))/${float(2 * CONIC[0])}-${float(7 / W)}, right=(-b+sqrt(disc))/${float(2 * CONIC[0])}+${float(12 / W)};
+		if(s.x>left&&s.x<right) return vec2(2.*left-${float(52 / W)}-s.x,s.y); // past the shadow the shield throws
 	}
-	vec2 p=s*vec2(${SW}.,${SH}.);
-	float mid=${float(STATUE.spear.x)}+(p.y-${float(STATUE.spear.y)})*${float(STATUE.spear.slope)}, half_=${float(STATUE.spear.half + 3)};
-	vec4 hand=vec4(${STATUE.hand.map(float).join(',')});
-	if(abs(p.x-mid)<half_&&p.y<${float(STATUE.spear.foot)}&&!(p.x>hand.x&&p.y>hand.y&&p.x<hand.z&&p.y<hand.w)) p.x=2.*(mid+half_)-p.x;
-	else if(p.x<${float(STATUE.plinth.right)}&&p.y>${float(STATUE.plinth.top)}) p.x+=${float(STATUE.plinth.right)};
-	return p/vec2(${SW}.,${SH}.);
+	float mid=${float(spear.x)}+(p.y-${float(spear.y)})*${float(spear.slope)}, half_=${float(spear.half + 4)};
+	if(abs(p.x-mid)<half_&&p.y<${float(spear.foot)}&&!(p.y>250.&&p.y<350.)) return vec2(2.*(mid+half_)-p.x,p.y)/vec2(${W}.,${H}.);
+	return s;
 }
-float spot(vec4 e,float on,vec2 p){ return on==uLayer?length((p-e.xy)/e.zw):9.; }
-float calm(vec2 p){ return 1.-smoothstep(.8,1.15,min(spot(uCalm[0],uCalmOn[0],p),min(spot(uCalm[1],uCalmOn[1],p),spot(uCalm[2],uCalmOn[2],p)))); }
-float bronze(vec2 p){
-	if(uLayer==uMore.y) return 1.;
-	return 1.-smoothstep(.75,1.,min(spot(uBronze[0],uBronzeOn[0],p),spot(uBronze[1],uBronzeOn[1],p)));
+float calm(vec2 p){
+	float d=9.;
+	${CALM.map(spot).join('\n\t')}
+	return 1.-smoothstep(.85,1.12,d);
+}
+// a pointed bare stripe: a to it from its middle line, b along it
+float lozenge(float a,float b,float wide,float len){
+	float k=1.-b*b/(len*len);
+	return k>0.?1.-smoothstep(-4.,4.,abs(a)-wide*k):0.;
 }
 void main(){
-	float cover=1.;
-	if(uGrid.y>1.5){
-		vec2 half_=.5*uGrid.xy/vec2(textureSize(uMap,0));
-		cover=texture(uMap,(clamp(vUv,half_,1.-half_)+vec2(uLayer,1.))/uGrid.xy).r;
-		float edge=max(fwidth(cover),1e-3)*.7;
-		cover=smoothstep(.5-edge,.5+edge,cover);
-	}
-	vec2 s=uMore.x>.5&&uLayer<.5?behind(vUv):vUv, p=vUv*uSize.xy, at=uRect.xy+s*uRect.zw, dx=dFdx(vUv)*uRect.zw*.75, dy=dFdy(vUv)*uRect.zw*.75;
+	vec2 half_=.5/vec2(${map.width}.,${map.height}.);
+	float cover=texture(uMap,(clamp(vUv,half_,1.-half_)+vec2(uLayer,1.))/vec2(${map.layers}.,${map.rows}.)).r;
+	float edge=max(fwidth(cover),1e-3)*.7;
+	cover=smoothstep(.5-edge,.5+edge,cover);
+	vec2 s=behind(vUv), p=vUv*vec2(${W}.,${H}.), at=uRect.xy+s*uRect.zw, dx=dFdx(vUv)*uRect.zw*.75, dy=dFdy(vUv)*uRect.zw*.75;
 	vec2 t=textureGrad(uArt,at,dx,dy).rg;
-	float a=cover*t.g*parted();
-	float lines=clamp(t.r/max(t.g,.01),0.,1.);
-	vec3 n=normalize(vN), view=normalize(uEye-vP);
-	// faces and what was hidden stay quiet, and the shield is never so dark that its pattern is lost
-	float still=calm(p), quiet=(1.-.75*still)*(s==vUv?1.:.55)*(uLayer==uMore.y?.72:1.)*uGrid.w;
-	float facing=dot(n,uLamp);
-	float shade=max(1.-smoothstep(.12,.7,facing),shadow(vP,0.))*quiet;
-	float metal=bronze(p), gleam=smoothstep(.45,.95,pow(max(dot(n,normalize(uLamp+view)),0.),24.))*mix(.5,1.,metal);
-	// the lines of the drawing swell on the side turned away and get finer towards the light
-	float cut=.5+.2*shade-.14*(1.-shade)-.16*gleam, crisp=max(1.6,.8/max(1e-4,length(fwidth(at))*float(textureSize(uArt,0).x)));
-	float draw=clamp((lines-cut)*crisp+.5,0.,1.);
-	// across the form the lines of the stone: they follow how deep it is, and so bend round every limb and fold
-	float open=1.3-.98*shade-.3*metal*(1.-gleam)*(1.-still)+.4*gleam, g, near;
-	float lum=min(draw,engraved(dot(vObj.xy,uSize.zw)-.6*vObj.z,open,g,near));
-	float rim=1.-smoothstep(.6,.86,textureLod(uArt,at,2.6).g); // the outline stays one clean stroke of ink
-	if(uLayer>.5||s==vUv) lum=min(lum,1.-rim);
+	// ink or paper and there or not, cut with an edge one pixel soft, however close the drawing comes
+	float l=clamp(t.r/max(t.g,.01),0.,1.), lw=clamp(fwidth(l)*.6,.02,.5), there=clamp((t.g-.5)/max(fwidth(t.g),1e-3)+.5,0.,1.);
+	float round_=textureLod(uArt,at,2.6).g, rw=clamp(fwidth(round_)*.6,.004,.2);
+	float a=cover*there*parted();
 	if(a<.004) discard;
+	bool hidden=distance(s,vUv)>1e-4;
+
+	// the ways the engraved lines follow: across the body and bending round it, in rings on the shield and the helmet
+	float unit=uHalf.x*2./${W}., way=(.93*(${H}.-p.y)+.36*p.x)*unit-.45*vDeep, metal=0., gleam=0.;
+	if(uLayer==2.){
+		vec2 d=p-vec2(${float(shield.x)},${float(shield.y)});
+		vec2 axis=vec2(${float(Math.sin(shield.lean))},${float(Math.cos(shield.lean))});
+		float r=length(vec2(dot(d,vec2(axis.y,-axis.x))/${float(shield.short)},dot(d,axis)/${float(shield.long)}));
+		way=r*${float(shield.short)}*unit; metal=1.-smoothstep(.61,.64,r);
+		// on a polished disc the light stands as two bare wedges face to face, and turns as she does
+		float wedge=cos(2.*(atan(dot(d,axis)/${float(shield.long)},dot(d,vec2(axis.y,-axis.x))/${float(shield.short)})+2.2+uGleam*.9));
+		gleam=smoothstep(.25,.95,wedge);
+	}
+	vec2 bowl=p-vec2(392.,165.);
+	if(uLayer==0.&&length(bowl/vec2(92.,70.))<1.){
+		way=length(bowl-vec2(0.,85.))*unit; metal=1.;
+		vec2 q=mat2(.83,-.56,.56,.83)*bowl; q.x+=uGleam*42.;
+		gleam=lozenge(q.x,q.y,15.,88.);
+	}
+
+	vec3 n=normalize(vN);
+	float facing=dot(n,uLamp), shade=smoothstep(.52,-.02,facing), still=calm(p);
+	float rim=1.-smoothstep(.73-rw,.73+rw,round_); // the outline stays one clean stroke of ink
+
+	// the lines of the drawing swell on the side turned away and get finer towards the light
+	float cut=.5+(1.-still)*(.16*shade-.1*(1.-shade));
+	float draw=smoothstep(cut-lw,cut+lw,l);
+	// the added lines: their share of the pitch. What would be thinner than a burin cuts is left out
+	float wide=max(mix(.58*shade,.4+.24*shade,metal),.55*shadow(vP,0.));
+	wide*=(1.-still)*(1.-gleam*metal)*(hidden?.5:1.)*(uLayer==1.?0.:1.);
+	wide*=smoothstep(.09,.2,wide);
+	float g, near; engraved(way,1.,g,near);
+	float ink=smoothstep(-near,near,g-(1.-wide))*smoothstep(0.,.1,wide);
+	float lum=min(draw,1.-ink);
+	if(!hidden) lum=min(lum,1.-rim);
 	o=vec4(mix(INK,PAPER,lum)*a,a);
 }`,
 ];
 
-/** The net: a grid over the piece, fine enough for the folds. */
+/** The slab: the drawing shows its front, a real box shows its sides as well when she turns. */
+export const plinthShaders = (head: string, chunks: string): [string, string] => [
+	`${head}
+layout(location=0) in vec3 aAt; // pixels of the piece: across, down, in front of the axis
+layout(location=1) in vec3 aFace; // the way the face looks
+${PLACE}
+out vec3 vAt, vN, vP; flat out vec3 vFace;
+void main(){
+	vec3 p=place(aAt.xy,aAt.z);
+	vAt=aAt; vFace=aFace; vN=uTurnBy*aFace; vP=uTurnBy*(p*uScale)+uPlace;
+	gl_Position=uCam*vec4(vP,1.);
+}`,
+	`${head}
+in vec3 vAt, vN, vP; flat in vec3 vFace;
+uniform vec3 uLamp; uniform vec2 uHalf;
+${chunks}
+out vec4 o;
+float rule(float d,float wide){ float px=fwidth(d); return 1.-smoothstep(wide-px,wide+px,d); }
+void main(){
+	bool top=vFace.y>.5, side=abs(vFace.x)>.5;
+	float across=side?vAt.z:vAt.x, from=side?${float(plinth.back)}:${float(plinth.left)}, to=side?${float(plinth.front)}:${float(plinth.right)};
+	float upper=top?vAt.z-(${float(plinth.back)}):vAt.y-${float(plinth.top)}, lower=top?${float(plinth.front)}-vAt.z:${float(plinth.bottom)}-vAt.y;
+	float ink=max(rule(min(across-from,to-across),7.),max(rule(upper,6.),rule(lower,top?5.:10.)));
+	ink=max(ink,rule(abs(upper-15.),1.6)*(top?0.:1.)); // the moulding under the upper edge
+	float shade=smoothstep(.52,-.02,dot(normalize(vN),uLamp)), g, near;
+	engraved(vAt.y*uHalf.x*2./${W}.,1.,g,near);
+	float wide=.62*shade*(top?0.:1.);
+	ink=max(ink,smoothstep(-near,near,g-(1.-wide))*smoothstep(.06,.16,wide));
+	float a=parted();
+	o=vec4(mix(PAPER,INK,ink)*a,a);
+}`,
+];
+
+/** The box of the slab: front, both sides and top, as points and the way each face looks. */
+export function slab(): { data: number[]; index: number[] } {
+	const { left: l, right: r, top: t, bottom: b, front: f, back: k } = plinth;
+	const faces = [
+		[0, 0, 1, l, t, f, r, t, f, l, b, f, r, b, f],
+		[-1, 0, 0, l, t, k, l, t, f, l, b, k, l, b, f],
+		[1, 0, 0, r, t, f, r, t, k, r, b, f, r, b, k],
+		[0, 1, 0, l, t, k, r, t, k, l, t, f, r, t, f],
+	];
+	const data: number[] = [];
+	const index: number[] = [];
+	faces.forEach((face, i) => {
+		for (let c = 0; c < 4; c++) data.push(...face.slice(3 + c * 3, 6 + c * 3), ...face.slice(0, 3));
+		index.push(...[0, 2, 1, 1, 2, 3].map((v) => i * 4 + v));
+	});
+	return { data, index };
+}
+
+/** The net: a grid over one layer, fine enough for the folds. */
 export function net(): { data: number[]; index: number[] } {
-	const [X, Y] = [120, 192];
+	const [X, Y] = [96, 160];
 	const data: number[] = [];
 	const index: number[] = [];
 	for (let j = 0; j <= Y; j++)
@@ -135,3 +215,6 @@ export function net(): { data: number[]; index: number[] } {
 		}
 	return { data, index };
 }
+
+/** The part of the piece the net of each layer covers, as shares of its size. */
+export const BOXES = STATUE.boxes.map(([x0, y0, x1, y1]) => [x0 / W, y0 / H, x1 / W, y1 / H]);

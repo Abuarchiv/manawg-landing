@@ -5,7 +5,6 @@
 // stretch of the way, -0.5 to 0.5, and adds what floats, flies and falls round it.
 
 import type { Face, Plate, Pose, Relief, Slab, Thing } from './gl';
-import type { Figure as Carving } from './relief';
 import { ART, UI } from './sheets';
 import {
 	between,
@@ -39,10 +38,10 @@ export const plate = (name: Figure, w: number, pose: Pose, blur = 0): Plate => {
 	const [l, t, width, height, ratio] = ART[name];
 	return { kind: 'plate', w, h: w / ratio, art: [l, t, width, height], blur, ...pose };
 };
-/** An engraving carved in the round, as large as the plate of it would be. */
-export const carved = (figure: Carving, art: Figure, w: number, pose: Pose): Relief => {
-	const [l, t, width, height, ratio] = ART[art];
-	return { kind: 'relief', figure, w, h: w / ratio, art: [l, t, width, height], ...pose };
+/** The statue, carved in the round and as large as the plate of her would be. */
+export const statue = (w: number, pose: Pose): Relief => {
+	const [l, t, width, height, ratio] = ART.statue;
+	return { kind: 'relief', w, h: w / ratio, art: [l, t, width, height], ...pose };
 };
 const COIN = 1.7;
 function coin(name: Figure, pose: Seen, above = 0): Slab {
@@ -270,7 +269,7 @@ const chores: Station = (t, out, s, on, lang) => {
 	});
 };
 
-/** Hermes crosses the window, turning a little as he passes, and behind him the news jump off the screen. */
+/** Hermes crosses the window, and behind him the news jump off the screen. */
 const board: Station = (t, out, s, on, lang) => {
 	const ui = UI[lang];
 	const f = (t + 0.56) / 0.62;
@@ -281,8 +280,7 @@ const board: Station = (t, out, s, on, lang) => {
 			rz: s.narrow ? 0.1 : 0.1 + 0.5 * f,
 			size: s.narrow ? s.fill(1.5, 3, 1) : Math.min(s.fill(0.82, 3, 1), s.fit(1.36, 3, 1)),
 		};
-		const at = s.over(mix(-2, s.narrow ? 2 : 1.3, f), y, 1, pose);
-		out.push(carved('hermes', 'bote', 3, { ...at, ry: mix(0.24, -0.24, ease(0.1, 0.9, f)) }));
+		out.push(plate('bote', 3, s.over(mix(-2, s.narrow ? 2 : 1.3, f), y, 1, pose)));
 	}
 	(['pin-paket', 'pin-symposion', 'pin-schluessel'] as const).forEach((name, i) => {
 		const e = stay(-0.24 + i * 0.05, -0.08 + i * 0.05, 0.01 + i * 0.01, 0.1 + i * 0.01, t);

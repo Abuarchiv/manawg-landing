@@ -7,8 +7,8 @@
 
 import { gaze, type Shot, type Stone, type Thing, type Vec3 } from './gl';
 import { ART } from './sheets';
-import { ease, flight, type Lang, settle, stage, TAU } from './stage';
-import { carved, type Figure, FLOOD, lead, plate, SIDES, STATIONS } from './stations';
+import { clamp, ease, flight, type Lang, settle, stage, TAU } from './stage';
+import { type Figure, FLOOD, lead, plate, SIDES, STATIONS, statue } from './stations';
 
 export const FIRST = -1.4;
 export const LAST = 6.6;
@@ -127,9 +127,12 @@ const SKY: readonly (readonly [Figure, number, number, number, number, number])[
 	['bank', 5, 6, 2.6, -1.9, 1.7],
 ];
 
-/** How far the statue is turned from the eye: while she rises into the window she comes round from looking away to
- * three quarters towards it, rests so beside the title, and turns on with the column as the first station begins. */
-const turnOfStatue = (q: number) => 0.4 - 0.62 * ease(-2.1, -1.1, q) - 0.24 * ease(-0.95, 0, q);
+/** How far the statue is turned from the eye: in one go while she stands whole in the window, from looking past the
+ * visitor, with the column, to looking back at him as the first station begins. */
+const turnOfStatue = (q: number) => {
+	const t = clamp((q + 1.62) / 0.74);
+	return 0.33 - 0.66 * t * t * (3 - 2 * t);
+};
 
 /** head is the share of a narrow window that the words above the column take: the more, the lower the column. lean is
  * where the pointer stands, -1 at the left edge and 1 at the right one: the statue turns a little after it. */
@@ -175,11 +178,9 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, lean = 0): S
 	const foot = STONE.top + 1.87 + PITCH * turn;
 	if (q < 1.6) {
 		const w = 1.95;
+		const turn = turnOfStatue(q) + 0.14 * lean;
 		things.push({
-			...carved('athena', 'statue', w, {
-				at: [0, foot + w / ART.statue[4] / 2 - 0.03, 0.05],
-				ry: yaw + turnOfStatue(q) + 0.08 * lean,
-			}),
+			...statue(w, { at: [0, foot + w / ART.statue[4] / 2 + 0.01, 0], ry: yaw + turn }),
 			ends: narrow,
 		});
 	}
