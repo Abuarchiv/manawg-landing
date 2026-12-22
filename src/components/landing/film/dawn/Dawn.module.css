@@ -54,7 +54,7 @@
 	}
 	.way:not([data-off]) .scene img {
 		display: block;
-		--sun: min(56vw, 96svh);
+		--sun: min(56vw, 88svh);
 		--mount: min(30vw, 60svh);
 	}
 	/* He ends just short of the mountain, which stands whole inside the window */
