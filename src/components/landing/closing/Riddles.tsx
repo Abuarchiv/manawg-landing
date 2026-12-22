@@ -9,8 +9,8 @@ import { PLATES, type Plate } from '../film/plates';
 import s from './Riddles.module.css';
 
 // The questions, as riddles of the sphinx. Beside them stands a drinking cup, seen into from above, as on the cup in
-// the Vatican with Oedipus before her: white figures on a ground of ink, a running key round the rim. The cup turns
-// with the page and brings the picture of each question round. The words are plain text in the page, nothing has to
+// the Vatican with Oedipus before her: white figures on a ground of ink, a running key round the rim. The rim turns
+// with the page, and the picture of each question swings round as its words come up. The words are plain text in the page, nothing has to
 // be opened. A narrow window has a cup of its own for every question, over the words.
 
 /** The sphinx beside the title, then the picture of each question. */
@@ -82,6 +82,10 @@ export function Riddles() {
 		];
 		let middles: number[] = [];
 		let was = Number.NaN;
+		// Where the wheel stands, in pictures, and how fast it goes
+		let at = Number.NaN;
+		let speed = 0;
+		let then = 0;
 		const measure = () => {
 			middles = [...text.children].map((el) => {
 				const { offsetTop, offsetHeight } = el as HTMLElement;
@@ -91,7 +95,7 @@ export function Riddles() {
 		};
 		const resized = new ResizeObserver(measure);
 		resized.observe(text);
-		const stop = onFrame(() => {
+		const stop = onFrame((time) => {
 			const { top, bottom } = text.getBoundingClientRect();
 			if (top > loop.vh * 1.5 || bottom < -loop.vh * 0.5 || !stage.offsetWidth) return;
 			// Which riddle stands in the middle of the window, and how far it is on the way to the next one
@@ -101,11 +105,17 @@ export function Riddles() {
 			const from = middles[i] as number;
 			const way = cl((y - from) / ((middles[i + 1] ?? from + 1) - from));
 			const now = Math.round((i + (next < 0 ? 0 : way)) * 1000) / 1000;
-			if (now === was) return;
+			const dt = Math.min(0.05, (time - then) / 1000);
+			then = time;
+			if (now === was && !speed) return;
 			was = now;
-			// A picture rests while its words are read, and changes between them
-			const t = cl((way - 0.3) / 0.4);
-			const at = next < 0 ? i : i + (still.matches ? Math.round(t) : t * t * (3 - 2 * t));
+			// The cup always comes to rest on a whole picture, which leans a little towards the next one
+			const nearest = Math.round(now);
+			const goal = still.matches ? nearest : nearest + (now - nearest) * 0.16;
+			if (still.matches || Number.isNaN(at)) at = goal;
+			speed += (60 * (goal - at) - 15 * speed) * dt;
+			at += speed * dt;
+			if (Math.abs(goal - at) + Math.abs(speed) < 0.001) [at, speed] = [goal, 0];
 			rim.style.rotate = still.matches ? '' : `${(-now * RIM).toFixed(2)}deg`;
 			pictures.forEach((picture, n) => {
 				const off = n - at;
