@@ -286,7 +286,7 @@ export function Film() {
 					>
 						<Art held={released < 1} name="nike" w={27} x={72} y={-18} flip wide />
 						<Art held={released < 1} name="cloud" w={22} x={80} y={3} narrow={1.5} />
-						<Art held={released < 1} name="wind" w={44} x={-3} y={0} narrow={1.5} />
+						<Art held={released < 1} name="wind" w={44} x={-3} y={0} narrow={2.2} />
 						<Art held={released < 1} name="wave-1" w={104} x={-2} y={43.5} narrow={1.5} />
 						<Art
 							held={released < 1}

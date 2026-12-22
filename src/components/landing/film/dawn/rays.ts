@@ -1,6 +1,6 @@
 // The daybreak as one fragment shader. The night is ink over the whole sky, and the sun cuts it away in engraved
-// strokes round the head of the god. Nothing is ever printed the other way round: the clouds and the mountain
-// stand before the sky, unseen in the dark, and the light catches them from its side as they are printed by day.
+// strokes round the head of the god and puts out the stars. Nothing is ever printed the other way round: the clouds and
+// the mountain stand before the sky, and the light catches them from its side as they are printed by day.
 //
 // The ink is a field of straight strokes on the rays of the sun. Each has a point towards the head, swells
 // outwards over its own length and, where it is full, touches its neighbours: there it is night. Strokes start at
@@ -100,16 +100,35 @@ float spikes(float turn, float r){
 	return needle(off, wide);
 }
 
+/** Paper from the stars of the night: needles crossed, and the dust of the milky way between them. The light puts them
+ *  out, the nearest to it first. */
+float star(vec2 p, float cell, uint salt, float most){
+	vec2 home = floor(p / cell);
+	int id = int(home.x) * 7919 + int(home.y) * 104729;
+	float own = chance(id, salt + 1u), size = chance(id, salt + 2u);
+	vec2 middle = (home + .3 + .4 * vec2(chance(id, salt + 3u), chance(id, salt + 4u))) * cell;
+	// The milky way runs from the lower left to the upper right
+	float off = dot(middle, vec2(.45, .89)) / uCut.w - .62 - .07 * sin(middle.x / uCut.w * 5.), band = exp(-off * off * 16.);
+	if(own > mix(.28, .92, band)) return 0.;
+	float arm = most * (.3 + .7 * size * size) * (1. + .22 * uSpike.z * sin(uSpike.w * (.9 + 1.6 * own) + size * TAU));
+	arm *= smoothstep(.75, 1.7, length(middle - uSun.xy) / max(uSun.z, 1.));
+	if(arm < .5) return 0.;
+	vec2 d = abs(p - middle), e = vec2(d.x + d.y, abs(d.x - d.y)) * .7071;
+	float wide = max(.17 * arm, .55), upright = needle(d.x, wide * max(0., 1. - d.y / arm)), across = needle(d.y, wide * max(0., 1. - d.x / arm));
+	float turned = .46 * arm;
+	return max(max(upright, across), max(needle(e.x, wide * max(0., 1. - e.y / turned)), needle(e.y, wide * max(0., 1. - e.x / turned))));
+}
+
 void main(){
 	vec2 p = vec2(gl_FragCoord.x, uCut.w - gl_FragCoord.y);
 	vec2 d = p - uSun.xy;
 	float r = max(length(d), 1.), turn = fract(atan(-d.y, d.x) / TAU), px = uCut.z;
 
-	// The light catches the clouds and the mountain from the side of the sun: across each one the drawing comes out,
-	// its open, bright places a little ahead of the shaded ones
+	// The clouds and the mountain stand dark before the stars. In the first light they come out whole, but pale; then the
+	// sun catches each from its side, the open, bright places a little ahead of the shaded ones
 	vec3 figure = vec3(0.);
 	float body = 0.;
-	float front = 1.6 - 3. * smoothstep(.24, .56, uSun.w);
+	float front = 1.7 - 3.2 * smoothstep(.24, .56, uSun.w), dusk = .36 * smoothstep(.04, .24, uSun.w);
 	for(int i = 0; i < ${BANKS + 1}; i++){
 		vec2 q = (p - uRect[i].xy) / uRect[i].zw;
 		if(any(lessThan(q, vec2(0.))) || any(greaterThan(q, vec2(1.)))) continue;
@@ -121,9 +140,9 @@ void main(){
 		float size = mount ? float(textureSize(uMount, 0).x) : float(textureSize(uCloud, 0).x);
 		float soft = log2(max(1., 14. * px * size / uRect[i].z));
 		float open = mount ? textureLod(uMount, q, soft).r : textureLod(uCloud, q, soft).r;
-		float cover = s.y * clamp((ahead + .3 * open - front) * 24. + .5, 0., 1.);
-		figure = mix(figure, mix(INK, PAPER, clamp((s.x - .04) / .95, 0., 1.)), cover);
-		body = cover + body * (1. - cover);
+		float lit = max(dusk, clamp((ahead + .3 * open - front) * 4. + .5, 0., 1.));
+		figure = mix(figure, mix(INK, PAPER, clamp((s.x - .04) / .95, 0., 1.) * lit), s.y);
+		body = s.y + body * (1. - s.y);
 	}
 
 	// close to the god fine lines taper away, so that none tangles with his outline
@@ -133,5 +152,6 @@ void main(){
 	float near = mix(1., smoothstep(2. * px, min(34. * px, 30. * scale), far), smoothstep(uCut.x * 1.05, uCut.x * 1.6, r));
 
 	float night = ink(turn, r, near) * (1. - spikes(turn, r));
+	if(uSun.w < .7) night *= 1. - max(star(p, 172. * px, 11u, 21. * px), star(p + 31. * px, 43. * px, 23u, 6. * px));
 	color = vec4(mix(mix(PAPER, INK, night), figure / max(body, 1e-3), body), 1.);
 }`;

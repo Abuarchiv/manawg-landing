@@ -260,8 +260,8 @@ export function sunrise(way: HTMLElement): () => void {
 
 		if (!lit) return;
 		if (drawn && !moved && grow === drawnGrow && loop.quality === drawnQuality) {
-			// only the breath moves, once there are rays: half as often is enough for it
-			if (!frame.breath || !grow || now - drawnAt < 30) return;
+			// only the breath moves, in the stars and the rays: half as often is enough for it
+			if (!frame.breath || now - drawnAt < 30) return;
 		}
 		drawn = true;
 		drawnGrow = grow;

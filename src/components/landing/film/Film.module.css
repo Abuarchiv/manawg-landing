@@ -316,7 +316,10 @@
 .panel {
 	position: relative;
 }
+/* The block reaches a hair under the end of the scene above it: where the two meet on a part of a pixel, Safari would
+   leave a white line between them */
 .panel {
+	margin-top: -1px;
 	overflow: clip;
 }
 .head {
@@ -368,6 +371,13 @@
 	/* A narrow window looks at the right half of the crossing: there Poseidon rises in the middle of it */
 	.stand [data-art="poseidon"] {
 		margin-left: calc(13 * var(--u));
+	}
+	/* and Zephyr has the whole sky over the ship to cross: he comes after it and blows it out of the window */
+	.stand [data-art="wind"] {
+		top: calc(-44 * var(--u));
+		left: calc(-34 * var(--u));
+		width: calc(64 * var(--u));
+		translate: calc(min(var(--p, 0) / 0.42, 1) * 132 * var(--u));
 	}
 	.scene {
 		--f: var(--focus);
