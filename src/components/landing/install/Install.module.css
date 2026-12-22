@@ -1,34 +1,28 @@
-/* On the phone: the words on the left, the sandal on the right, running off the edge of the window */
+/* On the phone: the button on the left, the sandal on the right, running off the edge of the window, and under both
+   the three ways side by side */
 .install {
 	position: relative;
 	padding-bottom: calc(10 * var(--u));
+	overflow-x: clip;
 }
 .text {
 	display: flex;
 	flex-direction: column;
-	gap: calc(3.4 * var(--u));
-	width: calc(40 * var(--u));
+	gap: calc(4 * var(--u));
+	width: calc(33 * var(--u));
+	min-height: calc(43 * var(--u));
 	margin-left: var(--margin);
 }
-.lead {
-	margin: 0;
-	font-family: var(--font-display);
-	font-size: clamp(19px, calc(1.85 * var(--u)), 60px);
-	font-weight: 400;
-	line-height: 1.16;
-	letter-spacing: -0.01em;
-	text-wrap: pretty;
-}
 .ways {
-	display: flex;
-	flex-direction: column;
-	gap: calc(2.4 * var(--u));
-	margin: 0;
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: calc(5 * var(--u));
+	margin: 0 var(--margin);
 }
 .name {
-	font-size: max(18px, calc(1.7 * var(--u)));
-	line-height: 1;
-	letter-spacing: 0;
+	font-size: clamp(21px, calc(2.1 * var(--u)), 66px);
+	letter-spacing: -0.012em;
 }
 .steps {
 	max-width: 30em;
@@ -41,7 +35,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: calc(2 * var(--u)) calc(3 * var(--u));
+	gap: calc(3 * var(--u));
 }
 /* The code: for whoever reads this at a desk */
 .code {
@@ -77,26 +71,33 @@
 @media (max-aspect-ratio: 4 / 5) {
 	.install {
 		display: flex;
-		flex-direction: column-reverse;
+		flex-direction: column;
 		gap: calc(6 * var(--u));
 	}
 	.text {
-		gap: calc(6 * var(--u));
-		width: auto;
+		display: contents;
+	}
+	.go {
 		margin-inline: var(--margin);
 	}
 	.ways {
+		grid-template-columns: minmax(0, 1fr);
 		gap: calc(5 * var(--u));
+	}
+	.go {
+		order: 1;
 	}
 	.name {
 		font-size: min(calc(3.2 * var(--u)), 34px);
 	}
 	.plate {
 		position: relative;
+		order: -1;
 		margin-left: calc(50% - var(--f) * var(--u));
 	}
-	/* On a phone the code would point at the phone itself */
-	.code {
+	/* On a phone the code would point at the phone itself, and nobody asks for the way onto a computer */
+	.code,
+	.ways > :last-child {
 		display: none;
 	}
 }

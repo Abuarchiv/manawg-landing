@@ -19,30 +19,20 @@ export interface HomeCopy {
 		/** Name of the arrow that leads on to the first plate. */
 		next: string;
 	};
-	/** The engraved plates of the home page. */
+	/** The large plates: a title and what stands beside it. */
 	film: {
-		/** The titles of the six pictures after the opening. */
-		lines: readonly [string, string, string, string, string, string];
-		/** A sentence of fact under the line of the first two pictures. */
-		notes: readonly [string, string];
-		/** What the app is, in one paragraph under the house. */
-		statement: string;
-		/** The paragraph beside the banquet. */
-		olympus: string;
+		banquet: { title: string; text: string };
+		house: { title: string; text: string };
+		ship: { title: string; text: string };
 	};
+	/** The way down the column (show/): a name and a sentence for each of its six stations. */
+	show: readonly { name: string; text: string }[];
 	/**
-	 * The way down the column (show/): a name and a sentence for each of its six stations, and the words at
-	 * its foot.
-	 */
-	show: {
-		facts: readonly { name: string; text: string }[];
-		end: { name: string; text: string };
-	};
-	/**
-	 * On the phone: what it takes, the way onto a home screen on each kind of device in the words of its
+	 * On the phone: the title, what it takes, the way onto a home screen on each kind of device in the words of its
 	 * own menus, the button that opens the app, and the caption and alternative text of the code.
 	 */
 	install: {
+		title: string;
 		lead: string;
 		ways: readonly { name: string; steps: string }[];
 		open: string;
@@ -51,8 +41,7 @@ export interface HomeCopy {
 	};
 	/** Question and answer pairs; also the source of the FAQPage schema. */
 	faq: readonly (readonly [question: string, answer: string])[];
-	/** Title of the questions and the answer to each in a few words, set beside the question. */
-	questions: { title: string; short: readonly string[] };
+	faqTitle: string;
 	/** The end, by night: the title, the button and the link for whoever was invited. */
 	finale: { title: Lines; create: string; invite: string };
 	footer: {

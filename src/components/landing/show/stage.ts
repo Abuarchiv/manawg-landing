@@ -13,6 +13,8 @@ import {
 import { SCREENS, type UI } from './sheets';
 
 export const TAU = Math.PI * 2;
+/** Below this width to height the words stand above the column, not beside it (Show.module.css says the same). */
+export const NARROW = 1.2;
 export const clamp = (x: number) => Math.min(1, Math.max(0, x));
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 /** From 0 at a to 1 at b, with a soft start and a soft end. */
@@ -20,8 +22,6 @@ export const ease = (a: number, b: number, x: number) => {
 	const t = clamp((x - a) / (b - a));
 	return t * t * t * (t * (6 * t - 15) + 10);
 };
-/** The same, quick at first and long in settling. */
-export const settle = (a: number, b: number, x: number) => 1 - (1 - clamp((x - a) / (b - a))) ** 3;
 /** Up from a to b, and down again from c to d. */
 export const stay = (a: number, b: number, c: number, d: number, x: number) =>
 	ease(a, b, x) * (1 - ease(c, d, x));
@@ -66,30 +66,18 @@ export interface Seen extends Pose {
 }
 type Turns = Partial<Pick<Seen, 'ry' | 'rx' | 'rz' | 'size'>>;
 
-/** The window as the things see it: the part of it that the words leave free, and the way from there into the room. */
+/** The window as the things see it, and the way from there into the room. */
 export interface Stage {
 	narrow: boolean;
 	/** How much lower things stand in a narrow window whose words take more than their share of it. */
 	low: number;
-	/** Half the free width, measured by half the height of the window. */
-	wide: number;
-	/** A pose at x, y (-1 to 1 within the free part) and so far from the eye, facing it. */
-	put: (x: number, y: number, depth: number, turns?: Turns) => Seen;
-	/** How large something this wide has to be drawn at that depth to take this share of the free width. */
-	fit: (share: number, width: number, depth: number) => number;
-	/** The same for the whole window, for what may pass in front of everything. */
+	/** A pose at x, y (-1 to 1 within the window) and so far from the eye, facing it. */
 	over: (x: number, y: number, depth: number, turns?: Turns) => Seen;
-	fill: (share: number, width: number, depth: number) => number;
 	/** How large something this high has to be drawn at that depth to take this share of the height of the window. */
 	tall: (share: number, height: number, depth: number) => number;
 }
-export function stage(
-	shot: Omit<Shot, 'things'>,
-	aspect: number,
-	side: number,
-	low: number,
-): Stage {
-	const narrow = aspect < 0.9;
+export function stage(shot: Omit<Shot, 'things'>, aspect: number, low: number): Stage {
+	const narrow = aspect < NARROW;
 	const { frame, eye } = gaze(shot);
 	const half = Math.tan(shot.fov / 2);
 	const over: Stage['over'] = (x, y, depth, turns) => {
@@ -106,20 +94,10 @@ export function stage(
 		) as Vec3;
 		return { ry: 0, rx: 0, rz: 0, size: 1, ...turns, at, frame };
 	};
-	const [cx, cy, w, h] = narrow ? [0, -0.3 - low, 0.92, 0.64 - low] : [0.36 * side, 0, 0.58, 0.86];
-	const wide = Math.min(w * aspect, h * 1.1);
 	return {
 		narrow,
 		low,
-		wide,
 		over,
-		put: (x, y, depth, turns) => {
-			// beyond the free part it is the window that counts: what waits outside has to be out of a very wide one too
-			const out = Math.max(0, Math.abs(x) - 1) * Math.sign(x);
-			return over(cx + ((x - out) * wide) / aspect + out * w, cy + y * h, depth, turns);
-		},
-		fit: (share, width, depth) => (share * 2 * wide * half * depth) / width,
-		fill: (share, width, depth) => (share * 2 * aspect * half * depth) / width,
 		tall: (share, height, depth) => (share * 2 * half * depth) / height,
 	};
 }
@@ -147,7 +125,7 @@ export type Screen = (typeof SCREENS)[number];
 const layer = (name: Screen) => SCREENS.indexOf(name);
 const EDGE = 0.035;
 
-export type Phone = Slab & Seen;
+export type Phone = Slab & Seen & { front: { screen: number; next: number } };
 /** A phone: the screen of 390 by 844 in a frame of 11, and what comes after it when the screen is pushed aside. */
 export const phone = (pose: Seen, screen: Screen, next: Screen = screen, slide = 0): Phone => ({
 	kind: 'slab',
@@ -197,8 +175,3 @@ export function card(
 		...more,
 	};
 }
-/** Where a piece lies on the screen it was cut from. */
-export const home = (ui: (typeof UI)[Lang], on: Phone, name: Piece, z = 0.03): Seen => {
-	const [, , , , , , x, y] = ui[name];
-	return hover(on, x, y, z);
-};

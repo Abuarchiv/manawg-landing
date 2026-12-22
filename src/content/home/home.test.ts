@@ -39,23 +39,20 @@ for (const locale of LOCALES) {
 		for (const [path, s] of strings({ copy, system: SYSTEM[locale] })) {
 			assert.ok(s.trim(), `${path} is empty`);
 			assert.ok(!/[\u2013\u2014]/.test(s), `${path} contains a dash: ${s}`);
-			assert.equal(s, s.normalize('NFC'), `${path}: letters are animated one by one`);
+			assert.equal(
+				s,
+				s.normalize('NFC'),
+				`${path}: accents have to be one character with their letter`,
+			);
 		}
 	});
 
 	test(`${locale}: the titles fit their places`, () => {
 		for (const l of copy.hero.title) assert.ok(l.trim().length <= 16, `${l} is too long`);
+		for (const [question] of copy.faq) assert.match(question, /[?]$/);
 		for (const l of copy.finale.title) assert.ok(l.length <= 9, `${l} is too long`);
 		assert.ok(copy.meta.title.length <= 62, `${copy.meta.title.length} characters`);
 		assert.ok(copy.meta.description.length <= 165, `${copy.meta.description.length} characters`);
-	});
-
-	test(`${locale}: every answer opens with its short form`, () => {
-		copy.faq.forEach(([question, answer], i) => {
-			assert.match(question, /[?]$/);
-			const short = copy.questions.short[i] as string;
-			assert.ok(answer.startsWith(short), `${short} / ${answer}`);
-		});
 	});
 
 	if (locale !== 'en')

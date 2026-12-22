@@ -3,21 +3,19 @@
 import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from 'react';
 import { appUrl } from '@/lib/app-origin';
 import { useDict } from '../dict';
-import { House } from '../house/House';
 import { Install } from '../install/Install';
 import { Show } from '../show/Show';
-import { Dawn } from './dawn/Dawn';
 import { drive } from './drive';
 import s from './Film.module.css';
 import { live } from './live';
 import { open } from './opening';
-import { Art, BLANK, fit, plate, Type, Words } from './parts';
+import { Art, BLANK, fit, plate } from './parts';
 import { PLATES, type Plate } from './plates';
 
-// The home page: engraved plates printed large on the paper in one green ink, one after the other, with a line of
-// type between them. The type appears letter by letter as the scroll reaches it (drive.ts); what is cloth, wing or
-// water in a plate stirs in the wind (live.ts). Three scenes stand still while the scroll plays them: the crossing with
-// its drawn sea (sea.ts), the column with the phone (show/) and the break of day (dawn/).
+// The home page: engraved plates printed large on the paper in one green ink, one after the other, each with a title and
+// a sentence. It stays day until the last plate, where the night is drawn up (closing/Closing.tsx). What is cloth, wing
+// or water in a plate stirs in the wind (live.ts). One scene stands still while the scroll plays it: the column with the
+// phone (show/).
 
 declare global {
 	interface Window {
@@ -36,7 +34,7 @@ const MOTIFS: readonly (readonly [number, number, number, number, number, number
 	[2, 2.15, 43.75, 37.5, 15, -50, 4], // the procession
 	[3, 15.63, 19.92, 16.99, 4, -42, -18], // the sun
 	[4, 15.82, 33.79, 13.87, 9, -52, -4], // the shrub under it
-	[5, 16.21, 0, 26.17, 11, -46, -30], // the victory
+	[5, 15.6, 0, 25, 11, -46, -30], // the victory
 	[6, 41.21, -3, 33.59, 17, 0, -34], // the garland
 	[7, 39.1, 44.81, 29, 13, 0, 2], // the lemon tree
 	[8, 69.34, 13.67, 20.31, 8, 46, -24], // the ground under the horse
@@ -110,17 +108,12 @@ const screen = { '--screen': SCREEN } as CSSProperties;
 const scene = (h: number, focus = 50, narrow = 1.75) =>
 	({ '--h': h, '--focus': focus, '--narrow': narrow }) as CSSProperties;
 
-/** The title of a picture and, for the first pictures, a sentence of fact. */
-function Head({ i }: { i: number }) {
-	const { film } = useDict();
-	const line = film.lines[i] as string;
-	const note = film.notes[i];
+/** The title of a picture and what there is to say beside it. */
+function Head({ title, text }: { title: string; text: string }) {
 	return (
 		<div className={s.head}>
-			<h2 className={`display ${s.line}`} style={fit(23, line)} data-p="0.04 0.3" aria-label={line}>
-				<Type text={line} />
-			</h2>
-			{note && <p className={s.note}>{note}</p>}
+			<h2 className={`display ${s.line}`}>{title}</h2>
+			<p className={s.note}>{text}</p>
 		</div>
 	);
 }
@@ -147,7 +140,7 @@ const shoot = (event: MouseEvent<HTMLAnchorElement>) => {
 };
 
 export function Film() {
-	const { hero, links, film } = useDict();
+	const { hero, links, film, install } = useDict();
 	const root = useRef<HTMLDivElement>(null);
 	useEffect(() => {
 		const page = root.current?.closest('#final') as HTMLElement;
@@ -162,11 +155,11 @@ export function Film() {
 			window.__landing = undefined;
 		};
 	}, []);
-	// On a slow line plates that load together all arrive late. The opening has it to itself until it is there or the
-	// visitor scrolls, then comes the first scene, and the second one when the first is complete.
-	const [released, release] = useState(0);
+	// On a slow line plates that load together all arrive late: the opening has it to itself until it is there or the
+	// visitor scrolls.
+	const [opened, setOpened] = useState(false);
 	useEffect(() => {
-		const next = () => release((n) => Math.max(n, 1));
+		const next = () => setOpened(true);
 		if (document.readyState === 'complete') return next();
 		addEventListener('load', next);
 		addEventListener('scroll', next, { passive: true });
@@ -175,17 +168,6 @@ export function Film() {
 			removeEventListener('scroll', next);
 		};
 	}, []);
-	useEffect(() => {
-		if (released !== 1) return;
-		const next = () => release(2);
-		const shown = [...document.querySelectorAll<HTMLImageElement>('#bild-1 img')].filter(
-			(img) => img.getClientRects().length > 0,
-		);
-		void Promise.allSettled(shown.map((img) => img.decode())).then(next);
-		// Whoever arrives further down the page does not wait for a scene above
-		const late = setTimeout(next, 3000);
-		return () => clearTimeout(late);
-	}, [released]);
 	// One sentence to a line
 	const sentences = hero.sub.match(/[^.]+\.\s*/g) ?? [hero.sub];
 
@@ -237,8 +219,8 @@ export function Film() {
 							ManaWG
 						</p>
 						<h1
-							className={`display ${s.title}`}
-							style={fit(12, ...hero.title)}
+							className={`display display--caps ${s.title}`}
+							style={fit(11, ...hero.title)}
 							aria-label={`ManaWG. ${hero.title.join('')}`}
 						>
 							{hero.title.map((row) => (
@@ -273,105 +255,40 @@ export function Film() {
 				</div>
 			</section>
 
-			{/* The crossing: the ship sails on while the page passes; the sea ends on the edge of the ink */}
+			{/* The kitchen of the gods: the table on the clouds, and a rope ladder down from it */}
 			<section id="bild-1" tabIndex={-1} className={s.act}>
-				<Head i={0} />
-				<div className={s.voyage}>
-					<div
-						className={`${s.scene} ${s.cut} ${s.stand}`}
-						data-p="stand"
-						data-live=""
-						data-sea="41"
-						style={scene(57, 63, 1.5)}
-					>
-						<Art held={released < 1} name="nike" w={27} x={72} y={-18} flip wide />
-						<Art held={released < 1} name="cloud" w={22} x={80} y={3} narrow={1.5} />
-						<Art held={released < 1} name="wind" w={44} x={-3} y={0} narrow={1.5} />
-						<Art held={released < 1} name="wave-1" w={104} x={-2} y={43.5} narrow={1.5} />
-						<Art
-							held={released < 1}
-							name="ship"
-							w={64}
-							x={22}
-							y={12}
-							to={[112, 12]}
-							span={[0, 0.42]}
-							narrow={1.5}
-						/>
-						<Art
-							held={released < 2}
-							name="poseidon"
-							w={64}
-							x={18}
-							y={58}
-							to={[18, 11.5]}
-							span={[0.1, 0.36]}
-							narrow={1.5}
-						/>
-						<Art held={released < 2} name="crest" w={100} x={0} y={60} narrow={1.5} />
-						<Art held={released < 1} name="wave-2" w={104} x={-2} y={46.5} narrow={1.5} />
-					</div>
+				<Head {...film.banquet} />
+				<div className={s.scene} data-p="" data-live="" style={scene(70, 50, 1.3)}>
+					<Art held={!opened} name="banquet" w={104} x={-2} y={0} narrow={1.3} />
 				</div>
 			</section>
 
-			{/* The procession: a band of figures passes along the foot of a block of ink */}
-			<section id="bild-2" tabIndex={-1} className={`night ${s.panel}`}>
-				<Head i={1} />
-				<div className={s.scene} data-p="" data-live="" style={scene(37.1, 50, 2.3)}>
-					<Art
-						held={released < 2}
-						name="dolphin"
-						w={24}
-						x={56}
-						y={-11}
-						to={[74, -15]}
-						span={[0, 0.6]}
-						wide
-					/>
-					<Art
-						held={released < 2}
-						name="frieze"
-						w={130}
-						x={-1}
-						y={0}
-						to={[-29, 0]}
-						span={[0.05, 0.9]}
-						night
-						narrow={2.3}
-					/>
-				</div>
-			</section>
-
-			{/* The app on the column: the title stands in the sky over the statue */}
-			<section id="bild-3" tabIndex={-1} className={`${s.act} ${s.sky}`}>
-				<Head i={2} />
+			{/* The app on the column */}
+			<section id="bild-2" tabIndex={-1} className={s.act}>
 				<Show />
 			</section>
 
-			{/* The house, cut open: the day turns into night, and the lights go out */}
-			<section id="bild-4" tabIndex={-1} className={s.act}>
-				<House />
-				<div className="night">
-					<p className={s.say} data-p="0.06 0.34">
-						<Words text={film.statement} />
-					</p>
+			{/* The move: the ship with the whole household, and in the sky over its bow what comes along */}
+			<section id="bild-3" tabIndex={-1} className={`${s.act} ${s.sail}`}>
+				<Head {...film.ship} />
+				<div className={s.scene} data-p="" data-live="" style={scene(68, 60, 1.5)}>
+					<Art name="wave-1" w={104} x={-2} y={51.5} narrow={1.5} />
+					<Art name="ship" w={70} x={18} y={14} to={[34, 14]} span={[0.1, 0.8]} narrow={1.5} />
+					<Art name="wave-2" w={104} x={-2} y={54.5} narrow={1.5} />
 				</div>
 			</section>
 
-			{/* Olympus: Helios drives up and the day breaks (dawn/); below, the table with a rope ladder from the clouds */}
-			<section id="bild-5" tabIndex={-1} className={s.act}>
-				<Dawn title={<Head i={4} />} />
-				<div className={s.scene} data-p="" data-live="" style={scene(70, 50, 1.3)}>
-					<Art name="banquet" w={104} x={-2} y={0} narrow={1.3} />
+			{/* The house, cut open. A narrow window walks along it */}
+			<section id="bild-4" tabIndex={-1} className={s.act}>
+				<Head {...film.house} />
+				<div className={`${s.scene} ${s.walk}`} data-p="" style={scene(66.7, 50, 2)}>
+					<Art name="house" w={96} x={2} y={0} narrow={2} />
 				</div>
-				<p className={`${s.say} ${s.aside}`} data-p="0.06 0.34">
-					<Words text={film.olympus} />
-				</p>
 			</section>
 
 			{/* On the phone: the winged sandal carries the household; beside it the ways onto a home screen */}
 			<section id="handy" tabIndex={-1} className={s.act}>
-				<Head i={5} />
+				<Head title={install.title} text={install.lead} />
 				<Install />
 			</section>
 		</div>

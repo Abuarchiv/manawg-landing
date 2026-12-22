@@ -7,68 +7,59 @@ export const nl: HomeCopy = {
 		description:
 			'De gratis app voor huisgenoten, zonder reclame: kosten delen, schoonmaakrooster en boodschappenlijst. Open source, in de browser en zonder app store.',
 		imageAlt:
-			'De huisapp die alles bijhoudt: de titel op de open plek in een groen gegraveerde tuin met goden, een huis en een schip',
+			'De gratis app voor jullie huis: titel en knop tussen groene gravures van een huis, figuren en een schip',
 	},
 	skip: 'Naar de inhoud',
 	header: { cta: 'Huis aanmaken' },
 	hero: {
-		title: ['De huisapp die ', 'alles bijhoudt'],
-		sub: 'Uitgaven, boodschappen en schoonmaakrooster voor jullie huis. Gratis en zonder reclame.',
+		title: ['De gratis app ', 'voor jullie huis'],
+		sub: 'Beheer samen uitgaven, boodschappen en schoonmaak. Zonder reclame, direct in de browser.',
 		create: 'Huis aanmaken',
-		next: 'Naar het eerste beeld',
+		next: 'Naar het volgende onderdeel',
 	},
 	film: {
-		lines: [
-			'Jullie oude lijsten gaan mee',
-			'Iedereen draagt zijn deel',
-			'Vier goden laten de app zien',
-			'Een huis voor iedereen',
-			'Ook goden delen de keuken',
-			'Zo komt ManaWG op de telefoon',
-		],
-		notes: [
-			'ManaWG leest uitgaven uit Splitwise, Splid en Settle Up in als CSV.',
-			'Uitgaven verdelen jullie in gelijke delen, naar aandeel of op bedrag. Een taak gaat naar wie op dat moment het minst te doen heeft.',
-		],
-		statement:
-			'ManaWG is de app voor jullie huis. Hij houdt bij wie betaalt, wie boodschappen doet en wie schoonmaakt. Verder zijn er een agenda, een prikbord en een chat. De broncode is open.',
-		olympus:
-			'Zeus betaalt de olijfolie, Hera koopt de kaas, Dionysos vergeet het glas naar de glasbak te brengen. Invoeren doen jullie zelf. Aan het eind van de maand weten jullie wie wie wat schuldig is.',
-	},
-	show: {
-		facts: [
-			{
-				name: 'De uitgaven',
-				text: 'Wie betaald heeft, voert het in. ManaWG rekent uit wie wie hoeveel schuldig is en boekt vaste lasten zoals de huur elke maand zelf.',
-			},
-			{
-				name: 'De boodschappenlijst',
-				text: 'De lijst is van iedereen. Wat jullie vaak kopen, stelt ManaWG voor, en bijna opgebruikte spullen komen er vanzelf op.',
-			},
-			{
-				name: 'Het schoonmaakrooster',
-				text: 'Het rooster telt de inspanning mee en geeft elke taak vanzelf door. Wie afwezig is, wordt overgeslagen.',
-			},
-			{
-				name: 'Het prikbord',
-				text: 'Hier staan verzoeken, vragen en mededelingen tot ze geregeld zijn. Voor al het andere is er de chat.',
-			},
-			{
-				name: 'De agenda',
-				text: 'Afspraken en schoonmaaktaken staan erin, jullie krijgen de dag ervoor een herinnering en via iCal komt alles in de agenda van de telefoon.',
-			},
-			{
-				name: 'De afrekening',
-				text: 'Die komt na elke maand, ook per e-mail. Jullie betalen contant of per overschrijving en de app noteert de verrekening.',
-			},
-		],
-		end: {
-			name: 'Alles in één app',
-			text: 'ManaWG draait in de browser op elke telefoon, is gratis en heeft geen reclame. De app zelf is alleen beschikbaar in het Engels, Duits en Spaans.',
+		banquet: {
+			title: 'Zo werkt ManaWG',
+			text: 'Eén persoon maakt het huis aan en stuurt een uitnodigingslink. Daarna ziet en bewerkt iedereen dezelfde uitgaven, boodschappen en taken.',
+		},
+		house: {
+			title: 'Huur en kosten verdelen',
+			text: 'In gelijke delen, naar aandeel of met vaste bedragen. Zo kan de grootste kamer bijvoorbeeld meer huur betalen.',
+		},
+		ship: {
+			title: 'Uitgaven uit andere apps importeren',
+			text: 'Exporteer jullie gegevens uit Splitwise, Splid of Settle Up als CSV-bestand en upload dat in ManaWG.',
 		},
 	},
+	show: [
+		{
+			name: 'Uitgaven',
+			text: 'Voer in wie wat heeft betaald. ManaWG berekent wie wie hoeveel schuldig is. Vaste lasten zoals de huur komen er elke maand bij.',
+		},
+		{
+			name: 'Boodschappenlijst',
+			text: 'Iedereen kan producten toevoegen en afvinken. Raakt een voorraad op, dan zet ManaWG die automatisch op de lijst.',
+		},
+		{
+			name: 'Schoonmaakrooster',
+			text: 'Elke taak gaat automatisch naar de persoon met het minste werk. Wie afwezig is, wordt overgeslagen.',
+		},
+		{
+			name: 'Prikbord',
+			text: 'Voor vragen, verzoeken en mededelingen aan het hele huis. Voor gesprekken is er de chat.',
+		},
+		{
+			name: 'Agenda',
+			text: 'Toont afspraken en schoonmaaktaken en herinnert jullie de dag ervoor. Via iCal staat alles ook in de agenda van de telefoon.',
+		},
+		{
+			name: 'Maandafrekening',
+			text: 'Aan het eind van de maand krijgen jullie een overzicht van alle uitgaven, ook per e-mail. Betalingen voeren jullie in de app in.',
+		},
+	],
 	install: {
-		lead: 'ManaWG heeft geen app store nodig. Jullie openen app.manawg.com en zetten de app op het beginscherm.',
+		title: 'ManaWG installeren',
+		lead: 'ManaWG werkt in de browser. Jullie kunnen de app ook op het beginscherm zetten, zonder app store.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -92,37 +83,20 @@ export const nl: HomeCopy = {
 	},
 	faq: [
 		[
-			'Hoe komen de anderen in het huis?',
-			'Via een uitnodigingslink. Een van jullie maakt het huis aan en stuurt de link. De anderen melden zich aan met Google of een e-mailcode en zijn binnen.',
-		],
-		[
-			'Moeten we iets uit een app store halen?',
-			'Nee. ManaWG draait in de browser op app.manawg.com. Vanaf het beginscherm opent het zoals elke andere app. Op dit moment staat ManaWG niet in de App Store of in Google Play.',
+			'Hoe loggen we in?',
+			'Met Google of met een code die jullie per e-mail krijgen. Wie is uitgenodigd, opent de uitnodigingslink en logt daar in.',
 		],
 		[
 			'Wat kost ManaWG?',
-			'Niets. ManaWG is gratis, zonder abonnement en zonder reclame. De broncode is open en wie wil, kan de app zelf hosten. De app is alleen beschikbaar in het Engels, Duits en Spaans.',
+			'ManaWG is gratis, zonder abonnement en zonder reclame. De broncode is openbaar en jullie kunnen de app ook op een eigen server draaien. De app is alleen beschikbaar in het Engels, Duits en Spaans.',
 		],
 		[
-			'Wie maakt er als volgende schoon?',
-			'Wie het minst te doen heeft. ManaWG kijkt naar de inspanning. Wie als afwezig is aangemerkt, wordt overgeslagen. Een vaste volgorde is er niet.',
-		],
-		[
-			'Hoe rekenen we af?',
-			'Met zo min mogelijk betalingen. Jullie noteren gezamenlijke uitgaven in euro en verdelen ze over de betrokkenen. ManaWG laat zien wie wie hoeveel schuldig is en stelt voor hoe jullie het verrekenen. Betalen gebeurt buiten de app.',
+			'Hoe betalen we elkaar terug?',
+			'Contant of per overschrijving, buiten de app. ManaWG stelt voor wie hoeveel aan wie betaalt, in euro’s, met zo min mogelijk betalingen. Daarna voeren jullie de betaling in de app in.',
 		],
 	],
-	questions: {
-		title: 'Vraag het de sfinx',
-		short: [
-			'Via een uitnodigingslink.',
-			'Nee.',
-			'Niets.',
-			'Wie het minst te doen heeft.',
-			'Met zo min mogelijk betalingen.',
-		],
-	},
-	finale: { title: ['Welkom', 'thuis'], create: 'Huis aanmaken', invite: 'Deelnemen aan een huis' },
+	faqTitle: 'Veelgestelde vragen',
+	finale: { title: ['Nu', 'beginnen'], create: 'Huis aanmaken', invite: 'Deelnemen aan een huis' },
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Taal',

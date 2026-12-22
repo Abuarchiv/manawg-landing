@@ -7,68 +7,59 @@ export const pl: HomeCopy = {
 		description:
 			'Darmowa aplikacja dla współlokatorów, bez reklam i z otwartym kodem: dzielenie rachunków, grafik sprzątania i wspólne zakupy. W przeglądarce.',
 		imageAlt:
-			'Aplikacja, która liczy: tytuł na polanie ogrodu rytowanego na zielono, wśród bogów, domu i statku',
+			'Aplikacja dla współlokatorów: tytuł i przycisk między zielonymi rycinami domu, postaci i statku',
 	},
 	skip: 'Przejdź do treści',
 	header: { cta: 'Załóżcie mieszkanie' },
 	hero: {
-		title: ['Aplikacja, ', 'która liczy'],
-		sub: 'Wydatki, zakupy i grafik sprzątania dla waszego mieszkania. Za darmo i bez reklam.',
+		title: ['Aplikacja dla ', 'współlokatorów'],
+		sub: 'Wspólnie zarządzajcie wydatkami, zakupami i sprzątaniem. Za darmo i bez reklam, w przeglądarce.',
 		create: 'Załóżcie mieszkanie',
-		next: 'Do pierwszego obrazu',
+		next: 'Do następnej sekcji',
 	},
 	film: {
-		lines: [
-			'Wasze stare listy jadą z wami',
-			'Każdy dźwiga swoją część',
-			'Czterej bogowie pokazują aplikację',
-			'Dom dla wszystkich',
-			'Nawet bogowie dzielą kuchnię',
-			'Tak ManaWG trafia na telefon',
-		],
-		notes: [
-			'ManaWG wczytuje wydatki ze Splitwise, Splid i Settle Up jako pliki CSV.',
-			'Wydatki dzielicie po równo, według udziałów albo ustalonych kwot. Obowiązki dostaje ten, kto ma teraz najmniej na głowie.',
-		],
-		statement:
-			'ManaWG to aplikacja dla waszego mieszkania. Pilnuje, kto płaci, kto robi zakupy i kto sprząta. Do tego kalendarz, tablica ogłoszeń i czat. Kod źródłowy jest otwarty.',
-		olympus:
-			'Zeus płaci za oliwę, Hera kupuje ser, Dionizos zapomina wynieść butelki. Wpisywać musicie sami. Na koniec miesiąca wiadomo, kto komu ile wisi.',
-	},
-	show: {
-		facts: [
-			{
-				name: 'Wydatki',
-				text: 'wpisuje ten, kto zapłacił. ManaWG liczy, kto komu ile wisi, i co miesiąc sam księguje stałe koszty, na przykład czynsz.',
-			},
-			{
-				name: 'Lista zakupów',
-				text: 'należy do wszystkich. ManaWG podpowiada to, co kupujecie najczęściej, a kończące się zapasy same na nią trafiają.',
-			},
-			{
-				name: 'Grafik sprzątania',
-				text: 'zlicza nakład pracy i sam przekazuje każde zadanie dalej. Kto jest nieobecny, zostaje pominięty.',
-			},
-			{
-				name: 'Tablica ogłoszeń',
-				text: 'zbiera prośby, pytania i komunikaty, dopóki nie są załatwione. Na wszystko inne jest czat.',
-			},
-			{
-				name: 'Kalendarz',
-				text: 'pokazuje terminy i sprzątanie, przypomina dzień wcześniej i przez iCal trafia też do telefonu.',
-			},
-			{
-				name: 'Rozliczenie',
-				text: 'przychodzi po każdym miesiącu, także e-mailem. Płacicie gotówką albo przelewem, a aplikacja odnotowuje wyrównanie.',
-			},
-		],
-		end: {
-			name: 'Wszystko w jednym',
-			text: 'ManaWG działa w przeglądarce na każdym telefonie. Aplikacja jest darmowa i bez reklam. Interfejs jest na razie tylko po angielsku, niemiecku i hiszpańsku.',
+		banquet: {
+			title: 'Jak działa ManaWG',
+			text: 'Jedna osoba zakłada mieszkanie i wysyła link z zaproszeniem. Potem wszyscy widzą i edytują te same wydatki, zakupy i obowiązki.',
+		},
+		house: {
+			title: 'Podział czynszu i kosztów',
+			text: 'Po równo, według udziałów albo ustalonych kwot. Na przykład za większy pokój można płacić wyższy czynsz.',
+		},
+		ship: {
+			title: 'Import wydatków z innych aplikacji',
+			text: 'Wyeksportujcie dane ze Splitwise, Splid albo Settle Up jako plik CSV i wgrajcie go do ManaWG.',
 		},
 	},
+	show: [
+		{
+			name: 'Wydatki',
+			text: 'Wpisujecie, kto za co zapłacił. ManaWG oblicza, kto komu ile jest winien. Stałe koszty, na przykład czynsz, dodaje co miesiąc.',
+		},
+		{
+			name: 'Lista zakupów',
+			text: 'Każdy może dodawać produkty i je odhaczać. Gdy zapas się kończy, ManaWG automatycznie dopisuje go do listy.',
+		},
+		{
+			name: 'Grafik sprzątania',
+			text: 'Każde zadanie automatycznie trafia do osoby, która ma najmniej pracy. Nieobecni są pomijani.',
+		},
+		{
+			name: 'Tablica ogłoszeń',
+			text: 'Na pytania, prośby i ogłoszenia dla całego mieszkania. Do rozmów służy czat.',
+		},
+		{
+			name: 'Kalendarz',
+			text: 'Pokazuje terminy i sprzątanie oraz przypomina o nich dzień wcześniej. Możecie go subskrybować na telefonie przez iCal.',
+		},
+		{
+			name: 'Rozliczenie',
+			text: 'Na koniec miesiąca dostajecie zestawienie wszystkich wydatków, także e-mailem. Płatności wpisujecie w aplikacji.',
+		},
+	],
 	install: {
-		lead: 'ManaWG nie potrzebuje sklepu z aplikacjami. Otwieracie app.manawg.com i dodajecie aplikację do ekranu głównego.',
+		title: 'Instalacja ManaWG',
+		lead: 'ManaWG działa w przeglądarce. Możecie też dodać aplikację do ekranu głównego, bez sklepu z aplikacjami.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -92,38 +83,21 @@ export const pl: HomeCopy = {
 	},
 	faq: [
 		[
-			'Jak reszta dołącza do mieszkania?',
-			'Przez link z zaproszeniem. Jedna osoba zakłada mieszkanie i wysyła link. Reszta loguje się kontem Google albo kodem z e-maila i jest w środku.',
-		],
-		[
-			'Czy musimy coś pobierać ze sklepu?',
-			'Nie. ManaWG działa w przeglądarce pod adresem app.manawg.com. Z ekranu głównego otwiera się jak każda inna aplikacja. W App Store i Google Play ManaWG na razie nie ma.',
+			'Jak się logujemy?',
+			'Kontem Google albo kodem wysłanym e-mailem. Kto ma zaproszenie, otwiera link i tam się loguje.',
 		],
 		[
 			'Ile kosztuje ManaWG?',
-			'Nic. Aplikacja jest darmowa, bez abonamentu i bez reklam. Kod źródłowy jest otwarty, a kto chce, może ją uruchomić na własnym serwerze. Interfejs jest na razie tylko po angielsku, niemiecku i hiszpańsku.',
+			'Aplikacja jest darmowa, bez abonamentu i bez reklam. Kod źródłowy jest publiczny i możecie ją uruchomić także na własnym serwerze. Interfejs jest na razie tylko po angielsku, niemiecku i hiszpańsku.',
 		],
 		[
-			'Kto sprząta jako następny?',
-			'Ten, kto ma najmniej do roboty. ManaWG liczy według nakładu pracy. Kto ma wpisaną nieobecność, zostaje pominięty. Stałej kolejności nie ma.',
-		],
-		[
-			'Jak się rozliczamy?',
-			'Przy jak najmniejszej liczbie płatności. Wspólne wydatki wpisujecie w euro i dzielicie między uczestników. ManaWG pokazuje, kto komu ile wisi, i podpowiada, jak to wyrównać. Płaci się poza aplikacją.',
+			'Jak oddajemy sobie pieniądze?',
+			'Gotówką albo przelewem, poza aplikacją. ManaWG podpowiada, kto komu ile płaci w euro, tak żeby płatności było jak najmniej. Potem wpisujecie płatność w aplikacji.',
 		],
 	],
-	questions: {
-		title: 'Zapytajcie sfinksa',
-		short: [
-			'Przez link z zaproszeniem.',
-			'Nie.',
-			'Nic.',
-			'Ten, kto ma najmniej do roboty.',
-			'Przy jak najmniejszej liczbie płatności.',
-		],
-	},
+	faqTitle: 'Częste pytania',
 	finale: {
-		title: ['Wchodźcie', 'do środka'],
+		title: ['Załóżcie', 'konto'],
 		create: 'Załóżcie mieszkanie',
 		invite: 'Mamy zaproszenie',
 	},
