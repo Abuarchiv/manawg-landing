@@ -41,6 +41,7 @@ export const PLATES = {
 	vine: [1500, 1206, '7b2399da'],
 	sandal: [2400, 1600, 'b5e59b3c'],
 	ship: [2880, 1920, '70b87259'],
+	swallow: [512, 696, '887c61e3'],
 	selene: [2048, 1366, '87e4a534'],
 	sphinx: [1600, 2400, 'cc434b0b'],
 	theatre: [1920, 1280, 'ffe7243d'],

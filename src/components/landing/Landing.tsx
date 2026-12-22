@@ -7,6 +7,7 @@ import { start } from './core/loop';
 import { initScroll } from './core/scroll';
 import { DictContext, type Home, useDict } from './dict';
 import { Film } from './film/Film';
+import { Flock } from './flock/Flock';
 import { Header } from './shell/Header';
 
 // Root of the landing: the header is fixed to the window, the content follows in the normal document flow.
@@ -35,6 +36,7 @@ function LandingInner() {
 				<Film />
 				<Closing />
 			</main>
+			<Flock />
 		</div>
 	);
 }

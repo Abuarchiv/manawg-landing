@@ -112,6 +112,9 @@ The CSP allows only the configured endpoints.
   sweeps in from the upper right corner and smooths out into her sky. It is engraved by one fragment
   shader (`cloth.ts`); `fall.ts` drives it with the scroll. Without WebGL, and with reduced motion, the
   night follows the questions directly.
+- `flock/` is the swallows that go with the visitor down the whole page and become stars of that chart:
+  `sim.ts` is their flight, `roosts.ts` where they are at home along the page, `survey.ts` the words
+  and faces they keep clear of, and `gl.ts` draws them in WebGL from one engraving.
 - `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
   [Lenis](https://lenis.darkroom.engineering), touch stays native, and with reduced motion Lenis is
   off.
