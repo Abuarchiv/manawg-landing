@@ -60,8 +60,8 @@ const smooth = (a: number, b: number, v: number) => {
 const HELD = 2600;
 
 /**
- * Lays the canvas over the night house, once both printings of the house are there, and returns what moves it.
- * lights is the layer with the lit rooms; it and the dark house stay as they are until the canvas has drawn.
+ * Lays the canvas over the night house, once both plates of it are there, and returns what moves it.
+ * lights is the layer with the lit rooms; it and the outlines stay as they are until the canvas has drawn.
  */
 export function carry(root: HTMLElement, lights: HTMLElement) {
 	const house = lights.parentElement as HTMLElement;
@@ -130,16 +130,16 @@ export function carry(root: HTMLElement, lights: HTMLElement) {
 		asked = true;
 		try {
 			// From the file and not from the picture, so they are unpacked beside the main thread
-			const [day, night] = await Promise.all(
+			const [full, line] = await Promise.all(
 				images.map(async (img) => {
 					const reply = await fetch(img.currentSrc, { cache: 'force-cache' });
 					return createImageBitmap(await reply.blob());
 				}),
 			);
-			if (gone || !day || !night) return;
-			const made = await createLamp(canvas, day, night);
-			day.close();
-			night.close();
+			if (gone || !full || !line) return;
+			const made = await createLamp(canvas, full, line);
+			full.close();
+			line.close();
 			if (gone || !made) return made?.destroy();
 			gl = made;
 			house.append(canvas);
@@ -203,9 +203,8 @@ export function carry(root: HTMLElement, lights: HTMLElement) {
 			const left = size.left + tx;
 			const top = stageTop + size.top;
 
-			const full = Math.min(w * 0.12, vw * 0.25);
-			// The lamp is lit as the first room goes dark, for over a lit one only its rays would show, in splinters
-			// on the walls. At the end it goes into the fire
+			const full = Math.min(w * 0.15, vw * 0.32);
+			// The lamp is lit as the first room goes dark. At the end it goes into the fire
 			const home = smooth(0.9, 0.975, q);
 			const r = full * smooth(0.2, 1, out) * (1 - home);
 			const held = now < touch.until ? touch : mouse;

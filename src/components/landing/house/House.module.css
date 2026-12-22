@@ -55,10 +55,6 @@
 	position: absolute;
 	inset: 0;
 }
-/* Without a light the house is only an outline in the night */
-.night .plate {
-	opacity: 0.55;
-}
 /* The canvas with the lamp draws the dark house and its rooms itself (lantern.ts) */
 .way[data-lit] .night .plate,
 .way[data-lit] .rooms {

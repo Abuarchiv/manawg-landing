@@ -1,6 +1,7 @@
-// The night house in WebGL2: the house in hairlines on the ink, the rooms that are still lit, and the light of an
-// oil lamp. Light is paper here: where it falls, the day engraving shows, and its rim is cut with the burin, rays
-// that thin out into the dark. One canvas over the house draws all of it; House.tsx says where the lights stand.
+// The night house in WebGL2, all of it white on ink. In the dark it is nothing but outlines. Light swells the line,
+// as a burin does that is pressed harder: the bold strokes come first, then the fine ones, until the whole engraving
+// stands there. A lit room is full of it, and the oil lamp carries it along. One canvas over the house draws all of
+// it; House.tsx says where the lights stand.
 
 /** Where a light stands (pixels of the canvas, from its top left corner), how far it reaches and which way it
  *  trails behind while it moves. */
@@ -96,136 +97,66 @@ void main() {
 
 const FRAG = `#version 300 es
 precision highp float;
-uniform sampler2D uDay, uNight, uRooms;
+uniform sampler2D uFull, uLine, uRooms; // the whole engraving, its outlines, the number of the room
 uniform vec4 uPlate;
 uniform float uHigh, uPx, uT;
 uniform float uLevel[8];
 uniform vec2 uSource[8];
 uniform float uReach[8];
-uniform vec4 uLamp, uHearth; // x, y, radius, unused
+uniform vec3 uLamp, uHearth; // x, y, radius
 uniform vec2 uLean;
 out vec4 o;
 
 const vec3 PAPER = vec3(0.988);
-const vec3 GREEN = vec3(0.039, 0.412, 0.220);
-const float TAU = 6.2831853;
 
-float hash(float n) { return fract(sin(n * 91.3458) * 47453.5453); }
-// smooth noise round a circle of n knots
-float ring(float a, float n, float seed) {
-	float x = a * n;
-	float i = floor(x);
-	float f = fract(x);
-	f = f * f * (3.0 - 2.0 * f);
-	return mix(hash(mod(i, n) + seed), hash(mod(i + 1.0, n) + seed), f);
-}
+// how much of a pixel of the plate is white: it lies on its own ground of ink
+float white(vec4 c) { return clamp((c.r - 0.04) / 0.94, 0.0, 1.0) * c.a; }
 
-// One set of burin strokes round a light: n strokes, each a wedge that is w0 of its cell wide at r0 and runs
-// out into a point after len. Returns how much of the pixel the stroke covers.
-float strokes(float d, float a, float r0, float n, float len, float w0, float seed) {
-	float x = a * n + seed;
-	float id = mod(floor(x), n);
-	float h = hash(id + seed * 7.0);
-	float l = len * (0.45 + 0.75 * h * h) * (1.0 + 0.07 * sin(uT * (2.0 + 3.0 * hash(id + 3.0)) + h * TAU));
-	float t = (d - r0) / l;
-	if (t < -0.3 || t > 1.0) return 0.0;
-	float arc = TAU * d / n;
-	float half_ = 0.5 * w0 * pow(1.0 - clamp(t, 0.0, 1.0), 1.2) * arc;
-	float off = abs(fract(x) - 0.5) * arc;
-	return clamp(half_ - off + 0.5, 0.0, 1.0) * clamp(half_ * 3.0, 0.0, 1.0);
-}
-
-// The flame's light on a pixel: x, how far it shows the day; y, how much of a white stroke lies on the dark
-vec2 flame(vec2 p, vec4 light, vec2 lean, float seed) {
-	float r = light.z;
-	if (r < 1.0) return vec2(0.0);
+// The light of a flame on a pixel, 1 at the flame and 0 far out; its edge wavers
+float glow(vec2 p, vec3 light, float seed) {
+	if (light.z < 1.0) return 0.0;
 	vec2 v = p - light.xy;
-	// a flame stands a little higher than it is wide
-	v.y *= v.y < 0.0 ? 0.92 : 1.05;
-	float d = length(v);
-	if (d > r * 1.9) return vec2(0.0);
-	float a = atan(v.y, v.x) / TAU + 0.5;
-	// the whole rim breathes, leans in long tongues and trails behind a moving lamp
-	float beat = uT * 2.4;
-	float breathe = mix(ring(a, 9.0, seed + floor(beat)), ring(a, 9.0, seed + floor(beat) + 1.0), smoothstep(0.0, 1.0, fract(beat))) - 0.5;
-	float tongue = ring(fract(a + uT * 0.011), 17.0, seed + 40.0);
-	float trail = max(0.0, dot(v / max(d, 1.0), lean));
-	float k = r * (1.0 + breathe * 0.045 + trail * 0.3);
-	float r0 = k * 0.82;
-	// the strokes keep their grain whatever the size of the light
-	float n = max(36.0, floor(TAU * r0 / (7.0 * uPx)));
-	// the heart, and around it level cuts that go round the flame and thin out, each ring a little unsteady
-	float pitch = 4.2 * uPx;
-	float wobble = (ring(a, 23.0, seed + 7.0) - 0.5) * pitch * 1.6;
-	float u = (d - r0 + wobble) / pitch;
-	float row = floor(u);
-	float t = clamp((d - r0) / (k * 0.27), 0.0, 1.0);
-	float gap = ring(fract(a + hash(row + seed) + uT * 0.006 * (hash(row) - 0.5)), 29.0, row * 3.0 + seed);
-	float w = (1.0 - t) * 1.12 - smoothstep(0.62, 0.18, gap) * t * 1.3;
-	float cut = clamp(w * pitch * 0.5 - abs(fract(u) - 0.5) * pitch + 0.5, 0.0, 1.0) * step(0.02, w);
-	float heart = d < r0 ? 1.0 : cut * step(d, r0 + k * 0.27);
-	// across them a glory of burin strokes, longer in the tongues
-	float ray = strokes(d, a, k * 0.98, n, k * (0.16 + 0.6 * tongue * tongue + trail * 0.2), 0.3, seed + 0.31);
-	ray = max(ray, strokes(d, a, k * 1.04, floor(n * 0.5), k * (0.1 + 0.3 * tongue), 0.2, seed + 0.8));
-	ray *= smoothstep(k * 0.96, k * 1.04, d);
-	// and a ring of loose flecks where it dies away
-	float q = floor(n * 0.33);
-	float x = a * q + seed * 3.0;
-	float id = mod(floor(x), q);
-	float at = k * (1.17 + 0.42 * hash(id + seed + 5.0) + 0.035 * sin(uT * 2.0 + id));
-	float s = (d - at) / (k * 0.07 * (0.5 + hash(id + 9.0)));
-	if (s > 0.0 && s < 1.0 && hash(id + 2.0) > 0.45) {
-		float arc = TAU * d / q;
-		float w = 1.5 * uPx * sin(s * 3.14159);
-		ray = max(ray, clamp(w * 0.5 - abs(fract(x) - 0.5) * arc + 0.5, 0.0, 1.0));
-	}
-	return vec2(heart, ray);
+	float a = atan(v.y, v.x);
+	float r = light.z * (1.0 + 0.03 * sin(uT * 5.3 + seed) + 0.025 * sin(uT * 8.7 + a * 3.0) + 0.03 * sin(a * 5.0 - uT * 1.7));
+	return 1.0 - smoothstep(0.45, 1.55, length(v) / r);
+}
+
+// The flame itself, a leaf that sways and trails behind where it is carried: below 0 is inside
+float leaf(vec2 v, float r) {
+	float tall = r * 0.14;
+	float h = clamp(-v.y / tall, -0.3, 1.0);
+	float sway = h * h * tall * (0.1 * sin(uT * 4.1) + 0.05 * sin(uT * 9.7) + 0.45 * uLean.x);
+	float wide = tall * 0.24 * sqrt(max(0.0, (h + 0.3) / 0.55)) * pow(max(0.0, 1.0 - h), 0.8) * 1.3;
+	return max(abs(v.x - sway) - wide, max(-v.y - tall, v.y - 0.3 * tall));
 }
 
 void main() {
 	vec2 p = vec2(gl_FragCoord.x, uHigh - gl_FragCoord.y);
 	vec2 uv = (p - uPlate.xy) / uPlate.zw;
-	bool on = uv.x >= 0.0 && uv.y >= 0.0 && uv.x <= 1.0 && uv.y <= 1.0;
-	vec4 day = texture(uDay, uv);
-	vec4 night = texture(uNight, uv);
-	if (!on) { day = vec4(0.0); night = vec4(0.0); }
+	float on = step(0.0, min(min(uv.x, uv.y), min(1.0 - uv.x, 1.0 - uv.y)));
+	float full = white(texture(uFull, uv)) * on;
+	float line = texture(uLine, uv).a * on;
 
-	// the rooms that are still lit; their light draws back to its source in level lines
+	// The rooms that are still lit; their light draws back to its source
 	float lit = 0.0;
 	vec4 map = texture(uRooms, uv);
 	int room = int(map.r * 255.0 / 25.0 + 0.5) - 1;
-	if (on && room >= 0 && map.a > 0.5) {
+	if (on > 0.5 && room >= 0 && map.a > 0.5) {
 		float far = length((uv - uSource[room]) * vec2(1.5, 1.0)) / uReach[room];
-		float w = clamp((uLevel[room] * 2.1 - far - 0.1) * 1.3, 0.0, 1.0);
-		// no lamp fills a room: towards the corners the dark comes in between the lines
-		w *= 1.0 - 0.72 * smoothstep(0.5, 1.02, far);
-		float pitch = 5.0 * uPx;
-		float line = abs(fract(p.y / pitch) - 0.5) * pitch;
-		lit = w > 0.999 ? 1.0 : clamp(w * pitch * 0.5 - line + 0.5, 0.0, 1.0) * step(0.001, w);
+		float reach = uLevel[room] * 1.5;
+		lit = (1.0 - smoothstep(reach - 0.5, reach, far)) * step(0.001, uLevel[room]);
 	}
+	lit = max(lit, max(glow(p, uLamp, 1.0), glow(p, uHearth, 4.0)));
 
-	vec2 lamp = flame(p, uLamp, uLean, 1.0);
-	vec2 hearth = flame(p, uHearth, vec2(0.0), 4.0);
-	lit = max(lit, max(lamp.x, hearth.x));
-	float ray = max(lamp.y, hearth.y);
-
-	// in the dark only the strong lines of the house remain; round a flame they swell to their full weight, ring by
-	// ring, so that no edge of the light is a soft one
-	float line = smoothstep(0.32, 1.0, night.a) * 0.36;
-	vec4 near = uLamp.z > 1.0 ? uLamp : uHearth;
-	if (uHearth.z > 1.0 && length(p - uHearth.xy) / uHearth.z < length(p - near.xy) / near.z) near = uHearth;
-	if (near.z > 1.0) {
-		float d = length(p - near.xy);
-		float w = 1.0 - smoothstep(near.z, near.z * 1.9, d);
-		float pitch = 4.2 * uPx;
-		float cut = clamp(w * pitch * 0.5 - abs(fract(d / pitch) - 0.5) * pitch + 0.5, 0.0, 1.0) * step(0.02, w);
-		line = mix(line, night.a, w > 0.999 ? 1.0 : cut);
+	float press = smoothstep(0.96 * (1.0 - lit), 1.0, full) * smoothstep(0.0, 0.3, lit);
+	float ink = max(line, press);
+	if (uLamp.z > 1.0) {
+		float d = leaf(p - uLamp.xy, uLamp.z);
+		// ink round the flame, and paper within
+		ink *= smoothstep(1.0 * uPx, 3.0 * uPx, d);
+		ink = max(ink, 1.0 - smoothstep(-0.5, 0.5, d));
 	}
-
-	vec3 white = mix(PAPER, day.rgb, day.a);
-	vec3 dark = mix(night.rgb * line, PAPER, ray);
-	float alpha = mix(line, 1.0, ray);
-	o = vec4(mix(dark, white, lit), mix(alpha, 1.0, lit));
+	o = vec4(PAPER * ink, ink);
 }`;
 
 const SIZE = [1440, 960] as const;
@@ -245,7 +176,7 @@ function roomMap(): HTMLCanvasElement {
 }
 
 /** Sets up the canvas with the two printings of the house. Returns null where WebGL2 is missing. */
-export async function createLamp(canvas: HTMLCanvasElement, day: ImageBitmap, night: ImageBitmap) {
+export async function createLamp(canvas: HTMLCanvasElement, full: ImageBitmap, line: ImageBitmap) {
 	const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
 	if (!gl) return null;
 	const program = gl.createProgram();
@@ -277,13 +208,13 @@ export async function createLamp(canvas: HTMLCanvasElement, day: ImageBitmap, ni
 	// one printing to a frame: each is twenty million bytes to hand over
 	const next = () => new Promise((done) => requestAnimationFrame(done));
 	await next();
-	texture(0, day, false);
+	texture(0, full, false);
 	await next();
-	texture(1, night, false);
+	texture(1, line, false);
 	await next();
 	texture(2, roomMap(), true);
-	gl.uniform1i(at('uDay'), 0);
-	gl.uniform1i(at('uNight'), 1);
+	gl.uniform1i(at('uFull'), 0);
+	gl.uniform1i(at('uLine'), 1);
 	gl.uniform1i(at('uRooms'), 2);
 	gl.uniform2fv(
 		at('uSource'),
@@ -311,8 +242,8 @@ export async function createLamp(canvas: HTMLCanvasElement, day: ImageBitmap, ni
 	let last: number[] | null = null;
 	const bounds = ({ lamp, hearth }: Frame) => {
 		const boxes = [
-			[lamp, 2.2],
-			[hearth, 2.5],
+			[lamp, 1.8],
+			[hearth, 1.8],
 		] as const;
 		const on = boxes.filter(([l]) => l.r >= 1);
 		if (!on.length) return null;
@@ -346,8 +277,8 @@ export async function createLamp(canvas: HTMLCanvasElement, day: ImageBitmap, ni
 			gl.uniform1f(u.px, f.px);
 			gl.uniform1f(u.t, f.t % 600);
 			gl.uniform1fv(u.level, f.levels);
-			gl.uniform4f(u.lamp, f.lamp.x, f.lamp.y, f.lamp.r, 0);
-			gl.uniform4f(u.hearth, f.hearth.x, f.hearth.y, f.hearth.r, 0);
+			gl.uniform3f(u.lamp, f.lamp.x, f.lamp.y, f.lamp.r);
+			gl.uniform3f(u.hearth, f.hearth.x, f.hearth.y, f.hearth.r);
 			gl.uniform2f(u.lean, f.lamp.lx, f.lamp.ly);
 			gl.drawArrays(gl.TRIANGLES, 0, 3);
 		},

@@ -11,10 +11,10 @@ import { ROOMS } from './lamp';
 import { carry } from './lantern';
 
 // A house for everyone: the house stands in the window while the scroll turns the day into night. The night
-// spreads from the vine across the page; the house goes dark, but its rooms are lit. Then the lights go out,
-// one room after the other, until only the fire in the kitchen burns. The night is a second layer over the
-// day with the same title and the same house in the colours of the night; it is cut to a circle that grows.
-// In the night the visitor carries an oil lamp (lantern.ts) that shows the day wherever its light falls.
+// spreads from the vine across the page; the house goes dark and is nothing but outlines, except for its rooms,
+// which are lit. Then the lights go out, one room after the other, until only the fire in the kitchen burns.
+// The night is a second layer over the day with the same title and the same house, white on ink; it is cut to a
+// circle that grows. In it the visitor carries an oil lamp (lantern.ts), and the lines swell where its light falls.
 
 /** One polygon round all rooms from the given one on: from the corner of the plate round each room and back.
  *  It lights the rooms where the canvas with the lamp (lamp.ts) cannot be had. */
@@ -90,11 +90,11 @@ export function House() {
 			<div className={s.house}>
 				{!dark && <Art name="vine" w={26} x={77} y={-20} flip wide />}
 				<div className={s.plate}>
-					<Art name="house" w={100} x={0} y={0} night={dark} />
+					<Art name={dark ? 'dusk' : 'house'} w={100} x={0} y={0} night={dark} />
 				</div>
 				{dark && (
 					<div ref={rooms} className={s.rooms} style={{ clipPath: lit(0) }}>
-						<Art name="house" w={100} x={0} y={0} />
+						<Art name="house" w={100} x={0} y={0} night />
 					</div>
 				)}
 			</div>

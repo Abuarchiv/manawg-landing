@@ -21,6 +21,7 @@ export const PLATES = {
 	'opening-8': [832, 256, 'eef4adba'],
 	'opening-9': [1208, 704, '7d17197f'],
 	house: [2880, 1920, '937176a8'],
+	dusk: [2160, 1440, 'a8574fc1'],
 	helios: [2048, 1366, '20869605'],
 	comet: [1000, 648, '64c420d7'],
 	kitchen: [1920, 1280, '23bc75b7'],
