@@ -126,7 +126,7 @@ void main(){
 		float up = vRest.x + 1.05 * sin(tall * .62 + vRest.x * .35 - .6) + .3 * sin(tall * 1.5 + vRest.x * 1.3) + .25 * sin(vRest.x * 1.1);
 		// Broad and narrow ribbons of light, that begin and end and are drawn up with the water
 		float ribbon = noise(up * .8 + tall * .1) * .5 + noise(up * 2.7 + 5.) * .5, run = noise(tall * .42 - uTime * .14 + up * .55);
-		float tone = .05 + .55 * smoothstep(.95, .2, wall) * (.25 + 1.1 * ribbon) + .8 * smoothstep(.46, .72, ribbon * .62 + run * .38) * smoothstep(1.1, .62, wall);
+		float tone = .05 + .55 * smoothstep(.95, .2, wall) * (.25 + 1.1 * ribbon) + .6 * smoothstep(.46, .74, ribbon * .62 + run * .38) * smoothstep(1.1, .62, wall);
 		lines = min(lines, hatch(up * 2., mix(1.05, tone * (1. - .85 * night), stand)));
 	}
 	// The outline of every wave
