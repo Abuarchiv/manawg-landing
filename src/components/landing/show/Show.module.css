@@ -15,7 +15,8 @@
 	position: absolute;
 	inset: 0;
 	width: 100%;
-	height: 100%;
+	/* a pixel more than the window, or a line of its ground shows under the picture between two pixels */
+	height: calc(100% + 1px);
 	pointer-events: none;
 }
 

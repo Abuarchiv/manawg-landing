@@ -372,12 +372,13 @@
 	.stand [data-art="poseidon"] {
 		margin-left: calc(13 * var(--u));
 	}
-	/* and Zephyr has the whole sky over the ship to cross: he comes after it and blows it out of the window */
+	/* and Zephyr has the whole sky over the ship to cross: he waits until the title has left it, comes after the
+	   ship and blows it out of the window */
 	.stand [data-art="wind"] {
 		top: calc(-40 * var(--u));
-		left: calc(-10 * var(--u));
+		left: calc(-34 * var(--u));
 		width: calc(64 * var(--u));
-		translate: calc(min(var(--p, 0) / 0.42, 1) * 108 * var(--u));
+		translate: calc(clamp(0, (var(--p, 0) - 0.1) / 0.32, 1) * 132 * var(--u));
 	}
 	.scene {
 		--f: var(--focus);

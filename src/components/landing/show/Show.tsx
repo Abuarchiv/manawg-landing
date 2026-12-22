@@ -118,7 +118,7 @@ export function Show() {
 				if (now === seen || !draw) return;
 				seen = now;
 				const w = Math.round(W * dpr);
-				const h = Math.round(H * dpr);
+				const h = Math.round(cv.clientHeight * dpr);
 				if (cv.width !== w || cv.height !== h) {
 					cv.width = w;
 					cv.height = h;
