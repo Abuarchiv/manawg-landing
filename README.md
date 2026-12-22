@@ -108,6 +108,10 @@ The CSP allows only the configured endpoints.
 - Behind the rider of the night scene lies an engraved star chart (`closing/Sky.tsx`, `closing/sky/`):
   drawn in code on canvas, turned round its pole by the scroll, with constellations of a shared home
   whose lines the scroll draws from star to star. The pointer makes a constellation draw them again.
+- Night falls as cloth (`closing/dusk/`): between the questions and the rider, a star-strewn cloak
+  sweeps in from the upper right corner and smooths out into her sky. It is engraved by one fragment
+  shader (`cloth.ts`); `fall.ts` drives it with the scroll. Without WebGL, and with reduced motion, the
+  night follows the questions directly.
 - `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
   [Lenis](https://lenis.darkroom.engineering), touch stays native, and with reduced motion Lenis is
   off.
