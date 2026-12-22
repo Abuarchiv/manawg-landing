@@ -96,7 +96,8 @@ The CSP allows only the configured endpoints.
   the pieces of the app do at each station, `stage.ts` how they are placed, and `sheets.ts` where they
   lie on their sheets. Without WebGL, and with reduced motion, one still picture stands in its place.
   The statue of Athena is carved in the round (`relief.ts`): her engraving lies on a net as deep as a depth map says,
-  which `node scripts/depths.mjs` paints from the measures in `carved.ts`.
+  and burin strokes shade it, as wide as the lamp that goes round her makes them. `node scripts/depths.mjs` writes
+  both the map and the strokes (`scripts/hatch.mjs`) from the measures in `carved.ts`.
 - `house/`, `install/` and `closing/` are the house that goes dark room by room, where the visitor
   carries an oil lamp that shows the day (`lamp.ts` draws it in WebGL, `lantern.ts` moves it), the way onto a phone,
   and the questions, the night scene and the footer with the language menu. `shell/` is the header.

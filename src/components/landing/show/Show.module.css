@@ -1,6 +1,6 @@
 /* The way down the column: a tall stretch of page with one window standing in it. */
 .way {
-	height: 1120svh;
+	height: 1180svh; /* 58svh of them hold the statue while she turns (scene.ts) */
 	contain: layout;
 }
 .stage {
@@ -71,7 +71,7 @@
 
 @media (max-aspect-ratio: 9 / 10) {
 	.way {
-		height: 1000svh;
+		height: 1060svh;
 	}
 	.fact,
 	.fact[data-fact="right"] {

@@ -10,8 +10,8 @@ import { ART } from './sheets';
 import { clamp, ease, flight, type Lang, settle, stage, TAU } from './stage';
 import { type Figure, FLOOD, lead, plate, SIDES, STATIONS, statue } from './stations';
 
-export const FIRST = -1.4;
-export const LAST = 6.6;
+const FIRST = -1.4;
+const LAST = 6.6;
 
 // ---- the stone ----
 const RADIUS = 1.42;
@@ -127,19 +127,41 @@ const SKY: readonly (readonly [Figure, number, number, number, number, number])[
 	['bank', 5, 6, 2.6, -1.9, 1.7],
 ];
 
-/** How far the statue is turned from the eye: in one go while she stands whole in the window, from looking past the
- * visitor, with the column, to looking back at him as the first station begins. */
-const turnOfStatue = (q: number) => {
-	const t = clamp((q + 1.62) / 0.74);
-	return 0.33 - 0.66 * t * t * (3 - 2 * t);
+// ---- the held beat ----
+// The way is not walked at one pace: once the statue stands whole in the window the column all but stops, for as long
+// as she takes to turn. Measured in window heights scrolled since the stage stuck: the pace falls over RAMP, stays at
+// CREEP for FLAT and comes back over RAMP. Show.module.css makes the way longer by what is held.
+const RAMP = 0.2;
+const FLAT = 0.45;
+const CREEP = 0.1;
+const HELD = (1 - CREEP) * (RAMP + FLAT);
+
+/** How much of a ramp of the pace lies behind, x from 0 to 1 along it, as the share of its length. */
+const ramped = (x: number) => x * x * x * (1 - x / 2);
+/** What of the scroll s has not moved the column, in window heights. */
+const held = (s: number) => {
+	const lag =
+		RAMP * ramped(clamp(s / RAMP)) +
+		Math.min(FLAT, Math.max(0, s - RAMP)) +
+		RAMP * (clamp((s - RAMP - FLAT) / RAMP) - ramped(clamp((s - RAMP - FLAT) / RAMP)));
+	return (1 - CREEP) * lag;
 };
 
-/** head is the share of a narrow window that the words above the column take: the more, the lower the column. lean is
- * where the pointer stands, -1 at the left edge and 1 at the right one: the statue turns a little after it. */
-export function at(q: number, aspect: number, lang: Lang, head = 0, lean = 0): Shot {
+/** The place q of the way and how far the statue has turned (0 to 1), at the scroll s of a way that is long window
+ * heights. */
+export const paced = (s: number, long: number) => ({
+	q: FIRST + ((s - held(s)) / (long - HELD)) * (LAST - FIRST),
+	turned: ease(-0.2, 0.78, s),
+});
+
+/** head is the share of a narrow window that the words above the column take: the more, the lower the column. turned
+ * is how far the statue has come round, from looking past the visitor (0) to looking back at him (1). lean is where
+ * the pointer stands, -1 at the left edge and 1 at the right one: she turns a little after it. */
+export function at(q: number, aspect: number, lang: Lang, head = 0, turned = 1, lean = 0): Shot {
 	const narrow = aspect < 0.9;
 	const low = narrow ? Math.max(0, head - 0.28) : 0;
 	const reach = ease(-0.8, -0.28, q); // before the first words the statue has the window to itself
+	const early = narrow ? 0.3 * (1 - ease(-2.2, -1.42, q)) : 0; // on a tall window she comes up right under the title
 	const [dist, look, yaw, pitch, roll, x, y, fov] = flight(narrow ? TALL : WIDE, q, 0.35) as [
 		number,
 		number,
@@ -163,7 +185,7 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, lean = 0): S
 		pitch,
 		roll,
 		look: [0, look, 0],
-		shift: [x, y - 2 * low * reach],
+		shift: [x, y + early - 2 * low * reach],
 		fade: narrow
 			? [0.6 - low + (0.5 + low) * (1 - reach), 0.7 - low + (0.5 + low) * (1 - reach)]
 			: [0, 0],
@@ -178,7 +200,7 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, lean = 0): S
 	const foot = STONE.top + 1.87 + PITCH * turn;
 	if (q < 1.6) {
 		const w = 1.95;
-		const turn = turnOfStatue(q) + 0.14 * lean;
+		const turn = 0.42 - 0.74 * turned + 0.14 * lean;
 		things.push({
 			...statue(w, { at: [0, foot + w / ART.statue[4] / 2 + 0.01, 0], ry: yaw + turn }),
 			ends: narrow,

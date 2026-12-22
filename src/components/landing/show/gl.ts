@@ -7,7 +7,7 @@
 //
 // Units: x to the right, y up, z towards the viewer; the axis of the column is x = z = 0.
 
-import { BOXES, net, plinthShaders, reliefShaders, slab } from './relief';
+import { BOXES, net, plinthShaders, reliefShaders, ribbon, slab, strokeShaders } from './relief';
 
 export type Vec3 = [number, number, number];
 /** A piece of a sheet of pictures: left, top, width, height as shares of the sheet. */
@@ -420,8 +420,9 @@ export interface Sheets {
 	art: ImageBitmap | HTMLImageElement;
 	bands: (ImageBitmap | HTMLImageElement)[];
 	screens: (ImageBitmap | HTMLImageElement)[];
-	/** How deep the statue is (public/show/athena-depth.avif). */
+	/** How deep the statue is (public/show/athena-depth.avif) and the strokes that shade her (athena-lines.bin). */
 	depth: ImageBitmap | HTMLImageElement;
+	lines: Int16Array;
 }
 
 /** The next frame: shaders and textures are set up one at a time, so that the page keeps scrolling meanwhile. */
@@ -469,12 +470,13 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		}
 		return { at, u };
 	};
-	const carving = `${SHADE}${ENGRAVE}${PARTING}`;
-	const [column, sheet, relief, base] = await Promise.all([
+	const carving = `${ENGRAVE}${PARTING}`;
+	const [column, sheet, relief, base, burin] = await Promise.all([
 		program(COLUMN_VS, COLUMN_FS),
 		program(SHEET_VS, SHEET_FS),
 		program(...reliefShaders(HEAD, carving)),
 		program(...plinthShaders(HEAD, carving)),
+		program(...strokeShaders(HEAD, carving)),
 	]);
 
 	/** A mesh of floats: sizes are the lengths of its attributes. */
@@ -600,12 +602,38 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		return { ...mesh(data, [4, 2], index), faces };
 	})();
 
-	/** What the statue is made of: her slab and herself, one program each. */
-	const statuary = [base, relief];
+	/** What the statue is made of: her slab, herself, and the strokes over both. */
+	const statuary = [base, relief, burin];
 	const statue = net();
 	const netMesh = mesh(statue.data, [2], statue.index);
 	const box = slab();
 	const slabMesh = mesh(box.data, [3, 3], box.index);
+	// the strokes lie layer by layer: one ribbon, drawn as often as a layer has strokes
+	const strip = ribbon();
+	const cuts = [0, 1, 2].map((layer) => {
+		let from = 0;
+		let n = 0;
+		for (let i = 0; i < sheets.lines.length; i += 10) {
+			const of = (sheets.lines[i + 8] as number) % 4;
+			if (of < layer) from = i + 10;
+			else if (of === layer) n++;
+		}
+		const vao = gl.createVertexArray();
+		gl.bindVertexArray(vao);
+		gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+		gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(strip), gl.STATIC_DRAW);
+		gl.enableVertexAttribArray(0);
+		gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+		gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+		gl.bufferData(gl.ARRAY_BUFFER, sheets.lines.subarray(from, from + n * 10), gl.STATIC_DRAW);
+		[4, 4, 2].forEach((size, i) => {
+			gl.enableVertexAttribArray(i + 1);
+			gl.vertexAttribPointer(i + 1, size, gl.SHORT, false, 20, i * 8);
+			gl.vertexAttribDivisor(i + 1, 1);
+		});
+		gl.bindVertexArray(null);
+		return { vao, n };
+	});
 
 	// ---- pictures ----
 	const sharp = gl.getExtension('EXT_texture_filter_anisotropic');
@@ -680,7 +708,8 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		return [[f.screen, f.next ?? f.screen, f.slide ?? 0, 0], 4];
 	};
 
-	function draw(shot: Shot) {
+	/** density: pixels of the canvas to one of the page. */
+	function draw(shot: Shot, density: number) {
 		const { width, height } = canvas;
 		const night = shot.night ? 1 : 0;
 		const { m, eye } = camera(shot, width / height);
@@ -745,7 +774,7 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			// how far she is turned from the eye says where her lamp stands: further round than she, so that the
 			// shadow crosses from one side of her body to the other
 			const turn = (t.ry ?? 0) - shot.yaw;
-			const by = shot.yaw - 0.17 - 3.25 * turn;
+			const by = shot.yaw - 0.1 - 2.4 * turn;
 			const flat = Math.hypot(LIGHT[0], LIGHT[2]);
 			for (const { at, u } of statuary) {
 				gl.useProgram(at);
@@ -761,23 +790,37 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 				gl.uniform3f(u.uPlace as WebGLUniformLocation, ...t.at);
 				gl.uniform2f(u.uHalf as WebGLUniformLocation, t.w / 2, t.h / 2);
 				gl.uniform1f(u.uScale as WebGLUniformLocation, t.size ?? 1);
+				gl.uniform1i(u.uArt as WebGLUniformLocation, 1);
+				gl.uniform1i(u.uMap as WebGLUniformLocation, 4);
+				gl.uniform4f(u.uRect as WebGLUniformLocation, ...t.art);
 				part(u, t.ends);
-				if (at === base.at) {
-					gl.bindVertexArray(slabMesh.vao);
-					gl.drawElements(gl.TRIANGLES, slabMesh.n, gl.UNSIGNED_SHORT, 0);
-				}
 			}
-			const { u } = relief;
-			gl.uniform1i(u.uArt as WebGLUniformLocation, 1);
-			gl.uniform1i(u.uMap as WebGLUniformLocation, 4);
-			gl.uniform1f(u.uGleam as WebGLUniformLocation, Math.max(-1.2, Math.min(1.2, turn / 0.3)));
-			gl.uniform4f(u.uRect as WebGLUniformLocation, ...t.art);
-			cast(relief);
-			gl.bindVertexArray(netMesh.vao);
+			gl.uniform1f(
+				burin.u.uGleam as WebGLUniformLocation,
+				Math.max(-1.2, Math.min(1.2, turn / 0.3)),
+			);
+			gl.uniform2f(burin.u.uView as WebGLUniformLocation, width, height);
+			gl.uniform1f(burin.u.uFine as WebGLUniformLocation, 0.75 * density);
+			// strokes are tested against the depth, the column can stand before her, but leave none of their own
+			const stroke = (layer: number) => {
+				const { vao, n } = cuts[layer] as (typeof cuts)[number];
+				gl.useProgram(burin.at);
+				gl.bindVertexArray(vao);
+				gl.depthMask(false);
+				gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, strip.length / 2, n);
+				gl.depthMask(true);
+			};
+			gl.useProgram(base.at);
+			gl.bindVertexArray(slabMesh.vao);
+			gl.drawElements(gl.TRIANGLES, slabMesh.n, gl.UNSIGNED_SHORT, 0);
+			stroke(2);
 			BOXES.forEach((over, layer) => {
-				gl.uniform1f(u.uLayer as WebGLUniformLocation, layer);
-				gl.uniform4fv(u.uOver as WebGLUniformLocation, over);
+				gl.useProgram(relief.at);
+				gl.uniform1f(relief.u.uLayer as WebGLUniformLocation, layer);
+				gl.uniform4fv(relief.u.uOver as WebGLUniformLocation, over);
+				gl.bindVertexArray(netMesh.vao);
 				gl.drawElements(gl.TRIANGLES, netMesh.n, gl.UNSIGNED_SHORT, 0);
+				stroke(layer);
 			});
 			gl.useProgram(sheet.at);
 			gl.bindVertexArray(sheetMesh.vao);

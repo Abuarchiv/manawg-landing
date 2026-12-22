@@ -1,50 +1,23 @@
-// Carves the depth of the statue of Athena, which turns on the column, and writes it to public/show:
-//   node scripts/depths.mjs [folder for preview pictures]
-// athena-depth.avif is one grey picture of four panels by three: figure, spear, shield and owl, from the back to the
-// front; in the first row their depth with the folds pressed in, under it the outline that says where each layer is,
-// and under that the smooth volume that the light and the engraved lines follow. She is built part by part (the robe a
-// round column, the head an egg, the shield a dished disc well in front of her, an arm a rod that comes forward), and
-// every depth is carried on beyond its outline, so that the net laid over it (relief.ts) is never torn at an edge.
+// Carves the statue of Athena, which turns on the column, and writes it to public/show:
+//   node scripts/depths.mjs
+// athena-depth.avif is one grey picture of two panels by three: the figure with spear and owl, and the shield in front
+// of it; in the first row their depth with the folds pressed in, under it the outline that says where each layer is,
+// and under that the smooth volume that the light falls on. She is built part by part (the robe a round column, the
+// head an egg, the shield a dished disc well in front of her, an arm a rod that comes forward), and every depth is
+// carried on beyond its outline, so that the net laid over it (relief.ts) is never torn at an edge.
+// athena-lines.bin holds the strokes that shade her (scripts/hatch.mjs).
 
+import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { STATUE, shieldConic } from '../src/components/landing/show/carved.ts';
-import { bench, clamp, sharp, write } from './carve.mjs';
+import { bench, clamp, root, write } from './carve.mjs';
+import { hatch } from './hatch.mjs';
 
-const preview = process.argv[2];
-/** Pictures to look at before the map is used: the depth, and the same turned and under a lamp from the upper left. */
-async function look(depths, shapes, { W, H, N, piece, each }) {
-	for (const [name, turn] of [
-		['left', 0.45],
-		['front', 0],
-		['right', -0.45],
-	]) {
-		const near = new Float32Array(N).fill(-1e9);
-		const lit = new Uint8Array(N);
-		depths.forEach((z, k) => {
-			each((x, y, i) => {
-				if (!shapes[k][i] || piece.data[i * piece.info.channels + 1] <= 127) return;
-				const gx = (z[y * W + Math.min(W - 1, x + 3)] - z[y * W + Math.max(0, x - 3)]) / 6;
-				const gy = (z[Math.min(H - 1, y + 3) * W + x] - z[Math.max(0, y - 3) * W + x]) / 6;
-				const n = Math.hypot(gx, gy, 1);
-				const at = Math.round(430 + (x - 430) * Math.cos(turn) + z[i] * Math.sin(turn));
-				const deep = z[i] * Math.cos(turn) - (x - 430) * Math.sin(turn);
-				const light = clamp((0.42 * gx + 0.5 * gy + 0.757) / n);
-				for (let j = y * W + at; j <= y * W + at + 1; j++)
-					if (at >= 0 && at < W - 1 && deep > near[j]) {
-						near[j] = deep;
-						lit[j] = 30 + 225 * light;
-					}
-			});
-		});
-		await sharp(Buffer.from(lit), { raw: { width: W, height: H, channels: 1 } })
-			.png()
-			.toFile(path.join(preview, `athena-${name}.png`));
-	}
-}
+const smooth = (t) => t * t * (3 - 2 * t);
 
 async function athena() {
 	const b = await bench('statue', STATUE.size);
-	const { W, H, N, piece, ink, each, polygon, surface, blur, carryOn } = b;
+	const { W, H, N, ink, each, polygon, surface, blur, carryOn } = b;
 	const { plinth } = STATUE;
 
 	const figure = surface();
@@ -136,9 +109,9 @@ async function athena() {
 		[
 			[505, 362, 30, 44],
 			[575, 462, 60, 42],
-			[612, 592, 105, 34],
-			[655, 690, 165, 28],
-			[695, 730, 192, 26],
+			[612, 592, 95, 34],
+			[655, 690, 138, 28],
+			[695, 730, 162, 26],
 		],
 		1,
 	);
@@ -147,24 +120,15 @@ async function athena() {
 	figure.ball(455, 1318, 62, 26, 110, 40);
 	figure.ball(548, 1322, 42, 20, 100, 36);
 
-	// ---- what stands in front of her ----
-	const spear = surface();
-	const { x: sx, y: sy, slope, foot, half } = STATUE.spear;
+	// ---- the spear beside her: a layer of its own would need her drawn behind it, so it is part of her ----
+	const { x: sx, y: sy, slope, foot, half, z: staff } = STATUE.spear;
 	const shaft = (y) => sx + (y - sy) * slope;
-	spear.rod(
-		[
-			[shaft(20), 20, 72, 17],
-			[shaft(foot), foot, 72, 17],
-		],
-		0.75,
-	);
-	// biome-ignore format: outlines read better as runs of points
-	const tip = polygon(
-		[119, 14], [147, 128], [155, 141], [133, 165], [142, 184], [136, 196], [112, 196], [104, 184],
-		[115, 165], [85, 141], [97, 124],
-	);
-	spear.cushion(tip, 72, 18, 22);
+	/** 1 at the spear, fading to 0 a hand's breadth from it. */
+	const atStaff = (x, y) =>
+		smooth(1 - clamp((Math.abs(x - shaft(y)) - half - 4) / 60)) *
+		smooth(clamp((foot + 60 - y) / 60));
 
+	// ---- what stands in front of her ----
 	const shield = surface();
 	const conic = shieldConic();
 	/** Inside the shield below 0, 0 on its rim, -1 in its middle. */
@@ -175,7 +139,7 @@ async function athena() {
 	// a dished disc, turned away to the right, with a raised border and the head in its middle
 	const disc = (x, y) => {
 		const r = Math.min(1.05, Math.sqrt(Math.max(0, rim(x, y) + 1))); // 0 in the middle, 1 on the edge
-		const lean = 178 - 0.3 * (x - STATUE.shield.x);
+		const lean = 146 - 0.26 * (x - STATUE.shield.x); // leaning on her knee
 		const dome = 52 * (1 - r ** 2);
 		const border = 14 * Math.exp(-(((r - 0.9) / 0.07) ** 2));
 		const head = Math.hypot((x - 712) / 80, (y - 1040) / 130);
@@ -194,7 +158,7 @@ async function athena() {
 		[645, 700], [668, 697], [700, 704], [738, 728], [762, 752], [764, 778], [754, 801], [737, 797],
 		[729, 787], [723, 768], [711, 754], [686, 737], [690, 757], [675, 759], [659, 742], [649, 720],
 	);
-	shield.cushion(fingers, 186, 22, 18);
+	shield.cushion(fingers, 158, 22, 18);
 
 	// biome-ignore format: outlines read better as runs of points
 	const owlShape = polygon(
@@ -204,63 +168,63 @@ async function athena() {
 		[78, 1160], [76, 1138], [84, 1118], [104, 1104],
 	);
 	const owl = surface();
-	owl.cushion(owlShape, 135, 25, 40);
-	owl.ball(137, 1143, 56, 44, 140, 55);
-	owl.rod(
-		[
-			[140, 1195, 140, 46],
-			[95, 1270, 140, 45],
-			[20, 1340, 186, 16],
-		],
-		0.8,
-	);
-	owl.ball(137, 1146, 40, 24, 180, 10); // the face, one flat dish
+	owl.cushion(owlShape, 42, 22, 40);
+	owl.ball(137, 1143, 56, 44, 45, 34);
 
 	// ---- outlines ----
-	const spearShape = Uint8Array.from(spear.z, (z) => (z >= 0 ? 1 : 0));
-	each((x, y, i) => {
-		if (y < foot && Math.abs(x - shaft(y)) < half + 3) spearShape[i] = 1;
-	});
 	const shieldShape = Uint8Array.from(shield.z, (z, i) => (z >= 0 && i < plinth.top * W ? 1 : 0));
-	// The figure is everywhere else above the slab, and a way behind the shield, where relief.ts carries her robe on
+	// The figure is everywhere else above the slab, and a way behind the shield, where her robe goes on
 	const BEHIND = 150;
 	const figureShape = new Uint8Array(N);
 	each((x, y, i) => {
 		const deep = onDisc(x, y) && (x > STATUE.shield.x || rim(x - BEHIND, y) < 0.03);
-		// behind the spear she goes on only where there is cloth or arm on its far side too, not beside bare paper
-		const beyond = [5, 9, 14].some(
-			(by) =>
-				piece.data[(y * W + Math.round(shaft(y) - half - by)) * piece.info.channels + 1] < 128,
-		);
-		const lone = (y < 255 && x < 180) || (Math.abs(x - shaft(y)) < half + 3 && !hand[i] && beyond);
-		figureShape[i] = y >= plinth.top || owlShape[i] || fingers[i] || deep || lone ? 0 : 1;
+		figureShape[i] = y >= plinth.top || fingers[i] || deep ? 0 : 1;
 	});
 
 	// ---- the smooth volumes, and the folds pressed into them ----
-	// (wide, so that the lines of the stone swing round her and do not zigzag from part to part)
-	const volumes = [figure, spear, shield, owl].map((s, i) => blur(carryOn(s.z), [13, 5, 7, 8][i]));
+	// (wide, so that the light swings round her and does not flicker from part to part)
+	const volumes = [figure, shield].map((s, i) => blur(carryOn(s.z), [13, 7][i]));
 	// where the engraver laid more ink than around, the stone lies deeper
 	const near = blur(ink, 7);
 	const wide = blur(ink, 22);
 	const fold = (i) => Math.max(-18, Math.min(18, 55 * (near[i] - wide[i])));
 	const depths = volumes.map((v) => Float32Array.from(v));
+	// the owl and the spear stand out of the figure, and what is round them comes forward with them
+	const front = blur(carryOn(owl.z), 9);
+	const nearOwl = blur(Float32Array.from(owlShape), 34);
 	each((x, y, i) => {
 		// face, head and hands keep their smooth skin
 		const skin = clamp((y - 300) / 60) * Math.max(clamp((x - 150) / 40), clamp((y - 360) / 40));
-		depths[0][i] -= fold(i) * skin;
-		depths[3][i] -= 0.4 * fold(i);
+		depths[0][i] -= fold(i) * skin * (1 - atStaff(x, y));
+		for (const z of [volumes[0], depths[0]]) {
+			z[i] += (staff - z[i]) * atStaff(x, y);
+			z[i] += (front[i] - z[i]) * smooth(clamp(nearOwl[i] * 2.4));
+		}
 	});
 
+	// behind the shield her robe goes on as far forward as it stands at the shield's edge, not round and away: as she
+	// turns, what comes into view there is cloth in shadow and no hole
+	for (let y = STATUE.boxes[1][1] + 130; y < plinth.top; y++) {
+		let edge = 0;
+		while (edge < W && !onDisc(edge, y)) edge++;
+		if (edge === W) continue;
+		for (const z of [volumes[0], depths[0]]) {
+			const held = z[y * W + edge - 24];
+			for (let x = edge - 24; x < W; x++) z[y * W + x] = Math.max(z[y * W + x], held);
+		}
+	}
+
 	const grey = (z) => Float32Array.from(z, (v) => (v + STATUE.zero) / STATUE.step);
-	const shapes = [figureShape, spearShape, shieldShape, owlShape];
-	const outlines = shapes.map((s) => Float32Array.from(s, (v) => v * 255));
+	const outlines = [figureShape, shieldShape].map((s) => Float32Array.from(s, (v) => v * 255));
 	await write(
 		'athena-depth',
 		[...depths.map(grey), ...outlines, ...volumes.map(grey)],
 		b,
 		STATUE.map,
 	);
-	if (preview) await look(depths, shapes, b);
+	const strokes = hatch(b);
+	await writeFile(path.join(root, 'public/show/athena-lines.bin'), Buffer.from(strokes.buffer));
+	process.stdout.write(`athena-lines.bin ${strokes.length / 10} strokes\n`);
 }
 
 await athena();
