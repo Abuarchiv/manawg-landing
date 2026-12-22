@@ -1,13 +1,13 @@
 /** The plate's outline with the hollows inside it closed, a little wider than the lines, in the colour of the night. */
 export function silhouette(canvas: HTMLCanvasElement, img: HTMLImageElement, ground: string) {
 	// Small is enough for an edge that only meets hairlines, and quick to flood
-	const w = 448;
+	const w = 640;
 	const h = Math.round((w * img.naturalHeight) / img.naturalWidth);
 	canvas.width = w;
 	canvas.height = h;
 	const c = canvas.getContext('2d', { willReadFrequently: true });
 	if (!c) return;
-	const margin = 6;
+	const margin = 8.5;
 	// The plate is scaled down once; the copies that widen it are taken from that
 	const small = document.createElement('canvas');
 	small.width = w;
