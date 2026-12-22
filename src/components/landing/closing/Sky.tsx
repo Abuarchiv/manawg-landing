@@ -28,14 +28,14 @@ const WIDE: Record<FigureName, Spot> = {
 	pot: [0.205, 'go', 0.175],
 	broom: [0.805, 'go', 0.18],
 	jug: [0.912, 0.87, 0.14],
-	house: [0.885, 0.04, 0.12],
+	house: [0.915, 0.02, 0.11],
 };
 const NARROW: Record<FigureName, Spot> = {
 	key: [0.8, -0.18, 0.3],
 	pot: [0.13, 'go', 0.23],
 	broom: [0.87, 'go', 0.24],
 	jug: [0.5, -0.25, 0.22],
-	house: [0.19, -0.14, 0.29],
+	house: [0.19, -0.19, 0.29],
 };
 
 interface Body {

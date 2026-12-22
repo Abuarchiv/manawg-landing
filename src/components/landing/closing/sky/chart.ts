@@ -1,5 +1,5 @@
 // The sky itself, printed once: the graduated circle of the atlas, the circles and hour lines around the pole, the
-// ecliptic, the Milky Way in stipple and the field of stars. It turns as a whole (Sky.tsx), so it is never redrawn
+// ecliptic and the field of stars. It turns as a whole (Sky.tsx), so it is never redrawn
 // while the page moves.
 
 import { dist, lens, type Pt, rng, star, TAU } from './ink';
@@ -52,34 +52,6 @@ export function print(c: CanvasRenderingContext2D, ch: Chart) {
 		c.stroke();
 		c.setLineDash([]);
 	};
-
-	// The Milky Way: two shores of stipple along a great arc, with a dark rift between them. It passes
-	// the rider on the side of the horse's head
-	c.save();
-	c.beginPath();
-	c.arc(px, py, r - 18 * u, 0, TAU);
-	c.clip();
-	const via = { x: px + r * 1.05, y: py - r * 0.45, d: r * 1.52 };
-	const bump = (a: number, k: number) =>
-		Math.sin(a * 7 + k) * 0.5 + Math.sin(a * 17 + k * 2.3) * 0.3 + Math.sin(a * 41 + k * 5) * 0.2;
-	const dots = Math.round(Math.min(16000, via.d * 13));
-	c.beginPath();
-	for (let i = 0; i < dots; i++) {
-		const a = 1.35 + random() * 2.3;
-		const shore = random() < 0.56 ? -1 : 1;
-		const spread = (random() + random() + random()) / 3 - 0.5;
-		const off =
-			shore * r * (0.045 + 0.018 * bump(a, shore)) + spread * r * (0.1 + 0.05 * bump(a, 4));
-		const d = via.d + off + r * 0.02 * bump(a, 9);
-		const x = via.x + Math.cos(a) * d;
-		const y = via.y + Math.sin(a) * d;
-		if (x < 0 || y < 0 || x > w || y > h) continue;
-		const s = (0.45 + random() ** 3 * 1) * u;
-		c.moveTo(x + s, y);
-		c.arc(x, y, s, 0, TAU);
-	}
-	c.fill();
-	c.restore();
 
 	// Circles of declination and the tropic
 	circle(r * 0.2, 0.9 * u);
@@ -147,7 +119,7 @@ export function print(c: CanvasRenderingContext2D, ch: Chart) {
 	const count = Math.round((w * h) / (7200 * u * u));
 	for (let i = 0; i < count * 3 && taken.length < count; i++) {
 		const x = random() * w;
-		const y = random() * (h - 12 * u);
+		const y = (12 + random() * (h / u - 24)) * u;
 		const rank = random();
 		const size = rank > 0.965 ? 11 : rank > 0.88 ? 7 : rank > 0.62 ? 4.2 : 0;
 		if (taken.some((p) => dist(p, [x, y]) < (size + 18) * u) || crosses(ch, x, y, (size + 26) * u))
