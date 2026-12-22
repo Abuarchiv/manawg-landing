@@ -18,56 +18,47 @@ export const fr: HomeCopy = {
 		next: 'Vers la première image',
 	},
 	film: {
-		lines: [
-			'Vos anciennes listes vous suivent',
-			'Chacun porte sa part',
-			'Quatre dieux montrent l’appli',
-			'Une maison pour tous',
-			'Même les dieux partagent la cuisine',
-			'ManaWG arrive sur votre téléphone',
-		],
-		notes: [
-			'ManaWG importe les dépenses de Splitwise, Splid et Settle Up au format CSV.',
-			'Vous répartissez les dépenses à parts égales, au prorata ou au montant. La prochaine tâche va à la personne qui en a le moins sur les bras.',
-		],
-		statement:
-			'ManaWG est l’appli de votre coloc. Elle retient qui paie, qui fait les courses et qui fait le ménage. Il y a aussi un calendrier, un tableau d’affichage et un chat. Le code source est ouvert.',
-		olympus:
-			'Zeus paie l’huile d’olive, Héra achète le fromage, Dionysos oublie de descendre les bouteilles vides. Noter tout ça, c’est à vous. En fin de mois, on sait qui doit quoi à qui.',
-	},
-	show: {
-		facts: [
-			{
-				name: 'Les dépenses',
-				text: 'La personne qui a payé note la dépense. ManaWG calcule qui doit combien à qui et enregistre chaque mois les frais fixes comme le loyer.',
-			},
-			{
-				name: 'La liste de courses',
-				text: 'Toute la coloc y écrit. ManaWG propose ce que vous achetez souvent, et les stocks qui baissent s’y ajoutent tout seuls.',
-			},
-			{
-				name: 'Le planning ménage',
-				text: 'ManaWG tient compte de l’effort et fait tourner chaque tâche tout seul. Les absents passent leur tour.',
-			},
-			{
-				name: 'Le tableau d’affichage',
-				text: 'Les demandes, les questions et les annonces y restent jusqu’à ce qu’elles soient réglées. Pour tout le reste, il y a le chat.',
-			},
-			{
-				name: 'Le calendrier',
-				text: 'Vous y voyez les événements et les tâches ménagères, vous êtes prévenus la veille et tout s’ajoute à votre téléphone via iCal.',
-			},
-			{
-				name: 'Le bilan du mois',
-				text: 'Il arrive à la fin de chaque mois, aussi par e-mail. Vous payez en espèces ou par virement, et l’appli enregistre le règlement.',
-			},
-		],
-		end: {
-			name: 'Tout en une appli',
-			text: 'ManaWG tourne dans le navigateur de tous les téléphones, gratuitement et sans pub. L’appli elle-même n’existe qu’en anglais, en allemand et en espagnol.',
+		banquet: {
+			title: 'Même les dieux partagent la cuisine',
+			text: 'Zeus paie l’huile d’olive, Héra achète le fromage, Dionysos oublie de descendre les bouteilles vides. Noter tout ça, c’est à vous. En fin de mois, on sait qui doit quoi à qui.',
+		},
+		house: {
+			title: 'Une maison pour tous',
+			text: 'Vous répartissez les dépenses à parts égales, au prorata ou au montant. La prochaine tâche va à la personne qui en a le moins sur les bras.',
+		},
+		ship: {
+			title: 'Vos anciennes listes vous suivent',
+			text: 'ManaWG importe les dépenses de Splitwise, Splid et Settle Up au format CSV.',
 		},
 	},
+	show: [
+		{
+			name: 'Les dépenses',
+			text: 'La personne qui a payé note la dépense. ManaWG calcule qui doit combien à qui et enregistre chaque mois les frais fixes comme le loyer.',
+		},
+		{
+			name: 'La liste de courses',
+			text: 'Toute la coloc y écrit. ManaWG propose ce que vous achetez souvent, et les stocks qui baissent s’y ajoutent tout seuls.',
+		},
+		{
+			name: 'Le planning ménage',
+			text: 'ManaWG tient compte de l’effort et fait tourner chaque tâche tout seul. Les absents passent leur tour.',
+		},
+		{
+			name: 'Le tableau d’affichage',
+			text: 'Les demandes, les questions et les annonces y restent jusqu’à ce qu’elles soient réglées. Pour tout le reste, il y a le chat.',
+		},
+		{
+			name: 'Le calendrier',
+			text: 'Vous y voyez les événements et les tâches ménagères, vous êtes prévenus la veille et tout s’ajoute à votre téléphone via iCal.',
+		},
+		{
+			name: 'Le bilan du mois',
+			text: 'Il arrive à la fin de chaque mois, aussi par e-mail. Vous payez en espèces ou par virement, et l’appli enregistre le règlement.',
+		},
+	],
 	install: {
+		title: 'ManaWG arrive sur votre téléphone',
 		lead: 'ManaWG n’a pas besoin d’un store. Vous ouvrez app.manawg.com et mettez l’appli sur votre écran d’accueil.',
 		ways: [
 			{
@@ -112,16 +103,7 @@ export const fr: HomeCopy = {
 			'Avec le moins de paiements possible. Vous notez les dépenses communes en euros et les répartissez entre les personnes concernées. ManaWG montre qui doit combien à qui et propose comment régler. Le paiement se fait en dehors de l’appli.',
 		],
 	],
-	questions: {
-		title: 'Demandez au sphinx',
-		short: [
-			'Avec un lien d’invitation.',
-			'Non.',
-			'Rien.',
-			'La personne qui a le moins à faire.',
-			'Avec le moins de paiements possible.',
-		],
-	},
+	faqTitle: 'Demandez au sphinx',
 	finale: {
 		title: ['Posez vos', 'valises'],
 		create: 'Créer une coloc',

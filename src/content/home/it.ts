@@ -18,56 +18,47 @@ export const it: HomeCopy = {
 		next: 'Alla prima immagine',
 	},
 	film: {
-		lines: [
-			'Le vecchie liste vengono con voi',
-			'Ognuno porta la sua parte',
-			'Quattro dèi mostrano l’app',
-			'Una casa per tutti',
-			'Anche gli dèi dividono la cucina',
-			'Come portare ManaWG sul telefono',
-		],
-		notes: [
-			'ManaWG importa le spese da Splitwise, Splid e Settle Up in formato CSV.',
-			'Le spese si dividono in parti uguali, per quote o per importo. Il prossimo compito tocca a chi ha meno da fare.',
-		],
-		statement:
-			'ManaWG è l’app per la vostra casa. Tiene il conto di chi paga, chi fa la spesa e chi pulisce. Ci sono anche calendario, bacheca e chat. Il codice sorgente è aperto.',
-		olympus:
-			'Zeus paga l’olio d’oliva, Era compra il formaggio, Dioniso si scorda di portare giù il vetro. Le spese però le segnate voi. A fine mese si sa chi deve cosa a chi.',
-	},
-	show: {
-		facts: [
-			{
-				name: 'Le spese',
-				text: 'Chi ha pagato inserisce la spesa. ManaWG calcola chi deve quanto a chi e registra ogni mese le spese fisse come l’affitto.',
-			},
-			{
-				name: 'La lista della spesa',
-				text: 'Ci scrive tutta la casa. ManaWG suggerisce quello che comprate spesso, e le scorte in esaurimento ci finiscono da sole.',
-			},
-			{
-				name: 'Il piano pulizie',
-				text: 'ManaWG tiene conto dell’impegno di ogni compito e lo passa da solo a chi tocca dopo. Chi è assente viene saltato.',
-			},
-			{
-				name: 'La bacheca',
-				text: 'Richieste, domande e avvisi restano qui finché non sono risolti. Per tutto il resto c’è la chat.',
-			},
-			{
-				name: 'Il calendario',
-				text: 'Vedete appuntamenti e pulizie, ricevete un promemoria il giorno prima e con iCal li avete nel calendario del telefono.',
-			},
-			{
-				name: 'Il rendiconto',
-				text: 'Arriva a ogni fine mese, anche per e-mail. Si paga in contanti o con bonifico, e l’app segna il conto come saldato.',
-			},
-		],
-		end: {
-			name: 'Tutto in un’app',
-			text: 'ManaWG funziona nel browser di ogni telefono, gratis e senza pubblicità. L’app è disponibile solo in inglese, tedesco e spagnolo.',
+		banquet: {
+			title: 'Anche gli dèi dividono la cucina',
+			text: 'Zeus paga l’olio d’oliva, Era compra il formaggio, Dioniso si scorda di portare giù il vetro. Le spese però le segnate voi. A fine mese si sa chi deve cosa a chi.',
+		},
+		house: {
+			title: 'Una casa per tutti',
+			text: 'Le spese si dividono in parti uguali, per quote o per importo. Il prossimo compito tocca a chi ha meno da fare.',
+		},
+		ship: {
+			title: 'Le vecchie liste vengono con voi',
+			text: 'ManaWG importa le spese da Splitwise, Splid e Settle Up in formato CSV.',
 		},
 	},
+	show: [
+		{
+			name: 'Le spese',
+			text: 'Chi ha pagato inserisce la spesa. ManaWG calcola chi deve quanto a chi e registra ogni mese le spese fisse come l’affitto.',
+		},
+		{
+			name: 'La lista della spesa',
+			text: 'Ci scrive tutta la casa. ManaWG suggerisce quello che comprate spesso, e le scorte in esaurimento ci finiscono da sole.',
+		},
+		{
+			name: 'Il piano pulizie',
+			text: 'ManaWG tiene conto dell’impegno di ogni compito e lo passa da solo a chi tocca dopo. Chi è assente viene saltato.',
+		},
+		{
+			name: 'La bacheca',
+			text: 'Richieste, domande e avvisi restano qui finché non sono risolti. Per tutto il resto c’è la chat.',
+		},
+		{
+			name: 'Il calendario',
+			text: 'Vedete appuntamenti e pulizie, ricevete un promemoria il giorno prima e con iCal li avete nel calendario del telefono.',
+		},
+		{
+			name: 'Il rendiconto',
+			text: 'Arriva a ogni fine mese, anche per e-mail. Si paga in contanti o con bonifico, e l’app segna il conto come saldato.',
+		},
+	],
 	install: {
+		title: 'Come portare ManaWG sul telefono',
 		lead: 'ManaWG non ha bisogno di uno store. Aprite app.manawg.com e mettete l’app nella schermata Home.',
 		ways: [
 			{
@@ -112,16 +103,7 @@ export const it: HomeCopy = {
 			'Con il minor numero di pagamenti. Inserite le spese comuni in euro e dividetele tra le persone coinvolte. ManaWG mostra chi deve quanto a chi e propone come pareggiare i conti. Si paga fuori dall’app.',
 		],
 	],
-	questions: {
-		title: 'Chiedete alla sfinge',
-		short: [
-			'Con un link d’invito.',
-			'No.',
-			'Niente.',
-			'Chi ha meno da fare.',
-			'Con il minor numero di pagamenti.',
-		],
-	},
+	faqTitle: 'Chiedete alla sfinge',
 	finale: { title: ['Entrate', 'in casa'], create: 'Crea una casa', invite: 'Entra in una casa' },
 	footer: {
 		copyright: '© 2026 ManaWG',

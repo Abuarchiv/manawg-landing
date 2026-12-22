@@ -1,4 +1,4 @@
-/* The end of the page: the riddles (Riddles.module.css), then the night */
+/* The end of the page: the questions (Questions.module.css), then the night */
 .closing {
 	position: relative;
 }
@@ -11,7 +11,7 @@
 	margin-left: calc(50% - 50 * var(--u));
 	margin-top: calc(-4 * var(--u));
 }
-/* The night: the rider over the title, the footer in the same block of ink */
+/* The night: the title, and the footer in the same block of ink */
 .night {
 	display: flow-root;
 	overflow: clip;
@@ -25,22 +25,12 @@
 	padding: calc(8 * var(--u)) 0 calc(4 * var(--u));
 	text-align: center;
 }
-.stage {
-	align-self: flex-start;
-}
 .finale:focus {
 	outline: none;
 }
 .invite {
-	margin-top: calc(3 * var(--u));
 	font-size: calc(8 * var(--u));
 	line-height: 0.94;
-}
-/* A wide window has a sprig at either side: a long title takes two rows between them */
-@media (min-aspect-ratio: 4 / 5) {
-	.invite {
-		max-width: calc(80 * var(--u));
-	}
 }
 .go {
 	display: flex;
@@ -135,10 +125,6 @@
 	column-gap: var(--sp-28);
 }
 @media (max-aspect-ratio: 4 / 5), (max-width: 760px) {
-	/* A narrow window has no margins beside the rider: the constellations stand in the sky over her */
-	.finale {
-		padding-top: 44vw;
-	}
 	.columns {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}

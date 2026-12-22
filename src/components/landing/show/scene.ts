@@ -1,17 +1,17 @@
 // The way down the column, as one function of the scroll: at(q) is the whole picture at the place q.
 //
 // q counts stations. At -1 the statue on top of the column stands in the clouds, at 0 to 5 the six things the app does
-// pass by, at 6 the foot of the column is reached. The eye flies: it looks up the shaft, down it, stands far off and
-// right in front of the stone, and never the same way twice. Nothing here keeps state: the same place in the page is
-// always the same picture, forwards and backwards.
+// pass by, and with the last of them the foot of the column is reached. The eye flies: it looks up the shaft, down it,
+// stands far off and right in front of the stone, and never the same way twice. Nothing here keeps state: the same place
+// in the page is always the same picture, forwards and backwards.
 
 import { gaze, type Shot, type Stone, type Thing, type Vec3 } from './gl';
 import { ART } from './sheets';
-import { clamp, ease, flight, type Lang, NARROW, settle, stage, TAU } from './stage';
-import { type Figure, FLOOD, lead, plate, SIDES, STATIONS, statue } from './stations';
+import { clamp, ease, flight, type Lang, NARROW, stage, TAU } from './stage';
+import { type Figure, lead, plate, SIDES, STATIONS, statue } from './stations';
 
 const FIRST = -1.4;
-const LAST = 6.6;
+const LAST = 5.45;
 
 // ---- the stone ----
 const RADIUS = 1.42;
@@ -25,7 +25,7 @@ export const STONE: Stone = {
 	radius: RADIUS,
 	per: PER,
 	top: 1.35,
-	foot: -(6.02 * DOWN),
+	foot: -(5.02 * DOWN),
 	above: [
 		[1.87, 0],
 		[1.87, 1.02, 'leaves'],
@@ -66,8 +66,10 @@ export const STONE: Stone = {
 		[-1.34, 1.84],
 		[-1.34, 2.1, 'key'],
 		[-1.72, 2.1],
-		[-1.72, 2.42, 'flutes'],
-		[-6, 2.42],
+		[-1.72, 2.42],
+		[-2.02, 2.42],
+		[-2.02, 2.78],
+		[-2.4, 2.78],
 	],
 };
 
@@ -81,21 +83,19 @@ const WIDE: readonly (readonly number[])[] = [
 	[2, 7.6, 0, 0.25, -0.4, -0.16, 0.45, 0, 0.88],
 	[3, 3.05, 0, 0, 0.02, -0.07, -0.51, 0, 0.8],
 	[4, 8.5, 0, 0.3, -0.12, 0, 0.36, 0, 0.62],
-	[5, 6.4, 0, -0.2, 0.1, 0.62, -0.4, 0, 0.74],
-	[6, 6.6, 0.4, 0.3, -0.3, 0, 0.36, -0.3, 0.8],
-	[7.2, 6, 0.8, 0.34, -0.34, 0, 0.36, -0.3, 0.8],
+	[5, 10.5, 0.2, -0.3, 0.12, 0, -0.36, 0, 0.74], // the foot stands whole in the window, for here the stage is let go
+	[6, 10.5, 0.2, -0.34, 0.12, 0, -0.36, 0, 0.74],
 ];
 const TALL: readonly (readonly number[])[] = [
 	[-2.2, 15, 0.6, 0.1, 0.12, 0, 0, -0.2, 0.62],
-	[-1, 9.2, 1.9, -0.12, -0.2, 0, 0, -0.05, 0.62],
+	[-1, 8.3, 1.9, -0.12, -0.2, 0, 0, 0.02, 0.62],
 	[0, 8, 0.6, 0.35, -0.72, -0.05, 0.2, -0.35, 0.86],
 	[1, 10.5, -0.6, -0.4, 0.86, 0.1, -0.1, -0.25, 0.9],
 	[2, 10.5, 0, 0.25, -0.36, -0.14, 0, -0.3, 0.84],
 	[3, 4.4, 0, 0, 0.02, -0.07, -0.1, -0.3, 0.8],
 	[4, 14, 0, 0.3, -0.12, 0, 0, -0.3, 0.62],
-	[5, 11, 0, -0.2, 0.1, 0.62, 0, -0.3, 0.74],
-	[6, 11, 0.4, 0.3, -0.3, 0, 0, -0.4, 0.8],
-	[7.2, 9, 0.8, 0.34, -0.34, 0, 0, -0.4, 0.8],
+	[5, 15, 0.2, -0.3, 0.12, 0, 0, -0.3, 0.74],
+	[6, 15, 0.2, -0.34, 0.12, 0, 0, -0.3, 0.74],
 ];
 /** The sky: figure, width, station at whose height it hangs, place across, height, depth. */
 const SKY: readonly (readonly [Figure, number, number, number, number, number])[] = [
@@ -118,13 +118,11 @@ const SKY: readonly (readonly [Figure, number, number, number, number, number])[
 	['wolke', 9, 4, 7.6, -2.6, -6],
 	['flocke', 3.4, 4, 5.2, 2.7, -5],
 	['bank', 12, 4, 0, -3.6, -4.5],
-	['wolke', 10, 5, -7.5, -2.2, -6],
-	['flocke', 3.4, 5, 1.8, 3.8, -5],
-	['bank', 11, 5, 5.6, -4.4, -5],
-	['wolke', 11, 6, -7.4, 0.4, -7],
-	['wolke', 10, 6, 7.2, 0.6, -6],
-	['bank', 6, 6, -2.9, -1.75, 1.5],
-	['bank', 5, 6, 2.6, -1.9, 1.7],
+	['wolke', 9, 5, -7.5, 1.6, -6],
+	['flocke', 3.4, 5, 3.8, 3.8, -5],
+	['wolke', 10, 5, 7.4, 0.2, -6],
+	['bank', 7, 5, -2.9, -1.8, 1.6],
+	['bank', 6, 5, 2.7, -1.9, 2],
 ];
 
 // ---- the held beat ----
@@ -150,7 +148,8 @@ const held = (s: number) => {
 /** The place q of the way and how far the statue has turned (0 to 1), at the scroll s of a way that is long window
  * heights. */
 export const paced = (s: number, long: number) => ({
-	q: FIRST + ((s - held(s)) / (long - HELD)) * (LAST - FIRST),
+	// until the stage sticks she comes in with the page, as every plate does
+	q: FIRST + (Math.max(0, s - held(s)) / (long - HELD)) * (LAST - FIRST),
 	turned: ease(-0.2, 0.78, s),
 });
 
@@ -174,7 +173,7 @@ function aside(
 	const y = along(3) / high + shot.shift[1];
 	let by = 0;
 	SIDES.forEach((side, i) => {
-		const there = ease(-0.72, -0.42, q - i) * (i === 6 ? 1 : 1 - ease(0.4, 0.7, q - i));
+		const there = ease(-0.72, -0.42, q - i) * (i === 5 ? 1 : 1 - ease(0.4, 0.7, q - i));
 		const level = 1 - ease(0, 0.4, Math.abs(y) - (0.4 * h) / high - 0.17 * aspect);
 		const [near, far] = [side * x - w / 2 / wide, side * x + w / 2 / wide]; // the words stand from -1 to -0.3
 		const room = at[0] * side < 0 ? Math.min(0, -1.05 - far) : Math.max(0, -0.3 - near);
@@ -190,7 +189,6 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, turned = 1, 
 	const narrow = aspect < NARROW;
 	const low = narrow ? Math.max(0, head - 0.28) : 0;
 	const reach = ease(-0.8, -0.28, q); // before the first words the statue has the window to itself
-	const early = narrow ? 0.3 * (1 - ease(-2.2, -1.42, q)) : 0; // on a tall window she comes up right under the title
 	const [dist, look, yaw, pitch, roll, x, y, fov] = flight(narrow ? TALL : WIDE, q, 0.35) as [
 		number,
 		number,
@@ -202,11 +200,9 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, turned = 1, 
 		number,
 	];
 	const turn = q * SPIN;
-	const night = q >= 4 + FLOOD;
-	const next = Math.min(6, Math.max(0, Math.round(q)));
-	const side = SIDES[next] as number;
+	const next = Math.min(5, Math.max(0, Math.round(q)));
 	// The sky makes room as the words roll in, and closes as they roll out (Show.tsx)
-	const there = ease(-0.5, -0.42, q - next) * (next === 6 ? 1 : 1 - ease(0.4, 0.5, q - next));
+	const there = ease(-0.5, -0.42, q - next) * (next === 5 ? 1 : 1 - ease(0.4, 0.5, q - next));
 	const shot: Omit<Shot, 'things'> = {
 		turn,
 		dist: narrow ? dist : dist * Math.max(1, 1.6 / aspect), // as wide beside the words in every window
@@ -215,15 +211,11 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, turned = 1, 
 		pitch,
 		roll,
 		look: [0, look, 0],
-		shift: [x, y + early - 2 * low * reach],
+		shift: [x, y - 2 * low * reach],
 		fade: narrow
 			? [0.6 - low + (0.5 + low) * (1 - reach), 0.7 - low + (0.5 + low) * (1 - reach)]
 			: [0, 0],
-		night,
-		dawn: night ? settle(4 + FLOOD, 4.6, q) : 1,
-		words: narrow
-			? [0.5, 0.84 - low / 2, 0.46, 0.12 + low / 2, there]
-			: [0.5 - 0.325 * side, 0.5, 0.165, 0.085 * aspect, there],
+		words: narrow ? [0.5, 0.84 - low / 2, 0.46, 0.12 + low / 2, there] : [0, 0, 0, 0, 0], // the sky draws aside (aside)
 	};
 	const things: Thing[] = [];
 	const { frame } = gaze(shot);
@@ -237,25 +229,17 @@ export function at(q: number, aspect: number, lang: Lang, head = 0, turned = 1, 
 			ends: narrow,
 		});
 	}
-	if (night) {
-		const size = 60 * Math.max(1, aspect);
-		const sky = { w: size, h: size, r: 0, d: 0, front: 'stars', back: 'stars', shade: 0 } as const;
-		things.push({ kind: 'slab', ...sky, ...view.over(0, 0, 60), ends: true });
-	}
 	for (const [name, w, station, cx, cy, cz] of SKY)
-		if (Math.abs(q - station) < 1.7 && night === station > 4) {
-			// as the night falls its clouds draw in from the sides
-			const far = Math.sign(cx) * 14 * (1 - shot.dawn);
-			const place: Vec3 = [cx * (narrow ? 0.7 : 1) + far, cy + (q - station) * DOWN, cz];
+		if (Math.abs(q - station) < 1.7) {
+			const place: Vec3 = [cx * (narrow ? 0.7 : 1), cy + (q - station) * DOWN, cz];
 			const at = narrow ? place : aside(shot, aspect, q, w, w / ART[name][4], place);
 			things.push({ ...plate(name, w, { at, frame }), ends: true });
 		}
 	const main = lead(q, view);
 	STATIONS.forEach((station, i) => {
 		const t = q - i;
-		if (Math.abs(t) > 0.82 && !(i === 6 && t > 0)) return;
-		if (night !== i > 4) return;
-		station(t, things, stage(shot, aspect, SIDES[i] as number, low), main, lang);
+		if (Math.abs(t) < 0.82)
+			station(t, things, stage(shot, aspect, SIDES[i] as number, low), main, lang);
 	});
 	things.push(main);
 	return { ...shot, things };

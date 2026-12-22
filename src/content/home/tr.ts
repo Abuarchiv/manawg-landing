@@ -18,56 +18,47 @@ export const tr: HomeCopy = {
 		next: 'İlk resme geç',
 	},
 	film: {
-		lines: [
-			'Eski listeleriniz de taşınır',
-			'Herkes payına düşeni yapar',
-			'Dört tanrı anlatıyor',
-			'Herkes için bir ev',
-			'Tanrılar da mutfağı paylaşır',
-			'ManaWG telefona böyle yüklenir',
-		],
-		notes: [
-			'Splitwise, Splid ve Settle Up’taki giderlerinizi CSV dosyasıyla ManaWG’ye aktarırsınız.',
-			'Giderleri eşit, paya göre ya da tutara göre bölüştürürsünüz. Sıradaki görevi o anda en az işi olan üstlenir.',
-		],
-		statement:
-			'ManaWG, ortak eviniz için bir uygulama. Kimin ödediğini, kimin alışverişe çıktığını, kimin temizlik yaptığını not eder. Takvim, pano ve sohbet de içinde. Kaynak kodu açıktır.',
-		olympus:
-			'Zeus zeytinyağını öder, Hera peyniri alır, Dionysos cam şişeleri geri dönüşüme götürmeyi unutur. Kayıtları kendiniz girersiniz. Ay sonunda kimin kime ne kadar borcu olduğu ortadadır.',
-	},
-	show: {
-		facts: [
-			{
-				name: 'Giderler',
-				text: 'Parayı ödeyen gideri kaydeder. Kimin kime ne kadar borcu olduğunu ManaWG hesaplar, kira gibi sabit giderleri de her ay kendisi kaydeder.',
-			},
-			{
-				name: 'Alışveriş listesi',
-				text: 'Herkesindir. Sık aldıklarınızı ManaWG önerir, azalan ürünler listeye kendiliğinden eklenir.',
-			},
-			{
-				name: 'Temizlik çizelgesi',
-				text: 'İşin yükü de hesaba katılır, her görev kendiliğinden sıradakine geçer. Uzakta olarak işaretlenen atlanır.',
-			},
-			{
-				name: 'Pano',
-				text: 'İstekler, sorular ve duyurular halledilene kadar burada durur. Geri kalan her şey için sohbet var.',
-			},
-			{
-				name: 'Takvim',
-				text: 'Etkinlikler ve temizlik işleri burada görünür, bir gün önce hatırlatılır ve iCal ile telefonunuzun takvimine gelir.',
-			},
-			{
-				name: 'Aylık hesap özeti',
-				text: 'Her ayın sonunda gelir, e-postayla da. Nakit ya da havaleyle ödersiniz, uygulama ödemeyi kaydeder.',
-			},
-		],
-		end: {
-			name: 'Hepsi tek uygulamada',
-			text: 'ManaWG her telefonda tarayıcıdan çalışır. Ücretsizdir, reklamı yoktur. Uygulamanın dilleri şimdilik İngilizce, Almanca ve İspanyolca.',
+		banquet: {
+			title: 'Tanrılar da mutfağı paylaşır',
+			text: 'Zeus zeytinyağını öder, Hera peyniri alır, Dionysos cam şişeleri geri dönüşüme götürmeyi unutur. Kayıtları kendiniz girersiniz. Ay sonunda kimin kime ne kadar borcu olduğu ortadadır.',
+		},
+		house: {
+			title: 'Herkes için bir ev',
+			text: 'Giderleri eşit, paya göre ya da tutara göre bölüştürürsünüz. Sıradaki görevi o anda en az işi olan üstlenir.',
+		},
+		ship: {
+			title: 'Eski listeleriniz de taşınır',
+			text: 'Splitwise, Splid ve Settle Up’taki giderlerinizi CSV dosyasıyla ManaWG’ye aktarırsınız.',
 		},
 	},
+	show: [
+		{
+			name: 'Giderler',
+			text: 'Parayı ödeyen gideri kaydeder. Kimin kime ne kadar borcu olduğunu ManaWG hesaplar, kira gibi sabit giderleri de her ay kendisi kaydeder.',
+		},
+		{
+			name: 'Alışveriş listesi',
+			text: 'Herkesindir. Sık aldıklarınızı ManaWG önerir, azalan ürünler listeye kendiliğinden eklenir.',
+		},
+		{
+			name: 'Temizlik çizelgesi',
+			text: 'İşin yükü de hesaba katılır, her görev kendiliğinden sıradakine geçer. Uzakta olarak işaretlenen atlanır.',
+		},
+		{
+			name: 'Pano',
+			text: 'İstekler, sorular ve duyurular halledilene kadar burada durur. Geri kalan her şey için sohbet var.',
+		},
+		{
+			name: 'Takvim',
+			text: 'Etkinlikler ve temizlik işleri burada görünür, bir gün önce hatırlatılır ve iCal ile telefonunuzun takvimine gelir.',
+		},
+		{
+			name: 'Aylık hesap özeti',
+			text: 'Her ayın sonunda gelir, e-postayla da. Nakit ya da havaleyle ödersiniz, uygulama ödemeyi kaydeder.',
+		},
+	],
 	install: {
+		title: 'ManaWG telefona böyle yüklenir',
 		lead: 'ManaWG için mağaza gerekmez. app.manawg.com adresini açar, uygulamayı ana ekrana eklersiniz.',
 		ways: [
 			{
@@ -112,16 +103,7 @@ export const tr: HomeCopy = {
 			'En az sayıda ödemeyle. Ortak giderleri euro cinsinden girer ve katılanlar arasında bölüştürürsünüz. ManaWG kimin kime ne kadar borcu olduğunu gösterir ve nasıl kapatacağınızı önerir. Ödeme uygulamanın dışında yapılır.',
 		],
 	],
-	questions: {
-		title: 'Sfenks’e sorun',
-		short: [
-			'Davet bağlantısıyla.',
-			'Hayır.',
-			'Ücretsiz.',
-			'En az işi olan.',
-			'En az sayıda ödemeyle.',
-		],
-	},
+	faqTitle: 'Sfenks’e sorun',
 	finale: { title: ['Eve', 'taşının'], create: 'Ortak ev kurun', invite: 'Ortak eve katılın' },
 	footer: {
 		copyright: '© 2026 ManaWG',

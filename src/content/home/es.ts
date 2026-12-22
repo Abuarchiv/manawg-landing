@@ -18,56 +18,47 @@ export const es: HomeCopy = {
 		next: 'Ir a la primera imagen',
 	},
 	film: {
-		lines: [
-			'Vuestras listas también se mudan',
-			'Cada uno carga con su parte',
-			'Cuatro dioses enseñan la app',
-			'Una casa para todos',
-			'Hasta los dioses comparten cocina',
-			'Así llega ManaWG al móvil',
-		],
-		notes: [
-			'ManaWG importa los gastos de Splitwise, Splid y Settle Up desde un CSV.',
-			'Los gastos se reparten a partes iguales, por partes o por importe. La próxima tarea le toca a quien menos tenga encima.',
-		],
-		statement:
-			'ManaWG es la app para vuestro piso. Apunta quién paga, quién hace la compra y quién limpia. Además hay calendario, tablón y chat. El código fuente es abierto.',
-		olympus:
-			'Zeus paga el aceite de oliva, Hera compra el queso, Dioniso se olvida de bajar el vidrio. Apuntarlo ya es cosa vuestra. A fin de mes se ve quién le debe qué a quién.',
-	},
-	show: {
-		facts: [
-			{
-				name: 'Los gastos',
-				text: 'Quien ha pagado lo apunta. ManaWG calcula quién debe cuánto a quién y apunta cada mes los gastos fijos, como el alquiler.',
-			},
-			{
-				name: 'La lista de la compra',
-				text: 'Todo el piso escribe en ella. ManaWG propone lo que compráis a menudo, y lo que se acaba se apunta solo.',
-			},
-			{
-				name: 'El plan de limpieza',
-				text: 'ManaWG tiene en cuenta el esfuerzo y pasa cada tarea al siguiente sin que nadie lo pida. Al que está ausente se le salta.',
-			},
-			{
-				name: 'El tablón',
-				text: 'Aquí quedan las peticiones, preguntas y avisos hasta que se resuelven. Para todo lo demás está el chat.',
-			},
-			{
-				name: 'El calendario',
-				text: 'Veis las citas y las tareas de limpieza, recibís un aviso el día antes y podéis añadirlo todo al móvil por iCal.',
-			},
-			{
-				name: 'El resumen mensual',
-				text: 'Llega cada mes, también por correo. Pagáis en efectivo o por transferencia y la app anota el pago.',
-			},
-		],
-		end: {
-			name: 'Todo en una app',
-			text: 'ManaWG funciona en el navegador de cualquier móvil. Es gratis y no tiene publicidad.',
+		banquet: {
+			title: 'Hasta los dioses comparten cocina',
+			text: 'Zeus paga el aceite de oliva, Hera compra el queso, Dioniso se olvida de bajar el vidrio. Apuntarlo ya es cosa vuestra. A fin de mes se ve quién le debe qué a quién.',
+		},
+		house: {
+			title: 'Una casa para todos',
+			text: 'Los gastos se reparten a partes iguales, por partes o por importe. La próxima tarea le toca a quien menos tenga encima.',
+		},
+		ship: {
+			title: 'Vuestras listas también se mudan',
+			text: 'ManaWG importa los gastos de Splitwise, Splid y Settle Up desde un CSV.',
 		},
 	},
+	show: [
+		{
+			name: 'Los gastos',
+			text: 'Quien ha pagado lo apunta. ManaWG calcula quién debe cuánto a quién y apunta cada mes los gastos fijos, como el alquiler.',
+		},
+		{
+			name: 'La lista de la compra',
+			text: 'Todo el piso escribe en ella. ManaWG propone lo que compráis a menudo, y lo que se acaba se apunta solo.',
+		},
+		{
+			name: 'El plan de limpieza',
+			text: 'ManaWG tiene en cuenta el esfuerzo y pasa cada tarea al siguiente sin que nadie lo pida. Al que está ausente se le salta.',
+		},
+		{
+			name: 'El tablón',
+			text: 'Aquí quedan las peticiones, preguntas y avisos hasta que se resuelven. Para todo lo demás está el chat.',
+		},
+		{
+			name: 'El calendario',
+			text: 'Veis las citas y las tareas de limpieza, recibís un aviso el día antes y podéis añadirlo todo al móvil por iCal.',
+		},
+		{
+			name: 'El resumen mensual',
+			text: 'Llega cada mes, también por correo. Pagáis en efectivo o por transferencia y la app anota el pago.',
+		},
+	],
 	install: {
+		title: 'Así llega ManaWG al móvil',
 		lead: 'ManaWG no necesita tienda de aplicaciones. Abrís app.manawg.com y ponéis la app en la pantalla de inicio.',
 		ways: [
 			{
@@ -112,16 +103,7 @@ export const es: HomeCopy = {
 			'Con el menor número de pagos posible. Apuntáis los gastos comunes y los repartís entre quienes participan. ManaWG muestra quién debe cuánto a quién, en euros, y propone cómo saldarlo. El pago se hace fuera de la app.',
 		],
 	],
-	questions: {
-		title: 'Preguntad a la esfinge',
-		short: [
-			'Con un enlace de invitación.',
-			'No.',
-			'Nada.',
-			'Quien menos tenga encima.',
-			'Con el menor número de pagos posible.',
-		],
-	},
+	faqTitle: 'Preguntad a la esfinge',
 	finale: { title: ['Mudaos', 'juntos'], create: 'Crear piso', invite: 'Unirse a un piso' },
 	footer: {
 		copyright: '© 2026 ManaWG',

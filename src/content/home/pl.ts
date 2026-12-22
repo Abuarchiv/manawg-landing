@@ -18,56 +18,47 @@ export const pl: HomeCopy = {
 		next: 'Do pierwszego obrazu',
 	},
 	film: {
-		lines: [
-			'Wasze stare listy jadą z wami',
-			'Każdy dźwiga swoją część',
-			'Czterej bogowie pokazują aplikację',
-			'Dom dla wszystkich',
-			'Nawet bogowie dzielą kuchnię',
-			'Tak ManaWG trafia na telefon',
-		],
-		notes: [
-			'ManaWG wczytuje wydatki ze Splitwise, Splid i Settle Up jako pliki CSV.',
-			'Wydatki dzielicie po równo, według udziałów albo ustalonych kwot. Obowiązki dostaje ten, kto ma teraz najmniej na głowie.',
-		],
-		statement:
-			'ManaWG to aplikacja dla waszego mieszkania. Pilnuje, kto płaci, kto robi zakupy i kto sprząta. Do tego kalendarz, tablica ogłoszeń i czat. Kod źródłowy jest otwarty.',
-		olympus:
-			'Zeus płaci za oliwę, Hera kupuje ser, Dionizos zapomina wynieść butelki. Wpisywać musicie sami. Na koniec miesiąca wiadomo, kto komu ile wisi.',
-	},
-	show: {
-		facts: [
-			{
-				name: 'Wydatki',
-				text: 'Kto zapłacił, ten wpisuje wydatek. ManaWG liczy, kto komu ile wisi, i co miesiąc sam księguje stałe koszty, na przykład czynsz.',
-			},
-			{
-				name: 'Lista zakupów',
-				text: 'Dopisuje do niej całe mieszkanie. ManaWG podpowiada to, co kupujecie najczęściej, a kończące się zapasy same na nią trafiają.',
-			},
-			{
-				name: 'Grafik sprzątania',
-				text: 'ManaWG zlicza nakład pracy i sam przekazuje każde zadanie dalej. Kto jest nieobecny, zostaje pominięty.',
-			},
-			{
-				name: 'Tablica ogłoszeń',
-				text: 'Prośby, pytania i komunikaty wiszą tu, dopóki nie są załatwione. Na wszystko inne jest czat.',
-			},
-			{
-				name: 'Kalendarz',
-				text: 'Widzicie terminy i sprzątanie, dzień wcześniej dostajecie przypomnienie, a przez iCal wszystko trafia też do telefonu.',
-			},
-			{
-				name: 'Rozliczenie',
-				text: 'Przychodzi po każdym miesiącu, także e-mailem. Płacicie gotówką albo przelewem, a aplikacja odnotowuje wyrównanie.',
-			},
-		],
-		end: {
-			name: 'Wszystko w jednym',
-			text: 'ManaWG działa w przeglądarce na każdym telefonie. Aplikacja jest darmowa i bez reklam. Interfejs jest na razie tylko po angielsku, niemiecku i hiszpańsku.',
+		banquet: {
+			title: 'Nawet bogowie dzielą kuchnię',
+			text: 'Zeus płaci za oliwę, Hera kupuje ser, Dionizos zapomina wynieść butelki. Wpisywać musicie sami. Na koniec miesiąca wiadomo, kto komu ile wisi.',
+		},
+		house: {
+			title: 'Dom dla wszystkich',
+			text: 'Wydatki dzielicie po równo, według udziałów albo ustalonych kwot. Obowiązki dostaje ten, kto ma teraz najmniej na głowie.',
+		},
+		ship: {
+			title: 'Wasze stare listy jadą z wami',
+			text: 'ManaWG wczytuje wydatki ze Splitwise, Splid i Settle Up jako pliki CSV.',
 		},
 	},
+	show: [
+		{
+			name: 'Wydatki',
+			text: 'Kto zapłacił, ten wpisuje wydatek. ManaWG liczy, kto komu ile wisi, i co miesiąc sam księguje stałe koszty, na przykład czynsz.',
+		},
+		{
+			name: 'Lista zakupów',
+			text: 'Dopisuje do niej całe mieszkanie. ManaWG podpowiada to, co kupujecie najczęściej, a kończące się zapasy same na nią trafiają.',
+		},
+		{
+			name: 'Grafik sprzątania',
+			text: 'ManaWG zlicza nakład pracy i sam przekazuje każde zadanie dalej. Kto jest nieobecny, zostaje pominięty.',
+		},
+		{
+			name: 'Tablica ogłoszeń',
+			text: 'Prośby, pytania i komunikaty wiszą tu, dopóki nie są załatwione. Na wszystko inne jest czat.',
+		},
+		{
+			name: 'Kalendarz',
+			text: 'Widzicie terminy i sprzątanie, dzień wcześniej dostajecie przypomnienie, a przez iCal wszystko trafia też do telefonu.',
+		},
+		{
+			name: 'Rozliczenie',
+			text: 'Przychodzi po każdym miesiącu, także e-mailem. Płacicie gotówką albo przelewem, a aplikacja odnotowuje wyrównanie.',
+		},
+	],
 	install: {
+		title: 'Tak ManaWG trafia na telefon',
 		lead: 'ManaWG nie potrzebuje sklepu z aplikacjami. Otwieracie app.manawg.com i dodajecie aplikację do ekranu głównego.',
 		ways: [
 			{
@@ -112,16 +103,7 @@ export const pl: HomeCopy = {
 			'Przy jak najmniejszej liczbie płatności. Wspólne wydatki wpisujecie w euro i dzielicie między uczestników. ManaWG pokazuje, kto komu ile wisi, i podpowiada, jak to wyrównać. Płaci się poza aplikacją.',
 		],
 	],
-	questions: {
-		title: 'Zapytajcie sfinksa',
-		short: [
-			'Przez link z zaproszeniem.',
-			'Nie.',
-			'Nic.',
-			'Ten, kto ma najmniej do roboty.',
-			'Przy jak najmniejszej liczbie płatności.',
-		],
-	},
+	faqTitle: 'Zapytajcie sfinksa',
 	finale: {
 		title: ['Wchodźcie', 'do środka'],
 		create: 'Załóżcie mieszkanie',

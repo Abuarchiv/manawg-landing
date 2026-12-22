@@ -81,7 +81,6 @@ export interface Stage {
 	fit: (share: number, width: number, depth: number) => number;
 	/** The same for the whole window, for what may pass in front of everything. */
 	over: (x: number, y: number, depth: number, turns?: Turns) => Seen;
-	fill: (share: number, width: number, depth: number) => number;
 	/** How large something this high has to be drawn at that depth to take this share of the height of the window. */
 	tall: (share: number, height: number, depth: number) => number;
 }
@@ -121,7 +120,6 @@ export function stage(
 			return over(cx + ((x - out) * wide) / aspect + out * w, cy + y * h, depth, turns);
 		},
 		fit: (share, width, depth) => (share * 2 * wide * half * depth) / width,
-		fill: (share, width, depth) => (share * 2 * aspect * half * depth) / width,
 		tall: (share, height, depth) => (share * 2 * half * depth) / height,
 	};
 }

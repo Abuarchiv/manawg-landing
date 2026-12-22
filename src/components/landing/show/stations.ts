@@ -29,9 +29,7 @@ import {
 } from './stage';
 
 /** Which side of a wide window the words leave free: 1 the right one, -1 the left one. */
-export const SIDES = [1, -1, 1, -1, 1, -1, 1] as const;
-/** Where in the fifth station the day ends: a Saturday has grown over the whole window. */
-export const FLOOD = 0.37;
+export const SIDES = [1, -1, 1, -1, 1, -1] as const;
 
 export type Figure = keyof typeof ART;
 export const plate = (name: Figure, w: number, pose: Pose, blur = 0): Plate => {
@@ -63,11 +61,11 @@ const COINS = ['muenze-1', 'muenze-2', 'muenze-6', 'muenze-3'] as const;
 // ---- the phone ----
 // Place; across and up in the window, share of its height, distance from the eye, turns about the upright, the level and the line of sight
 type Keys = readonly (readonly number[])[];
-const DAY: Keys = [
+const BESIDE: Keys = [
 	[-1.2, 0.7, 3, 1.8, 1.1, -2.6 * TAU, 1.5, -1],
 	[-0.24, 0.36, 0, 0.92, 1.5, -0.6, -0.5, 0.24],
-	[0.3, 0.36, 0, 0.9, 1.5, -0.4, -0.34, 0.16],
-	[0.74, -0.42, 0, 0.92, 1.5, TAU + 0.5, -0.1, -0.08],
+	[0.36, 0.36, 0, 0.9, 1.5, -0.4, -0.34, 0.16],
+	[0.68, -0.42, 0, 0.92, 1.5, TAU + 0.5, -0.1, -0.08],
 	[1.36, -0.42, 0, 0.92, 1.5, TAU + 0.34, 0, -0.03],
 	[1.8, 0.3, 0, 0.8, 2.2, 2 * TAU - 0.2, 0, 0],
 	[2.3, 0.3, 0, 0.8, 2.2, 2 * TAU + 0.2, 0, 0],
@@ -75,20 +73,15 @@ const DAY: Keys = [
 	[3.36, -0.36, 0, 0.92, 1.25, 3 * TAU + 0.2, -0.05, 0.05],
 	[3.7, 0.36, 0, 0.9, 4.5, 4 * TAU - 0.3, -0.3, 0.1],
 	[4.4, 0.36, -0.1, 0.86, 4.7, 4 * TAU - 0.5, -0.3, 0.14],
-];
-const NIGHT: Keys = [
-	[4.36, -0.1, -2.1, 1.3, 1.5, 3.6 * TAU, 0.9, 0.8],
 	[4.76, -0.36, 0, 0.9, 1.5, 5 * TAU + 0.5, -0.3, -0.2],
 	[5.3, -0.36, 0, 0.9, 1.5, 5 * TAU + 0.3, -0.1, -0.1],
-	[5.74, 0.36, 0.02, 0.54, 3.4, 6 * TAU - 0.5, 0, 0],
-	[6.2, 0.36, 0, 0.92, 1.9, 6 * TAU - 0.26, 0, 0],
-	[6.6, 0.36, 0, 0.92, 1.9, 6 * TAU - 0.12, 0, 0],
+	[5.6, -0.36, 0, 0.9, 1.5, 5 * TAU + 0.24, -0.06, -0.06],
 ];
-const HAND_DAY: Keys = [
+const BELOW: Keys = [
 	[-1.2, 0.4, 3, 1.5, 1.1, -2.6 * TAU, 1.5, -1],
 	[-0.24, 0, -0.32, 0.62, 1.5, -0.6, -0.5, 0.24],
-	[0.3, 0, -0.32, 0.62, 1.5, -0.4, -0.34, 0.16],
-	[0.74, 0, -0.32, 0.62, 1.5, TAU + 0.5, -0.1, -0.08],
+	[0.36, 0, -0.32, 0.62, 1.5, -0.4, -0.34, 0.16],
+	[0.68, 0, -0.32, 0.62, 1.5, TAU + 0.5, -0.1, -0.08],
 	[1.36, 0, -0.32, 0.62, 1.5, TAU + 0.3, 0, -0.03],
 	[1.8, 0, -0.32, 0.6, 2.2, 2 * TAU - 0.2, 0, 0],
 	[2.3, 0, -0.32, 0.6, 2.2, 2 * TAU + 0.2, 0, 0],
@@ -96,14 +89,9 @@ const HAND_DAY: Keys = [
 	[3.36, 0, -0.32, 0.62, 1.4, 3 * TAU + 0.2, -0.05, 0.05],
 	[3.7, 0, -0.32, 0.6, 4.5, 4 * TAU - 0.3, -0.3, 0.1],
 	[4.4, 0, -0.34, 0.6, 4.7, 4 * TAU - 0.5, -0.3, 0.14],
-];
-const HAND_NIGHT: Keys = [
-	[4.36, 0.3, -2.1, 1.1, 1.5, 3.6 * TAU, 0.9, 0.8],
 	[4.76, 0, -0.32, 0.62, 1.5, 5 * TAU + 0.5, -0.3, -0.2],
 	[5.3, 0, -0.32, 0.62, 1.5, 5 * TAU + 0.3, -0.1, -0.1],
-	[5.74, 0, -0.34, 0.4, 3.4, 6 * TAU - 0.5, 0, 0],
-	[6.2, 0, -0.32, 0.62, 1.9, 6 * TAU - 0.26, 0, 0],
-	[6.6, 0, -0.32, 0.62, 1.9, 6 * TAU - 0.12, 0, 0],
+	[5.6, 0, -0.32, 0.62, 1.5, 5 * TAU + 0.24, -0.06, -0.06],
 ];
 /** On its how many-eth turn it shows what, what pushes that aside, and from where to where on the way. */
 const SHOWS: readonly (readonly [Screen, Screen?, number?, number?])[] = [
@@ -113,13 +101,10 @@ const SHOWS: readonly (readonly [Screen, Screen?, number?, number?])[] = [
 	['pinboard', 'chat', 3.11, 3.2],
 	['calendar'],
 	['statement', 'settled', 5.1, 5.2],
-	['start'],
 ];
 /** The phone at a place of the way, seen by the eye that s stands for. */
 export function lead(q: number, s: Stage): Phone {
-	const night = q >= 4 + FLOOD;
-	const keys = s.narrow ? (night ? HAND_NIGHT : HAND_DAY) : night ? NIGHT : DAY;
-	const [x, y, share, depth, ry, rx, rz] = flight(keys, q, 0.5) as [
+	const [x, y, share, depth, ry, rx, rz] = flight(s.narrow ? BELOW : BESIDE, q, 0.5) as [
 		number,
 		number,
 		number,
@@ -273,19 +258,9 @@ const chores: Station = (t, out, s, on, lang) => {
 	});
 };
 
-/** Hermes crosses the window, and behind him the news jump off the screen. */
+/** The notes come off the board, and then the talk about them. */
 const board: Station = (t, out, s, on, lang) => {
 	const ui = UI[lang];
-	const f = (t + 0.6) / 0.46;
-	if (f > 0 && f < 1) {
-		// past the words: over them where they stand beside the stone, under them where they stand above it
-		const y = s.narrow ? mix(-1.1, 0, f) : mix(-1.1, 2.5, f ** 1.5);
-		const pose = {
-			rz: s.narrow ? 0.1 : 0.1 + 0.5 * f,
-			size: s.narrow ? s.fill(1.5, 3, 1) : Math.min(s.fill(0.82, 3, 1), s.fit(1.36, 3, 1)),
-		};
-		out.push(plate('bote', 3, s.over(mix(-2, s.narrow ? 2 : 1.3, f), y, 1, pose)));
-	}
 	(['pin-paket', 'pin-symposion', 'pin-schluessel'] as const).forEach((name, i) => {
 		const e = stay(-0.24 + i * 0.05, -0.08 + i * 0.05, 0.01 + i * 0.01, 0.1 + i * 0.01, t);
 		const [x, y, z, turn] = [
@@ -310,7 +285,7 @@ const board: Station = (t, out, s, on, lang) => {
 	});
 };
 
-/** The days fly out of the phone and stand in line as a month; Saturday turns over and becomes everything. */
+/** The days come out of the phone and stand as a wall; Saturday turns over and says what is on; then all go home again. */
 const calendar: Station = (t, out, s, on, lang) => {
 	const ui = UI[lang];
 	const [left, top, width, height, mw, mh, mx, my] = ui.monat;
@@ -329,24 +304,13 @@ const calendar: Station = (t, out, s, on, lang) => {
 		const y1 = rows[j + 1] as number;
 		for (let c = 0; c < 7; c++) {
 			const saturday = j === 4 && c === 5;
-			const seed = Math.sin(c * 12.9 + j * 78.2) * 43758.5;
-			const luck = seed - Math.floor(seed);
-			const wait = luck * 0.12 + c * 0.012;
-			const e = settle(-0.3 + wait, -0.06 + wait, t);
+			const wait = (c + j) * 0.012;
+			const back = saturday ? 0.27 : 0.2 + wait;
+			const e = settle(-0.36 + wait, -0.14 + wait, t) * (1 - ease(back, back + 0.16, t));
 			if (e <= 0) continue;
-			const gone = saturday ? 0 : ease(0.2 + luck * 0.08, 0.5 + luck * 0.08, t);
 			const x = ((c - 3) * 2 * share) / 7;
 			const y = ((0.5 - (y0 + y1) / 2) * H) / tall;
-			const arc = Math.sin(Math.PI * e);
-			const place = s.put(
-				x + arc * 0.9 * Math.cos(luck * TAU) + 0.4 * gone * (c - 3),
-				y + arc * 0.8 * Math.sin(luck * TAU) - gone * 0.5 * (j - 2),
-				depth - arc * 1.2 * luck + 7 * gone - 0.5 * x * x,
-				{
-					ry: TAU * (1 - e) * (luck > 0.5 ? 1 : -1) + 2 * gone * (luck - 0.5) - 0.34 * x, // the wall of days curves round whoever stands before it
-					rx: 3 * arc * (luck - 0.5) + 2 * gone,
-				},
-			);
+			const place = s.put(x, y, depth - 0.5 * x * x, { ry: -0.34 * x }); // the wall curves round whoever stands before it
 			const from = hover(
 				on,
 				mx + ((c + 0.5) / 7 - 0.5) * mw,
@@ -366,8 +330,6 @@ const calendar: Station = (t, out, s, on, lang) => {
 				front: picture,
 				back: picture,
 				...pose,
-				ry: place.ry,
-				rx: mix(from.rx, place.rx, e),
 				above: 1,
 				shade: 0,
 			};
@@ -375,24 +337,18 @@ const calendar: Station = (t, out, s, on, lang) => {
 				out.push(day);
 				continue;
 			}
-			// Saturday: out of the month, over to its other side, and then over the whole window
-			const step = ease(-0.02, 0.16, t);
-			const over = ease(0.14, 0.62, t);
-			const grow = (size: number) => size * (75 / size) ** over; // by the same factor at every step, so nothing bursts
-			const wide = clamp(step * 2 - 1);
-			const cardW = W * 0.98;
+			// Saturday: out of the month, over to its other side, and back
+			const step = stay(-0.02, 0.1, 0.17, 0.27, t);
+			const wide = clamp(step * 2); // as wide as the date before its back is seen
+			const cardW = W * 0.7;
 			const [l, u, w, h, tw, th] = ui.termin;
+			const near = s.put(0, -0.02, 2.4, { ry: Math.PI });
 			out.push({
 				...day,
-				...(step > 0
-					? s.put(mix(x, 0, step), mix(y, -0.02, step), mix(depth, 2.4, step), {
-							ry: Math.PI * step + Math.PI * ease(0, 0.36, over),
-						})
-					: {}),
-				w: grow(mix(day.w, cardW * 0.72, wide)),
-				h: grow(mix(day.h, (cardW * 0.72 * th) / tw, wide)),
-				r: mix(unit * mix(0.12, 0.22, wide), 0.3, over),
-				front: over > 0 ? 'night' : day.front,
+				...(step > 0 ? { ...between(pose, near, step), ry: mix(pose.ry, Math.PI, step) } : {}),
+				w: mix(day.w, cardW, wide),
+				h: mix(day.h, (cardW * th) / tw, wide),
+				r: unit * mix(0.12, 0.22, wide),
 				back: { ui: [l, u, w, h] },
 				above: 2,
 			});
@@ -400,11 +356,10 @@ const calendar: Station = (t, out, s, on, lang) => {
 	}
 };
 
-/** The month is added up, everything owed comes in out of the dark, and the four coins are one again. */
+/** The month is added up, everything owed comes in, and the four coins are one again. So it stays: this is the end of the way. */
 const settling: Station = (t, out, s, on, lang) => {
 	const ui = UI[lang];
 	const together = ease(0.04, 0.2, t); // once the sum has been read
-	const go = ease(0.3, 0.6, t);
 	lift(out, ui, on, 'summe', stay(-0.26, -0.04, 0.02, 0.1, t), afloat(s, on, 30, 120, 1.2, 1.22));
 	COINS.forEach((name, i) => {
 		const start = settle(-0.4 + i * 0.03, -0.12 + i * 0.03, t);
@@ -414,65 +369,17 @@ const settling: Station = (t, out, s, on, lang) => {
 			[-0.9, -0.72],
 			[0.96, -0.66],
 		][i] as [number, number];
-		const spin = TAU * (1 - start) + TAU * together + TAU * 0.8 * go;
+		const spin = TAU * (1 - start) + TAU * together;
 		const apart = s.put(x * (1 + 1.6 * (1 - start)), y * (1 + 1.6 * (1 - start)), 1.7);
-		const one = hover(on, 128, -330, 1.1 + 0.17 * i); // over the corner of the phone: the bill stays legible
-		const off = s.over(s.narrow ? 1.6 : -1.5, 2.6, 1.2 + 0.2 * i, { size: on.size });
+		const one = hover(on, 128, -270, 1.1 + 0.17 * i); // over the corner of the phone: the bill stays legible
 		const pose = between(
 			{ ...apart, size: s.fit(0.34, COIN, 1.7) },
 			{ ...one, size: on.size * 0.95 },
 			together,
 		);
-		out.push(
-			coin(
-				name,
-				{ ...between(pose, off, go), ry: spin + 0.3 * t, rx: 0.1, rz: 0 },
-				together > 0.5 ? 1 : 0,
-			),
-		);
+		out.push(coin(name, { ...pose, ry: spin + 0.3 * t, rx: 0.1, rz: 0 }, together > 0.5 ? 1 : 0));
 	});
-	lift(
-		out,
-		ui,
-		on,
-		'ausgeglichen',
-		stay(0.19, 0.29, 0.36, 0.46, t),
-		afloat(s, on, 0, 200, 1.6, 1.4),
-	);
+	lift(out, ui, on, 'ausgeglichen', ease(0.19, 0.29, t), afloat(s, on, 0, 200, 1.6, 1.4));
 };
 
-/** At the foot of the column the whole app comes up out of the ground, screen after screen, and goes into one phone. */
-const PARADE: readonly Screen[] = [
-	'expenses',
-	'chores',
-	'chat',
-	'calendar',
-	'shopping',
-	'statement',
-	'pinboard',
-	'recurring',
-	'agenda',
-	'supplies',
-	'settled',
-];
-const arrival: Station = (t, out, s, on) => {
-	const rise = settle(-0.62, -0.05, t);
-	PARADE.forEach((screen, i) => {
-		const e = ease(0.02 + i * 0.014, 0.22 + i * 0.014, t);
-		if (e >= 1) return;
-		const y = ((i - 5) * 0.24 + 0.5 * t) * (s.narrow ? 0.2 : 1) - 3.4 * (1 - rise);
-		const place = ring(s, (i * TAU) / 5.5 + 5 * t + 1, 0.62, 6.4, 2.7, y);
-		const deck = { ...hover(on, 0, 0, -0.36 - 0.05 * i), size: on.size * 0.98 };
-		out.push(phone(between(place, deck, e), screen));
-	});
-};
-
-export const STATIONS: readonly Station[] = [
-	expenses,
-	shopping,
-	chores,
-	board,
-	calendar,
-	settling,
-	arrival,
-];
+export const STATIONS: readonly Station[] = [expenses, shopping, chores, board, calendar, settling];

@@ -17,56 +17,47 @@ export const pt: HomeCopy = {
 		next: 'Para a primeira imagem',
 	},
 	film: {
-		lines: [
-			'As listas antigas vêm junto',
-			'Cada um leva a sua parte',
-			'Quatro deuses mostram a app',
-			'Uma casa para todos',
-			'Até os deuses dividem a cozinha',
-			'Como pôr o ManaWG no telemóvel',
-		],
-		notes: [
-			'O ManaWG importa despesas do Splitwise, do Splid e do Settle Up em CSV.',
-			'Dividem as despesas em partes iguais, proporcionalmente ou por valor. A próxima tarefa vai para quem tiver menos para fazer.',
-		],
-		statement:
-			'O ManaWG é a app de quem divide casa. Anota quem paga, quem faz as compras e quem limpa. Tem ainda calendário, quadro de avisos e chat. O código-fonte é aberto.',
-		olympus:
-			'Zeus paga o azeite, Hera compra o queijo, Dioniso esquece o vidro para reciclar. Anotar é com vocês. No fim do mês fica claro quem deve o quê a quem.',
-	},
-	show: {
-		facts: [
-			{
-				name: 'As despesas',
-				text: 'Quem pagou anota a despesa. O ManaWG calcula quem deve quanto a quem e lança todos os meses as despesas fixas, como a renda.',
-			},
-			{
-				name: 'A lista de compras',
-				text: 'Toda a casa escreve nela. O ManaWG sugere o que compram com frequência, e o que está quase no fim entra sozinho.',
-			},
-			{
-				name: 'A escala de limpezas',
-				text: 'O ManaWG conta o esforço e vai passando cada tarefa sozinho. Quem está ausente fica de fora.',
-			},
-			{
-				name: 'O quadro de avisos',
-				text: 'Pedidos, perguntas e anúncios ficam aqui até estarem resolvidos. Para tudo o resto há o chat.',
-			},
-			{
-				name: 'O calendário',
-				text: 'Veem eventos e tarefas, recebem um aviso na véspera e podem juntar tudo ao calendário do telemóvel por iCal.',
-			},
-			{
-				name: 'O acerto de contas',
-				text: 'Chega no fim de cada mês, também por e-mail. Paga-se em dinheiro ou por transferência, e a app anota o pagamento.',
-			},
-		],
-		end: {
-			name: 'Tudo numa só app',
-			text: 'O ManaWG corre no navegador de qualquer telemóvel. É grátis e sem anúncios. A app só está em inglês, alemão e espanhol.',
+		banquet: {
+			title: 'Até os deuses dividem a cozinha',
+			text: 'Zeus paga o azeite, Hera compra o queijo, Dioniso esquece o vidro para reciclar. Anotar é com vocês. No fim do mês fica claro quem deve o quê a quem.',
+		},
+		house: {
+			title: 'Uma casa para todos',
+			text: 'Dividem as despesas em partes iguais, proporcionalmente ou por valor. A próxima tarefa vai para quem tiver menos para fazer.',
+		},
+		ship: {
+			title: 'As listas antigas vêm junto',
+			text: 'O ManaWG importa despesas do Splitwise, do Splid e do Settle Up em CSV.',
 		},
 	},
+	show: [
+		{
+			name: 'As despesas',
+			text: 'Quem pagou anota a despesa. O ManaWG calcula quem deve quanto a quem e lança todos os meses as despesas fixas, como a renda.',
+		},
+		{
+			name: 'A lista de compras',
+			text: 'Toda a casa escreve nela. O ManaWG sugere o que compram com frequência, e o que está quase no fim entra sozinho.',
+		},
+		{
+			name: 'A escala de limpezas',
+			text: 'O ManaWG conta o esforço e vai passando cada tarefa sozinho. Quem está ausente fica de fora.',
+		},
+		{
+			name: 'O quadro de avisos',
+			text: 'Pedidos, perguntas e anúncios ficam aqui até estarem resolvidos. Para tudo o resto há o chat.',
+		},
+		{
+			name: 'O calendário',
+			text: 'Veem eventos e tarefas, recebem um aviso na véspera e podem juntar tudo ao calendário do telemóvel por iCal.',
+		},
+		{
+			name: 'O acerto de contas',
+			text: 'Chega no fim de cada mês, também por e-mail. Paga-se em dinheiro ou por transferência, e a app anota o pagamento.',
+		},
+	],
 	install: {
+		title: 'Como pôr o ManaWG no telemóvel',
 		lead: 'O ManaWG não precisa de loja de apps. Abrem app.manawg.com e põem a app no ecrã principal.',
 		ways: [
 			{
@@ -111,16 +102,7 @@ export const pt: HomeCopy = {
 			'Com o mínimo de pagamentos possível. Lançam as despesas comuns em euros e dividem-nas pelas pessoas envolvidas. O ManaWG mostra quem deve quanto a quem e sugere como acertar. O pagamento é feito fora da app.',
 		],
 	],
-	questions: {
-		title: 'Perguntem à esfinge',
-		short: [
-			'Com um link de convite.',
-			'Não.',
-			'Nada.',
-			'Quem tiver menos para fazer.',
-			'Com o mínimo de pagamentos possível.',
-		],
-	},
+	faqTitle: 'Perguntem à esfinge',
 	finale: { title: ['Mudem-se', 'para cá'], create: 'Criar uma casa', invite: 'Aceitar convite' },
 	footer: {
 		copyright: '© 2026 ManaWG',

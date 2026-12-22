@@ -89,7 +89,7 @@ for (const locale of LOCALES) {
 			);
 			expect(overflow).toBeLessThanOrEqual(0);
 			// The stage of the column clips its titles, so a title too long for the window shows up only here
-			const cut = await page.locator('#bild-3 h3 span').evaluateAll((titles) =>
+			const cut = await page.locator('#bild-2 h3 span').evaluateAll((titles) =>
 				titles.flatMap((title) => {
 					const text = document.createRange();
 					text.selectNodeContents(title);
@@ -256,7 +256,7 @@ test.describe('reduced motion', () => {
 		const problems = watch(page, baseURL);
 		await page.goto('/en?qa=1');
 		await homeReady(page);
-		const way = page.locator('#bild-3 [data-still]');
+		const way = page.locator('#bild-2 [data-still]');
 		await way.scrollIntoViewIfNeeded();
 		await expect(way).toHaveCount(1);
 		await expect(way.locator('canvas')).toHaveCount(0);
@@ -266,7 +266,7 @@ test.describe('reduced motion', () => {
 			.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
 			.toBeGreaterThan(0);
 		await scrollThrough(page);
-		await expect(page.locator('[data-live] canvas:not([data-under])')).toHaveCount(0);
+		await expect(page.locator('[data-live] canvas')).toHaveCount(0);
 		expect(problems).toEqual([]);
 	});
 });
@@ -274,35 +274,12 @@ test.describe('reduced motion', () => {
 test('the plates come to life in the window and let go of it again', async ({ page }) => {
 	await page.goto('/en?qa=1');
 	await homeReady(page);
-	const sea = page.locator('#bild-1 [data-live]');
-	await sea.scrollIntoViewIfNeeded();
-	await expect(sea.locator('canvas')).toHaveCount(1);
+	const plate = page.locator('#bild-1 [data-live]');
+	await plate.scrollIntoViewIfNeeded();
+	await expect(plate.locator('canvas')).toHaveCount(1);
 	await page.locator('#fusszeile').scrollIntoViewIfNeeded();
-	await expect(sea.locator('canvas')).toHaveCount(0);
-	await expect(sea.locator('img').last()).toHaveCSS('visibility', 'visible');
-});
-
-test('the sea takes the place of the printed waves, and the page stands still while the wave rises', async ({
-	page,
-}) => {
-	await page.goto('/en?qa=1');
-	await homeReady(page);
-	const sea = page.locator('#bild-1 [data-sea]');
-	const to = (share: number) =>
-		sea.evaluate((el, share) => {
-			const way = (el.parentElement as HTMLElement).getBoundingClientRect();
-			scrollTo({ top: scrollY + way.bottom - innerHeight * share, behavior: 'instant' });
-		}, share);
-	await to(1.8);
-	await expect(sea.locator('canvas')).toHaveCount(1);
-	const foot = () =>
-		sea.evaluate((el) => Math.round(el.getBoundingClientRect().bottom - innerHeight));
-	await expect.poll(foot).toBe(0);
-	await to(1.2);
-	await expect.poll(foot).toBe(0);
-	await expect
-		.poll(() => sea.evaluate((el) => Number(el.style.getPropertyValue('--p'))))
-		.toBeGreaterThan(0.8);
+	await expect(plate.locator('canvas')).toHaveCount(0);
+	await expect(plate.locator('img').last()).toHaveCSS('visibility', 'visible');
 });
 
 test('Nyx spans the window and her cloth runs into the night without a seam', async ({ page }) => {
@@ -313,24 +290,13 @@ test('Nyx spans the window and her cloth runs into the night without a seam', as
 		const plate = box(document.querySelector('[data-art="nyx"]'));
 		return [
 			{ left: plate.left, right: plate.right, bottom: plate.bottom },
-			{ top: box(document.getElementById('bild-6')).top },
+			{ top: box(document.getElementById('bild-5')).top },
 			document.documentElement.clientWidth,
 		] as const;
 	});
 	expect(nyx.left).toBeLessThanOrEqual(0);
 	expect(nyx.right).toBeGreaterThanOrEqual(width);
 	expect(nyx.bottom).toBeGreaterThanOrEqual(night.top - 1);
-});
-
-test('the lamp burns in the night house and the stars stay over it', async ({ page }) => {
-	await page.goto('/en?qa=1');
-	await homeReady(page);
-	await page.locator('#bild-4').evaluate((el) => {
-		const box = el.getBoundingClientRect();
-		scrollTo({ top: scrollY + box.top + box.height * 0.55, behavior: 'instant' });
-	});
-	await expect(page.locator('#bild-4 canvas[data-lamp]')).toHaveCount(1);
-	await expect(page.locator('#bild-4 [data-art="twins"]')).toBeVisible();
 });
 
 test('animation loop stops while the tab is hidden', async ({ page }) => {

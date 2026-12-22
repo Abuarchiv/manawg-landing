@@ -18,56 +18,47 @@ export const nl: HomeCopy = {
 		next: 'Naar het eerste beeld',
 	},
 	film: {
-		lines: [
-			'Jullie oude lijsten gaan mee',
-			'Iedereen draagt zijn deel',
-			'Vier goden laten de app zien',
-			'Een huis voor iedereen',
-			'Ook goden delen de keuken',
-			'Zo komt ManaWG op de telefoon',
-		],
-		notes: [
-			'ManaWG leest uitgaven uit Splitwise, Splid en Settle Up in als CSV.',
-			'Uitgaven verdelen jullie in gelijke delen, naar aandeel of op bedrag. Een taak gaat naar wie op dat moment het minst te doen heeft.',
-		],
-		statement:
-			'ManaWG is de app voor jullie huis. Hij houdt bij wie betaalt, wie boodschappen doet en wie schoonmaakt. Verder zijn er een agenda, een prikbord en een chat. De broncode is open.',
-		olympus:
-			'Zeus betaalt de olijfolie, Hera koopt de kaas, Dionysos vergeet het glas naar de glasbak te brengen. Invoeren doen jullie zelf. Aan het eind van de maand weten jullie wie wie wat schuldig is.',
-	},
-	show: {
-		facts: [
-			{
-				name: 'De uitgaven',
-				text: 'Wie betaald heeft, voert het in. ManaWG rekent uit wie wie hoeveel schuldig is en boekt vaste lasten zoals de huur elke maand zelf.',
-			},
-			{
-				name: 'De boodschappenlijst',
-				text: 'De lijst is van iedereen. Wat jullie vaak kopen, stelt ManaWG voor, en bijna opgebruikte spullen komen er vanzelf op.',
-			},
-			{
-				name: 'Het schoonmaakrooster',
-				text: 'Het rooster telt de inspanning mee en geeft elke taak vanzelf door. Wie afwezig is, wordt overgeslagen.',
-			},
-			{
-				name: 'Het prikbord',
-				text: 'Hier staan verzoeken, vragen en mededelingen tot ze geregeld zijn. Voor al het andere is er de chat.',
-			},
-			{
-				name: 'De agenda',
-				text: 'Afspraken en schoonmaaktaken staan erin, jullie krijgen de dag ervoor een herinnering en via iCal komt alles in de agenda van de telefoon.',
-			},
-			{
-				name: 'De afrekening',
-				text: 'Die komt na elke maand, ook per e-mail. Jullie betalen contant of per overschrijving en de app noteert de verrekening.',
-			},
-		],
-		end: {
-			name: 'Alles in één app',
-			text: 'ManaWG draait in de browser op elke telefoon, is gratis en heeft geen reclame. De app zelf is alleen beschikbaar in het Engels, Duits en Spaans.',
+		banquet: {
+			title: 'Ook goden delen de keuken',
+			text: 'Zeus betaalt de olijfolie, Hera koopt de kaas, Dionysos vergeet het glas naar de glasbak te brengen. Invoeren doen jullie zelf. Aan het eind van de maand weten jullie wie wie wat schuldig is.',
+		},
+		house: {
+			title: 'Een huis voor iedereen',
+			text: 'Uitgaven verdelen jullie in gelijke delen, naar aandeel of op bedrag. Een taak gaat naar wie op dat moment het minst te doen heeft.',
+		},
+		ship: {
+			title: 'Jullie oude lijsten gaan mee',
+			text: 'ManaWG leest uitgaven uit Splitwise, Splid en Settle Up in als CSV.',
 		},
 	},
+	show: [
+		{
+			name: 'De uitgaven',
+			text: 'Wie betaald heeft, voert het in. ManaWG rekent uit wie wie hoeveel schuldig is en boekt vaste lasten zoals de huur elke maand zelf.',
+		},
+		{
+			name: 'De boodschappenlijst',
+			text: 'De lijst is van iedereen. Wat jullie vaak kopen, stelt ManaWG voor, en bijna opgebruikte spullen komen er vanzelf op.',
+		},
+		{
+			name: 'Het schoonmaakrooster',
+			text: 'Het rooster telt de inspanning mee en geeft elke taak vanzelf door. Wie afwezig is, wordt overgeslagen.',
+		},
+		{
+			name: 'Het prikbord',
+			text: 'Hier staan verzoeken, vragen en mededelingen tot ze geregeld zijn. Voor al het andere is er de chat.',
+		},
+		{
+			name: 'De agenda',
+			text: 'Afspraken en schoonmaaktaken staan erin, jullie krijgen de dag ervoor een herinnering en via iCal komt alles in de agenda van de telefoon.',
+		},
+		{
+			name: 'De afrekening',
+			text: 'Die komt na elke maand, ook per e-mail. Jullie betalen contant of per overschrijving en de app noteert de verrekening.',
+		},
+	],
 	install: {
+		title: 'Zo komt ManaWG op de telefoon',
 		lead: 'ManaWG heeft geen app store nodig. Jullie openen app.manawg.com en zetten de app op het beginscherm.',
 		ways: [
 			{
@@ -112,16 +103,7 @@ export const nl: HomeCopy = {
 			'Met zo min mogelijk betalingen. Jullie noteren gezamenlijke uitgaven in euro en verdelen ze over de betrokkenen. ManaWG laat zien wie wie hoeveel schuldig is en stelt voor hoe jullie het verrekenen. Betalen gebeurt buiten de app.',
 		],
 	],
-	questions: {
-		title: 'Vraag het de sfinx',
-		short: [
-			'Via een uitnodigingslink.',
-			'Nee.',
-			'Niets.',
-			'Wie het minst te doen heeft.',
-			'Met zo min mogelijk betalingen.',
-		],
-	},
+	faqTitle: 'Vraag het de sfinx',
 	finale: { title: ['Welkom', 'thuis'], create: 'Huis aanmaken', invite: 'Deelnemen aan een huis' },
 	footer: {
 		copyright: '© 2026 ManaWG',

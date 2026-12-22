@@ -18,56 +18,47 @@ export const de: HomeCopy = {
 		next: 'Zum ersten Bild',
 	},
 	film: {
-		lines: [
-			'Eure alten Ausgaben kommen mit',
-			'Jeder trägt seinen Teil',
-			'Vier Götter zeigen die App',
-			'Ein Haus für alle',
-			'Auch Götter teilen sich die Küche',
-			'So kommt ManaWG aufs Handy',
-		],
-		notes: [
-			'ManaWG liest Ausgaben aus Splitwise, Splid und Settle Up als CSV ein.',
-			'Ausgaben teilt ihr gleichmäßig, nach Anteilen oder nach Betrag. Aufgaben bekommt, wer gerade am wenigsten zu tun hat.',
-		],
-		statement:
-			'ManaWG ist die App für eure WG. Sie hält fest, wer zahlt, wer einkauft und wer putzt. Dazu kommen Kalender, Pinnwand und Chat. Der Quellcode ist offen.',
-		olympus:
-			'Zeus zahlt das Olivenöl, Hera kauft den Käse, Dionysos vergisst das Altglas. Eintragen müsst ihr selbst. Am Monatsende steht fest, wer wem was schuldet.',
-	},
-	show: {
-		facts: [
-			{
-				name: 'Die Ausgaben',
-				text: 'Wer bezahlt hat, trägt es ein. ManaWG rechnet aus, wer wem wie viel schuldet, und bucht Fixkosten wie die Miete jeden Monat selbst.',
-			},
-			{
-				name: 'Die Einkaufsliste',
-				text: 'Alle in der WG schreiben mit. Was ihr oft kauft, schlägt ManaWG vor, und knappe Vorräte kommen von selbst dazu.',
-			},
-			{
-				name: 'Der Putzplan',
-				text: 'ManaWG zählt den Aufwand mit und gibt jede Aufgabe von selbst weiter. Wer abwesend ist, wird übersprungen.',
-			},
-			{
-				name: 'Die Pinnwand',
-				text: 'Hier stehen Bitten, Fragen und Ankündigungen, bis sie erledigt sind. Für alles andere habt ihr den Chat.',
-			},
-			{
-				name: 'Der Kalender',
-				text: 'Ihr seht Termine und Putzaufgaben, werdet am Vortag erinnert und könnt alles per iCal auf dem Handy abonnieren.',
-			},
-			{
-				name: 'Die Abrechnung',
-				text: 'Sie kommt zum Monatswechsel, auch per E-Mail. Ihr zahlt bar oder per Überweisung, und die App vermerkt den Ausgleich.',
-			},
-		],
-		end: {
-			name: 'Alles in einer App',
-			text: 'ManaWG läuft im Browser auf jedem Handy. Die App ist kostenlos und ohne Werbung.',
+		banquet: {
+			title: 'Auch Götter teilen sich die Küche',
+			text: 'Zeus zahlt das Olivenöl, Hera kauft den Käse, Dionysos vergisst das Altglas. Eintragen müsst ihr selbst. Am Monatsende steht fest, wer wem was schuldet.',
+		},
+		house: {
+			title: 'Ein Haus für alle',
+			text: 'Ausgaben teilt ihr gleichmäßig, nach Anteilen oder nach Betrag. Aufgaben bekommt, wer gerade am wenigsten zu tun hat.',
+		},
+		ship: {
+			title: 'Eure alten Ausgaben kommen mit',
+			text: 'ManaWG liest Ausgaben aus Splitwise, Splid und Settle Up als CSV ein.',
 		},
 	},
+	show: [
+		{
+			name: 'Die Ausgaben',
+			text: 'Wer bezahlt hat, trägt es ein. ManaWG rechnet aus, wer wem wie viel schuldet, und bucht Fixkosten wie die Miete jeden Monat selbst.',
+		},
+		{
+			name: 'Die Einkaufsliste',
+			text: 'Alle in der WG schreiben mit. Was ihr oft kauft, schlägt ManaWG vor, und knappe Vorräte kommen von selbst dazu.',
+		},
+		{
+			name: 'Der Putzplan',
+			text: 'ManaWG zählt den Aufwand mit und gibt jede Aufgabe von selbst weiter. Wer abwesend ist, wird übersprungen.',
+		},
+		{
+			name: 'Die Pinnwand',
+			text: 'Hier stehen Bitten, Fragen und Ankündigungen, bis sie erledigt sind. Für alles andere habt ihr den Chat.',
+		},
+		{
+			name: 'Der Kalender',
+			text: 'Ihr seht Termine und Putzaufgaben, werdet am Vortag erinnert und könnt alles per iCal auf dem Handy abonnieren.',
+		},
+		{
+			name: 'Die Abrechnung',
+			text: 'Sie kommt zum Monatswechsel, auch per E-Mail. Ihr zahlt bar oder per Überweisung, und die App vermerkt den Ausgleich.',
+		},
+	],
 	install: {
+		title: 'So kommt ManaWG aufs Handy',
 		lead: 'ManaWG braucht keinen App Store. Ihr öffnet app.manawg.com und legt die App auf den Startbildschirm.',
 		ways: [
 			{
@@ -112,16 +103,7 @@ export const de: HomeCopy = {
 			'Mit möglichst wenigen Zahlungen. Ihr tragt gemeinsame Ausgaben ein und verteilt sie auf die Beteiligten. ManaWG zeigt, wer wem wie viel schuldet, und schlägt vor, wie ihr das ausgleicht. Gezahlt wird außerhalb der App.',
 		],
 	],
-	questions: {
-		title: 'Fragt die Sphinx',
-		short: [
-			'Per Einladungslink.',
-			'Nein.',
-			'Nichts.',
-			'Wer am wenigsten zu tun hat.',
-			'Mit möglichst wenigen Zahlungen.',
-		],
-	},
+	faqTitle: 'Fragt die Sphinx',
 	finale: { title: ['Zieht', 'ein'], create: 'WG erstellen', invite: 'WG beitreten' },
 	footer: {
 		copyright: '© 2026 ManaWG',

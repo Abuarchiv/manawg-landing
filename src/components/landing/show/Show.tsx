@@ -128,7 +128,6 @@ export function Show() {
 					head = Math.max(...words.map((word) => word.offsetTop + word.offsetHeight)) / H;
 				}
 				const shot = at(q, W / H, app, head, turned, after);
-				frame.classList.toggle('night', shot.night);
 				// The faster the scroll, the faster the words roll: they are gone before the column stands in their place
 				const time = performance.now();
 				const speed = (Math.abs(q - last.q) / Math.max(1, time - last.time)) * 1000;
@@ -136,10 +135,10 @@ export function Show() {
 				const pace = `${Math.min(0.7, Math.max(0.12, 0.14 / speed)).toFixed(2)}s`;
 				words.forEach((word, i) => {
 					// a word rolls up into its place, stands, and rolls on: in one go, so it never rests cut in half.
-					// The last one waits for the coins and stays
+					// The last one stays
 					const end = i === words.length - 1;
 					const t = q - i;
-					const roll = t < (end ? -0.14 : -0.42) ? '1' : t > 0.42 && !end ? '-1' : '0';
+					const roll = t < -0.42 ? '1' : t > 0.42 && !end ? '-1' : '0';
 					if (roll === word.style.getPropertyValue('--roll')) return;
 					// A word that was scrolled past in one leap changes sides without crossing the others
 					word.toggleAttribute(
@@ -162,7 +161,7 @@ export function Show() {
 			});
 		};
 		const near = new IntersectionObserver(([entry]) => entry?.isIntersecting && begin(), {
-			rootMargin: '100% 0px',
+			rootMargin: '30% 0px', // no more: on a phone the column begins less than a window under the opening
 		});
 		cv.addEventListener('ahead', begin);
 		near.observe(root);
@@ -186,7 +185,7 @@ export function Show() {
 	return (
 		<div ref={way} className={s.way} data-still={still || undefined}>
 			<div ref={stage} className={s.stage}>
-				{[...show.facts, show.end].map(({ name, text }, i) => (
+				{show.map(({ name, text }, i) => (
 					<div key={name} data-fact={SIDES[i] === 1 ? 'left' : 'right'} className={s.fact}>
 						<h3 style={fit(15.5, name)}>
 							<span>{name}</span>

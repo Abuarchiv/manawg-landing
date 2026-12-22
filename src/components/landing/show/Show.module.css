@@ -1,6 +1,6 @@
 /* The way down the column: a tall stretch of page with one window standing in it. */
 .way {
-	height: 1180svh; /* 58svh of them hold the statue while she turns (scene.ts) */
+	height: 880svh; /* 58svh of them hold the statue while she turns (scene.ts) */
 	contain: layout;
 }
 .stage {
@@ -49,9 +49,8 @@
 .fact p span {
 	transition-delay: calc(var(--pace) / 14);
 }
-/* The card that turns the ground green takes the words of the day along */
-.fact[data-leap] span,
-.stage:global(.night) .fact:nth-child(-n + 5) span {
+/* A word that was scrolled past changes sides unseen */
+.fact[data-leap] span {
 	transition: none;
 }
 .fact h3 {
@@ -72,7 +71,7 @@
 
 @media (max-aspect-ratio: 6 / 5) {
 	.way {
-		height: 1060svh;
+		height: 820svh;
 	}
 	.fact,
 	.fact[data-fact="right"] {

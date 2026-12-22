@@ -12,21 +12,6 @@
 	margin-left: calc(50% - var(--f) * var(--u));
 	pointer-events: none;
 }
-/* A scene that stands on the lower edge of the window while the page is scrolled past it. The way lies before it, for
-   that edge moves with the bars of a phone's browser and the scene moves with it. */
-.voyage::before {
-	content: "";
-	display: block;
-	height: 150vh;
-}
-.stand {
-	position: sticky;
-	bottom: 0;
-}
-/* Ends flush on the edge of the block that follows */
-.cut {
-	clip-path: inset(-100vh -100vw 0 -100vw);
-}
 .art {
 	position: absolute;
 	left: calc(var(--x) * var(--u));
@@ -41,12 +26,8 @@
 	visibility: hidden;
 }
 /* The net draws them now (live.ts); they keep their place and tell it where they are */
-:global([data-net]) :is(img[data-art], canvas[data-under]) {
+:global([data-net]) img[data-art] {
 	visibility: hidden;
-}
-/* Lags behind the page (or runs ahead of it) by --k over the whole pass */
-.drift {
-	transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * var(--k) * var(--u)), 0);
 }
 /* Travels from its place to another one during a part of the pass */
 .fly {
@@ -58,38 +39,17 @@
 	);
 }
 
-/* Mirrored */
-.flip {
-	scale: -1 1;
-}
-/* Type that the scroll writes: letters and words only ever change their opacity, they never move */
-.word {
-	display: inline-block;
-	white-space: pre;
-}
-.letter {
-	opacity: clamp(0, (var(--p, 1) * (var(--n) + 3) - var(--i)) / 3, 1);
-}
-/* A paragraph appears word by word */
-.ink {
-	opacity: clamp(0, (var(--p, 1) * (var(--n) + 5) - var(--i)) / 5, 1);
-}
+/* The words under the banquet, beside the foot of its ladder */
 .say {
-	max-width: calc(66 * var(--u));
+	max-width: calc(50 * var(--u));
 	margin: 0;
-	padding: calc(3 * var(--u)) var(--margin) calc(5 * var(--u));
+	padding: calc(2 * var(--u)) var(--margin) calc(4 * var(--u));
 	font-family: var(--font-display);
 	font-size: clamp(22px, calc(2.3 * var(--u)), 76px);
 	font-weight: 400;
 	line-height: 1.16;
 	letter-spacing: -0.012em;
 	text-wrap: pretty;
-}
-/* Under the banquet, beside the foot of its ladder */
-.aside {
-	max-width: calc(50 * var(--u));
-	padding-top: calc(2 * var(--u));
-	padding-bottom: calc(4 * var(--u));
 }
 
 /* The opening. One drawing, cut into its motifs: each stands at its own edge of the window, so the
@@ -312,15 +272,8 @@
 }
 
 /* A picture: its title on the left margin, the plate under it */
-.act,
-.panel {
+.act {
 	position: relative;
-}
-/* The block reaches a hair under the end of the scene above it: where the two meet on a part of a pixel, Safari would
-   leave a white line between them */
-.panel {
-	margin-top: -1px;
-	overflow: clip;
 }
 .head {
 	display: flex;
@@ -345,57 +298,30 @@
 	line-height: 1.4;
 	text-wrap: balance;
 }
-/* The title lies over the top of the stage below it and leaves with the page while the stage stands */
-.sky:where(:not(:has([data-still]))) .head {
+/* The title stands in the sky of its plate */
+.sail .head {
 	position: absolute;
-	z-index: 1;
 	inset: 0 0 auto;
 }
-/* and stops short of the spear */
-.sky .line {
-	max-width: calc(36 * var(--u));
-	font-size: max(26px, calc(3.9 * var(--u) * var(--fit)));
-}
-.panel .head {
-	padding-top: calc(6 * var(--u));
-	padding-bottom: calc(6 * var(--u));
-}
-
-/* A page zoomed in has no margins for the figures either */
-@media (max-width: 480px) {
-	.wide {
-		display: none;
-	}
-}
 @media (max-aspect-ratio: 4 / 5) {
-	/* A narrow window looks at the right half of the crossing: there Poseidon rises in the middle of it */
-	.stand [data-art="poseidon"] {
-		margin-left: calc(13 * var(--u));
-	}
-	/* and Zephyr has the whole sky over the ship to cross: he waits until the title has left it, comes after the
-	   ship and blows it out of the window */
-	.stand [data-art="wind"] {
-		top: calc(-40 * var(--u));
-		left: calc(-34 * var(--u));
-		width: calc(64 * var(--u));
-		translate: calc(clamp(0, (var(--p, 0) - 0.1) / 0.32, 1) * 132 * var(--u));
-	}
 	.scene {
 		--f: var(--focus);
 		--u: calc(var(--narrow) * 1vw);
+	}
+	.sail .head {
+		position: static;
+	}
+	.sail .scene {
+		margin-top: calc(-10 * var(--u));
 	}
 	/* The same three steps as in the show and the questions: title, chapter or answer, text */
 	.line {
 		font-size: clamp(24px, calc(4.4 * var(--u)), 56px);
 	}
-	/* where the statue stands far below the title */
-	.sky .line {
-		max-width: none;
-		font-size: clamp(24px, calc(4.4 * var(--u)), 56px);
-	}
-	/* Figures of the margins: a narrow window has no margins */
-	.wide {
-		display: none;
+	/* A narrow window looks at half of the house and walks along it while it passes */
+	.walk {
+		--q: clamp(0, (var(--p, 0.5) - 0.25) * 2, 1);
+		transform: translate3d(calc((0.5 - var(--q)) * (var(--narrow) - 1) * 100vw), 0, 0);
 	}
 	/* The opening in a narrow window: name, title, sentence and button, then the upright plate; its empty sky
 	   lies behind the button */
@@ -448,7 +374,7 @@
 		margin-top: -37vw;
 		transform: translate3d(0, calc(var(--q) * 8vw), 0);
 	}
-	.aside {
+	.say {
 		max-width: none;
 	}
 	.down {
@@ -456,26 +382,19 @@
 	}
 }
 .hero:focus,
-.act:focus,
-.panel:focus {
+.act:focus {
 	outline: none;
 }
-/* Reduced motion: the type stands, the pictures rest in the middle of their way, and no scene holds the page */
+/* Reduced motion: the pictures rest in the middle of their way */
 @media (prefers-reduced-motion: reduce) {
 	.film [data-p],
 	:global([data-closing]) [data-p] {
-		--p: 1 !important;
-	}
-	.film .scene[data-p],
-	:global([data-closing]) .scene[data-p] {
 		--p: 0.5 !important;
 	}
-	/* The ship is still under way */
-	.film .stand[data-p] {
-		--p: 0.07 !important;
-	}
-	.voyage::before {
-		display: none;
+	/* and a narrow window shows the whole house */
+	.walk {
+		--narrow: 1 !important;
+		transform: none;
 	}
 	.down img,
 	.wreath,
