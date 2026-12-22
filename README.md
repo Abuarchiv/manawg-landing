@@ -100,6 +100,8 @@ The CSP allows only the configured endpoints.
   `scene.ts` is the way down it as one function of the scroll, `stations.ts` says what the phone and
   the pieces of the app do at each station, `stage.ts` how they are placed, and `sheets.ts` where they
   lie on their sheets. Without WebGL, and with reduced motion, one still picture stands in its place.
+  The statue of Athena and Hermes in flight are carved in the round (`relief.ts`): their engravings lie on a net as deep
+  as a depth map says, which `node scripts/depths.mjs` paints from the measures in `carved.ts`.
 - `house/`, `install/` and `closing/` are the house that goes dark room by room, where the visitor
   carries an oil lamp that shows the day (`lamp.ts` draws it in WebGL, `lantern.ts` moves it), the way onto a phone,
   and the questions, the night scene and the footer with the language menu. `shell/` is the header.

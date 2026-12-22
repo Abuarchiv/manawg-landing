@@ -52,19 +52,26 @@ export function Show() {
 		let off = false;
 		let stop = () => {};
 		let draw: Awaited<ReturnType<typeof renderer>> = null;
+		let aim = 0; // where the mouse stands: -1 left, 1 right
+		const follow = (event: PointerEvent) => {
+			if (event.pointerType === 'mouse') aim = (event.clientX / innerWidth) * 2 - 1;
+		};
+		addEventListener('pointermove', follow, { passive: true });
 
 		const start = async () => {
 			const small = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) < 2000;
-			const [ui, art, sheet, back, ...bands] = await Promise.all(
-				[
+			const [athena, hermes, ui, art, sheet, back, ...bands] = await Promise.all([
+				load('athena-depth', false), // one size for every window: they are small
+				load('hermes-depth', false),
+				...[
 					`app-${app}`,
 					'figures',
 					`screens-${app}`,
 					'back',
 					...Array.from({ length: 6 }, (_, i) => `band-${i}`),
 				].map((n) => load(n, small)),
-			);
-			if (off || !ui || !art || !sheet || !back) return;
+			]);
+			if (off || !athena || !hermes || !ui || !art || !sheet || !back) return;
 			// the screens lie six by two on their sheet, all as large as the back of the phone
 			const { width, height } = back;
 			const screens = await Promise.all(
@@ -76,8 +83,9 @@ export function Show() {
 				),
 			);
 			screens.push(back);
-			draw = await renderer(cv, STONE, { ui, art, bands, screens });
-			for (const picture of [ui, art, sheet, ...screens, ...bands]) picture.close();
+			const depths = { athena, hermes };
+			draw = await renderer(cv, STONE, { ui, art, bands, screens, depths });
+			for (const picture of [athena, hermes, ui, art, sheet, ...screens, ...bands]) picture.close();
 			if (off) return draw?.dispose();
 			if (!draw) {
 				setStill(true);
@@ -87,8 +95,10 @@ export function Show() {
 			let size = '';
 			let head = 0;
 			let last = { q: 0, time: 0 };
+			let lean = 0;
+			let tick = 0;
 			stop();
-			stop = onFrame(() => {
+			stop = onFrame((frameTime) => {
 				const box = root.getBoundingClientRect();
 				const W = frame.clientWidth;
 				const H = frame.clientHeight;
@@ -98,7 +108,12 @@ export function Show() {
 					1,
 					Math.min(devicePixelRatio, 2, Math.sqrt(MOST_PIXELS / (W * H))) * loop.quality,
 				);
-				const now = `${q.toFixed(4)} ${W} ${H} ${dpr}`;
+				// The statue comes after the pointer, softly, and only while she is in the picture
+				lean += (aim - lean) * (1 - Math.exp((tick - frameTime) / 220));
+				tick = frameTime;
+				if (Math.abs(aim - lean) < 0.004) lean = aim;
+				const after = q < 0.6 ? lean : 0;
+				const now = `${q.toFixed(4)} ${W} ${H} ${dpr} ${after.toFixed(3)}`;
 				if (now === seen || !draw) return;
 				seen = now;
 				const w = Math.round(W * dpr);
@@ -111,7 +126,7 @@ export function Show() {
 					size = `${W} ${H}`;
 					head = Math.max(...words.map((word) => word.offsetTop + word.offsetHeight)) / H;
 				}
-				const shot = at(q, W / H, app, head);
+				const shot = at(q, W / H, app, head, after);
 				frame.classList.toggle('night', shot.night);
 				// The faster the scroll, the faster the words roll: they are gone before the column stands in their place
 				const time = performance.now();
@@ -158,6 +173,7 @@ export function Show() {
 		return () => {
 			off = true;
 			near.disconnect();
+			removeEventListener('pointermove', follow);
 			cv.removeEventListener('ahead', begin);
 			cv.removeEventListener('webglcontextlost', lost);
 			cv.removeEventListener('webglcontextrestored', back);
