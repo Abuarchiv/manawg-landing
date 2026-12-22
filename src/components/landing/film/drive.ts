@@ -68,8 +68,10 @@ export function drive(root: HTMLElement): () => void {
 			const r = el.getBoundingClientRect();
 			if (el.dataset.p === 'stand') {
 				const stage = (el.parentElement as HTMLElement).getBoundingClientRect();
-				const way = Math.max(1, stage.height - r.height);
-				return { el, top: stage.top + y + r.height, way, a: 0, b: 1, p: -1 };
+				// On a phone the scene already stands while its title comes in: nothing leaves before the title is read
+				const act = (el.closest('section') as HTMLElement).getBoundingClientRect();
+				const top = Math.max(stage.top + r.height, act.top + H) + y;
+				return { el, top, way: Math.max(1, stage.bottom + y - top), a: 0, b: 1, p: -1 };
 			}
 			const [a, b] = (el.dataset.p || '0 1').split(' ').map(Number);
 			return { el, top: r.top + y, way: H + r.height, a: a ?? 0, b: b ?? 1, p: -1 };

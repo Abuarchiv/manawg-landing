@@ -469,23 +469,26 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	}
 
 	// The canvas is as wide as the window and as high as everything in the scene, with room for what swings out
-	const frame = { top: 0, w: 0, h: 0 };
+	const frame = { top: 0, flat: 0, w: 0, h: 0 };
 	let stirred = performance.now();
 	const measure = () => {
 		stirred = performance.now();
 		const room = 0.05 * scene.offsetWidth;
 		// A scene with a sea stands on the lower edge of the window, and its last wave rises over the upper one
 		const sky = sea ? scene.offsetHeight - innerHeight : 0;
-		const top = Math.min(0, sky, ...sheets.map(({ img }) => img.offsetTop)) - room;
+		const flat = Math.min(0, ...sheets.map(({ img }) => img.offsetTop));
+		const top = Math.min(flat, sky) - room;
 		// The motifs of the opening lag behind the page while it leaves
 		const lag = scene.dataset.live === 'late' ? 0.18 * loop.vh : 0;
 		// A steady plate is moved by what is drawn round it (dawn/), anywhere within its scene
 		const floor = sheets.some(({ img }) => img.dataset.steady !== undefined)
 			? scene.offsetHeight
 			: 0;
-		const foot =
-			Math.max(floor, ...sheets.map(({ img }) => img.offsetTop + img.offsetHeight)) + room + lag;
-		Object.assign(frame, { top, w: document.documentElement.clientWidth, h: foot - top });
+		// and under its lower edge everything is cut off
+		const foot = sea
+			? scene.offsetHeight
+			: Math.max(floor, ...sheets.map(({ img }) => img.offsetTop + img.offsetHeight)) + room + lag;
+		Object.assign(frame, { top, flat, w: document.documentElement.clientWidth, h: foot - top });
 		canvas.style.cssText = `position:absolute;left:${-scene.offsetLeft}px;top:${top}px;width:${frame.w}px;height:${frame.h}px`;
 	};
 	measure();
@@ -509,11 +512,15 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	let last = 0;
 	let was = 0;
 	let gust = 0;
+	let raised = 0; // how far the last wave drawn had risen
 	let wind = 0; // from nothing: the net takes over from the pictures without a jerk
 	const stop = onFrame((now) => {
 		const box = scene.getBoundingClientRect();
 		const top = box.top + frame.top;
-		if (top > loop.vh || top + frame.h < 0) {
+		const way = Number(scene.style.getPropertyValue('--p')) || 0;
+		// The room for the great wave is empty while the sea is flat
+		const upper = sea && !way && !raised ? box.top + frame.flat : top;
+		if (upper > loop.vh || top + frame.h < 0) {
 			last = 0;
 			return;
 		}
@@ -559,8 +566,9 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 				horizon: -frame.top * dpr + Number(scene.dataset.sea) * unit,
 				line: Math.max(3.1, Math.min(4.6, (0.3 * unit) / dpr)) * dpr,
 				time,
-				way: Number(scene.style.getPropertyValue('--p')) || 0,
+				way,
 			});
+			raised = way;
 			gl.useProgram(program);
 			// The clear parts of a plate do not hide the one behind it
 			gl.depthMask(false);
