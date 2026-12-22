@@ -93,7 +93,7 @@ The CSP allows only the configured endpoints.
   and the pointer decide how hard it blows. Its `LIFE` table says what is cloth or water in which plate.
   `sea.ts` is the water of the crossing: waves in perspective, drawn as an engraver's lines, out of which Poseidon
   raises the one that turns the page to ink.
-- `film/dawn/` is the stage under it where the day breaks: Helios drives in over the ink of the night, and
+- `film/dawn/` is the scene where the day breaks: Helios drives in over the ink of the night, and
   from the halo round his head engraved rays cut the night away (`rays.ts`, one WebGL shader; `sunrise.ts`
   drives it by the scroll). Without WebGL 2, and with reduced motion, the plates stand on paper.
 - `show/` is the engraved column with the phone that shows the app. `gl.ts` draws it in WebGL,
