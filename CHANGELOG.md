@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Let the ship sail out over a real sea. The water is drawn live as engraved lines, Poseidon rises from it with his sea horses, and the wave he raises breaks over the whole window and becomes the green ground of the procession, where a dolphin leaps after it. With reduced motion, and without WebGL, the ship stays on its printed waves.
 - Bring the engravings of the home page to life. Cloaks, hair, wings and sails stir in the wind, the sea rolls under the ship, the ladder of Olympus swings and the wheel of the sun's chariot turns. Scrolling makes a gust, the pointer pushes the lines aside, and when nobody stirs the wind lies down. The pictures stay as they were without WebGL and with reduced motion.
 - Print the opening of the home page outwards from its title, line by line like a plate coming off the press. The motifs shift after the pointer, the near ones more than the far ones, and part like a curtain when the page is scrolled.
 - Carry an oil lamp through the night house. It is lit as the first room goes dark, follows the pointer or a finger, walks by itself where there is neither, and ends in the kitchen fire.

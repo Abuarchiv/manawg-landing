@@ -91,6 +91,8 @@ The CSP allows only the configured endpoints.
   everything that travels or appears. `live.ts` draws the plates of a scene marked `data-live` a second
   time in WebGL, on a net that the wind bends: cloaks, wings and sails stir, the sea rolls, and the scroll
   and the pointer decide how hard it blows. Its `LIFE` table says what is cloth or water in which plate.
+  `sea.ts` is the water of the crossing: waves in perspective, drawn as an engraver's lines, out of which Poseidon
+  raises the one that turns the page to ink.
 - `show/` is the engraved column with the phone that shows the app. `gl.ts` draws it in WebGL,
   `scene.ts` is the way down it as one function of the scroll, `stations.ts` says what the phone and
   the pieces of the app do at each station, `stage.ts` how they are placed, and `sheets.ts` where they
