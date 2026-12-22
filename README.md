@@ -110,9 +110,6 @@ The CSP allows only the configured endpoints.
   whose lines the scroll draws from star to star. The pointer makes a constellation draw them again.
 - Night rises with Nyx: between the questions and the rider she draws a star-strewn cloth up over the page. She is one
   plate as wide as the window, moved by the same wind as the others.
-- `flock/` is the swallows that go with the visitor down the whole page and become stars of that chart:
-  `sim.ts` is their flight, `roosts.ts` where they are at home along the page, `survey.ts` the words
-  and faces they keep clear of, and `gl.ts` draws them in WebGL from one engraving.
 - `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
   [Lenis](https://lenis.darkroom.engineering), touch stays native, and with reduced motion Lenis is
   off.

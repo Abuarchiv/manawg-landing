@@ -89,6 +89,7 @@ in vec4 vWave;
 uniform vec3 uInk, uPaper;
 uniform float uLine, uNight, uTime;
 uniform sampler2D uCrest;
+uniform vec4 uGreat;
 out vec4 color;
 vec2 hash(vec2 p){ p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return fract(sin(p) * 43758.5453); }
 float noise(float x){ float i = floor(x), f = x - i; return mix(hash(vec2(i, 3.)).x, hash(vec2(i + 1., 3.)).x, f * f * (3. - 2. * f)); }
@@ -105,6 +106,8 @@ float hatch(float way, float light){
 void main(){
 	if(vWave.w > .5){
 		vec2 s = texture(uCrest, vRest).ra;
+		// While the wave is low the engraving is pressed flat, and its lines must not run into a grey
+		s = clamp((s - .5) * mix(5., 1., smoothstep(.8, 3., uGreat.x)) + .5, 0., 1.);
 		if(s.y < .02) discard;
 		color = vec4(mix(uInk, uPaper, clamp((s.x - .04) / .95, 0., 1.)) * s.y, s.y);
 		return;
@@ -130,7 +133,7 @@ void main(){
 		lines = min(lines, hatch(up * 2., mix(1.05, tone * (1. - .85 * night), stand)));
 	}
 	// The outline of every wave
-	lines = min(lines, max(far, smoothstep(0., min(.05, fwidth(face) * 1.6), face - .015)));
+	lines = min(lines, max(far, smoothstep(0., min(.2, fwidth(face) * 1.6), face - .015)));
 	color = vec4(mix(uInk, uPaper, lines), 1.);
 }`;
 
