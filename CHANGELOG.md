@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- Ask the questions as riddles. They stand round an engraved drinking cup with the sphinx in its middle; the cup turns from question to question, and the answer lies beside it.
+- Send Zephyr across the sky. He waits until the title has left it, comes after the ship and blows it out of the window. The wave that follows turns into a night full of stars, and stars stand over the column and before the sunrise.
+- Light the rooms of the night house along their walls, so the lamp stops at columns and floors instead of ending in a circle.
+- Engrave the back of the phone with a guilloche that turns with it, let the clouds of the column run out in thinner strokes, and keep chat bubbles and words apart on every width.
+- Show the plates of the text pages whole and in full size, give more guides a plate of their own subject, and set a second, large plate into every long guide.
+- Make the 404 page a labyrinth with the thread that leads out of it.
+- Lay the three ways onto a home screen side by side under the winged sandal, with the button and the code at the top.
+- Let the fixed button rest while a title passes under it on a phone, and close the hairline under the column on displays with three pixels to one.
 - Let the ship sail out over a real sea. The water is drawn live as engraved lines, Poseidon rises from it with his sea horses, and the wave he raises breaks over the whole window and becomes the green ground of the procession, where a dolphin leaps after it. With reduced motion, and without WebGL, the ship stays on its printed waves.
 - Let the day break behind Helios. He drives in over the night, and from the halo round his head hundreds of engraved strokes cut the ink away and catch the clouds and Olympus, until the window is paper.
 - Let Nyx draw the night up over the page. She rises from under the questions, as wide as the window, with a star-strewn cloth in both hands, and the footer lies in its ink. The star chart behind the rider below her is now a whole circle.
