@@ -487,9 +487,9 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 			return;
 		}
 		const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
-		const speed = last ? Math.min(3, Math.abs(box.top - was) / loop.vh / Math.max(dt, 0.004)) : 0;
+		const speed = last ? Math.min(3, Math.abs(scrollY - was) / loop.vh / Math.max(dt, 0.004)) : 0;
 		last = now;
-		was = box.top;
+		was = scrollY; // not the scene's place: a pinned scene stands while the page is scrolled
 		if (speed > 0) stirred = now;
 		const calm = now - stirred > BREATH;
 		if (calm && wind < 0.002) return;
@@ -563,7 +563,9 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 			gl.uniform1f(u('uShape'), img.height / img.width);
 			gl.uniform1f(u('uDeep'), sea?.depth(life.far ?? 80) ?? 0);
 			gl.uniform1f(u('uSpin'), life.roll ? life.roll * time + 1e-4 : 0);
-			const [turn, rx, ry, rise, pace] = life.ride ?? [0, 0, 0, 0, 0];
+			// data-steady: something is drawn round this plate, so as a whole it keeps still
+			const ride = img.dataset.steady === undefined ? life.ride : undefined;
+			const [turn, rx, ry, rise, pace] = ride ?? [0, 0, 0, 0, 0];
 			gl.uniform4f(u('uRide'), turn, rx, ry, rise);
 			gl.uniform1f(u('uRidePace'), pace);
 			const [roll, waves, run, rest, free] = life.sea ?? [0, 0, 0, 0, 1];

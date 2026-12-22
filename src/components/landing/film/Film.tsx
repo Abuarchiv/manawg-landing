@@ -6,6 +6,7 @@ import { useDict } from '../dict';
 import { House } from '../house/House';
 import { Install } from '../install/Install';
 import { Show } from '../show/Show';
+import { Dawn } from './dawn/Dawn';
 import { drive } from './drive';
 import s from './Film.module.css';
 import { live } from './live';
@@ -357,13 +358,11 @@ export function Film() {
 				</div>
 			</section>
 
-			{/* Olympus: the sun's chariot crosses above the table; a rope ladder hangs down from the clouds */}
+			{/* Olympus: Helios drives up and the day breaks (dawn/); below, the table with a rope ladder from the clouds */}
 			<section id="bild-5" tabIndex={-1} className={s.act}>
-				<Head i={4} />
-				<div className={s.scene} data-p="" data-live="" style={scene(110, 50, 1.3)}>
-					<Art name="olympus" w={31} x={74} y={-12} wide />
-					<Art name="helios" w={62} x={-10} y={-2} to={[14, -2]} span={[0.1, 0.62]} narrow={1.3} />
-					<Art name="banquet" w={104} x={-2} y={40} narrow={1.3} />
+				<Dawn title={<Head i={4} />} />
+				<div className={s.scene} data-p="" data-live="" style={scene(70, 50, 1.3)}>
+					<Art name="banquet" w={104} x={-2} y={0} narrow={1.3} />
 				</div>
 				<p className={`${s.say} ${s.aside}`} data-p="0.06 0.34">
 					<Words text={film.olympus} />
