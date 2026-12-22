@@ -1,26 +1,23 @@
-/** How far every point is from the nearest one that is set, in pixels, near enough: two sweeps over the picture. */
+/** How far every point is from the nearest one that is set, in pixels, near enough: two sweeps over the picture. The
+ *  outermost points only count as set or not. */
 function away(set: Uint8Array, w: number, h: number) {
-	const far = new Float32Array(w * h);
-	for (let i = 0; i < far.length; i++) far[i] = set[i] ? 0 : 1e6;
-	const sweep = (from: number, to: number, step: 1 | -1) => {
-		for (let i = from; i !== to; i += step) {
-			const x = i % w;
-			let d = far[i] as number;
-			for (const [dx, dy, cost] of [
-				[-step, 0, 1],
-				[0, -step, 1],
-				[-step, -step, 1.41],
-				[step, -step, 1.41],
-			] as const) {
-				const n = i + dy * w + dx;
-				if (x + dx >= 0 && x + dx < w && n >= 0 && n < far.length)
-					d = Math.min(d, (far[n] as number) + cost);
+	const far = new Float32Array(w * h).fill(1e6);
+	for (let i = 0; i < far.length; i++) if (set[i]) far[i] = 0;
+	const at = (i: number) => far[i] as number;
+	const sweep = (step: 1 | -1) => {
+		const up = step * w;
+		for (let y = 1; y < h - 1; y++) {
+			const row = (step > 0 ? y : h - 1 - y) * w;
+			for (let x = 1; x < w - 1; x++) {
+				const i = row + (step > 0 ? x : w - 1 - x);
+				const straight = Math.min(at(i - step), at(i - up)) + 1;
+				const across = Math.min(at(i - up - step), at(i - up + step)) + 1.41;
+				far[i] = Math.min(at(i), straight, across);
 			}
-			far[i] = d;
 		}
 	};
-	sweep(0, far.length, 1);
-	sweep(far.length - 1, -1, -1);
+	sweep(1);
+	sweep(-1);
 	return far;
 }
 
