@@ -352,7 +352,7 @@ export function Film() {
 			<section id="bild-4" tabIndex={-1} className={s.act}>
 				<House />
 				<div className="night">
-					<p className={s.say} data-p="0.06 0.34">
+					<p className={`${s.say} relative z-1`} data-p="0.06 0.34">
 						<Words text={film.statement} />
 					</p>
 				</div>

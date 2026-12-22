@@ -86,7 +86,9 @@
    horses' heads inside the right one */
 @media (max-aspect-ratio: 4 / 5) {
 	@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 301px) {
+		/* His sky is high and empty here: it already begins behind the words before it (Film.tsx) */
 		.way:not([data-off]) {
+			margin-top: -18svh;
 			height: calc(100lvh + 128svh);
 		}
 		.way:not([data-off]) .scene img {
