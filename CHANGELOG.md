@@ -3,9 +3,9 @@
 ## [Unreleased]
 
 - Let the ship sail out over a real sea. The water is drawn live as engraved lines, Poseidon rises from it with his sea horses, and the wave he raises breaks over the whole window and becomes the green ground of the procession, where a dolphin leaps after it. With reduced motion, and without WebGL, the ship stays on its printed waves.
-- Let the day break behind Helios. He drives up out of the night, engraved rays grow from his halo until the window is paper, and they bring Olympus out of the dark.
+- Let the day break behind Helios. Clouds and Olympus lie in the night in white line, he drives up between them, and from the halo round his head sheaves of engraved rays cut the ink away until the window is paper and every plate is printed as by day.
 - Let Nyx draw the night up over the page. She rises from under the questions, as wide as the window, with a star-strewn cloth in both hands, and the footer lies in its ink. The star chart behind the rider below her is now a whole circle.
-- Carve the statue of Athena and Hermes in flight in the round, so that they turn as the page is scrolled and the light moves over them.
+- Carve Athena on the column in the round. She turns while the page is scrolled past her, and the engraved shadow on her cloak and shield moves with the light.
 - Bring the engravings of the home page to life. Cloaks, hair, wings and sails stir in the wind, the sea rolls under the ship, the ladder of Olympus swings and the wheel of the sun's chariot turns. Scrolling makes a gust, the pointer pushes the lines aside, and when nobody stirs the wind lies down. The pictures stay as they were without WebGL and with reduced motion.
 - Print the opening of the home page outwards from its title, line by line like a plate coming off the press. The motifs shift after the pointer, the near ones more than the far ones, and part like a curtain when the page is scrolled.
 - Carry an oil lamp through the night house. It is lit as the first room goes dark, follows the pointer or a finger, walks by itself where there is neither, and ends in the kitchen fire.
