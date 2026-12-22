@@ -101,10 +101,10 @@
 .way[data-still] .stage {
 	position: static;
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: calc(3 * var(--u)) var(--margin);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: calc(4 * var(--u)) var(--margin);
 	height: auto;
-	padding: 0 var(--margin);
+	padding: 0 var(--margin) calc(7 * var(--u));
 }
 .way[data-still] picture {
 	grid-column: 1 / -1;

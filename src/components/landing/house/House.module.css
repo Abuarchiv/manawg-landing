@@ -3,6 +3,8 @@
 .way {
 	--q: 0;
 	--night: 0;
+	/* A window with three pixels to one would else show a line of the night before between the two */
+	margin-top: -1px;
 	height: 340svh;
 }
 .stage {

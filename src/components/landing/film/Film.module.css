@@ -343,7 +343,7 @@
 	margin: 0;
 	font-size: clamp(15px, calc(1.2 * var(--u)), 36px);
 	line-height: 1.4;
-	text-wrap: pretty;
+	text-wrap: balance;
 }
 /* The title lies over the top of the stage below it and leaves with the page while the stage stands */
 .sky:where(:not(:has([data-still]))) .head {

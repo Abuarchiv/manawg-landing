@@ -21,7 +21,7 @@ export const tr: HomeCopy = {
 		lines: [
 			'Eski listeleriniz de taşınır',
 			'Herkes payına düşeni yapar',
-			'Dört tanrı uygulamayı gösteriyor',
+			'Dört tanrı anlatıyor',
 			'Herkes için bir ev',
 			'Tanrılar da mutfağı paylaşır',
 			'ManaWG telefona böyle yüklenir',

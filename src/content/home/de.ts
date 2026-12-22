@@ -19,7 +19,7 @@ export const de: HomeCopy = {
 	},
 	film: {
 		lines: [
-			'Eure alten Listen kommen mit',
+			'Eure alten Ausgaben kommen mit',
 			'Jeder trägt seinen Teil',
 			'Vier Götter zeigen die App',
 			'Ein Haus für alle',
@@ -55,7 +55,7 @@ export const de: HomeCopy = {
 			},
 			{
 				name: 'Der Kalender',
-				text: 'zeigt Termine und Putzaufgaben, erinnert am Vortag und kommt per iCal in den Kalender eures Handys.',
+				text: 'zeigt Termine und Putzaufgaben, erinnert am Vortag und lässt sich per iCal auf dem Handy abonnieren.',
 			},
 			{
 				name: 'Die Abrechnung',
@@ -73,7 +73,7 @@ export const de: HomeCopy = {
 			{
 				name: 'iPhone',
 				steps:
-					'Öffnet app.manawg.com in Safari. Tippt im Seitenmenü auf „Teilen“, dann auf „Mehr anzeigen“ und „Zum Home-Bildschirm“.',
+					'Öffnet app.manawg.com in Safari. Tippt im Seitenmenü auf „Teilen“, dann auf „Mehr anzeigen“ und „Zum Home-Bildschirm“.',
 			},
 			{
 				name: 'Android',
@@ -83,7 +83,7 @@ export const de: HomeCopy = {
 			{
 				name: 'Computer',
 				steps:
-					'In Chrome und Edge klickt ihr in der Adressleiste auf „Installieren“. In Safari wählt ihr „Ablage“ und „Zum Dock hinzufügen“.',
+					'In Chrome und Edge klickt ihr in der Adressleiste auf „Installieren“. In Safari wählt ihr „Ablage“ und „Zum Dock hinzufügen“.',
 			},
 		],
 		open: 'ManaWG öffnen',
