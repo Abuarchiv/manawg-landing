@@ -1,3 +1,5 @@
+import { PLATES } from './plates';
+
 // The sea of the crossing (live.ts draws the plates into it). It is water and not a picture: long waves run through a
 // surface that is seen in perspective, and an engraver's lines follow them, wide in the troughs and none on the crests.
 // Behind Poseidon the last wave rises, higher than the window, and its face is the ink the next picture is printed on.
@@ -9,6 +11,8 @@ const LAST = 12.5;
 /** Columns and rows of the net, and the rows of the crest that breaks over the last wave. */
 const NET = [130, 215] as const;
 const LIP = 24;
+/** How high the crest is when the wave stands. */
+const CREST = 3.9;
 
 const VERTEX = `#version 300 es
 precision highp float;
@@ -27,7 +31,8 @@ vec3 water(vec2 rest, out vec4 wave){
 	float high = 0., most = 0., swell = mix(.62, uSwell, smoothstep(5.5, 10., rest.y)) * (1. - .5 * smoothstep(20., 60., rest.y));
 	for(int i = 0; i < 6; i++){
 		vec4 w = WAVES[i];
-		float k = 6.2832 / w.z, a = w.w * swell, turn = dot(w.xy, rest) * k - uTime * sqrt(k) * .9 + float(i) * 1.7;
+		// Far away the net is too coarse for the short ones
+		float k = 6.2832 / w.z, a = w.w * swell * smoothstep(.04, .12, w.z / rest.y), turn = dot(w.xy, rest) * k - uTime * sqrt(k) * .9 + float(i) * 1.7;
 		p.xz += w.xy * a * cos(turn);
 		high += a * sin(turn);
 		most += a;
@@ -57,11 +62,11 @@ void main(){
 	vec4 none;
 	vec3 p, side, back;
 	if(at.y < 0.){
-		float size = 3.9 * smoothstep(-.4, 5., uGreat.x);
+		float size = ${CREST.toFixed(1)} * smoothstep(0., 3.8, uGreat.x);
 		p = crest((at.x * 2. - 1.) * (uView.w * uGreat.y * 1.1 + 1.), -1. - at.y, size, vWave);
 		side = vec3(1., 0., 0.);
 		back = vec3(0., 0., 1.);
-		vRest = vec2(p.x / size * ${(1003 / 2400).toFixed(4)} + .37, -1. - at.y);
+		vRest = vec2(p.x * ${(PLATES.crest[1] / PLATES.crest[0] / CREST).toFixed(4)} + .37, -1. - at.y);
 	} else {
 		vec2 rest = vec2((at.x * 2. - 1.) * (uView.w * at.y * 1.12 + 1.), at.y);
 		float d = .01 * at.y;
@@ -82,7 +87,7 @@ in vec2 vRest;
 in vec3 vAt, vNormal;
 in vec4 vWave;
 uniform vec3 uInk, uPaper;
-uniform float uLine, uNight;
+uniform float uLine, uNight, uTime;
 uniform sampler2D uCrest;
 out vec4 color;
 vec2 hash(vec2 p){ p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return fract(sin(p) * 43758.5453); }
@@ -92,8 +97,10 @@ float noise(float x){ float i = floor(x), f = x - i; return mix(hash(vec2(i, 3.)
 float hatch(float way, float light){
 	float per = 1. / max(length(vec2(dFdx(way), dFdy(way))), 1e-5), level = log2(per / uLine), many = exp2(floor(level)), more = smoothstep(0., 1., fract(level));
 	float q = way * many, near = many * (1. + more) / per;
-	float g = mix(abs(fract(q) - .5), abs(fract(q * 2.) - .5), more) * 2.;
-	return smoothstep(-near * 1.5, near * 1.5, light * 1.14 - .07 - g);
+	float g = mix(abs(fract(q) - .5), abs(fract(q * 2.) - .5), more) * 2., bare = light * 1.14 - .07;
+	// No line is thinner than a hair: before that it closes
+	float drawn = smoothstep(-near * 1.5, near * 1.5, bare - g) * smoothstep(.5, 1.1, bare / near);
+	return max(drawn, 1. - smoothstep(.5, 1.1, (1. - bare) / near));
 }
 void main(){
 	if(vWave.w > .5){
@@ -113,12 +120,17 @@ void main(){
 	float way = vRest.y + .2 * sin(vRest.x * .8 + .5) + .09 * sin(vRest.x * 2.1 + vRest.y);
 	float lines = hatch(way * 2., mix(swell, 1.05, smoothstep(.06, .2, wall)));
 	// Up the wall of the last wave the lines follow the water that is drawn into it, with ribbons of light between them
-	float up = vRest.x + .45 * sin(wall * 2.6 + 1.) + .25 * sin(vRest.x * 1.1);
-	float ribbon = noise(up * 1.3) * .6 + noise(up * 3.7 + 5.) * .4;
-	float tone = .1 + .62 * smoothstep(.85, .25, wall) * (.35 + 1.1 * ribbon) + .35 * smoothstep(.55, .8, ribbon) * smoothstep(1., .5, wall);
-	lines = min(lines, hatch(up * 2., mix(1.05, tone * (1. - .85 * uNight), smoothstep(.16, .34, wall))));
+	if(wall > .16 && vWave.z < .4){
+		// The night comes down it from the crest
+		float tall = vAt.y, stand = smoothstep(.16, .34, wall), night = smoothstep(0., .22, uNight * 1.5 - 1. + min(wall, 1.));
+		float up = vRest.x + 1.05 * sin(tall * .62 + vRest.x * .35 - .6) + .3 * sin(tall * 1.5 + vRest.x * 1.3) + .25 * sin(vRest.x * 1.1);
+		// Broad and narrow ribbons of light, that begin and end and are drawn up with the water
+		float ribbon = noise(up * .8 + tall * .1) * .5 + noise(up * 2.7 + 5.) * .5, run = noise(tall * .42 - uTime * .14 + up * .55);
+		float tone = .05 + .55 * smoothstep(.95, .2, wall) * (.25 + 1.1 * ribbon) + .8 * smoothstep(.46, .72, ribbon * .62 + run * .38) * smoothstep(1.1, .62, wall);
+		lines = min(lines, hatch(up * 2., mix(1.05, tone * (1. - .85 * night), stand)));
+	}
 	// The outline of every wave
-	lines = min(lines, smoothstep(0., fwidth(face) * 1.6, face - .015));
+	lines = min(lines, max(far, smoothstep(0., min(.05, fwidth(face) * 1.6), face - .015)));
 	color = vec4(mix(uInk, uPaper, lines), 1.);
 }`;
 
@@ -216,8 +228,7 @@ export function water(
 			gl.uniform4f(spots.view, (2 * lens) / w, (2 * lens) / h, 1 - (2 * horizon) / h, w / 2 / lens);
 			// High enough to stand over the upper edge of the canvas
 			const top = 1 + (horizon / lens) * LAST * 1.12;
-			gl.uniform4f(spots.great, top * ease(0.28, 0.86, way) ** 1.5, LAST, 2.4, 2.1);
-			// It is wider than any window: every other print is mirrored
+			gl.uniform4f(spots.great, top * ease(0.14, 0.82, way) ** 1.45, LAST, 2.4, 2.1);
 			gl.bindTexture(gl.TEXTURE_2D, this.crest);
 			gl.uniform1f(spots.time, time);
 			gl.uniform1f(spots.swell, 1 + 0.6 * ease(0, 0.5, way));

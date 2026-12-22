@@ -35,7 +35,7 @@ export const PLATES = {
 	olympus: [1733, 2600, '17fa15f7'],
 	arrow: [318, 800, '91539ec7'],
 	poseidon: [2200, 1635, '83530bb9'],
-	crest: [2400, 1003, '4ac670a2'],
+	crest: [2120, 1004, 'ab40983a'],
 	dolphin: [1200, 778, '964b3361'],
 	pegasus: [2200, 1467, '239db2a3'],
 	vine: [1500, 1206, '7b2399da'],

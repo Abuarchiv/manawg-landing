@@ -436,7 +436,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 		}
 		const texture = print(bitmap);
 		if (sea && img.dataset.art === 'crest') {
-			gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT);
+			gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
 			sea.crest = texture;
 		} else sheets.push({ img, life, flip, texture });
 		bitmap.close();

@@ -365,6 +365,10 @@
 	}
 }
 @media (max-aspect-ratio: 4 / 5) {
+	/* A narrow window looks at the right half of the crossing: there Poseidon rises in the middle of it */
+	.stand [data-art="poseidon"] {
+		margin-left: calc(13 * var(--u));
+	}
 	.scene {
 		--f: var(--focus);
 		--u: calc(var(--narrow) * 1vw);

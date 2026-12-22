@@ -305,7 +305,7 @@ export function Film() {
 							x={18}
 							y={58}
 							to={[18, 11.5]}
-							span={[0.14, 0.38]}
+							span={[0.1, 0.36]}
 							narrow={1.5}
 						/>
 						<Art held={released < 1} name="crest" w={100} x={0} y={60} narrow={1.5} />
