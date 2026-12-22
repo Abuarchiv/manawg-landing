@@ -1,3 +1,4 @@
+import { STARS } from '../core/stars';
 import { PLATES } from './plates';
 
 // The sea of the crossing (live.ts draws the plates into it). It is water and not a picture: long waves run through a
@@ -88,9 +89,11 @@ in vec3 vAt, vNormal;
 in vec4 vWave;
 uniform vec3 uInk, uPaper;
 uniform float uLine, uNight, uTime;
+uniform vec2 uSky; // height of the canvas, and its pixels to a pixel of the page
 uniform sampler2D uCrest;
 uniform vec4 uGreat;
 out vec4 color;
+${STARS}
 vec2 hash(vec2 p){ p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return fract(sin(p) * 43758.5453); }
 float noise(float x){ float i = floor(x), f = x - i; return mix(hash(vec2(i, 3.)).x, hash(vec2(i + 1., 3.)).x, f * f * (3. - 2. * f)); }
 // Lines across way, as wide as the shade is deep and always about as far apart on the screen: where they spread, a new
@@ -131,6 +134,8 @@ void main(){
 		float ribbon = noise(up * .8 + tall * .1) * .5 + noise(up * 2.7 + 5.) * .5, run = noise(tall * .42 - uTime * .14 + up * .55);
 		float tone = .05 + .55 * smoothstep(.95, .2, wall) * (.25 + 1.1 * ribbon) + .6 * smoothstep(.46, .74, ribbon * .62 + run * .38) * smoothstep(1.1, .62, wall);
 		lines = min(lines, hatch(up * 2., mix(1.05, tone * (1. - .85 * night), stand)));
+		// and turns the wave into the sky
+		if(night > .6) lines = max(lines, smoothstep(.6, 1., night) * smoothstep(.36, .41, wall) * stars(vec2(gl_FragCoord.x, uSky.x - gl_FragCoord.y), uSky.y, uSky.x, vec3(0.), vec2(1., uTime)));
 	}
 	// The outline of every wave
 	lines = min(lines, max(far, smoothstep(0., min(.2, fwidth(face) * 1.6), face - .015)));
@@ -144,6 +149,8 @@ export interface Water {
 	draw(view: {
 		w: number;
 		h: number;
+		/** Pixels of the canvas to a pixel of the page. */
+		px: number;
 		unit: number;
 		horizon: number;
 		line: number;
@@ -217,6 +224,7 @@ export function water(
 		swell: u('uSwell'),
 		line: u('uLine'),
 		night: u('uNight'),
+		sky: u('uSky'),
 	};
 	gl.useProgram(program);
 	gl.uniform3f(u('uInk'), ink[0] as number, ink[1] as number, ink[2] as number);
@@ -224,7 +232,7 @@ export function water(
 
 	return {
 		crest: null,
-		draw({ w, h, unit, horizon, line, time, way }) {
+		draw({ w, h, px, unit, horizon, line, time, way }) {
 			const lens = LENS * unit;
 			gl.useProgram(program);
 			gl.bindVertexArray(net);
@@ -238,6 +246,7 @@ export function water(
 			gl.uniform1f(spots.swell, 1 + 0.6 * ease(0, 0.5, way));
 			gl.uniform1f(spots.line, line);
 			gl.uniform1f(spots.night, ease(0.72, 0.97, way));
+			gl.uniform2f(spots.sky, h, px);
 			const breaks = this.crest ? mesh.length : columns * rows * 6;
 			gl.drawElements(gl.TRIANGLES, breaks, gl.UNSIGNED_SHORT, 0);
 			gl.bindVertexArray(null);

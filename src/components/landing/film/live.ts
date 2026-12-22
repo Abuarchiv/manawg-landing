@@ -563,6 +563,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 				w,
 				h,
 				unit,
+				px: dpr,
 				horizon: -frame.top * dpr + Number(scene.dataset.sea) * unit,
 				line: Math.max(3.1, Math.min(4.6, (0.3 * unit) / dpr)) * dpr,
 				time,

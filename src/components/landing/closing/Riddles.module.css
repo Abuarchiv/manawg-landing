@@ -10,7 +10,7 @@
 	background: var(--paper);
 	overflow-x: clip;
 }
-section.riddles[data-sec] {
+:global(#final) section.riddles[data-sec] {
 	scroll-margin-top: 0;
 }
 .riddles:focus {

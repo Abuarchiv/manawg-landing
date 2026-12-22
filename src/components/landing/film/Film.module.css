@@ -374,10 +374,10 @@
 	}
 	/* and Zephyr has the whole sky over the ship to cross: he comes after it and blows it out of the window */
 	.stand [data-art="wind"] {
-		top: calc(-44 * var(--u));
-		left: calc(-34 * var(--u));
+		top: calc(-40 * var(--u));
+		left: calc(-10 * var(--u));
 		width: calc(64 * var(--u));
-		translate: calc(min(var(--p, 0) / 0.42, 1) * 132 * var(--u));
+		translate: calc(min(var(--p, 0) / 0.42, 1) * 108 * var(--u));
 	}
 	.scene {
 		--f: var(--focus);

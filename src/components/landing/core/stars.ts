@@ -9,16 +9,18 @@ float chance(int n, uint salt){
 }
 /** How much of this pixel a stroke of this half width covers, this far off its middle. */
 float needle(float off, float wide){ return clamp(wide - off + .5, 0., 1.) * min(1., 2. * wide); }
+// The cells lie askew, or the stars would stand in rows
+const mat2 ASKEW = mat2(.891, .454, -.454, .891);
 /** One star at most to a cell, in pixels from the upper left. The light at sun.xy that reaches sun.z far puts them out,
  *  the nearest to it first. high: the height of the picture; stir: how much they twinkle, and the time. */
 float star(vec2 p, float cell, uint salt, float most, float high, vec3 sun, vec2 stir){
-	vec2 home = floor(p / cell);
+	vec2 home = floor(ASKEW * p / cell);
 	int id = int(home.x) * 7919 + int(home.y) * 104729;
 	float own = chance(id, salt + 1u), size = chance(id, salt + 2u);
-	vec2 middle = (home + .3 + .4 * vec2(chance(id, salt + 3u), chance(id, salt + 4u))) * cell;
+	vec2 middle = (home + .16 + .68 * vec2(chance(id, salt + 3u), chance(id, salt + 4u))) * cell * ASKEW;
 	// The milky way runs from the lower left to the upper right
 	float off = dot(middle, vec2(.45, .89)) / high - .62 - .07 * sin(middle.x / high * 5.), band = exp(-off * off * 16.);
-	if(own > mix(.28, .92, band)) return 0.;
+	if(own > mix(.24, .84, band)) return 0.;
 	float arm = most * (.3 + .7 * size * size) * (1. + .22 * stir.x * sin(stir.y * (.9 + 1.6 * own) + size * 6.283));
 	arm *= smoothstep(.75, 1.7, length(middle - sun.xy) / max(sun.z, 1.));
 	if(arm < .5) return 0.;
