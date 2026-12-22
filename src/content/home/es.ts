@@ -50,11 +50,11 @@ export const es: HomeCopy = {
 		},
 		{
 			name: 'Calendario',
-			text: 'Muestra los eventos y las tareas de limpieza y avisa el día antes. Podéis suscribiros desde el móvil por iCal.',
+			text: 'Muestra los eventos y las tareas de limpieza. La app os avisa de los eventos el día antes, y podéis suscribiros a ellos desde el móvil por iCal.',
 		},
 		{
 			name: 'Resumen mensual',
-			text: 'A final de mes recibís un resumen de todos los gastos, también por correo. Los pagos los apuntáis en la app.',
+			text: 'A principios de mes recibís un resumen de todos los gastos del mes anterior, también por correo. Los pagos los apuntáis en la app.',
 		},
 	],
 	install: {
@@ -64,7 +64,7 @@ export const es: HomeCopy = {
 			{
 				name: 'iPhone',
 				steps:
-					'Abrid app.manawg.com en Safari. Tocad “Compartir”, bajad por la lista y tocad “Añadir a pantalla de inicio”. Activad “Abrir como app web” y tocad “Añadir”.',
+					'Abrid app.manawg.com en Safari. En el menú de página, tocad “Compartir”, bajad por la lista y tocad “Añadir a pantalla de inicio”. Activad “Abrir como app web” y tocad “Añadir”.',
 			},
 			{
 				name: 'Android',
@@ -104,7 +104,6 @@ export const es: HomeCopy = {
 		questions: 'Preguntas',
 		guides: 'Guías',
 		account: 'Cuenta',
-		invite: 'Unirse a un piso',
 		login: 'Iniciar sesión',
 		legal: 'Legal',
 		legalNotice: 'Aviso legal',

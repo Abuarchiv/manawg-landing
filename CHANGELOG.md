@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Keep the colours of the pages in Safari 27.3. Its Adaptive Dark Mode turns a light page dark on a dark system unless the page says `color-scheme: only light`, so it says so now.
+- Go through every text page and correct what the app does not do: when it reminds of a chore, how an expense can be split, when a supply goes on the shopping list and when the statement comes. Filler sentences, repeated tables and sections that said the same twice are gone.
+- Shorten the footer of the text pages to three lists. The guides are listed on their own page, which it links.
+- Set the titles beside the column in one size, print the ship and the sandal darker, and let the way down the column end on the monthly statement.
+- Put the legal links on the demo page, and fit it to phones 320 px wide.
+
 - Say plainly what the app does. Every title and sentence of the home page is written anew in all nine languages, without wordplay, and the phone shows an ordinary flat with ordinary shopping. The preview pictures carry the new title.
 - Set the titles of the home page like sentences instead of in capitals. Only the first and the last one stay in capitals.
 - Give the home page one course, and make it 45 percent shorter. It stays day from the opening to the questions; then Nyx draws the night up, once. The app comes right after the table of the gods, the ship and the house are one large plate each, and every title and sentence is there as soon as it is in the window.

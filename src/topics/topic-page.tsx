@@ -16,11 +16,10 @@ import { groupOf, related, topics, ui } from './registry';
 import SettleUp from './SettleUp';
 import type { Topic } from './types';
 
-// Anchor id from a heading (umlauts transliterated), for the table of contents and jump links.
-
 /** Title of a section, in the left third beside its text. */
 const sectionTitle =
 	'font-display font-normal m-0 mb-4 md:mb-0 md:col-span-4 text-[22px] md:text-[25px] leading-[1.15] tracking-[-0.012em]';
+// Anchor id from a heading (umlauts transliterated), for the table of contents and jump links.
 const anchorId = (s: string) =>
 	s
 		.toLowerCase()
@@ -109,7 +108,7 @@ const widgetOf = (kind: NonNullable<Topic['widget']>['kind'], locale: FullLocale
 		<RentCalculator locale={locale} />
 	);
 
-const cellCls = 'px-3 py-2 border-b border-[rgb(var(--ink-rgb)/0.1)]';
+const cellCls = 'pl-0 pr-6 py-2 border-b border-[rgb(var(--ink-rgb)/0.14)]';
 
 type TableData = NonNullable<Topic['tables']>[number];
 
@@ -122,8 +121,11 @@ function Table({ t }: { t: TableData }) {
 	const short = t.header.length <= 5 ? 'md:whitespace-nowrap' : 'xl:whitespace-nowrap';
 	const id = `tabelle-${anchorId(t.title)}`;
 	return (
-		<div className="divider pt-10 pb-10 md:pt-14 md:pb-14">
-			<h2 id={id} className={`${mono} m-0 mb-8 font-normal`}>
+		<div className="py-7 md:py-9">
+			<h2
+				id={id}
+				className="font-display font-normal m-0 mb-5 text-[21px] leading-[1.2] tracking-[-0.01em]"
+			>
 				{t.title}
 			</h2>
 			{/* biome-ignore lint/a11y/useSemanticElements: scrollable table needs a labelled region instead of a section */}
@@ -305,7 +307,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 	const contents = t.sections.length >= 4 && (
 		<nav
 			aria-labelledby="contents"
-			className={`divider pt-10 md:pt-14 md:grid md:grid-cols-12 md:gap-8 ${toolFirst ? 'pb-10 md:pb-14' : t.tables?.some((tab) => tab.after === 'intro') ? '' : 'mt-20 md:mt-32'}`}
+			className={`py-7 md:py-9 md:grid md:grid-cols-12 md:gap-8 ${toolFirst || t.tables?.some((tab) => tab.after === 'intro') ? '' : 'mt-10 md:mt-16'}`}
 		>
 			<h2 id="contents" className={sectionTitle}>
 				{txt.contents}
@@ -315,8 +317,13 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					...t.sections.slice(toolFirst ? 1 : 0).map(([heading]) => heading),
 					...(t.faq ? [faqHeading] : []),
 				].map((heading) => (
-					<li key={heading} className="py-1.5">
-						<a href={`#${heading === faqHeading ? 'fragen' : anchorId(heading)}`}>{heading}</a>
+					<li key={heading}>
+						<a
+							className="block py-1.5"
+							href={`#${heading === faqHeading ? 'fragen' : anchorId(heading)}`}
+						>
+							{heading}
+						</a>
 					</li>
 				))}
 			</ol>
@@ -332,7 +339,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 			<Fragment key={heading}>
 				<section
 					id={anchorId(heading)}
-					className="divider py-10 md:py-14 md:grid md:grid-cols-12 md:gap-8 scroll-mt-6"
+					className="py-7 md:py-9 md:grid md:grid-cols-12 md:gap-8 scroll-mt-6"
 				>
 					<h2 className={sectionTitle}>{heading}</h2>
 					{lines.length > 1 ? (
@@ -373,14 +380,22 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					>
 						<ol className="flex flex-wrap gap-x-2 m-0 p-0 list-none">
 							<li>
-								<Link href={localiseHref(locale, '/')} prefetch={false}>
+								<Link
+									href={localiseHref(locale, '/')}
+									prefetch={false}
+									className="inline-block py-1.5 -my-1.5"
+								>
 									ManaWG
 								</Link>
 							</li>
 							{parentCrumb && (
 								<li>
 									/{' '}
-									<Link href={parentCrumb[1]} prefetch={false}>
+									<Link
+										href={parentCrumb[1]}
+										prefetch={false}
+										className="inline-block py-1.5 -my-1.5"
+									>
 										{parentCrumb[0]}
 									</Link>
 								</li>
@@ -452,7 +467,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					))}
 
 				{!toolFirst && contents}
-				<div className={toolFirst || t.sections.length >= 4 ? 'mt-10 md:mt-16' : 'mt-20 md:mt-32'}>
+				<div className={toolFirst || t.sections.length < 4 ? 'mt-10 md:mt-16' : ''}>
 					{t.sections.slice(0, 1).map(section)}
 					{toolFirst && contents}
 					{t.sections.slice(1, middle).map(section)}
@@ -461,7 +476,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 				</div>
 
 				{t.faq && (
-					<section aria-labelledby="fragen" className="divider py-10 md:py-14">
+					<section aria-labelledby="fragen" className="py-7 md:py-9">
 						{/* On a page of nothing but questions the headline has said it already */}
 						<h2
 							id="fragen"
@@ -489,7 +504,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 				{sources.length > 0 && (
 					<section
 						aria-labelledby="quellen"
-						className="divider py-10 md:py-14 md:grid md:grid-cols-12 md:gap-8"
+						className="py-7 md:py-9 md:grid md:grid-cols-12 md:gap-8"
 					>
 						<h2 id="quellen" className={sectionTitle}>
 							{txt.sources(updatedDate)}
@@ -505,7 +520,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 				)}
 
 				{isGuide && (
-					<aside aria-label={txt.guideNoteLabel} className="divider pt-10 md:pt-14">
+					<aside aria-label={txt.guideNoteLabel} className="pt-7 md:pt-9">
 						<p className={`${mono} m-0`}>
 							{t.guest ? `${t.guest.note} Fehler gefunden? Schreibt an` : txt.guideNote}{' '}
 							<a href="mailto:info@manawg.com">info@manawg.com</a>.
@@ -513,7 +528,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					</aside>
 				)}
 
-				<div className="divider mt-16 md:mt-24 pt-14 md:pt-20 lg:grid lg:grid-cols-12 lg:gap-8 items-end">
+				<div className="mt-20 md:mt-32 lg:grid lg:grid-cols-12 lg:gap-8 items-end">
 					<p className="m-0 lg:col-span-5 font-display font-normal text-[clamp(28px,3.3vw,50px)] leading-[1.04] tracking-[-0.018em] text-balance">
 						{txt.ctaTagline}
 					</p>
@@ -529,10 +544,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					</div>
 				</div>
 
-				<nav
-					aria-labelledby="weiter"
-					className="divider mt-20 md:mt-32 pt-10 md:pt-14 md:grid md:grid-cols-12 md:gap-8"
-				>
+				<nav aria-labelledby="weiter" className="mt-20 md:mt-32 md:grid md:grid-cols-12 md:gap-8">
 					<h2 id="weiter" className={sectionTitle}>
 						{txt.readNext}
 					</h2>

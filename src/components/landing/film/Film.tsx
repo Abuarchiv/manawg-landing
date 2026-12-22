@@ -172,7 +172,7 @@ export function Film() {
 	const sentences = hero.sub.match(/[^.]+\.\s*/g) ?? [hero.sub];
 
 	return (
-		<div ref={root} className={`day ${s.film}`}>
+		<div ref={root} className={s.film}>
 			{/* The opening: the motifs of one drawing stand along the edges of the window, the title in the white
 			    between them. They are printed outwards from the title as the page opens, shift after the pointer and
 			    part like a curtain as the page is scrolled. A narrow window shows one upright plate instead. */}

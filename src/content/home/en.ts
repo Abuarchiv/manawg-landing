@@ -50,11 +50,11 @@ export const en: HomeCopy = {
 		},
 		{
 			name: 'Calendar',
-			text: 'Shows events and chores and reminds you the day before. You can subscribe to it on your phone through iCal.',
+			text: 'Shows events and chores. The app reminds you of events the day before, and you can subscribe to them on your phone through iCal.',
 		},
 		{
 			name: 'Monthly statement',
-			text: 'At the end of the month you get an overview of all expenses, also by email. You record payments in the app.',
+			text: 'At the start of each month you get an overview of last month’s expenses, also by email. You record payments in the app.',
 		},
 	],
 	install: {
@@ -104,7 +104,6 @@ export const en: HomeCopy = {
 		questions: 'Questions',
 		guides: 'Guides',
 		account: 'Account',
-		invite: 'Accept an invitation',
 		login: 'Sign in',
 		legal: 'Legal',
 		legalNotice: 'Legal notice',

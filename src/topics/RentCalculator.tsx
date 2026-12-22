@@ -9,7 +9,7 @@ import { parseCents } from './settle-up';
 
 const fieldCls =
 	'min-h-[44px] px-3 rounded border border-(--ink) bg-transparent text-(--text) text-[16px] aria-invalid:border-(--ink) aria-invalid:border-2';
-const cellCls = 'px-2 sm:px-3 py-2 border-b border-[rgb(var(--ink-rgb)/0.1)]';
+const cellCls = 'px-2 sm:px-3 first:pl-0 last:pr-0 py-2 border-b border-[rgb(var(--ink-rgb)/0.14)]';
 const mono = 'text-[12px] tracking-[0.01em] tabular-nums text-(--text)';
 
 const TEXT: Record<

@@ -7,7 +7,7 @@ const CHECKED = 'Stand 22. November 2026';
 export const ANSWERS_DE: Record<string, Topic> = {
 	'wg-kosten-teilen-app': {
 		link: 'WG-Kosten teilen per App',
-		updated: '2026-12-11',
+		updated: '2026-12-22',
 		published: '2026-11-22',
 		title: 'WG-Kosten teilen: App kostenlos, ohne Limit | ManaWG',
 		description:
@@ -74,11 +74,11 @@ export const ANSWERS_DE: Record<string, Topic> = {
 		sections: [
 			[
 				'So funktioniert es in fünf Schritten',
-				'1. Unter app.manawg.com eine WG anlegen, mit Google oder Name, E-Mail und Code, ein Passwort braucht ihr nicht\n2. Mitbewohner per Einladungslink oder E-Mail einladen, bis zu 20 aktive Personen passen in eine WG\n3. Jede Ausgabe mit Betrag, Bezahler und Beteiligten eintragen, gleich geteilt oder mit eigenen Beträgen pro Person\n4. Miete, Strom und Internet einmal als Fixkosten anlegen, die App bucht sie im gewählten Monatsrhythmus\n5. Den Ausgleichsvorschlägen folgen, per Bank oder bar zahlen und die Anteile als bezahlt markieren',
+				'1. Unter app.manawg.com eine WG anlegen, mit Google oder Name, E-Mail und Code, ein Passwort braucht ihr nicht\n2. Mitbewohner per Einladungslink oder E-Mail einladen, bis zu 20 aktive Personen passen in eine WG\n3. Jede Ausgabe mit Betrag, Bezahler und Beteiligten eintragen, gleichmäßig, nach Anteilen oder mit eigenen Beträgen geteilt\n4. Miete, Strom und Internet einmal als Fixkosten anlegen, die App bucht sie im gewählten Monatsrhythmus\n5. Den Ausgleichsvorschlägen folgen, per Bank oder bar zahlen und die Anteile als bezahlt markieren',
 			],
 			[
 				'Was die App rechnet und was nicht',
-				'ManaWG speichert Beträge in ganzen Cent. Bei gleicher Teilung weichen die Anteile höchstens um einen Cent voneinander ab, die Summe stimmt immer genau. Aus allen Ausgaben bildet die App für jede Person einen Saldo und schlägt Zahlungen vor, mit denen die WG mit wenigen Überweisungen ausgeglichen ist. Überweisen müsst ihr selbst, eine Bankanbindung gibt es nicht. Prozentanteile und eine Aufteilung nach Tagen kennt die App nicht; wer etwa die Miete nach Zimmergröße teilt, rechnet die Beträge mit dem [WG-Mietrechner](/wg-miete-rechner) aus und trägt sie als eigene Beträge ein. Am Monatsersten kommt eine Abrechnung per E-Mail, die jedes Mitglied abschalten kann.',
+				'ManaWG speichert Beträge in ganzen Cent. Bei gleicher Teilung weichen die Anteile höchstens um einen Cent voneinander ab, die Summe stimmt immer genau. Aus allen Ausgaben bildet die App für jede Person einen Saldo und schlägt Zahlungen vor, mit denen die WG mit wenigen Überweisungen ausgeglichen ist. Überweisen müsst ihr selbst, eine Bankanbindung gibt es nicht. Prozentanteile und eine Aufteilung nach Tagen kennt die App nicht. Die Miete nach Zimmergröße teilt ihr nach Anteilen (1 bis 9 pro Person) oder mit den Beträgen aus dem [WG-Mietrechner](/wg-miete-rechner). Am Monatsersten kommt eine Abrechnung per E-Mail, die jedes Mitglied abschalten kann.',
 			],
 			[
 				'Welche App zu welcher WG passt',
@@ -92,7 +92,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 		faq: [
 			[
 				'Welche App ist gut, um WG-Kosten zu teilen?',
-				'ManaWG ist eine kostenlose WG-App ohne Werbung, die Ausgaben gleich oder mit eigenen Beträgen teilt, Fixkosten wie die Miete monatlich bucht und Ausgleichszahlungen vorschlägt. Für Reisen in mehreren Währungen passen Apps wie Tricount oder Splitwise besser, weil ManaWG in der App nur Euro kennt.',
+				'ManaWG ist eine kostenlose WG-App ohne Werbung, die Ausgaben gleichmäßig, nach Anteilen oder mit eigenen Beträgen teilt, Fixkosten wie die Miete monatlich bucht und Ausgleichszahlungen vorschlägt. Für Reisen in mehreren Währungen passen Apps wie Tricount oder Splitwise besser, weil ManaWG in der App nur Euro kennt.',
 			],
 			[
 				'Ist ManaWG wirklich kostenlos?',
@@ -118,7 +118,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 	},
 	'putzplan-wg-app-kostenlos': {
 		link: 'Putzplan-App kostenlos',
-		updated: '2026-11-22',
+		updated: '2026-12-22',
 		published: '2026-11-22',
 		title: 'Putzplan-App für die WG: kostenlos, ohne Punkte | ManaWG',
 		description:
@@ -167,7 +167,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 			],
 			[
 				'Wie ManaWG die Aufgaben verteilt',
-				'Eine feste Reihenfolge kippt, sobald jemand eine Woche aussetzt. ManaWG zählt deshalb für jede Person die zugewiesenen und die überfälligen Aufgaben, überfällige zählen stärker, und wählt beim Erledigen die Person mit der geringsten Auslastung. Unter „Danach“ seht ihr vorab, wer als Nächstes dran ist. Punkte, Ranglisten oder Belohnungen gibt es nicht. Jede Erledigung landet in der Historie, so lässt sich später nachsehen, wer was wann gemacht hat.',
+				'Eine feste Reihenfolge kippt, sobald jemand eine Woche aussetzt. ManaWG wählt deshalb beim Erledigen die Person mit der geringsten Auslastung. Gezählt werden die zugewiesenen Aufgaben nach Aufwand und Häufigkeit, überfällige zählen stärker. Unter „Danach“ seht ihr vorab, wer als Nächstes dran ist. Punkte, Ranglisten oder Belohnungen gibt es nicht. Jede Erledigung landet in der Historie, so lässt sich später nachsehen, wer was wann gemacht hat.',
 			],
 			[
 				'Urlaub, Erinnerung und Grenzen',
@@ -185,7 +185,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 			],
 			[
 				'Gibt es in ManaWG Punkte für erledigte Aufgaben?',
-				'Nein. ManaWG verteilt nach Auslastung: Wer gerade weniger zugewiesene und überfällige Aufgaben hat, ist als Nächstes dran. Punkte und Belohnungen gibt es nicht.',
+				'Nein. ManaWG verteilt nach Auslastung: Wer gerade am wenigsten ausgelastet ist, ist als Nächstes dran. Gezählt werden die zugewiesenen Aufgaben nach Aufwand und Häufigkeit, überfällige zählen stärker. Punkte und Belohnungen gibt es nicht.',
 			],
 			[
 				'Was passiert, wenn jemand im Urlaub ist?',
@@ -197,7 +197,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 			],
 			[
 				'Erinnert die App an fällige Aufgaben?',
-				'Ja, per Push-Benachrichtigung, nachdem ihr sie erlaubt habt. Jedes Mitglied kann die Erinnerungen für den Putzplan einzeln abschalten.',
+				'Ja, per Push-Benachrichtigung, nachdem ihr sie erlaubt habt: am Fälligkeitstag und am Tag danach, auf Wunsch auch am Tag davor. Jedes Mitglied kann die Erinnerungen für den Putzplan einzeln abschalten.',
 			],
 		],
 	},

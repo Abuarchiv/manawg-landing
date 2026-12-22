@@ -30,7 +30,7 @@ export const UI_DE: TopicUi = {
 		features: 'Funktionen',
 		compare: 'Vergleiche',
 		guides: 'Ratgeber',
-		about: 'Über ManaWG',
+		about: 'ManaWG',
 	},
 	parentCrumbs: {
 		guides: ['Ratgeber', '/ratgeber'],
@@ -53,7 +53,7 @@ export const UI_DE: TopicUi = {
 			household: 'Haushalt',
 			together: 'Zusammenleben',
 			moving: 'Gründen, Ein- und Auszug',
-			more: 'Weitere',
+			more: 'Open Source',
 		},
 	},
 };

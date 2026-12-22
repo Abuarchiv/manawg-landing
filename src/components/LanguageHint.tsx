@@ -22,6 +22,8 @@ export function LanguageHint() {
 	const [offer, setOffer] = useState<{ to: Locale; href: string } | null>(null);
 	useEffect(() => {
 		if ([`${LOCALE_COOKIE}=`, CLOSED].some((c) => document.cookie.includes(c))) return;
+		// The demo fills the window: the slip would lie on the app, and its header links the other language
+		if (location.pathname.endsWith('/demo')) return;
 		const pages = pageLanguages(location.pathname);
 		const here = localeOfPath(location.pathname);
 		const to = preferredLocale(navigator.languages.join(), Object.keys(pages) as Locale[]);

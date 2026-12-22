@@ -6,7 +6,7 @@ export type Lines = readonly string[];
 
 export interface HomeCopy {
 	/** What search engines and shared links show. title: at most 62 characters, description: at most 165. imageAlt
-	 *  describes the preview picture: the title of the opening in a garden engraved in green. */
+	 *  describes the preview picture: the title and the button between the engravings of the opening. */
 	meta: { title: string; description: string; imageAlt: string };
 	/** Skip link, first tab stop. */
 	skip: string;
@@ -52,7 +52,6 @@ export interface HomeCopy {
 		questions: string;
 		guides: string;
 		account: string;
-		invite: string;
 		login: string;
 		legal: string;
 		legalNotice: string;
