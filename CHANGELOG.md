@@ -2,12 +2,13 @@
 
 ## [Unreleased]
 
-- Ask the questions as riddles. They stand round an engraved drinking cup with the sphinx in its middle; the cup turns from question to question, and the answer lies beside it.
+- Ask the questions as riddles. They stand round an engraved drinking cup with the sphinx in its middle; the cup turns from question to question, always comes to rest on a whole picture, and the answer lies beside it.
 - Send Zephyr across the sky. He waits until the title has left it, comes after the ship and blows it out of the window. The wave that follows turns into a night full of stars, and stars stand over the column and before the sunrise.
-- Light the rooms of the night house along their walls, so the lamp stops at columns and floors instead of ending in a circle.
-- Engrave the back of the phone with a guilloche that turns with it, let the clouds of the column run out in thinner strokes, and keep chat bubbles and words apart on every width.
-- Show the plates of the text pages whole and in full size, give more guides a plate of their own subject, and set a second, large plate into every long guide.
-- Make the 404 page a labyrinth with the thread that leads out of it.
+- Draw the night house in outlines. Where the lamp comes, the lines swell to the full engraving, room by room along the walls, and draw back towards the flame when it moves on.
+- Engrave the back of the phone with a guilloche that turns with it, draw the clouds of the column aside for the words instead of cutting them, write those words as whole sentences, and keep chat bubbles and words apart on every width.
+- Show the plates of the text pages whole and in full size, give more guides a plate of their own subject, and set a second, large plate into every long guide. The trees on two of them end in whole twigs.
+- Make the 404 page a labyrinth with the thread that leads out of it, as high as the window.
+- Lay the offer of another language on the plate of a text page, where it covers no line of the text.
 - Lay the three ways onto a home screen side by side under the winged sandal, with the button and the code at the top.
 - Let the fixed button rest while a title passes under it on a phone, and close the hairline under the column on displays with three pixels to one.
 - Let the ship sail out over a real sea. The water is drawn live as engraved lines, Poseidon rises from it with his sea horses, and the wave he raises breaks over the whole window and becomes the green ground of the procession, where a dolphin leaps after it. With reduced motion, and without WebGL, the ship stays on its printed waves.
