@@ -299,7 +299,7 @@ export function Film() {
 							narrow={1.5}
 						/>
 						<Art
-							held={released < 1}
+							held={released < 2}
 							name="poseidon"
 							w={64}
 							x={18}
@@ -308,7 +308,7 @@ export function Film() {
 							span={[0.1, 0.36]}
 							narrow={1.5}
 						/>
-						<Art held={released < 1} name="crest" w={100} x={0} y={60} narrow={1.5} />
+						<Art held={released < 2} name="crest" w={100} x={0} y={60} narrow={1.5} />
 						<Art held={released < 1} name="wave-2" w={104} x={-2} y={46.5} narrow={1.5} />
 					</div>
 				</div>

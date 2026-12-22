@@ -7,7 +7,7 @@
 
 import { loop, onFrame } from '../core/loop';
 import type { Plate } from './plates';
-import { water } from './sea';
+import { WATER, water } from './sea';
 import { silhouette } from './silhouette';
 
 /** Cloth held at x, y that reaches dx, dy to its free end. All in shares of the plate: within how far to either side it
@@ -357,7 +357,9 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	const canvas = document.createElement('canvas');
 	const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: true });
 	if (gone.aborted || !gl) return null;
-	const link = (vertex: string, fragment: string) => {
+	// The driver translates the shaders beside the page; asking for the result too early would halt the scroll
+	const beside = gl.getExtension('KHR_parallel_shader_compile');
+	const link = async (vertex: string, fragment: string) => {
 		const program = gl.createProgram();
 		for (const [type, source] of [
 			[gl.VERTEX_SHADER, vertex],
@@ -369,15 +371,28 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 			gl.attachShader(program, shader);
 		}
 		gl.linkProgram(program);
+		while (
+			beside &&
+			!gone.aborted &&
+			!gl.isContextLost() &&
+			!gl.getProgramParameter(program, beside.COMPLETION_STATUS_KHR)
+		)
+			await pause();
 		if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program;
 		console.error(gl.getProgramInfoLog(program));
 		return null;
 	};
-	const program = link(VERTEX, FRAGMENT);
-	if (!program) return null;
-	const sea = scene.dataset.sea ? water(gl, link, INK, PAPER) : null;
-	gl.useProgram(program);
 	const free = () => gl.getExtension('WEBGL_lose_context')?.loseContext();
+	const [program, surface] = await Promise.all([
+		link(VERTEX, FRAGMENT),
+		scene.dataset.sea ? link(...WATER) : null,
+	]);
+	if (gone.aborted || !program) {
+		free();
+		return null;
+	}
+	const sea = surface ? water(gl, surface, INK, PAPER) : null;
+	gl.useProgram(program);
 	const spot = new Map<string, WebGLUniformLocation | null>();
 	const u = (name: string) => {
 		if (!spot.has(name)) spot.set(name, gl.getUniformLocation(program, name));

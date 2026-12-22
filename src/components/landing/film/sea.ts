@@ -161,14 +161,15 @@ const ease = (from: number, to: number, x: number) => {
 	return t * t * (3 - 2 * t);
 };
 
+/** The two shaders of the sea. */
+export const WATER = [VERTEX, FRAGMENT] as const;
+
 export function water(
 	gl: WebGL2RenderingContext,
-	link: (vertex: string, fragment: string) => WebGLProgram | null,
+	program: WebGLProgram,
 	ink: readonly number[],
 	paper: number,
-): Water | null {
-	const program = link(VERTEX, FRAGMENT);
-	if (!program) return null;
+): Water {
 	const [columns, rows] = NET;
 	const net = gl.createVertexArray();
 	gl.bindVertexArray(net);
