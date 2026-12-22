@@ -225,7 +225,7 @@ export async function write(name, panels, { W, H }, { width, height, layers }) {
 	);
 	const out = await sharp(await map.png().toBuffer())
 		.toColourspace('b-w')
-		.avif({ quality: 86, effort: 9, chromaSubsampling: '4:4:4' })
+		.avif({ quality: 94, effort: 9, chromaSubsampling: '4:4:4' })
 		.toFile(path.join(root, `public/show/${name}.avif`));
 	process.stdout.write(
 		`${name}.avif ${out.width}x${out.height} ${(out.size / 1024).toFixed(1)} KB\n`,
