@@ -5,7 +5,7 @@ import type { Topic } from '../types.ts';
 export const AI_ASSISTANT_DE: Record<string, Topic> = {
 	'ki-assistent': {
 		link: 'ManaWG mit KI-Assistent',
-		updated: '2026-12-11',
+		updated: '2026-12-22',
 		published: '2026-12-11',
 		title: 'WG-App mit KI-Assistent: Claude, ChatGPT, Cursor | ManaWG',
 		description:
@@ -37,10 +37,6 @@ export const AI_ASSISTANT_DE: Record<string, Topic> = {
 			[
 				'So verbindet ihr den Assistenten',
 				'1. Legt bei Bedarf unter app.manawg.com ein Konto und eine WG an. Der Assistent kann nach der Anmeldung auch selbst eine WG anlegen.\n2. Tragt in eurem Client die Adresse https://mcp.manawg.com/mcp ein, wie die Tabelle zeigt.\n3. Der Client öffnet den Browser. Meldet euch bei ManaWG an und erlaubt den Assistenten auf der Zustimmungsseite.\n4. Fragt den Assistenten nach eurer WG, zum Beispiel was diese Woche ansteht.',
-			],
-			[
-				'Einrichtung je Client',
-				'Die Bezeichnungen der Menüs wechseln je nach Version und Sprache des Clients, schaut im Zweifel in dessen Hilfe nach.',
 			],
 			[
 				'Anmeldung und Zustimmung',

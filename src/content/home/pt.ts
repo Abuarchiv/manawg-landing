@@ -103,7 +103,6 @@ export const pt: HomeCopy = {
 		questions: 'Perguntas',
 		guides: 'Guias',
 		account: 'Conta',
-		invite: 'Aceitar convite',
 		login: 'Entrar',
 		legal: 'Informações legais',
 		legalNotice: 'Aviso legal',

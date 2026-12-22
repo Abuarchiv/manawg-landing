@@ -5,14 +5,14 @@ import type { Topic } from '../types.ts';
 export const OPEN_SOURCE_EN: Record<string, Topic> = {
 	'open-source-flat-share-app': {
 		link: 'Open-source flat-share app',
-		updated: '2026-12-21',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Open-source flat-share app you can self-host | ManaWG',
 		description:
 			'ManaWG is an open-source flat-share app under Apache-2.0: use it free at app.manawg.com or self-host it with Docker. A Splitwise alternative with no ads.',
 		h1: 'An open-source app for shared flats: use it free or host it yourself',
 		intro:
-			'Most flats want to split bills and share the cleaning, not run a server. ManaWG is built for both. The code is open source under the Apache License 2.0, the hosted app at app.manawg.com is free and ad-free, and anyone who wants the data on their own machine can run a copy with Docker Compose. It works as a Splitwise alternative for flatmates and roommates in Germany, in English, German and Spanish, in euros.',
+			'ManaWG is open source under the Apache License 2.0. The hosted app at app.manawg.com is free and ad-free, and anyone who wants the data on their own machine can run a copy with Docker Compose. It works as a Splitwise alternative for flatmates and roommates in Germany. It is available in English, German and Spanish and uses euros.',
 		sources: [
 			['ManaWG app repository (GitHub)', 'https://github.com/Abuarchiv/manawg'],
 			[
@@ -28,7 +28,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 		sections: [
 			[
 				'Why open source matters for a flat app',
-				'A flat app knows who lives where, what the rent is and who owes whom. Open source means you can read how it works instead of taking it on trust. It also limits lock-in: any member can export the flat’s data as JSON or CSV, and the code stays available for anyone to run. ManaWG shows no ads and has no paid tier, so a flat gets the whole app either way. What the hosted app stores and where is set out in the privacy policy, which the code does not replace.',
+				'A flat app knows who lives where, what the rent is and who owes whom. Open source means you can read how it works. It also limits lock-in: any member can export the flat’s data as JSON or CSV, and the code stays available for anyone to run. What the hosted app stores and where is set out in the privacy policy.',
 			],
 			[
 				'What is open',
@@ -52,7 +52,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Moving from Splitwise, Splid, Tricount or Settle Up',
-				'If your flat already uses Splitwise, Splid, Tricount or Settle Up, you do not start from nothing. Export the expenses from Splitwise, Splid or Settle Up as a CSV file (Tricount removed its export in version 8, only files from older versions still import), check the preview and undo the import if something is wrong, as set out in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). The import is part of the app, so it works the same on a self-hosted copy. Only euro amounts are imported. How ManaWG compares is on [Splitwise alternative](/splitwise-alternative), and what the free Splitwise version allows per day is in [Splitwise’s free limit](/splitwise-free-limit). Other open-source apps you can self-host are set beside ManaWG in [Open-source Splitwise alternatives](/open-source-splitwise-alternatives).',
+				'If your flat already uses Splitwise, Splid, Tricount or Settle Up, export the expenses from Splitwise, Splid or Settle Up as a CSV file (Tricount removed its export in version 8, only files from older versions still import), check the preview and undo the import if something is wrong, as set out in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). The import is part of the app, so it works the same on a self-hosted copy. Only euro amounts are imported. How ManaWG compares is on [Splitwise alternative](/splitwise-alternative), and what the free Splitwise version allows per day is in [Splitwise’s free limit](/splitwise-free-limit). Other open-source apps are compared on [Open-source Splitwise alternatives](/open-source-splitwise-alternatives).',
 			],
 			[
 				'Limits',
@@ -80,14 +80,14 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 	},
 	'open-source-splitwise-alternatives': {
 		link: 'Open-source Splitwise alternatives',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-11-06',
 		title: 'Open-source Splitwise alternatives you can self-host | ManaWG',
 		description:
 			'ManaWG, Spliit, SplitPro, Cospend, IHateMoney and Abrechnung side by side: licence, self-hosting, stack, phone use, import, and which one fits whom.',
 		h1: 'Open-source Splitwise alternatives you can host yourself',
 		intro:
-			'Six open-source projects can replace Splitwise on a server you control: ManaWG, Spliit, SplitPro, Cospend, IHateMoney and Abrechnung. This page sets them side by side, taken from each project’s README as of 6 November 2026, and says which one fits which group. ManaWG is our own app, so read the comparison with that in mind: it is the youngest of the six, it has the smallest community, and it is built for one flat rather than for trips.',
+			'Six open-source projects can replace Splitwise on a server you control: ManaWG, Spliit, SplitPro, Cospend, IHateMoney and Abrechnung. This page sets them side by side, taken from each project’s README as of 6 November 2026, and says which one fits which group.',
 		sources: [
 			['ManaWG (GitHub)', 'https://github.com/Abuarchiv/manawg'],
 			[
@@ -153,7 +153,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 					[
 						'ManaWG',
 						'One flat: money, rota, shopping, calendar, chat',
-						'Splitwise, Splid, Tricount or Settle Up CSV, screenshot',
+						'Splitwise, Splid or Settle Up CSV, Tricount CSV (before version 8), screenshot',
 					],
 					[
 						'Spliit',
@@ -183,7 +183,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 		sections: [
 			[
 				'How this comparison was made',
-				'On 6 November 2026 we read the README of each project on GitHub and took every cell of the tables from it. Where the README is silent, we looked at the project’s documentation, changelog or package file; the note under each table says which. Star counts, version numbers and similar figures are left out on purpose because they change daily. This is not a ranking: the projects have different aims. We did not install or test the other five, so the tables say what the projects state about themselves, not how well it works. Check the linked pages before you decide, they change.',
+				'On 6 November 2026 we read the README of each project on GitHub and took every cell of the tables from it. Where the README is silent, we looked at the project’s documentation, changelog or package file; the note under each table says which. Star counts, version numbers and similar figures are left out on purpose because they change daily. This is not a ranking: the projects have different aims. We did not install or test the other five, so the tables say what the projects state about themselves, not how well they work. The projects change, so check the linked pages before you decide.',
 			],
 			[
 				'Self-hosting and phone use',
@@ -191,11 +191,11 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Focus and import',
-				'The projects come in two kinds. Spliit, SplitPro, Cospend, IHateMoney and Abrechnung split expenses for groups of any sort: friends, trips, households. ManaWG is built for one shared flat and adds a cleaning rota, shopping list, calendar and chat; none of that appears in the READMEs of the other five. When you move from Splitwise, import counts: ManaWG reads CSV files from Splitwise, Splid, Tricount and Settle Up as well as screenshots, Cospend reads CSV from Splitwise and IHateMoney, IHateMoney reads JSON and CSV in the Cospend format, Abrechnung reads JSON of its own groups, and SplitPro brings over friends and groups from Splitwise but not the expenses yet. Spliit lists a Splitwise import as a possible future feature.',
+				'The projects come in two kinds. Spliit, SplitPro, Cospend, IHateMoney and Abrechnung split expenses for groups of any sort: friends, trips, households. ManaWG is built for one shared flat and adds a cleaning rota, shopping list, calendar and chat; none of that appears in the READMEs of the other five. ManaWG reads CSV files from Splitwise, Splid, Tricount (only exports from before version 8) and Settle Up as well as screenshots, Cospend reads CSV from Splitwise and IHateMoney, IHateMoney reads JSON and CSV in the Cospend format, Abrechnung reads JSON of its own groups, and SplitPro brings over friends and groups from Splitwise but not the expenses yet. Spliit lists a Splitwise import as a possible future feature.',
 			],
 			[
 				'What ManaWG is and what it is not',
-				'Built for one flat of up to 20 members: expenses, cleaning rota, shopping list, calendar, chat and pinboard in one app.\nAmounts are in euros, with no currency conversion.\nManaWG moves no money: you pay each other yourselves and mark the transfer as paid in the app.\nThere is no split by days, only equal or custom amounts. For bills by days there is the [calculator](/split-bill-by-days-calculator).\nThe youngest of the six with the smallest community: fewer people to ask, and less time in everyday use than the others.\nNo ads and no paid tier; the hosted app keeps its data in the EU.',
+				'Built for one flat of up to 20 members: expenses, cleaning rota, shopping list, calendar, chat and pinboard in one app.\nAmounts are in euros, with no currency conversion.\nManaWG moves no money: you pay each other yourselves and mark the transfer as paid in the app.\nExpenses are split equally, by shares or with custom amounts. There is no split by days. For bills by days there is the [calculator](/split-bill-by-days-calculator).\nThe youngest of the six with the smallest community: fewer people to ask, and less time in everyday use than the others.\nNo ads and no paid tier; the hosted app keeps its data in the EU.',
 			],
 			[
 				'Try ManaWG or run your own',
@@ -203,21 +203,21 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Which one for whom',
-				'A flat that wants money, cleaning rota, shopping and chat in one phone app: ManaWG. The price is the small community and the short history. For trips, offices or groups of more than 20 people ManaWG is the wrong choice, and the others fit better.\nFriends on a trip: Spliit if you want the simplest tool (create a group, add expenses, see balances, split unevenly, install as a PWA). Abrechnung or SplitPro if you pay in several currencies, since both name currency conversion.\nA Splitwise replacement for single friends and for groups: SplitPro. Its README names expenses with individual friends and in groups, splits by percentage or shares, recurring expenses and optional bank imports.\nYou already run Nextcloud: Cospend. No extra server, plus CSV import from Splitwise and IHateMoney.\nThe smallest thing that works: IHateMoney. Invited people need no account. Its README describes the project as heading towards maintenance mode since 2024, so new features are rare.\nBookkeeping for events with roles: Abrechnung. Its README lists viewer, editor and owner roles, events with different participants each day, tags and charts. Going by the README, it is the closest of the six to splitting a bill by days.',
+				'A flat that wants money, cleaning rota, shopping and chat in one phone app: ManaWG. For trips, offices or groups of more than 20 people ManaWG is the wrong choice, and the others fit better.\nFriends on a trip: Spliit if you want the simplest tool (create a group, add expenses, see balances, split unevenly, install as a PWA). Abrechnung or SplitPro if you pay in several currencies, since both name currency conversion.\nA Splitwise replacement for single friends and for groups: SplitPro. Its README names expenses with individual friends and in groups, splits by percentage or shares, recurring expenses and optional bank imports.\nYou already run Nextcloud: Cospend. No extra server, plus CSV import from Splitwise and IHateMoney.\nA lean tool: IHateMoney. Invited people need no account. Its README describes the project as heading towards maintenance mode since 2024, so new features are rare.\nBookkeeping for events with roles: Abrechnung. Its README lists viewer, editor and owner roles, events with different participants each day, tags and charts. That makes Abrechnung the closest of the six to splitting a bill by days.',
 			],
 			[
 				'What the tables leave out',
-				'We did not test the other five projects. The tables say nothing about security, support, how often they are updated, or whether the German translation is complete; all five manage translations on Weblate or Crowdin. Look at recent changes and open issues yourself before you put your flat’s money on a server. We did not compare hosted prices or terms.',
+				'The tables say nothing about security, support, how often they are updated, or whether the German translation is complete; all five manage translations on Weblate or Crowdin. Look at recent changes and open issues yourself before you decide. We did not compare hosted prices or terms.',
 			],
 		],
 		faq: [
 			[
 				'Which open-source Splitwise alternative is the best?',
-				'None for everyone. For trips and groups of friends Spliit, SplitPro and Abrechnung are the obvious ones, for Nextcloud users Cospend, for the smallest possible tool IHateMoney. ManaWG is meant for a shared flat, with a cleaning rota, shopping list and chat. The sections above give the reasons.',
+				'None for everyone. For trips and groups of friends Spliit, SplitPro and Abrechnung are the obvious ones, for Nextcloud users Cospend, for a lean tool IHateMoney. ManaWG is meant for a shared flat, with a cleaning rota, shopping list and chat. The sections above give the reasons.',
 			],
 			[
 				'Can I bring my Splitwise data over?',
-				'ManaWG reads CSV files from Splitwise, Splid, Tricount and Settle Up as well as screenshots, see [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). Cospend reads CSV from Splitwise, SplitPro brings over friends and groups but not the expenses yet. For Spliit the import is only a possible feature in the README.',
+				'ManaWG reads CSV files from Splitwise, Splid, Tricount (only exports from before version 8) and Settle Up as well as screenshots, see [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). Cospend reads CSV from Splitwise, SplitPro brings over friends and groups but not the expenses yet. For Spliit the import is only a possible feature in the README.',
 			],
 			[
 				'Do I have to host ManaWG myself?',
@@ -225,17 +225,17 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Is this comparison independent?',
-				'No, it comes from ManaWG. The statements about the other projects come from their READMEs as of 6 November 2026, and the sources are listed below. Where something is not backed, it is not in the tables.',
+				'No, it comes from ManaWG. The statements about the other projects come from their READMEs as of 6 November 2026, and the sources are listed below.',
 			],
 		],
 	},
 	'self-hosted-chore-tracker': {
 		link: 'Self-hosted chore tracker',
-		updated: '2026-11-08',
+		updated: '2026-12-22',
 		published: '2026-11-08',
 		title: 'Self-hosted chore tracker for a flat share | ManaWG',
 		description:
-			'Run the ManaWG cleaning rota on your own machine: open source, Docker Compose in three steps, honest limits and a comparison with Donetick and Grocy.',
+			'Run the ManaWG cleaning rota on your own machine: open source, Docker Compose in three steps, limits and a comparison with Donetick and Grocy.',
 		h1: 'A self-hosted chore tracker for your flat share',
 		intro:
 			'If you want the cleaning rota on a machine you control, ManaWG is one open-source option. Its chore tracker is part of a flat-share app under the Apache License 2.0 that you start with Docker Compose. Chores repeat on a rhythm, rotate by workload and skip anyone who is away. Most flats do not need to host anything, because the [cleaning rota app](/cleaning-rota) at app.manawg.com is free. This page is for flats that want the data at home.',
@@ -251,7 +251,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 		sections: [
 			[
 				'What the chore tracker does',
-				'Rhythm: each chore repeats in days or months, and monthly intervals stay true to the calendar\nRotation: when a chore is done, ManaWG picks the person with the lightest load, where assigned and overdue chores count and overdue ones count more\nAway: members enter periods of absence, and anyone away is skipped at the next assignment\nHistory: every completion is recorded, so you can see who did what and when\nReminders: a daily push message for assigned chores on the due day and the day after, at most every 18 hours per chore',
+				'Rhythm: each chore repeats in days or months, and monthly intervals stay true to the calendar\nRotation: when a chore is done, ManaWG picks the person with the lightest load. Assigned chores count by effort and frequency, and overdue ones count more\nAway: members enter periods of absence, and anyone away is skipped at the next assignment\nHistory: every completion is recorded, so you can see who did what and when\nReminders: a daily push message for assigned chores on the due day and the day after, and the day before if you choose, at most every 18 hours per chore',
 			],
 			[
 				'What you need',
@@ -271,7 +271,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'ManaWG, Donetick and Grocy side by side',
-				'Two other open-source projects fit the same search. The table lists only what their own repositories state, as of 8 November 2026, and it is not a ranking. Donetick is a dedicated chore and task app and runs as one container in its Docker example, so it is the lighter one to run if a chore tracker is all you want. ManaWG makes sense when the flat also wants expenses, a shopping list and chat in one app. Grocy’s README describes a groceries and household management tool and points to its website for the feature list, so check there whether it covers your rota.',
+				'Donetick and Grocy are two other open-source options. The table lists only what their own repositories state, as of 8 November 2026, and it is not a ranking. Donetick is a dedicated chore and task app and runs as one container in its Docker example, so it is the lighter one to run if a chore tracker is all you want. ManaWG makes sense when the flat also wants expenses, a shopping list and chat in one app. Grocy’s README describes a groceries and household management tool and points to its website for the feature list, so check there whether it covers your rota.',
 			],
 			[
 				'Limits',

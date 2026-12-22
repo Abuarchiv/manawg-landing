@@ -317,8 +317,8 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					...t.sections.slice(toolFirst ? 1 : 0).map(([heading]) => heading),
 					...(t.faq ? [faqHeading] : []),
 				].map((heading) => (
-					<li key={heading} className="py-1.5">
-						<a href={`#${heading === faqHeading ? 'fragen' : anchorId(heading)}`}>{heading}</a>
+					<li key={heading}>
+						<a className="block py-1.5" href={`#${heading === faqHeading ? 'fragen' : anchorId(heading)}`}>{heading}</a>
 					</li>
 				))}
 			</ol>
@@ -375,14 +375,22 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					>
 						<ol className="flex flex-wrap gap-x-2 m-0 p-0 list-none">
 							<li>
-								<Link href={localiseHref(locale, '/')} prefetch={false}>
+								<Link
+									href={localiseHref(locale, '/')}
+									prefetch={false}
+									className="inline-block py-1.5 -my-1.5"
+								>
 									ManaWG
 								</Link>
 							</li>
 							{parentCrumb && (
 								<li>
 									/{' '}
-									<Link href={parentCrumb[1]} prefetch={false}>
+									<Link
+										href={parentCrumb[1]}
+										prefetch={false}
+										className="inline-block py-1.5 -my-1.5"
+									>
 										{parentCrumb[0]}
 									</Link>
 								</li>

@@ -30,7 +30,7 @@ export const UI_DE: TopicUi = {
 		features: 'Funktionen',
 		compare: 'Vergleiche',
 		guides: 'Ratgeber',
-		about: 'Über ManaWG',
+		about: 'ManaWG',
 	},
 	parentCrumbs: {
 		guides: ['Ratgeber', '/ratgeber'],

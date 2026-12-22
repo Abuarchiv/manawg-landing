@@ -33,7 +33,7 @@
 .fact[data-fact="right"] {
 	left: auto;
 	right: var(--margin);
-	width: calc(31 * var(--u));
+	width: calc(36 * var(--u));
 }
 .fact h2,
 .fact p {
@@ -64,7 +64,7 @@
 .fact p {
 	max-width: 21em;
 	margin-top: calc(1.4 * var(--u));
-	font-size: clamp(15px, calc(1.35 * var(--u)), 40px);
+	font-size: clamp(15px, calc(1.2 * var(--u)), 36px);
 	line-height: 1.42;
 	text-wrap: pretty;
 }

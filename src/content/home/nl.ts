@@ -104,7 +104,6 @@ export const nl: HomeCopy = {
 		questions: 'Vragen',
 		guides: 'Handleidingen',
 		account: 'Account',
-		invite: 'Deelnemen aan een huis',
 		login: 'Inloggen',
 		legal: 'Juridisch',
 		legalNotice: 'Colofon',

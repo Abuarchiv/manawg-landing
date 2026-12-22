@@ -1,6 +1,5 @@
 // English guides on money, shopping and finding flatmates. Keys are English slugs; the German
 // counterparts live in ../de/guides-money.ts. Links are prefix-free.
-import type { FullLocale } from '../../lib/locale.ts';
 import {
 	dayShares,
 	EXAMPLE_BILL_CENT,
@@ -10,7 +9,6 @@ import {
 	personDays,
 } from '../day-split.ts';
 import { euro, rentShares } from '../rent-calculator.ts';
-import { balances, EXAMPLE_NAMES, EXAMPLE_PAID_CENT, settle } from '../settle-up.ts';
 import type { Topic } from '../types.ts';
 import { BGB_EN } from './guides-moving.ts';
 
@@ -33,16 +31,6 @@ const LICENCE_FEE_QUARTER_CENT = LICENCE_FEE_MONTH_CENT * 3;
 // Free expenses per day according to the Splitwise help centre (checked 27 October 2026).
 const SPLITWISE_DAILY_LIMIT = 4;
 
-// Example of the settle-up page: the numbers come from the same functions as the calculator.
-const SETTLE_NAMES = EXAMPLE_NAMES;
-const SETTLE_TOTAL = EXAMPLE_PAID_CENT.reduce((a, b) => a + b, 0);
-const SETTLE_BALANCE = balances(EXAMPLE_PAID_CENT);
-const SETTLE_TRANSFERS = settle(SETTLE_BALANCE);
-const signed = (cent: number, locale: FullLocale = 'de') =>
-	`${cent > 0 ? '+' : ''}${euro(cent, locale)}`;
-const list = (items: string[], and: string) =>
-	items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`;
-
 // Example of the by-days page: the numbers come from the same functions as the calculator.
 const DAY_DAYS = EXAMPLE_PEOPLE.map((p) => personDays(EXAMPLE_PERIOD, p.from, p.to) ?? 0);
 const DAY_ALL = DAY_DAYS.reduce((a, b) => a + b, 0);
@@ -56,18 +44,18 @@ const DAY_NAMES = EXAMPLE_PEOPLE.map((p) => p.name);
 export const GUIDES_EN_MONEY: Record<string, Topic> = {
 	'split-flat-costs': {
 		link: 'Splitting flat costs',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Split flat costs fairly: three models with examples | ManaWG',
 		description:
-			'How to split rent and shared shopping in a flat share: three models with worked examples, settling up without a transfer mess, and rules that prevent arguments.',
+			'How to split rent and shared shopping in a flat share: three models with worked examples, settling up at the end of the month and fixed rules.',
 		h1: 'How to split flat costs fairly',
 		intro:
-			'Money often causes friction in shared flats, and rarely over large sums. Usually there is no rule that everyone has agreed on. This guide covers which costs a flat share has, which ways of splitting them work well and how to keep track. It is written for flat shares in Germany, where a shared flat is called a WG (Wohngemeinschaft).',
+			'This guide covers which costs a flat share has, which ways of splitting them work well and how to keep track. It is written for flat shares in Germany, where a shared flat is called a WG (Wohngemeinschaft).',
 		sections: [
 			[
 				'Which costs a flat share has',
-				'There are three groups. First, fixed costs that are the same every month: rent, the advance payment for Nebenkosten (utility and service charges), internet and electricity. Second, running shared expenses for the [household kitty](/household-kitty), such as washing-up liquid, loo roll, cleaning products and shared groceries. Third, one-off purchases, for example a new vacuum cleaner or kitchen equipment. If you keep the three groups apart, you argue less, because each can follow its own rule.',
+				'There are three groups. First, fixed costs that are the same every month: rent, the advance payment for Nebenkosten (utility and service charges), internet and electricity. Second, running shared expenses for the [household kitty](/household-kitty), such as washing-up liquid, loo roll, cleaning products and shared groceries. Third, one-off purchases, for example a new vacuum cleaner or kitchen equipment. You can set a separate rule for each group.',
 			],
 			[
 				'Model 1: split everything equally',
@@ -75,18 +63,18 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Model 2: rent by room size, the rest equally',
-				'When rooms differ a lot in size, an equal share of the rent is rarely fair. A common approach is to split the rent by square metres and share running costs such as internet and electricity equally. Example: a 20 m² room in an 80 m² flat carries 25 per cent of the rent. Shared areas such as the kitchen and bathroom are added per head or in proportion to the rooms. The [rent split calculator](/rent-split-calculator) shows how this works. What matters is that everyone has seen the calculation and agreed to it.',
+				'When rooms differ a lot in size, an equal share of the rent is rarely fair. A common approach is to split the rent by square metres and share running costs such as internet and electricity equally. You can spread the kitchen, bathroom and hallway equally across everyone. The formula, an example and the calculator are in the [rent split calculator](/rent-split-calculator). What matters is that everyone has seen the calculation and agreed to it.',
 			],
 			[
 				'Model 3: everyone pays for what they cause',
-				'For shopping and one-off items it often works better to let only the people involved pay. If you buy drinks for your own birthday, you do not split that with the whole flat. In [ManaWG’s shared expenses](/shared-expenses) you choose who is involved in each expense and split it equally or with individual amounts per person. The shares always add up to exactly the total.',
+				'For shopping and one-off items it often works better to let only the people involved pay. If you buy drinks for your own birthday, you do not split that with the whole flat. In [ManaWG’s shared expenses](/shared-expenses) you choose who is involved in each expense and split it equally, by shares or with custom amounts. The shares always add up to exactly the total.',
 			],
 			[
-				'Settling up without a transfer mess',
-				'When everyone pays for everyone now and then, [debts run in all directions](/flatmate-debts). Rather than settle every expense on its own, look at the balance at the end of the month. From the balances you can work out who should transfer money to whom, using as few transfers as possible. ManaWG calculates these suggestions automatically but does not move any money itself: you mark settlements as paid. You can try the settling up without an account in the [“Who owes whom?” calculator](/who-owes-whom-calculator).',
+				'Settling up at the end of the month',
+				'When everyone pays for everyone now and then, [debts run in all directions](/flatmate-debts). Rather than settle every expense on its own, look at the balance at the end of the month. From the balances you can work out who should transfer money to whom, using as few transfers as possible. ManaWG calculates these suggestions automatically but does not move any money itself: you mark settlements as paid. You can work out the transfers without an account in the [“Who owes whom?” calculator](/who-owes-whom-calculator).',
 			],
 			[
-				'Rules that prevent arguments',
+				'Fixed rules',
 				'Write down what is paid jointly and what is not. Pick a fixed day on which you settle up. Record expenses straight away, while the receipt is still to hand. And decide above which amount you ask first, for example for purchases over €50. Fixed costs such as rent and internet are set up once in ManaWG and then booked automatically every month.',
 			],
 		],
@@ -182,7 +170,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 	},
 	'utilities-and-internet': {
 		link: 'Utilities and internet',
-		updated: '2026-11-26',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Utilities, electricity and internet in a flat share | ManaWG',
 		description:
@@ -201,11 +189,11 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Example: back payment when people change',
-				'For an agreed equal split by time in the flat, without individual consumption data, the statement for last year shows a back payment of €360. A and B lived in the flat all year, C moved out after eight months and D moved in for the last four. That makes 12 + 12 + 8 + 4 = 36 person-months, or €10 per month: A and B pay €120 each, C pays €80 and D pays €40. A credit is shared out the same way. If you would rather count days than months, the [split by days calculator](/split-bill-by-days-calculator) does the counting for you.',
+				'For an agreed equal split by time in the flat, without individual consumption data, the statement for last year shows a back payment of €360. A and B lived in the flat all year, C moved out after eight months and D moved in for the last four. That makes 12 + 12 + 8 + 4 = 36 person-months, or €10 per month: A and B pay €120 each, C pays €80 and D pays €40. A credit is shared out the same way. For a split by days, there is the [split by days calculator](/split-bill-by-days-calculator).',
 			],
 			[
 				'Per head or by room size?',
-				'A per-head split is simple. Alternatively, agree to split by room area, for example if the rooms differ in size. Example: rooms of 20, 16 and 14 square metres give shares of 40, 32 and 28 per cent. With €300 of Nebenkosten, the three pay €120, €96 and €84. You can agree on different keys; the landlord’s heating statement may follow its own rules. How to split the rent itself by room size is shown in the [rent split calculator](/rent-split-calculator).',
+				'A per-head split is simple. Alternatively, agree to split by room area, for example if the rooms differ in size. You can agree on different keys; the landlord’s heating statement may follow its own rules. How to split the rent itself by room size is shown in the [rent split calculator](/rent-split-calculator).',
 			],
 			[
 				'Electricity and gas',
@@ -217,7 +205,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Rundfunkbeitrag (broadcasting fee)',
-				'The Rundfunkbeitrag, the German public broadcasting fee, is charged per dwelling, not per person. In a flat share only one person pays it, and the cost is split among everyone. Rules can change, so check the current position with the Beitragsservice. More is in the guide to the [Rundfunkbeitrag in a shared flat](/rundfunkbeitrag-shared-flat).',
+				'The Rundfunkbeitrag, the German public broadcasting fee, is charged per dwelling, not per person. In a flat share only one person pays it, and the cost is split among everyone. More is in the guide to the [Rundfunkbeitrag in a shared flat](/rundfunkbeitrag-shared-flat).',
 			],
 			[
 				'The monthly statement as an overview',
@@ -260,7 +248,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 	},
 	'rundfunkbeitrag-shared-flat': {
 		link: 'Rundfunkbeitrag in a shared flat',
-		updated: '2026-10-29',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Rundfunkbeitrag in a shared flat: who pays | ManaWG',
 		description:
@@ -275,7 +263,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'A flatmate already pays: how to deregister',
-				'If someone in your flat already pays, you do not need a contribution account of your own. In that case, deregister yours. It helps to have the name and the Beitragsnummer (contribution number) of the person who pays ready, so ask them first. Your own number is on the letters from the Beitragsservice, for example on the registration confirmation or the account statement, and has nine digits. Deregistering is done with the form “Wohnung abmelden” (deregister a dwelling) on rundfunkbeitrag.de and is only possible under certain conditions. The form tells you which details it asks for. Reply to letters from the Beitragsservice so that no second account is left open for the same dwelling.',
+				'If someone in your flat already pays, you do not need a contribution account of your own. In that case, deregister yours. It helps to have the name and the Beitragsnummer (contribution number) of the person who pays ready, so ask them first. Your own number is on the letters from the Beitragsservice, for example on the registration confirmation or the account statement, and has nine digits. Deregistering is done with the form “Wohnung abmelden” (deregister a dwelling) on rundfunkbeitrag.de and is only possible under certain conditions. Reply to letters from the Beitragsservice so that no second account is left open for the same dwelling.',
 			],
 			[
 				'Splitting the fee',
@@ -322,7 +310,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'How do I deregister if my flatmate pays?',
-				'Using the form “Wohnung abmelden” on rundfunkbeitrag.de. You need your own contribution number, and deregistering is only possible under certain conditions. Also have the name and contribution number of the paying person ready. The form shows what details it asks for.',
+				'Using the form “Wohnung abmelden” on rundfunkbeitrag.de. You need your own contribution number, and deregistering is only possible under certain conditions. Also have the name and contribution number of the paying person ready.',
 			],
 			[
 				'Who is liable if the fee is not paid?',
@@ -370,14 +358,14 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 	},
 	'household-kitty': {
 		link: 'Household kitty',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Flat-share household kitty: cash, account or app? | ManaWG',
 		description:
-			'A shared household kitty in a flat share: cash tin, joint account or app? Pros and cons, a worked example, rules and settling up without arguments.',
+			'A shared household kitty in a flat share: cash tin, joint account or app? Pros and cons, a worked example, rules and settling up.',
 		h1: 'The flat-share household kitty: three options',
 		intro:
-			'Loo roll, cleaning products, dishwasher tablets: small items add up and cause friction. A shared kitty can solve that, as long as it is clear how it is run. This guide covers the three usual ways with their pros and cons, a worked example and the rules that should apply whichever you choose.',
+			'You can pay for loo roll, cleaning products and dishwasher tablets from a shared kitty if it is clear how it is run. This guide covers the three usual ways with their pros and cons, a worked example and the rules that should apply whichever you choose.',
 		sections: [
 			[
 				'What belongs in the household kitty',
@@ -393,7 +381,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Option 3: record expenses and settle up',
-				'Instead of holding money, everyone pays for what is missing and records the amount, for example straight after shopping (see [organising flat shopping](/organise-flat-shopping)). At the end of the month the balances show who owes whom. How to settle open balances fairly is covered in [debts between flatmates](/flatmate-debts). There is no pot for anyone to manage, and nobody is permanently out of pocket. In [ManaWG’s shared expenses](/shared-expenses) you split equally or with individual amounts per person, give each expense a category and see where the money goes. The app suggests settlements with few transfers. You transfer the money yourselves and mark it as paid. If you have been using Splitwise or Splid, bring the old data across with the CSV import, see [Switching from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). What ManaWG adds compared with Splid is on [Splid alternative](/splid-alternative).',
+				'Instead of holding money, everyone pays for what is missing and records the amount, for example straight after shopping (see [organising flat shopping](/organise-flat-shopping)). At the end of the month the balances show who owes whom. How to settle open balances fairly is covered in [debts between flatmates](/flatmate-debts). There is no pot for anyone to manage, and nobody is permanently out of pocket. In [ManaWG’s shared expenses](/shared-expenses) you split equally, by shares or with custom amounts, give each expense a category and see where the money goes. The app suggests settlements with few transfers. You transfer the money yourselves and mark it as paid.',
 			],
 			[
 				'Worked example',
@@ -421,18 +409,18 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 	},
 	'flatmate-debts': {
 		link: 'Debts in a flat share',
-		updated: '2026-11-06',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Settling debts between flatmates and friends | ManaWG',
 		description:
 			'Money owed between flatmates or friends in Germany? How to record it, raise it, settle up and when claims expire under German law. With a worked example.',
 		h1: 'Settling debts between flatmates and friends in Germany',
 		intro:
-			'Small amounts are easy to forget, which is exactly why they pile up. After a few months nobody knows who owes whom, and the mood suffers. That applies among friends as much as in a flat share. This guide covers how to record, raise and settle debts, what applies to borrowed money and when claims expire. The legal parts describe the position in Germany; this is an overview and not legal advice.',
+			'This guide covers how to record, raise and settle debts between flatmates and friends, what applies to borrowed money and when claims expire. The legal parts describe the position in Germany; this is an overview and not legal advice.',
 		sections: [
 			[
 				'Why debts build up',
-				'Everyone pays for everyone now and then: pizza, shopping, a repair, the back payment on electricity. Without a record, after a month neither creditor nor debtor knows how much is open. Whoever pays more often feels taken advantage of, and whoever pays less often does not notice. The problem is rarely ill will. Usually nobody has an overview.',
+				'Everyone pays for everyone now and then: pizza, shopping, a repair, the back payment on electricity. Without a record, after a month nobody knows how much is open.',
 			],
 			[
 				'Record it straight away',
@@ -447,12 +435,12 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 				'In a flat share of four, Lea has paid €120 more than her share and Tim €20 more. Jonas has paid €80 too little, Mia €60. Settled one by one, up to six transfers would be needed. Netted off, three are enough: Jonas transfers €80 to Lea, Mia transfers €40 to Lea and €20 to Tim. After that, everyone is at zero. You can run your own numbers through the [“Who owes whom?” calculator](/who-owes-whom-calculator).',
 			],
 			[
-				'Fixed dates instead of constant reminders',
-				'Nobody likes asking about €4.50. A fixed settling-up day, such as the first of the month, takes the awkwardness out: that is when you settle, whatever the amount. ManaWG sends a monthly statement by email at the start of the month with the transfer suggestions. Anyone can switch that email off.',
+				'A fixed settling-up day',
+				'Agree a fixed settling-up day, such as the first of the month. Then you settle, whatever the amount, and nobody has to ask individually. ManaWG sends a monthly statement by email at the start of the month with the transfer suggestions. Anyone can switch that email off.',
 			],
 			[
 				'When someone moves out with open amounts',
-				'[Moving out](/moving-out-checklist) is the easiest moment to sort everything out, and the last one when everyone is still in one flat. Bring the departing person’s balance to zero before their last day. If a [Nebenkosten statement](/utilities-and-internet) is still due, agree in writing how the back payment or credit will be shared later, and swap contact details. Anyone who chases afterwards often waits a long time.',
+				'Before someone [moves out](/moving-out-checklist), bring their balance to zero. If a [Nebenkosten statement](/utilities-and-internet) is still due, agree in writing how the back payment or credit will be shared later, and swap contact details.',
 			],
 			[
 				'When everyone is liable together',
@@ -533,7 +521,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 	'who-owes-whom-calculator': {
 		link: 'Who owes whom calculator',
 		widget: { after: 'Calculator', kind: 'settle-up' },
-		updated: '2026-11-06',
+		updated: '2026-12-22',
 		published: '2026-11-06',
 		title: 'Who owes whom? Settle-up calculator | ManaWG',
 		description:
@@ -551,21 +539,12 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 				'1. All amounts are converted to whole cents, so there are no rounding errors.\n2. The total is divided by the number of people. If cents are left over, the first people in the list pay one cent more each.\n3. A person’s balance is the amount they paid minus their share. Plus means they get money back, minus means they pay.\n4. The calculator looks for the smallest number of transfers that brings every balance to zero. Up to 16 people it tries every possibility to do so.\n5. If several solutions are equally good, the order of the list decides. The same input always gives the same transfers, and they settle every balance to the cent.',
 			],
 			[
-				'Example with four people',
-				`${SETTLE_NAMES.map((name, i) => `${name} pays ${euro(EXAMPLE_PAID_CENT[i] ?? 0, 'en')}`).join(', ')}. That is ${euro(SETTLE_TOTAL, 'en')} in total, so each share is ${euro(SETTLE_TOTAL / SETTLE_NAMES.length, 'en')}. The balances: ${SETTLE_NAMES.map((name, i) => `${name} ${signed(SETTLE_BALANCE[i] ?? 0, 'en')}`).join(', ')}. ${SETTLE_TRANSFERS.length} transfers are enough: ${list(
-					SETTLE_TRANSFERS.map(
-						(t) => `${SETTLE_NAMES[t.from]} pays ${SETTLE_NAMES[t.to]} ${euro(t.cent, 'en')}`,
-					),
-					'and',
-				)}. After that, everyone is at zero. How to deal with balances like these day to day is covered in [debts between flatmates](/flatmate-debts).`,
-			],
-			[
 				'What the calculator does not do',
 				'It always splits equally between everyone in the list. It does not know unequal shares, expenses for only part of the group, currencies other than euros or repayments that have already been made. If you want to split rent by room size, the [rent split calculator](/rent-split-calculator) helps, and more models are covered in [how to split flat costs fairly](/split-flat-costs). For expenses that pile up over weeks, a calculator is tedious, because you have to enter everything again each time.',
 			],
 			[
 				'How ManaWG keeps this up to date',
-				'In ManaWG you enter every expense when it happens: who paid, who took part, split equally or with an individual amount per person. The app keeps each person’s balance and suggests transfers from it, using the same method as this calculator. Up to 16 open balances it picks the smallest number of transfers out of all possibilities; beyond that it uses a simpler method that can need more transfers. ManaWG does not move any money itself: you pay by bank transfer, in cash or however you like and mark the settlement as paid. At the start of each month an email statement with the suggestions arrives, and anyone can switch it off. The [demo without sign-up](/demo) shows what it looks like. More on the feature is on the [shared expenses](/shared-expenses) page.',
+				'In ManaWG you enter every expense when it happens: who paid, who took part, split equally, by shares or with custom amounts. The app keeps each person’s balance and suggests transfers from it, using the same method as this calculator. Up to 16 open balances it picks the smallest number of transfers out of all possibilities; beyond that it uses a simpler method that can need more transfers. ManaWG does not move any money itself: you pay by bank transfer, in cash or however you like and mark the settlement as paid. At the start of each month an email statement with the suggestions arrives, and anyone can switch it off. The [demo without sign-up](/demo) shows what it looks like. More on the feature is on the [shared expenses](/shared-expenses) page.',
 			],
 			[
 				'Open source',
@@ -594,7 +573,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 	'split-bill-by-days-calculator': {
 		link: 'Split by days calculator',
 		widget: { after: 'Calculator', kind: 'day-split' },
-		updated: '2026-11-06',
+		updated: '2026-12-22',
 		published: '2026-11-06',
 		title: 'Split a bill by days: move-in and move-out calculator | ManaWG',
 		description:
@@ -609,7 +588,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'How it is calculated',
-				'1. The amount is converted to whole cents, so there are no rounding errors.\n2. For each person, the days they lived there within the period are counted. The first and the last day both count: 1 to 31 May is 31 days, and “from” and “to” on the same day is 1 day. Days outside the period do not count.\n3. A person’s share is the amount times their days, divided by the total days of everyone in the list. Someone who lived there twice as long pays twice as much.\n4. The calendar is right: a leap year has 366 days, 29 February counts only in a leap year and summer time does not shift a day.\n5. Each share is rounded down to whole cents. The cents left over go one each to the people with the largest fractional parts (the largest remainder method); on a tie, to the person higher in the list. So the shares always add up to exactly the bill, and no share is a cent or more away from the exact value.',
+				'1. The amount is converted to whole cents, so there are no rounding errors.\n2. For each person, the days they lived there within the period are counted. The first and the last day both count: 1 to 31 May is 31 days, and “from” and “to” on the same day is 1 day. Days outside the period do not count.\n3. A person’s share is the amount times their days, divided by the total days of everyone in the list. Someone who lived there twice as long pays twice as much.\n4. A leap year has 366 days, 29 February counts only in a leap year and summer time does not shift a day.\n5. Each share is rounded down to whole cents. The cents left over go one each to the people with the largest fractional parts (the largest remainder method); on a tie, to the person higher in the list. So the shares always add up to exactly the bill, and no share is a cent or more away from the exact value.',
 			],
 			[
 				'Move-in and move-out days',
@@ -625,7 +604,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'What the calculator does not do',
-				'It spreads the whole bill over the person-days you enter. Days on which nobody is entered are therefore not carried by one person alone; they are spread over everyone. It does not know consumption per person, unequal weights or currencies other than euros. It replaces neither the landlord’s statement nor legal advice.',
+				'It spreads the whole bill over the person-days you enter. It does not know consumption per person, unequal weights or currencies other than euros. It replaces neither the landlord’s statement nor legal advice.',
 			],
 			[
 				'Enter the result in ManaWG',
@@ -674,7 +653,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'What about days when nobody lives in the room?',
-				'The calculator spreads the whole bill over the person-days you enter. Empty days are therefore not carried by one person alone; they are spread over everyone. If you want to handle them differently, take the amount for the empty days out of the bill first.',
+				'The calculator spreads the whole bill over the person-days you enter, so everyone shares the cost of empty days. If you want to handle them differently, take the amount for the empty days out of the bill first.',
 			],
 			[
 				'Is what I enter stored?',
@@ -682,20 +661,20 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Can ManaWG split costs by days?',
-				'No. In ManaWG you split an expense equally or enter an individual amount for each person. You copy the amounts from the calculator by hand.',
+				'No. In ManaWG you split an expense equally, by shares or with custom amounts. You copy the amounts from the calculator by hand.',
 			],
 		],
 	},
 	'switch-from-splitwise-or-splid': {
 		link: 'Switching from Splitwise, Splid, Tricount or Settle Up',
-		updated: '2026-12-11',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Switch from Splitwise, Splid, Tricount or Settle Up | ManaWG',
 		description:
 			'Bring expenses from Splitwise, Splid, Tricount or Settle Up into your flat’s shared expenses: upload the CSV, check the preview, match names and undo the import if needed.',
 		h1: 'Switching from Splitwise, Splid, Tricount or Settle Up to ManaWG',
 		intro:
-			'If your flat has been keeping its expenses in Splitwise, Splid, Tricount or Settle Up, switching does not mean starting from scratch. If you have the expenses as a CSV file, ManaWG brings them into your flat’s shared expenses. You see a preview first and can undo the import afterwards. This guide shows the steps and the limits.',
+			'If your flat has been keeping its expenses in Splitwise, Splid, Tricount or Settle Up and you have them as a CSV file, ManaWG brings them into your flat’s shared expenses. You see a preview first and can undo the import afterwards. This guide shows the steps and the limits.',
 		sections: [
 			[
 				'What you need first',
@@ -830,14 +809,13 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 	},
 	'organise-flat-shopping': {
 		link: 'Organising flat shopping',
-		updated: '2026-10-29',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Shopping in a flat share: together or separate? | ManaWG',
 		description:
-			'A shared kitty, a shared shopping list or everyone for themselves: how to organise shopping in a flat share without arguments over food and household supplies.',
+			'A shared kitty, a shared shopping list or everyone for themselves: how to organise shopping for food and household supplies in a flat share.',
 		h1: 'Organising shopping in a flat share',
-		intro:
-			'Who ate whose butter? Who buys the loo roll? Shopping is one of those things that cause constant friction in shared flats. There are three tried and tested models, and you can combine them.',
+		intro: 'There are three ways to organise shopping in a flat share, and you can combine them.',
 		sections: [
 			[
 				'Model 1: everything separate',
@@ -869,11 +847,11 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Keeping an eye on supplies',
-				'Pasta bought twice and empty spice jars are signs of a missing overview. A supplies area shows what is running low. In ManaWG, supplies suggest what you should buy and add it to the shopping list.',
+				'In ManaWG you keep a list of supplies. When an item drops below its threshold, ManaWG puts it on the shopping list automatically.',
 			],
 			[
-				'Settling up without paper chaos',
-				'Receipts left in the kitchen get lost. Better to enter amounts in the app straight away. During an import, a photo or screenshot of an expense list can be read using text recognition and corrected before saving. At the end of the month, the balance shows who owes whom how much. How a shared kitty works is covered in [the household kitty](/household-kitty).',
+				'Settling up the shopping',
+				'Enter purchases in the app straight away, so you do not have to collect receipts. At the end of the month, the balance shows who owes whom how much. How a shared kitty works is covered in [the household kitty](/household-kitty).',
 			],
 		],
 		faq: [
@@ -897,14 +875,14 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 	},
 	'find-a-flatmate': {
 		link: 'Finding a flatmate',
-		updated: '2026-10-29',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Find a flatmate in Germany: WG ad template | ManaWG',
 		description:
 			'Advertise a room in a German WG: WG-Gesucht account, ad titles with examples, the key details as a table, photos, common mistakes, a template and a timeline.',
 		h1: 'Finding a flatmate in Germany: writing and placing a WG ad',
 		intro:
-			'A room is becoming available, and in a few weeks someone new should move in. For it to work out, you need an honest ad, a good selection and clear agreements before the move. This guide covers the process from the ad to the first month together, for a WG (Wohngemeinschaft, a shared flat) in Germany. It also explains the German platforms for people who are new to them.',
+			'A room is becoming available, and in a few weeks someone new should move in. This guide covers the process from the ad to the first month together, for a WG (Wohngemeinschaft, a shared flat) in Germany. It also explains the German platforms for people who are new to them.',
 		sections: [
 			[
 				'Clear this first: landlord and contract',
@@ -924,7 +902,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'What belongs in a good WG ad',
-				'The facts first: room size, Warmmiete (rent including heating and other utilities), move-in date, any fixed term, location and transport links. If you read German ads, the [flat-share glossary](/german-flat-share-glossary) explains abbreviations such as WM, KM and NK. Then the flat share itself: how many people, what age, what do you do, how much do you do together? Good photos of the room, kitchen and bathroom in daylight. And one honest sentence about how you run the household and money, for example with a cleaning rota and shared expenses in an app. That filters out applicants who are looking for something quite different.',
+				'The facts first: room size, Warmmiete (rent including heating and other utilities), move-in date, any fixed term, location and transport links. If you read German ads, the [flat-share glossary](/german-flat-share-glossary) explains abbreviations such as WM, KM and NK. Then the flat share itself: how many of you there are, how old you are, what you do and how much you do together. Good photos of the room, kitchen and bathroom in daylight. And one sentence about how you run the household and money, for example with a cleaning rota and shared expenses in an app. That filters out applicants who are looking for something quite different.',
 			],
 			[
 				'State the costs, any Ablöse and the type of contract',
@@ -956,7 +934,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Choosing an applicant',
-				'For popular rooms, dozens of messages come in quickly, so decide who replies and invite only people whose message suits the flat to a viewing (a “WG-Casting”, where applicants meet the flat). Decide together soon after the appointments, tell everyone you invited who did not get the room, and use the [WG-Casting guide](/wg-casting-questions) for the conversation.',
+				'For popular rooms, dozens of messages come in quickly, so decide who replies and invite only people whose message suits the flat to a viewing (a “WG-Casting”, where applicants meet the flatmates). Decide together soon after the appointments and tell everyone you invited who did not get the room.',
 			],
 			[
 				'Before the move',
@@ -1006,13 +984,13 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 					],
 					['Reply time', 'applicants know where they stand', 'reply within two days'],
 				],
-				note: 'The values are examples, and the details about room, rent, move-in and flat come from the template text. Your tenancy agreement is what counts.',
+				note: 'The values are examples. Your tenancy agreement is what counts.',
 			},
 		],
 		faq: [
 			[
 				'What belongs in a WG ad?',
-				'Room size, Warmmiete with utility charges, move-in date, any fixed term, location, photos in daylight and an honest description of the flat share and its everyday life.',
+				'Room size, Warmmiete with utility charges, move-in date, any fixed term, location, photos in daylight and a description of the flat share and its everyday life.',
 			],
 			[
 				'Do you need the landlord’s permission for a new flatmate?',
@@ -1055,18 +1033,18 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 	},
 	'flat-share-deposit': {
 		link: 'Flat-share deposit',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Flat-share deposit in Germany: amount, return | ManaWG',
 		description:
 			'The Kaution (deposit) in a WG in Germany: at most three months’ Kaltmiete, three instalments, who pays and holds it, moving out and how long repayment can take.',
 		h1: 'The deposit in a German flat share: amount, instalments, moving out and repayment',
 		intro:
-			'The Kaution (deposit) is often the largest sum you pay in one go when moving into a WG (shared flat). Where it goes and who pays it back depends on how your [tenancy agreement](/flat-share-tenancy-agreement) is set up, and that regularly raises questions when a flatmate leaves. This page summarises the rules of § 551 BGB and common practice and is not legal advice. For a dispute, a Mieterverein (tenants’ association) can help.',
+			'The Kaution (deposit) is often the largest sum you pay in one go when moving into a WG (shared flat). Where it goes and who pays it back depends on how your [tenancy agreement](/flat-share-tenancy-agreement) is set up. This page summarises the rules of § 551 BGB and common practice and is not legal advice. For a dispute, a Mieterverein (tenants’ association) can help.',
 		sections: [
 			[
 				'Amount: at most three months’ Kaltmiete',
-				'The deposit may be at most three times the monthly rent, not counting utilities that are shown as a flat rate or as an advance payment (§ 551 para. 1 BGB). This means three months’ Kaltmiete (rent excluding utilities). With a Kaltmiete of €1,200 for the whole flat, that is at most €3,600, or, with a joint main tenancy and four people, €900 per person. With individual tenancy agreements the limit applies to each contract, and with subletting to the sublease. An agreement for a higher amount is void to the tenant’s disadvantage (§ 551 para. 4 BGB). If you paid too much, you can claim the excess back.',
+				'The deposit may be at most three times the monthly rent, not counting utilities that are shown as a flat rate or as an advance payment (§ 551 para. 1 BGB). This means three months’ Kaltmiete (rent excluding utilities). With a Kaltmiete of €1,200 for the whole flat, that is at most €3,600, or, with a joint main tenancy and four people, €900 per person. With individual tenancy agreements the limit applies to each contract, and with subletting to the sublease. An agreement that requires the tenant to pay more is invalid (§ 551 para. 4 BGB). If you paid too much, you can claim the excess back.',
 			],
 			[
 				'Three instalments instead of everything at once',
@@ -1102,7 +1080,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'What ManaWG can and cannot do',
-				'ManaWG has no feature of its own for the deposit, but it helps elsewhere. Set up the Kaltmiete and utilities as separate fixed costs in [shared expenses](/shared-expenses), and you can always see which Kaltmiete the deposit is based on. If one person advances the deposit for others, you can enter the amount as a one-off expense and pick only the people involved. The balance then shows who owes whom. You enter amounts in euros. Write down the agreement on who paid which share outside the app.',
+				'ManaWG has no feature of its own for the deposit. If one person advances the deposit for others, you can enter the amount in [shared expenses](/shared-expenses) as a one-off expense and pick only the people involved. The balance then shows who owes whom. Write down the agreement on who paid which share outside the app.',
 			],
 		],
 		tables: [

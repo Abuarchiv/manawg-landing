@@ -5,7 +5,7 @@ import type { Topic } from '../types.ts';
 export const AI_ASSISTANT_EN: Record<string, Topic> = {
 	'ai-assistant': {
 		link: 'ManaWG with an AI assistant',
-		updated: '2026-12-11',
+		updated: '2026-12-22',
 		published: '2026-12-11',
 		title: 'Flat-share app with AI: Claude, ChatGPT, Cursor | ManaWG',
 		description:
@@ -37,10 +37,6 @@ export const AI_ASSISTANT_EN: Record<string, Topic> = {
 			[
 				'How to connect an assistant',
 				'1. If you do not have one yet, create an account and a flat at app.manawg.com. Once signed in, the assistant can also create a flat itself.\n2. Add the address https://mcp.manawg.com/mcp in your client, as the table shows.\n3. The client opens your browser. Sign in to ManaWG and allow the assistant on the consent page.\n4. Ask the assistant about your flat, for example what is due this week.',
-			],
-			[
-				'Setup by client',
-				'Menu names change with the version of the client, so check its help if a label differs.',
 			],
 			[
 				'Sign-in and consent',

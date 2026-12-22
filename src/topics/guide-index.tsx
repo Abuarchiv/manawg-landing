@@ -11,7 +11,7 @@ import { topics, ui } from './registry';
 
 type ClusterId = 'money' | 'household' | 'together' | 'moving' | 'more';
 
-// Topics of the overview; whatever is missing here lands under "More" so no guide disappears.
+// Topics of the overview; whatever is missing here lands in the last group, so no guide disappears.
 const CLUSTERS: Array<[ClusterId, string[]]> = [
 	[
 		'money',
@@ -138,7 +138,11 @@ export function GuideIndex({ locale }: { locale: FullLocale }) {
 					>
 						<ol className="flex flex-wrap gap-x-2 m-0 p-0 list-none">
 							<li>
-								<Link href={localiseHref(locale, '/')} prefetch={false}>
+								<Link
+									href={localiseHref(locale, '/')}
+									prefetch={false}
+									className="inline-block py-1.5 -my-1.5"
+								>
 									ManaWG
 								</Link>
 							</li>
@@ -176,7 +180,7 @@ export function GuideIndex({ locale }: { locale: FullLocale }) {
 									width={PLATES[art][0] / 2}
 									height={PLATES[art][1] / 2}
 									loading="lazy"
-									className="pointer-events-none block h-auto w-[calc(100%+2.5rem)] max-w-none -ml-5 mt-4 md:w-[calc(100%+2rem)] md:-ml-8 lg:w-[calc(100%+4rem)] lg:-ml-16 md:mt-6"
+									className="pointer-events-none block h-auto w-[calc(100%+2.5rem)] max-w-none -ml-5 mt-4 md:w-full md:ml-0 md:mt-6"
 								/>
 							</div>
 							<ul className="list-none m-0 p-0 md:col-start-6 md:col-span-7 flex flex-col">

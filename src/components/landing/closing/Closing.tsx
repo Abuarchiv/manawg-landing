@@ -41,7 +41,7 @@ export function Closing() {
 			<div className={`night ${s.night}`}>
 				<section id="bild-5" tabIndex={-1} className={s.finale}>
 					<h2 className={`display display--caps ${s.invite}`}>{finale.title.join(' ')}</h2>
-					<div className={s.go} data-go="">
+					<div className={s.go}>
 						<a href={appUrl(links.create)} data-cta="finale_create" className="btn btn--big">
 							{finale.create}
 						</a>
@@ -61,9 +61,6 @@ export function Closing() {
 							<SitePage href={links.guides}>{footer.guides}</SitePage>
 						</nav>
 						<nav className={s.column} aria-label={footer.account}>
-							<a href={appUrl(links.invite)} data-cta="footer_invite">
-								{footer.invite}
-							</a>
 							<a href={appUrl(links.login)} data-cta="footer_login">
 								{footer.login}
 							</a>

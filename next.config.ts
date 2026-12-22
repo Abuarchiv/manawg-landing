@@ -73,18 +73,13 @@ const nextConfig: NextConfig = {
 			})),
 			// Files from public without a hash in the name: fresh for one day, then revalidated in the background.
 			...[
-				'/manawg-mark.svg',
 				'/icon-512.png',
 				'/og-:locale.jpg',
 				'/apple-touch-icon.png',
 				'/show/:path*',
 				'/manawg-mark-white-240.webp',
 				'/manawg-mark-white.png',
-				'/favicon-16.png',
-				'/favicon-32.png',
-				'/favicon-48.png',
 				'/favicon-96.png',
-				'/favicon-192.png',
 				'/icon-192.png',
 			].map((source) => ({ source, headers: [{ key: 'Cache-Control', value: publicCache }] })),
 			// The plates carry a hash of their file in the address (film/plates.ts).

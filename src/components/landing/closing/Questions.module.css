@@ -78,8 +78,9 @@
 		position: relative;
 		top: 0;
 		grid-area: auto;
+		order: -1;
 		justify-self: center;
-		margin-top: calc(4 * var(--u));
+		margin-bottom: calc(4 * var(--u));
 	}
 	.list {
 		gap: calc(5 * var(--u));

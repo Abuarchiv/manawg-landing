@@ -104,7 +104,6 @@ export const tr: HomeCopy = {
 		questions: 'Sorular',
 		guides: 'Rehberler',
 		account: 'Hesap',
-		invite: 'Ortak eve katılın',
 		login: 'Giriş yapın',
 		legal: 'Yasal bilgiler',
 		legalNotice: 'Yasal bildirim',

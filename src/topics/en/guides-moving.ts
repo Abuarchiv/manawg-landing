@@ -15,14 +15,14 @@ const BMG_EN: [string, string] = [
 export const GUIDES_EN_MOVING: Record<string, Topic> = {
 	'start-a-flat-share': {
 		link: 'Start a flat share',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Start a flat share in Germany: steps and checklist | ManaWG',
 		description:
 			'Start a WG (shared flat or apartment) in Germany step by step: the right order, budget, tenancy type, deposit, flat agreement and Anmeldung. With a checklist.',
 		h1: 'Start a flat share in Germany: steps and checklist',
 		intro:
-			'Starting a WG (Wohngemeinschaft, a shared flat) in Germany is mostly about getting the order and the responsibilities right: who moves in, what the flat may cost, which type of tenancy applies and who pays which share when. It is general information and not legal advice, particularly on tenancy agreements.',
+			'Starting a WG (Wohngemeinschaft, a shared flat) in Germany is mostly about getting the order and the responsibilities right: who moves in, what the flat may cost, which type of tenancy applies and who pays which share when. This page is general information and not legal advice, particularly on tenancy agreements.',
 		sections: [
 			[
 				'The order in which a flat share comes together',
@@ -78,15 +78,15 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'9. Organise the household and the cleaning rota',
-				'Agree on a cleaning rota with specific tasks and fixed cycles, for example bathroom weekly, kitchen weekly, hallway every two weeks, rubbish as needed. The guide to [making a cleaning rota](/make-a-cleaning-rota) shows how, and a [printable cleaning rota template](/cleaning-rota-template) helps you get going. A shared shopping list for things everyone needs stops three people buying washing-up liquid while nobody buys toilet paper. You can share both in ManaWG without anyone maintaining the list by hand.',
+				'Agree on a cleaning rota with specific tasks and fixed cycles, for example bathroom weekly, kitchen weekly, hallway every two weeks, rubbish as needed. The guide to [making a cleaning rota](/make-a-cleaning-rota) shows how, and a [printable cleaning rota template](/cleaning-rota-template) helps you get going. Keep a shared shopping list for things everyone needs. You can keep the rota and the list in ManaWG.',
 			],
 			[
 				'10. Write down the house rules',
-				'Put the most important agreements in writing, such as quiet hours, how to handle visitors and overnight guests, shared rooms and what to do in a dispute. A template to adapt is in [house rules](/house-rules). The point is not paragraphs, it is that nobody can say later that they were never told. The noticeboard in ManaWG suits this, because decisions stay visible and do not disappear in the chat.',
+				'Put the most important agreements in writing, such as quiet hours, how to handle visitors and overnight guests, shared rooms and what to do in a dispute. A template to adapt is in [house rules](/house-rules). The noticeboard in ManaWG suits these rules, because decisions stay visible and do not disappear in the chat.',
 			],
 			[
 				'11. Set a date for the flat meeting',
-				'Half an hour once a month is enough. You settle the balances in the [shared expenses](/shared-expenses); the ManaWG monthly statement arrives by email at the start of the month and shows totals per category and settlement suggestions. You also go through dates in the shared calendar and check whether any of your rules need adjusting. How to raise conflicts is covered in [resolving flatmate conflicts](/flatmate-conflict). People who talk regularly rarely need to escalate.',
+				'Half an hour once a month is enough. You settle the balances in the [shared expenses](/shared-expenses); the ManaWG monthly statement arrives by email at the start of the month and shows totals per category and settlement suggestions. You also go through dates in the shared calendar and check whether any of your rules need adjusting. How to raise conflicts is covered in [resolving flatmate conflicts](/flatmate-conflict).',
 			],
 			[
 				'When someone moves out or does not pay',
@@ -148,7 +148,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Practical flat share or friends’ flat share: which suits us?',
-				'In a Zweck-WG (practical flat share) you mainly share the flat and the costs, and each person largely lives their own life. A friends’ flat share adds shared evenings, shared cooking and often a household kitty. Decide this before the search, because it determines how much you share: fridge shelves or a shared stock, separate shopping or a [household kitty](/household-kitty). The [house rules](/house-rules) also turn out differently, for example on guests and quiet hours. There are many mixed forms between the two. What matters is that everyone has the same picture.',
+				'In a Zweck-WG (practical flat share) you mainly share the flat and the costs, and each person largely lives their own life. A friends’ flat share adds shared evenings, shared cooking and often a household kitty. Decide this before the search, because it determines how much you share: fridge shelves or a shared stock, separate shopping or a [household kitty](/household-kitty). The [house rules](/house-rules) also turn out differently, for example on guests and quiet hours. There are many mixed forms between the two.',
 			],
 		],
 		tables: [
@@ -464,14 +464,14 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 	},
 	'moving-in-checklist': {
 		link: 'Moving in',
-		updated: '2026-11-06',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Moving into a flat share in Germany: checklist | ManaWG',
 		description:
 			'Checklist for moving into a WG (shared flat) in Germany: contract, Anmeldung, keys, money, cleaning rota and getting to know your flatmates in the first weeks.',
 		h1: 'Moving into a flat share in Germany: the checklist',
 		intro:
-			'Moving into a WG (shared flat) in Germany means more than carrying boxes: you also learn new habits. The points below are ordered by timing: before moving in, on move-in day, in the first week and in the first month. If you are setting up the flat share yourselves, the whole process from search to registration is in the [checklist for starting a flat share](/start-a-flat-share).',
+			'This checklist for moving into a WG (shared flat) in Germany is ordered by timing: before moving in, on move-in day, in the first week and in the first month. If you are setting up the flat share yourselves, the whole process from search to registration is in the [checklist for starting a flat share](/start-a-flat-share).',
 		sections: [
 			[
 				'Before moving in: contract and paperwork',
@@ -491,7 +491,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Talk about how you live',
-				'Raise early what matters to you: bedtimes, overnight guests, smoking, pets, noise, cooking together. Small differences are easy to settle when they come up early. Raising a problem only after three months is harder. What the flat share agrees can go on the noticeboard so it does not get lost in the group chat.',
+				'Raise early what matters to you: bedtimes, overnight guests, smoking, pets, noise, cooking together. Small differences are easy to settle when they come up early. What the flat share agrees can go on the noticeboard so it does not get lost in the group chat.',
 			],
 			[
 				'What comes with you to the flat-share room',
@@ -535,7 +535,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 	},
 	'anmeldung-shared-flat': {
 		link: 'Registering your address (Anmeldung)',
-		updated: '2026-12-17',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Anmeldung in a flat share: deadline and form | ManaWG',
 		description:
@@ -546,11 +546,11 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 		sections: [
 			[
 				'Deadline: two weeks after moving in',
-				'Anyone who moves into a flat has to register with the registration authority (Meldebehörde), usually the Bürgeramt, within two weeks of moving in. That includes a room in a flat share. Appointments are scarce in big cities, so book before the move; the deadline runs regardless. Many cities now also offer the registration online with an electronic ID card. If you are new to Germany, the registration certificate (Meldebescheinigung) matters beyond the law itself: banks, employers and authorities regularly ask for it, and the residence permit and your tax ID depend on it.',
+				'Anyone who moves into a flat has to register with the registration authority (Meldebehörde), usually the Bürgeramt, within two weeks of moving in. That includes a room in a flat share. Appointments are scarce in big cities, so book the appointment before the move. Many cities now also offer the registration online with an electronic ID card. If you are new to Germany, the registration certificate (Meldebescheinigung) matters beyond the law itself: banks, employers and authorities regularly ask for it, and the residence permit and your tax ID depend on it.',
 			],
 			[
 				'Who issues the landlord’s confirmation of move-in?',
-				'The Wohnungsgeber (the person who provides the housing) is whoever lets you the flat. If you have your own contract with the landlord or you are named in a joint main tenancy, that is the landlord or the property management. With [subletting](/flat-share-tenancy-agreement), the Hauptmieter (main tenant) is the Wohnungsgeber and has to issue the confirmation. They must confirm your move-in within the two weeks. If they refuse or the confirmation does not arrive in time, you tell the registration authority without delay.',
+				'The Wohnungsgeber (the person who provides the housing) is whoever lets you the flat. If you have your own contract with the landlord or you are named in a joint main tenancy, that is the landlord or the property management. With [subletting](/flat-share-tenancy-agreement), the Hauptmieter (main tenant) is the Wohnungsgeber and has to confirm your move-in within the two weeks.',
 			],
 			[
 				'If the main tenant refuses the confirmation',
@@ -582,7 +582,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Fines',
-				'Anyone who does not register, or registers late, commits an administrative offence that can be fined up to €1,000. The same applies to a Wohnungsgeber who does not issue the confirmation or issues it incorrectly. A confirmation as a favour for someone who is not actually moving in can cost up to €50,000.',
+				'Anyone who does not register, or registers late, commits an administrative offence that can be fined up to €1,000. A confirmation as a favour for someone who is not actually moving in can cost up to €50,000.',
 			],
 			[
 				'After the Anmeldung',
@@ -664,7 +664,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 	},
 	'asking-a-flatmate-to-leave': {
 		link: 'Asking a flatmate to leave',
-		updated: '2026-12-15',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Asking a flatmate to leave in Germany | ManaWG',
 		description:
@@ -683,7 +683,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Joint main tenancy: you cannot throw someone out',
-				'If everyone is on the tenancy agreement, everyone is an equal tenant. Nobody can give notice to anybody else, not even a majority of the flat share. The landlord can likewise only give notice to everyone together. A change works only if everyone agrees: the person moves out voluntarily, and the landlord and the remaining tenants agree to release them from the contract. If someone wants out and the others stand in the way, there may in individual cases be a claim that they cooperate in giving notice. That is disputed and a matter for advice.',
+				'If everyone is on the tenancy agreement, everyone is an equal tenant. Nobody can give notice to anybody else, not even a majority of the flat share. The landlord can likewise only give notice to everyone together. A change works only if everyone agrees: the person moves out voluntarily, and the landlord and the remaining tenants agree to release them from the contract (Aufhebungsvereinbarung, a termination agreement). If someone wants out and the others refuse, you may in some cases be able to require them to join in giving notice. This is disputed, so get advice.',
 			],
 			[
 				'Individual contracts: only the landlord can give notice',
@@ -702,12 +702,8 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 				'Sender: name and address of the main tenant\nRecipient: name of the subtenant and address of the flat\nDate: place and day of the letter\nText: “I hereby give notice to terminate the sublease of the room … with effect from …” (a German-language letter is usual in Germany: „Hiermit kündige ich das Untermietverhältnis über das Zimmer … zum …“)\nBasis: reference to § 573a BGB or § 549 para. 2 no. 2 BGB, depending on the case\nSignature: handwritten\nWritten form: signed by hand, not by email or WhatsApp (§ 568 BGB).',
 			],
 			[
-				'If the flatmate does not want to leave',
-				'Talk to each other first, preferably about specific incidents rather than accusations, and write down what you agree.\nWith subletting, the main tenant gives notice under the rules above. If the person then does not move out, the only route is an eviction lawsuit at the local court.\nWith a joint main tenancy, only an agreement helps: the person moves out voluntarily, and the landlord and all the other tenants agree to release them from the contract (Aufhebungsvereinbarung, a termination agreement).\nTenants’ associations and lawyers specialising in tenancy law assess the individual case.',
-			],
-			[
 				'Getting rid of a flatmate without a tenancy agreement',
-				'What matters: does the person pay rent for the room or not?\nWith rent: a tenancy exists even without paper, with the landlord owing the use of the room and the tenant the agreed rent (§ 535 BGB). Notice is given in writing under the rules above, and the person stays until the period ends.\nLonger than a year: if a tenancy for longer than a year is not concluded in writing, it counts as open-ended (§ 550 BGB). It can then be ended at the earliest at the end of one year after the home was handed over.\nWithout rent: if the person pays nothing and gives nothing else in return, it is usually not a tenancy but an unpaid loan of the space (Leihe, § 598 BGB). If no duration was agreed and none follows from the purpose, you can ask for the room back at any time (§ 604 para. 3 BGB). Ask the person in writing to leave and set a reasonable deadline.\nGrey area: whether money for electricity or shopping already counts as rent, and who can demand the return under a joint main tenancy, depends on the case and is one for a tenants’ association.\nIf the person stays: in both cases the court is the only route. Changing the lock or putting belongings outside is forbidden self-help (§ 858 para. 1 BGB).',
+				'What matters: does the person pay rent for the room or not?\nWith rent: a tenancy exists even without paper, with the landlord owing the use of the room and the tenant the agreed rent (§ 535 BGB). Notice is given in writing under the rules above, and the person stays until the period ends.\nLonger than a year: if a tenancy for longer than a year is not concluded in writing, it counts as open-ended (§ 550 BGB). It can then be ended at the earliest at the end of one year after the home was handed over.\nWithout rent: if the person pays nothing and gives nothing else in return, it is usually not a tenancy but an unpaid loan of the space (Leihe, § 598 BGB). If no duration was agreed and none follows from the purpose, you can ask for the room back at any time (§ 604 para. 3 BGB). Ask the person in writing to leave and set a reasonable deadline.\nGrey area: whether money for electricity or shopping already counts as rent, and who can demand the return under a joint main tenancy, depends on the case, so ask a tenants’ association.\nIf the person stays: in both cases the court is the only route. Changing the lock or putting belongings outside is forbidden self-help (§ 858 para. 1 BGB).',
 			],
 			[
 				'Move-out agreed: splitting running costs by day',
@@ -856,7 +852,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 	},
 	'give-notice-on-a-room': {
 		link: 'Give notice on a room',
-		updated: '2026-10-29',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Give notice on a flat-share room in Germany | ManaWG',
 		description:
@@ -883,7 +879,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Fixed term, no-notice clause and special termination',
-				'If the contract has a fixed term or notice is excluded for a certain time, it usually ends only on the agreed date. Whether such a clause is valid is for advice to clarify. There is one way out: if the landlord refuses you permission to sublet the room, you may give extraordinary notice with the statutory period, unless there is an important reason relating to the subtenant that speaks against it (§ 540 para. 1 BGB). If you are away for only a few months, you can [sublet the room](/subletting-a-room) instead of giving notice.',
+				'If the contract has a fixed term or notice is excluded for a certain time, it usually ends only on the agreed date. Get advice on whether such a clause is valid. There is one way out: if the landlord refuses you permission to sublet the room, you may give extraordinary notice with the statutory period, unless there is an important reason relating to the subtenant that speaks against it (§ 540 para. 1 BGB). If you are away for only a few months, you can [sublet the room](/subletting-a-room) instead of giving notice.',
 			],
 			[
 				'Replacement tenant: no right, but often the fastest way',
@@ -990,14 +986,14 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 	},
 	'moving-out-checklist': {
 		link: 'Moving out',
-		updated: '2026-12-15',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Moving out of a flat share in Germany: checklist | ManaWG',
 		description:
 			'Checklist for leaving a WG (shared flat) in Germany: notice, replacement tenant, deposit, open costs, Rundfunkbeitrag, registration and handover.',
 		h1: 'Moving out of a flat share in Germany: the checklist',
 		intro:
-			'Leaving a WG (shared flat) in Germany involves more than packing boxes: notice, a successor for the room, the deposit, open amounts and contracts in your name. If you tackle the points early, you leave without unpaid bills and without arguments.',
+			'Before you leave a WG (shared flat) in Germany, sort out notice, a successor for the room, the deposit, open amounts and contracts in your name.',
 		sections: [
 			[
 				'Notice and deadlines',
@@ -1009,11 +1005,11 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Money: open amounts and the deposit',
-				'Settle all open amounts before you leave, while everyone is still reachable. In the [ManaWG shared expenses](/shared-expenses) you see your balance and the suggested transfers. When the balance is at zero, everything is done. If a bill runs past your moving-out day, the [split by days calculator](/split-bill-by-days-calculator) divides it by days. Also clarify what happens to shared purchases: does the vacuum cleaner stay in the flat, and do the others pay your share? You get the [Kaution (deposit)](/flat-share-deposit) back from the landlord or the main tenant. The check can take a few months, especially if the annual utilities statement (Nebenkostenabrechnung, see [utilities in a flat share](/utilities-and-internet)) is still to come.',
+				'Settle all open amounts before you leave, while everyone is still reachable. In the [ManaWG shared expenses](/shared-expenses) you see your balance and the suggested transfers. If a bill runs past your moving-out day, the [split by days calculator](/split-bill-by-days-calculator) divides it by days. Also clarify what happens to shared purchases: does the vacuum cleaner stay in the flat, and do the others pay your share? You get the [Kaution (deposit)](/flat-share-deposit) back from the landlord or the main tenant. The check can take a few months, especially if the annual utilities statement (Nebenkostenabrechnung, see [utilities in a flat share](/utilities-and-internet)) is still to come.',
 			],
 			[
 				'Contracts and authorities',
-				'If the internet contract, the electricity contract or the [Rundfunkbeitrag](/rundfunkbeitrag-shared-flat) (broadcasting fee) is in your name, someone from the flat share has to take over or the contract has to be changed. Agree that early. In Germany you register at your new address within two weeks ([Anmeldung](/anmeldung-shared-flat)). You only need to deregister yourself if you move abroad or do not take a new home in Germany. Also think of a mail redirection (Nachsendeauftrag) with the postal service.',
+				'If the internet contract, the electricity contract or the [Rundfunkbeitrag](/rundfunkbeitrag-shared-flat) (broadcasting fee) is in your name, someone from the flat share has to take over or the contract has to be changed. Agree that early. In Germany you register at your new address within two weeks ([Anmeldung](/anmeldung-shared-flat)). You only need to deregister if you do not move into a new home in Germany, for example if you move abroad, or if you give up a secondary residence. Also think of a mail redirection (Nachsendeauftrag) with the postal service.',
 			],
 			[
 				'Subletting instead of moving out',
@@ -1065,7 +1061,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 	},
 	'german-flat-share-glossary': {
 		link: 'Flat-share glossary',
-		updated: '2026-10-30',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'WG meaning and German flat-share terms explained | ManaWG',
 		description:
@@ -1080,7 +1076,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Flat and room',
-				'These terms describe how the flat is laid out and what is in the room. Floors are counted differently from what many internationals expect: the Erdgeschoss (EG) is the ground floor, and the 1. OG is the floor above it, which Britons call the first floor.',
+				'These terms describe how the flat is laid out and what is in the room. Floors are counted as in Britain: the Erdgeschoss (EG) is the ground floor and the 1. OG is the first floor (the second floor in the US).',
 			],
 			[
 				'Contract and moving in',
@@ -1215,7 +1211,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 					[
 						'ab sofort',
 						'available from now',
-						'Still check the viewing, the start date and the previous tenant’s notice period',
+						'Still view the room and check the start date and the previous tenant’s notice period',
 					],
 					[
 						'NM',

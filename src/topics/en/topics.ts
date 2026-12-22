@@ -17,7 +17,7 @@ const COMPARISON_ROWS = [
 
 /** The ManaWG column; every cell is backed by the app itself. */
 const MANAWG_CELLS = [
-	'equal or custom amounts, fixed costs, monthly statement',
+	'equally, by shares or with custom amounts, fixed costs, monthly statement',
 	'fair rotation, time away, reminders',
 	'with supplies',
 	'with calendar subscription',
@@ -26,7 +26,7 @@ const MANAWG_CELLS = [
 	'free, no ads',
 ];
 
-/** ManaWG against one provider. `cells` follows COMPARISON_ROWS; missing cells read “not checked”. */
+/** ManaWG against one provider. `cells` follows COMPARISON_ROWS. */
 function comparisonTable(
 	provider: string,
 	cells: string[],
@@ -36,7 +36,10 @@ function comparisonTable(
 		after: 'intro',
 		title: `ManaWG and ${provider} compared`,
 		header: ['Feature', 'ManaWG', provider],
-		rows: COMPARISON_ROWS.map((row, i) => [row, MANAWG_CELLS[i] ?? NC, cells[i] ?? NC]),
+		// Rows without a sourced provider cell compare nothing and are left out.
+		rows: COMPARISON_ROWS.map((row, i) => [row, MANAWG_CELLS[i] ?? NC, cells[i] ?? NC]).filter(
+			(cells) => cells[2] !== NC,
+		),
 		note: note,
 	};
 }
@@ -44,18 +47,18 @@ function comparisonTable(
 export const TOPICS_EN_CORE: Record<string, Topic> = {
 	'flat-share-app': {
 		link: 'Flat-share app',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Free flatmate app: split bills, rota, shopping | ManaWG',
 		description:
 			'ManaWG is a free flat-share app for flatmates and roommates, not a room search: expenses, cleaning rota, shopping list, calendar and chat in your browser.',
 		h1: 'The flat-share app for money, cleaning, shopping and plans',
 		intro:
-			'A note on the fridge and a WhatsApp group where anything important gets buried: that is how daily life runs in many shared flats (WGs, as they are called in Germany). ManaWG brings expenses, cleaning rota, shopping, supplies, calendar, chat and noticeboard into one free app for flatmates and roommates, in English, German and Spanish.',
+			'ManaWG brings expenses, cleaning rota, shopping, supplies, calendar, chat and noticeboard into one free app for flatmates and roommates in shared flats (WGs, as they are called in Germany), in English, German and Spanish.',
 		sections: [
 			[
 				'Why an app instead of notes and WhatsApp',
-				'A note cannot work out a balance, and in a group chat the question about the cleaning rota slips away between other messages. In ManaWG, amounts are calculated, tasks move on and events sit in the calendar. Everything stays traceable, so a new flatmate sees straight away how the flat is organised. That saves follow-up questions and arguments about who promised what. Which criteria matter when choosing an app is covered on [Best flat-share app](/best-flat-share-app). Coming from Flatastic? See the [Flatastic alternative without Premium](/flatastic-alternative).',
+				'A note cannot work out a balance, and in a group chat the question about the cleaning rota slips away between other messages. In ManaWG, amounts are calculated, tasks move on and events sit in the calendar. Everything stays traceable, so a new flatmate sees straight away how the flat is organised. Which criteria matter when choosing an app is covered on [Best flat-share app](/best-flat-share-app). Coming from Flatastic? See the [Flatastic alternative without Premium](/flatastic-alternative).',
 			],
 			[
 				'Room search or everyday life: what a flat-share app is',
@@ -63,15 +66,15 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Split expenses and settle up',
-				'[Shared expenses](/shared-expenses) can be split equally or with a custom amount per person, and each belongs to one of six categories, such as groceries or housing. The shares always add up to exactly the amount. ManaWG suggests settlements with as few transfers as possible. You mark them as paid, because the app does not move money itself. If you add an expense for someone else, your own share has to be more than €0. The guide to [splitting flat costs with an app](/app-to-split-flat-costs) shows how shared bills and repayments fit together.',
+				'[Shared expenses](/shared-expenses) can be split equally, by shares or with custom amounts, and each belongs to one of six categories, such as groceries or housing. The shares always add up to exactly the amount. ManaWG suggests settlements with as few transfers as possible. You mark them as paid, because the app does not move money itself. If you add an expense for someone else, your own share has to be more than €0. The guide to [splitting flat costs with an app](/app-to-split-flat-costs) shows how shared bills and repayments fit together.',
 			],
 			[
 				'Fixed costs and the monthly statement',
-				'You enter rent and internet once as fixed costs, repeating in whole months, and ManaWG books them automatically as expenses. The monthly statement shows the total, the expenses per category and the suggested transfers. It arrives by email at the start of the month, and each person can switch that off. Fixed costs can be paused, and with an equal split the odd cent moves on from one booking to the next.',
+				'You enter rent and internet once as fixed costs, repeating in whole months, and ManaWG books them automatically as expenses. The monthly statement shows the total, the expenses per category and the suggested transfers. It covers the past month and arrives by email on the first of the next month; each person can switch that off. Fixed costs can be paused, and with an equal split the odd cent moves on from one booking to the next.',
 			],
 			[
 				'Cleaning rota, shopping and supplies',
-				'The [cleaning rota app](/cleaning-rota) repeats tasks every few days or months and picks who is next according to workload. Anyone who is away enters their dates and is skipped at the next assignment. Read more about the [free cleaning rota app for flat shares](/free-cleaning-rota-app). On the [shared shopping list](/shopping-list) you tick items off and can then record the shop as an expense. Supplies show what is running low and suggest what to buy. Reminders for due tasks arrive as push notifications.',
+				'The [cleaning rota app](/cleaning-rota) repeats tasks every few days or months and picks who is next according to workload. Anyone who is away enters their dates and is skipped at the next assignment. Read more about the [free cleaning rota app for flat shares](/free-cleaning-rota-app). On the [shared shopping list](/shopping-list) you tick items off and can then record the shop as an expense. When a supply drops below its threshold, ManaWG puts it on the shopping list. Reminders for due tasks arrive as push notifications.',
 			],
 			[
 				'Calendar, noticeboard and chat',
@@ -83,7 +86,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'How your flat gets started',
-				'One person signs up with Google or with name, email address and the 8-digit code from the email, creates the flat and shares the invite link. The others sign up too and join through the link. Start with one concrete everyday problem: record the [first shared expense](/shared-expenses) or add a repeating cleaning task. That way you use the app together straight away, rather than setting up every area first.',
+				'One person signs up with Google or with name, email address and the 8-digit code from the email, creates the flat and shares the invite link. The others sign up too and join through the link. Start with one concrete everyday problem: record the [first shared expense](/shared-expenses) or add a repeating cleaning task.',
 			],
 			[
 				'Installing ManaWG: iPhone, Android, desktop',
@@ -106,8 +109,8 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 				rows: [
 					[
 						'Expenses',
-						'split equally or with custom euro amounts, book fixed costs automatically, suggested transfers, monthly statement as PDF',
-						'amounts in euros, no percentage shares, you transfer the money yourselves',
+						'split equally, by shares or with custom amounts, book fixed costs automatically, suggested transfers, monthly statement as PDF',
+						'amounts in euros, you transfer the money yourselves',
 					],
 					[
 						'Cleaning rota',
@@ -158,7 +161,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Can I switch from Splitwise, Splid, Tricount or Settle Up?',
-				'Yes, with a CSV import from Splitwise, Splid, Tricount or Settle Up that has a preview and an undo. Rows in euros are imported, and rows in other currencies are rejected one by one without stopping the whole import.',
+				'Yes, with a CSV import from Splitwise, Splid, Tricount or Settle Up that has a preview and an undo. Tricount removed its export in 2024, so for Tricount only an older file works. Rows in euros are imported, and rows in other currencies are rejected one by one without stopping the whole import.',
 			],
 			[
 				'Does ManaWG work without internet?',
@@ -170,7 +173,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is ManaWG an app for roommates to split bills and chores?',
-				'Yes. Whether you say flatmates, roommates or housemates, ManaWG covers the two things shared homes argue about most: who owes whom and whose turn it is. Expenses are split in euros with suggested settle-up transfers, and the cleaning rota hands each task to whoever has the lowest workload.',
+				'Yes. Whether you say flatmates, roommates or housemates, ManaWG shows who owes whom and whose turn it is. Expenses are split in euros with suggested settle-up transfers, and the cleaning rota hands each task to whoever has the lowest workload.',
 			],
 			[
 				'Is ManaWG an app for finding a room?',
@@ -184,14 +187,14 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'cleaning-rota': {
 		link: 'Cleaning rota app',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Cleaning rota & chore app for flatmates & roommates | ManaWG',
 		description:
 			'Free cleaning rota and chore chart app for flatmates: tasks repeat on a set rhythm, the app shares them fairly, skips anyone away and reminds whoever is next.',
 		h1: 'Cleaning rota app: tasks, fair rotation and time away',
 		intro:
-			'You add the tasks once, and ManaWG works out the dates, who is responsible and who is away. It is a free chore app for flatmates and roommates that runs in the browser, with no note on the fridge that goes out of date. If you want a rota to print, use the [cleaning rota template](/cleaning-rota-template). The steps to your own plan are in [Make a cleaning rota](/make-a-cleaning-rota). The short answer with an app comparison is on [Free cleaning rota app](/free-cleaning-rota-app).',
+			'You add the tasks once, and ManaWG works out the dates and who is responsible and takes time away into account. It is a free chore app for flatmates and roommates that runs in the browser. If you want a rota to print, use the [cleaning rota template](/cleaning-rota-template). The steps to your own plan are in [Make a cleaning rota](/make-a-cleaning-rota). The short answer with an app comparison is on [Free cleaning rota app](/free-cleaning-rota-app).',
 		sections: [
 			[
 				'Tasks on a fixed rhythm',
@@ -199,7 +202,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Rotation by fairness',
-				'A rigid order of “A this week, B next week” falls apart as soon as someone skips a turn. When a task is done, ManaWG picks the person with the lowest workload. Assigned and overdue tasks are counted, and overdue ones count for more. The app shows the same prediction in advance as “Next up”, so you know who is next before it happens. If you clean with Flatastic today, the [ad-free Flatastic alternative](/flatastic-alternative) shows the difference.',
+				'When a task is done, ManaWG picks the person with the lowest workload. Assigned tasks count by effort and frequency, and overdue ones count more. The app shows the same prediction in advance as “Next up”, so you know who is next before it happens. If you clean with Flatastic today, the [ad-free Flatastic alternative](/flatastic-alternative) shows the difference.',
 			],
 			[
 				'Entering time away',
@@ -207,7 +210,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Reminders on your phone',
-				'Every day ManaWG sends a push notification for assigned tasks on the due day and the day after. It arrives at most every 18 hours for each task. After that the task stays visible in the plan without further push. Each member can switch off cleaning rota notifications. The app asks for permission before sending push. Tasks without an assigned person are announced to the whole flat, also on the due day and the day after.',
+				'Every day ManaWG sends a push notification for assigned tasks on the due day and the day after, and the day before if you choose. It arrives at most every 18 hours for each task. After that the task stays visible in the plan without further push. Each member can switch off cleaning rota notifications. The app asks for permission before sending push. Tasks without an assigned person are announced to the whole flat, also on the due day and the day after.',
 			],
 			[
 				'Template or app',
@@ -225,7 +228,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'How does the fair rotation work?',
-				'When a task is completed, ManaWG picks the person with the lowest workload. Assigned and overdue tasks are counted (overdue ones count for more), and anyone who is away is skipped. In the interface you see this prediction in advance as “Next up”.',
+				'When a task is completed, ManaWG picks the person with the lowest workload. Assigned tasks count by effort and frequency, overdue ones count more, and anyone who is away is skipped. In the interface you see this prediction in advance as “Next up”.',
 			],
 			[
 				'What happens when someone is on holiday?',
@@ -259,18 +262,18 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'shared-expenses': {
 		link: 'Shared expenses',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Split bills with roommates and flatmates: free app | ManaWG',
 		description:
-			'Free app to split bills with flatmates or roommates: equal or custom shares in euros, fixed costs such as rent, few settle-up transfers, monthly statement.',
+			'Free app to split bills with flatmates or roommates: equally, by shares or custom amounts, fixed costs such as rent, few settle-up transfers, monthly statement.',
 		h1: 'The shared expenses app for costs, fixed costs and statements',
 		intro:
-			'Who paid for the loo roll, and who still owes whom? ManaWG is a free shared expenses app in English, German and Spanish for a WG (shared flat). Every expense lands in everyone’s balance at once, with no notes and no spreadsheet. The short answer with a comparison to Splitwise, Tricount and Flatastic is on [App to split flat costs](/app-to-split-flat-costs).',
+			'ManaWG is a free shared expenses app in English, German and Spanish for a WG (shared flat). Every expense lands in everyone’s balance at once, with no notes and no spreadsheet. The short answer with a comparison to Splitwise, Tricount and Flatastic is on [App to split flat costs](/app-to-split-flat-costs).',
 		sections: [
 			[
 				'Splitting expenses in a flat',
-				'You enter the amount, who paid and who took part, and pick one of six categories, such as groceries or household. You split equally or with a custom amount per person. ManaWG works in whole cents: with an equal split the shares differ by one cent at most, and the total is always exact. A photo of the receipt can be attached straight to the expense.',
+				'You enter the amount, who paid and who took part, and pick one of six categories, such as groceries or household. You split equally, by shares (a weight of 1 to 9 per person) or with custom amounts. ManaWG works in whole cents: with an equal split the shares differ by one cent at most, and the total is always exact. A photo of the receipt can be attached straight to the expense.',
 			],
 			[
 				'Worked example: €120 for three people',
@@ -286,15 +289,15 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'The monthly statement',
-				'The statement shows the total, individual items and the expenses per category with a percentage share. For each member it shows what was paid, what the share was and what the balance is. It also lists the suggested transfers and says whether everything is settled. It arrives by email on the first of the month, and each member can switch that off.',
+				'The statement shows the total, individual items and the expenses per category with a percentage share. For each member it shows what was paid, what the share was and what the balance is. It also lists the suggested transfers and says whether everything is settled. It covers the past month and arrives by email on the first of the next month; each member can switch that off.',
 			],
 			[
 				'Payment reminders',
-				'On the Reminders page a member can send a payment reminder with the Remind button. The same reminder can go out at most once every 48 hours, so nobody gets pestered. The balance stays visible to everyone at any time, for example in the monthly statement. The page is its own area of the flat, next to expenses, statement and activity. How to bring up open amounts without an argument is covered in [Flatmate debts](/flatmate-debts).',
+				'On the Reminders page a member can send a payment reminder with the Remind button. The same reminder can go out at most once every 48 hours. The balance stays visible to everyone at any time, for example in the monthly statement. The page is its own area of the flat, next to expenses, statement and activity. How to bring up open amounts without an argument is covered in [Flatmate debts](/flatmate-debts).',
 			],
 			[
 				'Moving over from Splitwise, Splid, Tricount or Settle Up',
-				'If your previous accounts exist as a CSV file, you bring them into your flat with the import, and the steps are in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). If the daily expense limit of the free Splitwise version is what drives you away, [Splitwise’s free limit](/splitwise-free-limit) sets out what Splitwise’s help page says. You see a preview first, an import history shows earlier runs, and an import can be undone. Only euro amounts are imported, and ManaWG rejects other currencies row by row. A photo or screenshot of an expense list can also be read in and corrected before saving. The import reads CSV files from Splitwise, Splid, Tricount and Settle Up. If you come from Tricount, the differences are on [Tricount alternative](/tricount-alternative).',
+				'If your previous accounts exist as a CSV file, you bring them into your flat with the import, and the steps are in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). If the daily expense limit of the free Splitwise version is what drives you away, [Splitwise’s free limit](/splitwise-free-limit) sets out what Splitwise’s help page says. You see a preview first, an import history shows earlier runs, and an import can be undone. Only euro amounts are imported, and ManaWG rejects other currencies row by row. A photo or screenshot of an expense list can also be read in and corrected before saving. If you come from Tricount, the differences are on [Tricount alternative](/tricount-alternative).',
 			],
 			[
 				'What ManaWG is not',
@@ -320,7 +323,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Can I bring over data from Splitwise?',
-				'If it exists as a CSV file, yes: through the CSV import from Splitwise, Splid, Tricount or Settle Up, with a preview and an undo. Only amounts in euros are imported, and rows in other currencies are rejected one by one.',
+				'If it exists as a CSV file, yes: through the CSV import from Splitwise, Splid, Tricount or Settle Up, with a preview and an undo. For Tricount this works only with exports from before version 8. Only amounts in euros are imported, and rows in other currencies are rejected one by one.',
 			],
 			[
 				'How many people fit in one flat?',
@@ -330,37 +333,37 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'shopping-list': {
 		link: 'Shopping list',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Shared shopping list app for your flat | ManaWG',
 		description:
 			'The shared shopping list for a flat: everyone adds items, supplies flag what to restock, and a shop becomes a shared expense in one step. Free.',
 		h1: 'One shopping list for the whole flat',
 		intro:
-			'Three people, three notes, milk bought twice. ManaWG gives your flat one shopping list that looks the same on every phone, plus supplies and a way to turn a shop into an expense.',
+			'ManaWG gives your flat one shopping list that looks the same on every phone, plus supplies and a way to turn a shop into an expense.',
 		sections: [
 			[
 				'Everyone adds to it',
-				'Anyone in the flat adds what is missing, with a quantity such as “2 packs” or “1 kg” if they like. Whoever goes shopping ticks items off, and everyone else sees the current state. ManaWG remembers who ticked an item and spots duplicates before the same item appears twice. The list belongs to the flat, not to one person. Which purchases you plan together and which stay private is worked out with the guide [Organise flat shopping](/organise-flat-shopping).',
+				'Anyone in the flat adds what is missing, with a quantity such as “2 packs” or “1 kg” if they like. Whoever goes shopping ticks items off, and everyone else sees the current state. ManaWG remembers who ticked an item and spots duplicates before the same item appears twice. Which purchases you plan together and which stay private is worked out with the guide [Organise flat shopping](/organise-flat-shopping).',
 			],
 			[
 				'Suggestions and tidying up',
-				'As you type, ManaWG makes suggestions so you do not retype every item. Ticked entries stay on the list at first, so you can see what is already bought. When the list gets cluttered, you clear all ticked entries in one step through a dialog. The suggestions save most time on things that are on the list every week.',
+				'As you type, ManaWG makes suggestions so you do not retype every item. Ticked entries stay on the list at first, so you can see what is already bought. When the list gets cluttered, you clear all ticked entries in one step through a dialog.',
 			],
 			[
-				'Supplies instead of notes in your head',
-				'For things that should never run out, you keep supplies with a name, quantity, unit and threshold. Whoever uses something logs it, and ManaWG keeps a usage log. “Quick restock” suggests items that are nearly empty and those used often in the last 30 days. That way the restock is on the list before the last pack is empty.',
+				'Supplies',
+				'For things that should never run out, you keep supplies with a name, quantity, unit and threshold. Whoever uses something logs it, and ManaWG keeps a usage log. “Quick restock” suggests items that are nearly empty and those used often in the last 30 days. When a supply drops below its threshold, ManaWG puts it on the shopping list.',
 			],
 			[
 				'From shop to expense',
-				'After ticking items off, the person who has just shopped sees a prompt to record the items straight away as an expense. It stays for 12 hours. The expense lands in [Shared expenses](/shared-expenses), gets the category groceries or household, and you can attach a photo of the receipt. Nobody has to reconstruct later what was in the trolley.',
+				'After ticking items off, the person who has just shopped sees a prompt to record the items straight away as an expense. It stays for 12 hours. The expense lands in [Shared expenses](/shared-expenses), gets the category groceries or household, and you can attach a photo of the receipt.',
 			],
 			[
-				'Splitting without rounding arguments',
-				'ManaWG stores amounts in whole cents. With an equal split the shares add up to exactly the amount, and no share differs from another by more than one cent. With custom amounts per person, only those who really ate pay. The balances then show who owes whom. You enter the amounts in euros, and there are no exchange rates. Whether you pay from a shared pot or settle up afterwards is covered in [Household kitty](/household-kitty).',
+				'Splitting to the cent',
+				'ManaWG stores amounts in whole cents. With an equal split the shares add up to exactly the amount, and no share differs from another by more than one cent. With custom amounts, each person pays only the amount you enter for them. The balances then show who owes whom. You enter the amounts in euros, and there are no exchange rates. Whether you pay from a shared pot or settle up afterwards is covered in [Household kitty](/household-kitty).',
 			],
 			[
-				'In the supermarket, even with a weak signal',
+				'Without a connection',
 				'ManaWG runs in the browser at app.manawg.com and can be added to the home screen without an app store. If the network drops while you are out, the app keeps actions locally and sends them later. After about seven days, actions that were left behind are no longer sent automatically but shown to you for review. Each person switches push notifications for shopping and supplies on or off. What else the app can do is on [Flat-share app](/flat-share-app).',
 			],
 		],
@@ -383,17 +386,17 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'How do supplies work?',
-				'You add supplies with a quantity, unit and threshold and log what is used. “Quick restock” suggests items that are nearly empty or used often for you to buy again.',
+				'You add supplies with a quantity, unit and threshold and log what is used. When a supply drops below its threshold, ManaWG puts it on the shopping list. “Quick restock” suggests items that are nearly empty or used often for you to buy again.',
 			],
 		],
 	},
 	'best-flat-share-app': {
 		link: 'Best flat-share app',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Best roommate app 2026: Splitwise, Flatastic & more | ManaWG',
 		description:
-			'Which flatmate or roommate app suits you? Compared on expenses, chores, shopping, calendar and price: ManaWG, Flatastic, Splitwise, Splid, Tricount, OurHome.',
+			'Which flatmate or roommate app suits you? Compared on expenses, chores, shopping and price: ManaWG, Flatastic, Splitwise, Splid, Tricount.',
 		h1: 'The best flat-share app: 7 criteria for choosing',
 		intro:
 			'There are many apps for a WG (shared flat), and none is the best for every flat. Some only handle money, others only organise the household. This page is not an independent ranking but the view of ManaWG, the provider. These seven criteria help you find the app that fits your daily life before you ask every flatmate to switch.',
@@ -413,7 +416,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			{
 				after: 'intro',
 				title: 'Flat-share apps compared',
-				header: ['Feature', 'Flatastic', 'ManaWG', 'OurHome', 'Splid', 'Splitwise', 'Tricount'],
+				header: ['Feature', 'Flatastic', 'ManaWG', 'Splid', 'Splitwise', 'Tricount'],
 				// Columns are alphabetical so the table does not suggest a ranking.
 				rows: COMPARISON_ROWS.map((row, i) => [
 					row,
@@ -423,12 +426,11 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 							'chores, per the provider',
 							'shopping, per the provider',
 							NC,
-							'pinboard, per the provider; chat not checked',
+							'pinboard, per the provider',
 							NC,
 							'Premium is paid, per the provider',
 						],
 						MANAWG_CELLS,
-						[],
 						[
 							'yes, in groups',
 							NC,
@@ -457,18 +459,18 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 							'free, per the provider',
 						],
 					].map((column) => column[i] ?? NC),
-				]),
-				note: 'Details on other providers come from their English pages, checked on 14 October 2026 (Tricount: 27 October 2026). Anything the sources do not support reads “not checked”. Columns are alphabetical, not a ranking. OurHome is no longer available in the App Store or on Google Play (checked on 1 November 2026).',
+				]).filter(([, ...cells]) => cells.some((cell, i) => i !== 1 && cell !== NC)),
+				note: 'Details on other providers come from their English pages, checked on 14 October 2026 (Tricount: 27 October 2026). Anything the sources do not support reads “not checked”. Columns are alphabetical, not a ranking.',
 			},
 		],
 		sections: [
 			[
 				'1. What does the app really cost?',
-				'Check whether features are unlocked only with a subscription, whether ads appear and whether there are limits on the number of entries. Plans change, so look at each provider yourself. The [free flat-share app ManaWG](/flat-share-app) has no ads and no paid tier. Splitwise Pro lists, among other things, unlimited expenses, no ads, receipt scanning and currency conversion. The limits of [the free version of Splitwise](/splitwise-free-limit) are covered on their own page. Splid says on its English page that it is free, with over 150 currencies, offline use and PDF and Excel export. Flatastic covers chores, shopping, finances and a pinboard, and offers a paid Premium with no ads and a cleaning history, among other things. ManaWG is free and ad-free and combines expenses, cleaning rota, shopping list, calendar, noticeboard and chat. You enter amounts in euros, the app is available in English, German and Spanish, and it is meant for at most 20 active members per flat.',
+				'Check whether features are unlocked only with a subscription, whether ads appear and whether there are limits on the number of entries. Plans change, so look at each provider yourself. The [free flat-share app ManaWG](/flat-share-app) has no ads and no paid tier. Splitwise Pro lists, among other things, unlimited expenses, no ads, receipt scanning and currency conversion. The limits of [the free version of Splitwise](/splitwise-free-limit) are covered on their own page. Splid says on its English page that it is free, with over 150 currencies, offline use and PDF and Excel export. Flatastic covers chores, shopping, finances and a pinboard, and offers a paid Premium with no ads and a cleaning history, among other things.',
 			],
 			[
 				'2. Does it cover money and household?',
-				'Pure expense apps solve the money problem, household apps organise tasks. ManaWG covers both: expenses, fixed costs and a monthly statement, plus cleaning rota with time away, shopping list with supplies, calendar, noticeboard and chat.',
+				'Pure expense apps solve the money problem, household apps organise tasks. ManaWG has both: expenses, fixed costs and a monthly statement, plus cleaning rota with time away, shopping list with supplies, calendar, noticeboard and chat.',
 			],
 			[
 				'3. How good is the expense tracking?',
@@ -476,7 +478,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'4. How fair is the cleaning rota?',
-				'What matters is fair rotation, repeating every few days or months, how time away is handled and reminders. A points system motivates some flats and feels like policing to others. ManaWG distributes by workload and manages without points.',
+				'What matters is fair rotation, repeating every few days or months, how time away is handled and reminders. ManaWG distributes by workload and has no points.',
 			],
 			[
 				'5. Does everyone have to install an app?',
@@ -492,7 +494,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Which app suits which flat?',
-				'You mostly share money, also on trips and in several currencies: Splid lists over 150 currencies, Tricount multiple currencies and Splitwise conversion in its Pro plan, each per the provider. In ManaWG you enter amounts in euros, and there is no conversion.\nYou want money, cleaning rota, shopping, calendar and noticeboard in one app with no subscription and no app store, in English, German or Spanish: ManaWG is built for that.\nYou want points or rewards for cleaning: ManaWG does not offer that, as the cleaning rota distributes by workload.\nYou have old expenses from Splitwise, Splid, Tricount or Settle Up as a CSV file: ManaWG imports them with a preview, and the steps are in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).\nThere are more than 20 of you: a flat in ManaWG holds at most 20 active members.',
+				'You mostly share money, also on trips and in several currencies: Splid lists over 150 currencies, Tricount multiple currencies and Splitwise conversion in its Pro plan, each per the provider. In ManaWG you enter amounts in euros, and there is no conversion.\nYou want money, cleaning rota, shopping, calendar and noticeboard in one app with no subscription and no app store, in English, German or Spanish: ManaWG has these.\nYou want points or rewards for cleaning: ManaWG does not offer that, as the cleaning rota distributes by workload.\nYou have old expenses from Splitwise, Splid, Tricount or Settle Up as a CSV file: ManaWG imports them with a preview, and the steps are in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).\nThere are more than 20 of you: a flat in ManaWG holds at most 20 active members.',
 			],
 		],
 		faq: [
@@ -518,20 +520,20 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Flatastic or Splitwise: which suits a flat better?',
-				'It depends on what you need. Splitwise is built around shared expenses. Flatastic combines cleaning rota, shopping list, finances and a pinboard per the provider, and Premium is paid. If you want money and household in a free web app with no ads, in English, German or Spanish, you will find that in the [ManaWG flat-share app](/flat-share-app), which in return takes amounts in euros only and holds at most 20 members per flat.',
+				'It depends on what you need. Splitwise is built around shared expenses. Flatastic combines cleaning rota, shopping list, finances and a pinboard per the provider, and offers a paid Premium. If you want money and household in a free web app with no ads, in English, German or Spanish, you will find that in the [ManaWG flat-share app](/flat-share-app), which takes amounts in euros only and holds at most 20 members per flat.',
 			],
 		],
 	},
 	'splitwise-alternative': {
 		link: 'Splitwise alternative',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Free Splitwise alternative: no ads, open source | ManaWG',
 		description:
 			'ManaWG is a free, open-source Splitwise alternative for flats: no ads, no paid tier, no daily expense limit, plus cleaning rota, shopping list and CSV import.',
 		h1: 'A free, open-source Splitwise alternative with no paywall and no ads',
 		intro:
-			'Splitwise splits expenses reliably, and its Pro plan lists, per the provider, unlimited expenses, no ads, receipt scanning and currency conversion, among other things. What the free version covers is explained in [Splitwise’s free limit](/splitwise-free-limit). ManaWG costs nothing, shows no ads and has no paid tier. It also adds a cleaning rota, shopping list and calendar.',
+			'Splitwise splits expenses and has a paid Pro plan. ManaWG costs nothing, shows no ads and has no paid tier. It also adds a cleaning rota, shopping list and calendar.',
 		sources: [
 			['Splitwise Pro', 'https://www.splitwise.com/pro'],
 			['ManaWG flat-share app', 'https://manawg.com/en/flat-share-app'],
@@ -546,35 +548,35 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 					NC,
 					NC,
 					'conversion in Pro, per the provider',
-					'Pro plan, per the provider; scope of the free version not checked',
+					'paid Pro plan, per the provider',
 				],
-				'Details on Splitwise come from the provider’s Pro page, checked on 14 October 2026. Anything the sources do not support reads “not checked”.',
+				'Details on Splitwise come from the provider’s Pro page, checked on 14 October 2026.',
 			),
 		],
 		sections: [
 			[
 				'What Splitwise Pro includes, per the provider',
-				'The Splitwise Pro page lists unlimited expenses, an ad-free experience, receipt scanning with itemisation and conversion of bills into any currency, among other things. Transaction import from a card is described for the US only. The Pro page does not tell us exactly where the free version stops, and we have not verified the details of the free version here, so check that with Splitwise itself. Plans change, so rely on the provider’s page as of 14 October 2026.',
+				'The Splitwise Pro page lists unlimited expenses, an ad-free experience, receipt scanning with itemisation and conversion of bills into any currency, among other things. Transaction import from a card is described for the US only. The Pro page does not say where the free version stops; [Splitwise’s free limit](/splitwise-free-limit) sets out what Splitwise’s help page says.',
 			],
 			[
 				'No paid tier, no ads',
-				'In ManaWG every feature is open to every flat. There are no ads, no Pro subscription and no feature that unlocks only after a purchase. There is one limit all the same: a flat holds at most 20 active members. For shared flats that is enough, for large groups it is not. Members who have moved out do not count, and their history is kept. ManaWG is also open source under the Apache License 2.0, and you can run your own copy; see [Open-source flat-share app](/open-source-flat-share-app). How ManaWG compares with Spliit, SplitPro, Cospend, IHateMoney and Abrechnung is in [Open-source Splitwise alternatives](/open-source-splitwise-alternatives).',
+				'In ManaWG every feature is open to every flat. There are no ads, no Pro subscription and no feature that unlocks only after a purchase. There is one limit: a flat holds at most 20 active members. Members who have moved out do not count, and their history is kept. ManaWG is also open source under the Apache License 2.0, and you can run your own copy; see [Open-source flat-share app](/open-source-flat-share-app). How ManaWG compares with Spliit, SplitPro, Cospend, IHateMoney and Abrechnung is in [Open-source Splitwise alternatives](/open-source-splitwise-alternatives).',
 			],
 			[
-				'Reads photos, but is not a receipt scanner',
+				'Reading expense lists from a photo',
 				'In the import you choose the source Screenshot. ManaWG reads a photo or screenshot of an expense list with text recognition in the browser and shows a preview you can correct. Only euro amounts are recognised, and reading can take up to 30 seconds. A photo of a single receipt is only attached to the expense, not analysed.',
 			],
 			[
 				'CSV import, if your data exists as a file',
-				'If your Splitwise expenses exist as a CSV file, you open your flat’s import and choose the source. Before anything is saved you see a preview of all recognised rows. Afterwards the import appears in the history and can be undone if something is wrong. So you check beforehand and can go back afterwards. The steps are in the guide [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). Only flat admins may import other members’ history.',
+				'If your Splitwise expenses exist as a CSV file, you open your flat’s import and choose the source. Before anything is saved you see a preview of all recognised rows. Afterwards the import appears in the history and can be undone if something is wrong. The steps are in the guide [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). Only flat admins may import other members’ history.',
 			],
 			[
 				'Euros, no conversion',
 				'In the app you enter amounts in euros only, and nothing is converted; there are no exchange rates. Through the API you can also book Swiss francs, US dollars and pounds, and the balances then run separately per currency. The import rejects rows in other currencies one by one and takes the rest. For trips with several currencies an app with currency conversion is the better choice, and for everyday flat life in euros ManaWG is enough. Amounts are stored in cents, and shares add up with no rounding remainder.',
 			],
 			[
-				'More than a shared purse',
-				'You split equally or with custom amounts, add fixed costs such as rent and get suggested transfers. On top of that come the monthly statement, a cleaning rota with fair rotation, a shopping list that turns into an expense, calendar subscription, noticeboard and chat. You make the transfers yourselves, and in ManaWG you mark single shares or everything at once as paid. There is no bank connection. The expenses in detail are on [Shared expenses](/shared-expenses), the cleaning rota on [Cleaning rota app](/cleaning-rota). To see Splitwise, Splid, Tricount and Flatastic side by side, look at [all flat-share apps compared](/best-flat-share-app).',
+				'Other features',
+				'You split equally, by shares or with custom amounts, add fixed costs such as rent and get suggested transfers. On top of that come the monthly statement, a cleaning rota with fair rotation, a shopping list that turns into an expense, calendar subscription, noticeboard and chat. You make the transfers yourselves, and in ManaWG you mark single shares or everything at once as paid. There is no bank connection. The expenses in detail are on [Shared expenses](/shared-expenses), the cleaning rota on [Cleaning rota app](/cleaning-rota). To see Splitwise, Splid, Tricount and Flatastic side by side, look at [all flat-share apps compared](/best-flat-share-app).',
 			],
 		],
 		faq: [
@@ -602,14 +604,14 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'splid-alternative': {
 		link: 'Splid alternative',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Splid alternative with a cleaning rota and list | ManaWG',
 		description:
 			'ManaWG is a free Splid alternative for flats: split expenses plus a cleaning rota, shopping list, fixed costs and monthly statement, with no ads.',
 		h1: 'A Splid alternative with a cleaning rota and shopping list',
 		intro:
-			'Splid splits expenses in groups and, on its English page, lists over 150 currencies, offline use and PDF and Excel export. For a flat, a pure expense tracker often falls short, because a household is more than bills. ManaWG joins the expenses with the rest.',
+			'Splid splits expenses in groups and, on its English page, lists over 150 currencies, offline use and PDF and Excel export. ManaWG also has a cleaning rota and shopping list.',
 		sources: [
 			['Splid (English)', 'https://splid.app/english'],
 			['ManaWG flat-share app', 'https://manawg.com/en/flat-share-app'],
@@ -618,21 +620,21 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			comparisonTable(
 				'Splid',
 				['yes, in groups', NC, NC, NC, NC, 'over 150, per the provider', 'free, per the provider'],
-				'Details on Splid come from the provider’s English page, checked on 14 October 2026. Anything the sources do not support reads “not checked”.',
+				'Details on Splid come from the provider’s English page, checked on 14 October 2026.',
 			),
 		],
 		sections: [
 			[
 				'What Splid does, per the provider',
-				'The English Splid page lists over 150 currencies, groups that work offline or online and export as PDF or Excel, and says the app is free. The full feature list is on that page (checked on 14 October 2026). ManaWG, by contrast, asks each person to sign in, with Google or an email code and an optional password. In return, expenses, balances and history stay tied to your flat, and flatmates join through an invite link or an email invitation.',
+				'The English Splid page lists over 150 currencies, groups that work offline or online and export as PDF or Excel, and says the app is free. In ManaWG each person signs in with Google or an email code; a password is optional. Expenses, balances and history belong to your flat, and flatmates join through an invite link or an email invitation.',
 			],
 			[
 				'Expenses and household in one app',
-				'ManaWG joins the expenses with the rest: tasks repeat every few days or months and go fairly to the person with the lowest workload, everyone sees the shopping list on their phone, and fixed costs are booked automatically as expenses. There are also supplies, calendar, noticeboard and chat if you need them. How the expenses work is shown on [Shared expenses](/shared-expenses). How the cleaning rota distributes tasks is on [Cleaning rota app](/cleaning-rota).',
+				'In ManaWG tasks repeat every few days or months and go fairly to the person with the lowest workload, everyone sees the shopping list on their phone, and fixed costs are booked automatically as expenses. There are also supplies, calendar, noticeboard and chat if you need them. How the expenses work is shown on [Shared expenses](/shared-expenses). How the cleaning rota distributes tasks is on [Cleaning rota app](/cleaning-rota).',
 			],
 			[
 				'Fixed costs and the monthly statement',
-				'You enter rent, internet or electricity once as fixed costs. The interval counts in whole months, and a template can be paused. At the end of the month the statement shows the total, expenses per category and suggested transfers. It arrives on the first of the month by email, and each member can switch that off individually. With equally split fixed costs, the odd cent moves on to the next person.',
+				'You enter rent, internet or electricity once as fixed costs. The interval counts in whole months, and a template can be paused. The monthly statement shows the total, expenses per category and suggested transfers for the past month. It arrives by email on the first of the next month, and each member can switch that off. With equally split fixed costs, the odd cent moves on to the next person.',
 			],
 			[
 				'Moving over with a CSV import',
@@ -640,7 +642,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Splitting and settling up',
-				'You split expenses equally or with custom amounts per person. The cents add up exactly. ManaWG suggests who pays whom how much, with few payments. You make the transfer yourselves, outside the app, and then mark the amount as paid. There is also a reminder for open amounts, with a cooling-off period so nobody gets pestered.',
+				'You split expenses equally, by shares or with custom amounts. The cents add up exactly. ManaWG suggests who pays whom how much, with few payments. You make the transfer yourselves, outside the app, and then mark the amount as paid. There is also a reminder for open amounts, at most once every 48 hours.',
 			],
 			[
 				'The limits of ManaWG',
@@ -672,14 +674,14 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'flatastic-alternative': {
 		link: 'Flatastic alternative',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Flatastic alternative with no ads or Premium | ManaWG',
 		description:
 			'ManaWG is a free Flatastic alternative for flats: cleaning rota, shared expenses, shopping, calendar and chat, with no ads and no Premium tier.',
 		h1: 'Flatastic alternative: a flat-share app with no ads or Premium',
 		intro:
-			'Flatastic covers chores, shopping, finances and a pinboard per the provider, and offers a paid Premium with no ads and a cleaning history, among other things. It is best to check the current state with Flatastic itself. ManaWG is free and manages without ads and without a paid tier.',
+			'Flatastic covers chores, shopping, finances and a pinboard per the provider, and offers a paid Premium with no ads and a cleaning history, among other things. It is best to check the current state with Flatastic itself. ManaWG is free, with no ads and no paid tier.',
 		sources: [
 			['Flatastic', 'https://www.flatastic-app.com/en/'],
 			['Flatastic Premium', 'https://www.flatastic-app.com/en/premium'],
@@ -693,11 +695,11 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 					'chores, per the provider',
 					'shopping, per the provider',
 					NC,
-					'pinboard, per the provider; chat not checked',
+					'pinboard, per the provider',
 					NC,
-					'Premium is paid, per the provider; scope of the free version not checked',
+					'Premium is paid, per the provider',
 				],
-				'Details on Flatastic come from the provider’s English pages, checked on 14 October 2026. Anything the sources do not support reads “not checked”.',
+				'Details on Flatastic come from the provider’s English pages, checked on 14 October 2026.',
 			),
 			{
 				after: 'What Flatastic Premium unlocks',
@@ -718,7 +720,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 					],
 					['Images on expenses', 'Premium', 'receipt photo on an expense, attached, not analysed'],
 				],
-				note: 'Details on Flatastic come from the provider’s Premium page, checked on 27 October 2026. Anything the sources do not support reads “not checked”.',
+				note: 'Details on Flatastic come from the provider’s Premium page, checked on 27 October 2026.',
 			},
 		],
 		sections: [
@@ -731,8 +733,8 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 				'Flatastic can be used free and offers a paid Premium. The provider’s Premium page lists, among other things, no advertising, the history of the cleaning plan, access to earlier budget breakdowns in an archive, images on expense entries and a CSV export of financial entries (checked on 27 October 2026). We do not quote prices, because they change; you will find them with the provider. In ManaWG every area is open with no paid tier.',
 			],
 			[
-				'Reminders you control yourself',
-				'Each member switches push notifications off for each area individually: noticeboard, cleaning rota, expenses, reminders, shopping, supplies, chat and calendar. The cleaning rota reminds about assigned tasks on the due day and the day after, at most every 18 hours for each task. Tasks without an assigned person go to the whole flat. Events notify you the day before, repeating ones too. Emails such as the monthly statement or payment reminders can be switched off as well.',
+				'Reminders',
+				'Each member switches push notifications off for each area individually: noticeboard, cleaning rota, expenses, reminders, shopping, supplies, chat and calendar. The cleaning rota reminds about assigned tasks on the due day and the day after, and the day before if you choose, at most every 18 hours for each task. Tasks without an assigned person go to the whole flat. Events notify you the day before, repeating ones too. Emails such as the monthly statement or payment reminders can be switched off as well.',
 			],
 			[
 				'A cleaning rota with fair rotation',
@@ -740,11 +742,11 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Shared expenses and switching',
-				'You split expenses equally or with custom amounts, exact to the cent. ManaWG shows balances and suggests settlements with few transfers. Fixed costs and a monthly statement come on top. If your expenses from Splitwise, Splid, Tricount or Settle Up exist as a CSV file, they can be imported with a preview, see [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). There is no Flatastic import, so you enter old data again by hand if you need it. The expenses are described on [Shared expenses](/shared-expenses).',
+				'You split expenses equally, by shares or with custom amounts, exact to the cent. ManaWG shows balances and suggests settlements with few transfers. Fixed costs and a monthly statement come on top. If your expenses from Splitwise, Splid, Tricount or Settle Up exist as a CSV file, they can be imported with a preview, see [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). There is no Flatastic import, so you enter old data again by hand if you need it. The expenses are described on [Shared expenses](/shared-expenses).',
 			],
 			[
 				'Shopping, noticeboard and chat',
-				'The shopping list spots duplicates and, after ticking, suggests recording the shop straight away as an expense. Supplies show a quantity and a threshold, and “Quick restock” suggests what is almost empty. The noticeboard collects the flat’s information and decisions, and in the chat you reply, react with emojis and mention flatmates with @.',
+				'The shopping list spots duplicates and, after ticking, suggests recording the shop straight away as an expense. When a supply drops below its threshold, ManaWG puts it on the shopping list. The noticeboard collects the flat’s information and decisions, and in the chat you reply, react with emojis and mention flatmates with @.',
 			],
 			[
 				'What ManaWG cannot do',
@@ -784,7 +786,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'tricount-alternative': {
 		link: 'Tricount alternative',
-		updated: '2026-12-11',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'Tricount alternative for flats and fixed groups | ManaWG',
 		description:
@@ -804,7 +806,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			comparisonTable(
 				'Tricount',
 				['yes', NC, NC, NC, NC, 'multiple currencies, per the provider', 'free, per the provider'],
-				'Details on Tricount come from the provider’s features page and App Store listing, checked on 27 October 2026. Anything the sources do not support reads “not checked”.',
+				'Details on Tricount come from the provider’s features page and App Store listing, checked on 27 October 2026.',
 			),
 		],
 		sections: [
@@ -818,10 +820,10 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'When ManaWG fits better',
-				'You live together long term and split expenses every month.\nYou enter rent, internet and electricity once as fixed costs, repeating in whole months. ManaWG books them automatically.\nThe monthly statement shows the total, expenses per category and suggested transfers with few payments.\nYou can remind people of open amounts, with a waiting time between reminders so nobody gets nagged.\nCleaning rota, shopping list and calendar are in the same app, along with noticeboard and chat. The expenses are described in detail on [Shared expenses](/shared-expenses).',
+				'You live together long term and split expenses every month.\nYou enter rent, internet and electricity once as fixed costs, repeating in whole months. ManaWG books them automatically.\nThe monthly statement shows the total, expenses per category and suggested transfers with few payments.\nYou can remind people of open amounts, at most once every 48 hours.\nCleaning rota, shopping list and calendar are in the same app, along with noticeboard and chat. The expenses are described in detail on [Shared expenses](/shared-expenses).',
 			],
 			[
-				'Honest limits',
+				'Limits',
 				'Amounts in euros only and no conversion, and the import rejects rows in other currencies one by one.\nManaWG runs in the browser and can be added to the home screen. There is no native app in a store.\nA flat holds at most 20 active members.\nNo bank connection: you make the transfers yourselves and then mark amounts as paid.\nIncome from a Tricount or Settle Up file is not imported: it is listed as not imported, and you enter it by hand.',
 			],
 			[
@@ -832,7 +834,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 		faq: [
 			[
 				'Can I import data from Tricount into ManaWG?',
-				'Only with an old file: Tricount removed its export in version 8 (2024). If you still have an Excel export from an earlier version, save it as CSV and choose the source Tricount CSV in the import. Otherwise read in a screenshot of the expense list or enter the balances by hand. You see a preview first, and the import can be undone. Only euro rows are imported. Money transfers between people are marked as repayments, while income and rows in other currencies are not imported. A screenshot of the expense list can also be read in and corrected before saving.',
+				'Only with an old file: Tricount removed its export in version 8 (2024). If you still have an Excel export from an earlier version, save it as CSV and choose the source Tricount CSV in the import. Otherwise read in a screenshot of the expense list, which you can correct before saving, or enter the balances by hand. You see a preview first, and the import can be undone. Only euro rows are imported. Money transfers between people are marked as repayments, while income and rows in other currencies are not imported.',
 			],
 			[
 				'Can ManaWG handle foreign currencies?',
@@ -854,14 +856,14 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'ourhome-alternative': {
 		link: 'OurHome alternative',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'OurHome no longer available? A free alternative | ManaWG',
 		description:
 			'OurHome is no longer in the App Store or on Google Play. ManaWG is a free alternative for flats: cleaning rota, shared expenses and shopping in the browser.',
 		h1: 'An OurHome alternative for flats',
 		intro:
-			'OurHome can no longer be installed: the App Store link on the OurHome website no longer finds a listing, and Google Play reports the page as not found (checked on 1 November 2026). Apps with a similar name in the App Store come from other developers. Below we describe how ManaWG handles the cleaning rota and expenses for a WG (shared flat).',
+			'OurHome can no longer be installed: the App Store link on the OurHome website no longer finds a listing, and Google Play reports the page as not found (checked on 1 November 2026). Apps with a similar name in the App Store come from other developers.',
 		sources: [
 			[
 				'OurHome on Google Play (no longer available)',
@@ -869,43 +871,36 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			['ManaWG flat-share app', 'https://manawg.com/en/flat-share-app'],
 		],
-		tables: [
-			comparisonTable(
-				'OurHome',
-				[NC, NC, NC, NC, NC, NC, NC],
-				'OurHome is no longer available, and there is no current source for its last feature set, so every cell there reads “not checked”. The ManaWG column comes from the app.',
-			),
-		],
 		sections: [
 			[
-				'Fairness instead of points',
-				'When someone completes a task, ManaWG looks at who has the lowest workload at the moment and assigns it to that person. Assigned and overdue tasks are counted, and overdue ones count for more. Someone who already has a lot to do does not get more. In the app, “Next up” shows who is next. Anyone who is away enters their dates and is skipped at the next assignment. Tasks that are already assigned stay with the person. There is no reward system, and a flat does not need one. The feature in detail is on [Cleaning rota app](/cleaning-rota).',
+				'Distribution by workload',
+				'When someone completes a task, ManaWG looks at who has the lowest workload at the moment and assigns it to that person. Assigned tasks count by effort and frequency, and overdue ones count more. In the app, “Next up” shows who is next. Anyone who is away enters their dates and is skipped at the next assignment. Tasks that are already assigned stay with the person. There are no points or rewards. The feature in detail is on [Cleaning rota app](/cleaning-rota).',
 			],
 			[
 				'A cleaning rota with a fixed rhythm',
-				'Tasks repeat every few days or months and are assigned to a member. Bathroom, kitchen or bins: you decide how often a task comes back. Monthly intervals stay true to the calendar. Completed tasks stay visible as history. Whoever is responsible gets a push reminder in the morning on the due day and the day after. To draw up a plan from scratch first, [Make a cleaning rota](/make-a-cleaning-rota) goes through it step by step.',
+				'Tasks repeat every few days or months and are assigned to a member. Bathroom, kitchen or bins: you decide how often a task comes back. Monthly intervals stay true to the calendar. Completed tasks stay visible as history. Whoever is responsible gets a push reminder in the morning on the due day and the day after, and the day before if you choose. To draw up a plan from scratch first, [Make a cleaning rota](/make-a-cleaning-rota) goes through it step by step.',
 			],
 			[
 				'Expenses and cleaning rota in one app',
-				'You split expenses equally or with custom amounts per person. ManaWG works in cents, and the shares always add up to exactly the amount. Each expense gets one of six categories, such as groceries or household. The app shows balances and suggests transfers so that few are needed. You mark amounts as paid by hand, and ManaWG itself does not transfer money. More on settling up is on [Shared expenses](/shared-expenses).',
+				'You split expenses equally, by shares or with custom amounts. ManaWG works in cents, and the shares always add up to exactly the amount. Each expense gets one of six categories, such as groceries or household. The app shows balances and suggests transfers so that few are needed. You mark amounts as paid by hand, and ManaWG itself does not transfer money. More on settling up is on [Shared expenses](/shared-expenses).',
 			],
 			[
 				'Fixed costs and the monthly statement',
-				'You add rent, internet and electricity as fixed costs. They are booked automatically as expenses every month. The monthly statement shows the total, expenses per category and who pays whom how much. It arrives by email at the start of the month, and each member can switch that off. Fixed costs can be paused. The interval counts in whole months, and there are no weekly fixed costs.',
+				'You add rent, internet and electricity as fixed costs. They are booked automatically as expenses every month. The monthly statement shows the total, expenses per category and who pays whom how much. It covers the past month and arrives by email on the first of the next month; each member can switch that off. Fixed costs can be paused. The interval counts in whole months, and there are no weekly fixed costs.',
 			],
 			[
 				'Shopping, supplies and calendar',
 				'The shopping list belongs to the whole flat. Whoever shops sees what is already ticked. After ticking, ManaWG asks whether you want to record the shop straight away as an expense. There is also a supplies overview, a calendar with a subscription for Apple or Google Calendar, a noticeboard and chat.',
 			],
 			[
-				'Web instead of a store',
+				'In the browser, no app store',
 				'ManaWG runs at app.manawg.com and can be installed on the home screen. The data is stored centrally on the server, not on a single device. The app remembers actions made offline and sends them later. You can sign in with Google or with a code sent by email, and no password is needed. Joining works through an invite link or an email invitation. If you are still choosing an app, [Best flat-share app](/best-flat-share-app) lists seven criteria.',
 			],
 		],
 		faq: [
 			[
 				'Are there points or rewards in ManaWG?',
-				'No. ManaWG distributes tasks by workload: for each person, assigned and overdue tasks are counted, and time away is taken into account. There are no points or rewards.',
+				'No. ManaWG distributes tasks by workload: assigned tasks count by effort and frequency, overdue ones count more, and anyone who is away is skipped. There are no points or rewards.',
 			],
 			[
 				'Does ManaWG cost anything?',
@@ -927,11 +922,11 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	faq: {
 		link: 'Frequently asked questions',
-		updated: '2026-12-13',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'ManaWG FAQ: cost, sign-up, data location | ManaWG',
 		description:
-			'Is ManaWG free? Is the flat-share app in the App Store? Answers on sign-up, cleaning rota, export, data in Frankfurt and importing from Splitwise, Splid, Tricount or Settle Up.',
+			'Is ManaWG free? Is it in the App Store? Answers on sign-up, cleaning rota, export, data in Frankfurt and importing from Splitwise, Splid, Tricount or Settle Up.',
 		h1: 'Frequently asked questions about ManaWG',
 		intro:
 			'The essentials about ManaWG, the free [flat-share app](/flat-share-app) for a WG (shared flat): cost, installation, invitations, money, cleaning rota, time away, currency, data location, import and self-hosting.',
@@ -951,15 +946,15 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'The invite link has expired. How do I get a new one?',
-				'An invite link is valid for 14 days. Any member of the flat creates a new one under Settings › Access › Invitations with “New invitation”. While the welcome card shows on the flat’s start page, “Invite flatmates” works too. The list under Invitations also lets you revoke links that are still valid.',
+				'An invite link is valid for 14 days. Any member of the flat creates a new one under Settings › Access › Invitations with “New invitation”. You can also use “Invite flatmates” on the welcome card on the flat’s start page while the card is shown. The list under Invitations also lets you revoke links that are still valid.',
 			],
 			[
 				'How are expenses split?',
-				'For each expense you choose who took part and split equally or with custom amounts per person, exact to the cent. [Shared expenses](/shared-expenses) shows each person’s balance and suggests settlements with few transfers. The money moves outside the app, and you then mark the amount as paid.',
+				'For each expense you choose who took part and split equally, by shares or with custom amounts, exact to the cent. [Shared expenses](/shared-expenses) shows each person’s balance and suggests settlements with few transfers. The money moves outside the app, and you then mark the amount as paid.',
 			],
 			[
 				'How does the cleaning rota work?',
-				'In the [cleaning rota](/cleaning-rota) every task has a rhythm in days or months. When one is done, ManaWG picks the person with the lowest workload; assigned and overdue tasks are counted. Anyone who is away is skipped. There are no points or rewards.',
+				'In the [cleaning rota](/cleaning-rota) every task has a rhythm in days or months. When one is done, ManaWG picks the person with the lowest workload; assigned tasks count by effort and frequency, and overdue ones count more. Anyone who is away is skipped. There are no points or rewards.',
 			],
 			[
 				'What happens when someone is away?',
@@ -967,7 +962,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Can I take data from Splitwise, Splid, Tricount or Settle Up with me?',
-				'If your data exists as a CSV file, through the [CSV import with a preview](/switch-from-splitwise-or-splid). In the import you can also read in a photo or screenshot of an expense list with text recognition and correct it before saving; a photo of a single receipt is only attached, not analysed.',
+				'If your data exists as a CSV file, through the [CSV import with a preview](/switch-from-splitwise-or-splid); for Tricount only exports from before version 8 work. In the import you can also read in a photo or screenshot of an expense list with text recognition and correct it before saving; a photo of a single receipt is only attached, not analysed.',
 			],
 			[
 				'What is there besides money and cleaning?',
@@ -1023,20 +1018,20 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Does ManaWG have anything to do with WireGuard?',
-				'No. WireGuard is a VPN protocol. ManaWG stands for Wohngemeinschaft (WG, a shared flat) and is a household app.',
+				'No. WireGuard is a VPN protocol. ManaWG is a household app; WG is short for Wohngemeinschaft, a shared flat.',
 			],
 		],
 	},
 	'about-manawg': {
 		link: 'About ManaWG',
-		updated: '2026-11-09',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'What is ManaWG? The free flat-share app | ManaWG',
 		description:
-			'ManaWG is a free, open-source flat-share app for expenses, shopping, cleaning rota, calendar and chat, in English, German and Spanish. Facts, operator, not WireGuard.',
+			'ManaWG is a free, open-source flat-share app for expenses, shopping, cleaning rota, calendar and chat, in English, German and Spanish. Facts, not WireGuard.',
 		h1: 'What is ManaWG?',
 		intro:
-			'ManaWG is a free, open-source web app for a WG (Wohngemeinschaft, a shared flat), in English, German and Spanish. It brings together expense splitting, shopping list, cleaning rota, calendar, noticeboard and chat. ManaWG has nothing to do with the VPN protocol WireGuard.',
+			'ManaWG is a free, open-source web app for a WG (Wohngemeinschaft, a shared flat), in English, German and Spanish. It brings together expense splitting, shopping list, cleaning rota, calendar, noticeboard and chat.',
 		sources: [
 			['Legal notice', '/en/legal-notice'],
 			['Privacy policy', '/en/privacy'],
@@ -1049,19 +1044,15 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Facts at a glance',
-				'Price: free, no ads, no paid tier. Languages: English, German and Spanish, currency: euro in the app, without conversion (Swiss francs, US dollars and pounds through the API only). Platform: web app (PWA), installable on iPhone, Android and desktop, no app store. Sign-in: Google or email code, password optional. Size: up to 20 active members per flat. Data: database in the EU (Frankfurt am Main). Joining: by invite link or email invitation. Licence: Apache-2.0, source code on GitHub, self-hostable with Docker; see [Open-source flat-share app](/open-source-flat-share-app).',
+				'Price: free, no ads, no paid tier. Languages: English, German and Spanish. Currency: euros in the app, with no conversion (Swiss francs, US dollars and pounds through the API only). Platform: web app (PWA), installable on iPhone, Android and desktop, no app store. Sign-in: Google or email code, password optional. Size: up to 20 active members per flat. Data: database in the EU (Frankfurt am Main). Joining: by invite link or email invitation. Licence: Apache-2.0, source code on GitHub, self-hostable with Docker; see [Open-source flat-share app](/open-source-flat-share-app).',
 			],
 			[
 				'Features',
-				'Splitting expenses equally or with custom amounts, fixed costs and a monthly statement, import of suitable existing CSV files, shopping list with supplies, cleaning rota with fair rotation and time away, calendar you can subscribe to, noticeboard, chat and push reminders. There is no bank connection and no transfers from the app. The details are on [Flat-share app](/flat-share-app), the comparison with Splitwise is on [Splitwise alternative](/splitwise-alternative), and common questions are answered in the [FAQ](/faq).',
+				'Splitting expenses equally, by shares or with custom amounts, fixed costs and a monthly statement, import of suitable existing CSV files, shopping list with supplies, cleaning rota with fair rotation and time away, calendar you can subscribe to, noticeboard, chat and push reminders. There is no bank connection and no transfers from the app. The details are on [Flat-share app](/flat-share-app), the comparison with Splitwise is on [Splitwise alternative](/splitwise-alternative), and common questions are answered in the [FAQ](/faq).',
 			],
 			[
 				'Operator and contact',
 				'The operator is Abubakar Abditube. ManaWG is run privately and non-commercially. Contact: info@manawg.com.',
-			],
-			[
-				'ManaWG and WireGuard',
-				'The name is sometimes confused with WireGuard, a VPN protocol. The two have nothing to do with each other. ManaWG stands for Wohngemeinschaft (WG, a shared flat), not for WireGuard.',
 			],
 			[
 				'Who the app is for',

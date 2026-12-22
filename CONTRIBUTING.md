@@ -48,8 +48,8 @@ German and English. A native speaker's review is the best contribution. The step
    `APP_LOCALES` too.
 2. Copy `src/content/home/en.ts` to `src/content/home/<locale>.ts` and translate every string. The
    exported constant is named after the language code, as in `export const pl: HomeCopy`. Keep the
-   limits stated in `src/content/home/types.ts` and checked by `home.test.ts`: the lines of the title
-   and the finale are short, because they are set large, and every answer opens with its short form.
+   limits checked by `home.test.ts`: at most 16 characters to a line of the title and 9 to a line of
+   the finale, because they are set large, 62 for `meta.title` and 165 for `meta.description`.
 3. Register the file in `src/content/home/index.ts`.
 4. Add the texts of the 404 page, the error page and the language offer to `src/content/system.ts`.
    The offer is written in the language it offers.

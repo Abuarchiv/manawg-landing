@@ -104,7 +104,6 @@ export const de: HomeCopy = {
 		questions: 'Fragen',
 		guides: 'Ratgeber',
 		account: 'Konto',
-		invite: 'WG beitreten',
 		login: 'Anmelden',
 		legal: 'Rechtliches',
 		legalNotice: 'Impressum',

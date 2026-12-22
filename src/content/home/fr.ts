@@ -104,7 +104,6 @@ export const fr: HomeCopy = {
 		questions: 'Questions',
 		guides: 'Guides',
 		account: 'Compte',
-		invite: 'Rejoindre une coloc',
 		login: 'Se connecter',
 		legal: 'Informations légales',
 		legalNotice: 'Mentions légales',

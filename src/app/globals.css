@@ -94,7 +94,8 @@ a:hover {
 	--ink: #0a6938;
 	--text: #0a0a0a;
 	--ink-rgb: 10 105 56;
-	color-scheme: light;
+	/* only: without it Safari 27.3 (Adaptive Dark Mode) and Chrome on Android recolour the page on a dark phone */
+	color-scheme: only light;
 }
 /* A block of ink: green, with white on it */
 .night {
@@ -271,6 +272,14 @@ a:hover {
 		position: sticky;
 		left: 0;
 		background: var(--paper);
+	}
+}
+@media (max-width: 399.98px) {
+	.topic-page .table-scroll table.fits {
+		hyphenate-limit-chars: 6 3 3;
+	}
+	.topic-page .table-scroll table.fits :is(th, td) {
+		padding-right: 6px;
 	}
 }
 

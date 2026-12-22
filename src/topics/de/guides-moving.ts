@@ -5,7 +5,7 @@ import type { Topic } from '../types.ts';
 export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	'wg-gruenden-checkliste': {
 		link: 'WG gründen',
-		updated: '2026-10-29',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'WG gründen: Schritt für Schritt mit Checkliste | ManaWG',
 		description:
@@ -20,7 +20,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'1. Passende Mitbewohner finden',
-				'Entscheidend ist weniger, ob ihr beste Freunde seid, als ob ihr ähnliche Vorstellungen vom Zusammenleben habt. Sprecht über Ruhezeiten, Besuch, Sauberkeit, Rauchen, Haustiere und darüber, ob ihr eine Zweck-WG oder gemeinsame Abende sucht. Wie ihr passende Leute findet und auswählt, steht unter [Mitbewohner finden](/mitbewohner-finden). Klärt auch, wie lange jede Person ungefähr bleiben will: Eine WG, in der alle zwei Jahre planen, funktioniert anders als eine mit Zwischenmietern.',
+				'Achtet darauf, dass ihr ähnliche Vorstellungen vom Zusammenleben habt. Sprecht über Ruhezeiten, Besuch, Sauberkeit, Rauchen, Haustiere und darüber, ob ihr eine Zweck-WG oder gemeinsame Abende sucht. Wie ihr passende Leute findet und auswählt, steht unter [Mitbewohner finden](/mitbewohner-finden). Klärt auch, wie lange jede Person ungefähr bleiben will: Eine WG, in der alle zwei Jahre planen, funktioniert anders als eine mit Zwischenmietern.',
 			],
 			[
 				'Budget und Wohnungsgröße vor der Suche',
@@ -32,7 +32,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Besichtigung: Ist die Wohnung WG-tauglich?',
-				'Eine Wohnung kann groß genug sein und trotzdem nicht zur WG passen. Prüft bei der Besichtigung, ob jedes Zimmer eine eigene Tür hat oder ob man durch ein Zimmer gehen muss, um in ein anderes zu kommen. Schaut, ob die Zimmer ähnlich groß sind; bei deutlichen Unterschieden lohnt es sich, die Miete [nach Zimmergröße aufzuteilen](/wg-miete-rechner). Fragt euch, ob Küche und Bad am Morgen für alle reichen und ob es ein separates WC gibt. Gibt es nur einen Balkon, einen Kellerraum oder einen Stellplatz, klärt vorher, wer ihn nutzt. Lasst euch außerdem die Erlaubnis des Vermieters zur Nutzung als WG schriftlich geben.',
+				'Prüft bei der Besichtigung, ob jedes Zimmer eine eigene Tür hat oder ob man durch ein Zimmer gehen muss, um in ein anderes zu kommen. Schaut, ob die Zimmer ähnlich groß sind; bei deutlichen Unterschieden lohnt es sich, die Miete [nach Zimmergröße aufzuteilen](/wg-miete-rechner). Fragt euch, ob Küche und Bad am Morgen für alle reichen und ob es ein separates WC gibt. Gibt es nur einen Balkon, einen Kellerraum oder einen Stellplatz, klärt vorher, wer ihn nutzt. Lasst euch außerdem die Erlaubnis des Vermieters zur Nutzung als WG schriftlich geben.',
 			],
 			[
 				'3. Die richtige Vertragsform wählen',
@@ -68,15 +68,15 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'9. Haushalt und Putzplan organisieren',
-				'Einigt euch auf einen Putzplan mit konkreten Aufgaben und festen Zyklen, etwa Bad wöchentlich, Küche wöchentlich, Flur alle zwei Wochen, Müll nach Bedarf. Die Anleitung [Putzplan erstellen](/putzplan-erstellen) zeigt, wie das geht, und eine [Putzplan-Vorlage zum Ausdrucken](/putzplan-vorlage) hilft beim Start. Eine gemeinsame Einkaufsliste für Dinge, die alle brauchen, verhindert, dass drei Leute Spülmittel kaufen und niemand Klopapier. Beides lässt sich in ManaWG teilen, ohne dass jemand die Liste per Hand pflegen muss.',
+				'Einigt euch auf einen Putzplan mit konkreten Aufgaben und festen Zyklen, etwa Bad wöchentlich, Küche wöchentlich, Flur alle zwei Wochen, Müll nach Bedarf. Die Anleitung [Putzplan erstellen](/putzplan-erstellen) zeigt, wie das geht, und eine [Putzplan-Vorlage zum Ausdrucken](/putzplan-vorlage) hilft beim Start. Eine gemeinsame Einkaufsliste für Dinge, die alle brauchen, verhindert, dass drei Leute Spülmittel kaufen und niemand Klopapier. Beides könnt ihr in ManaWG gemeinsam führen.',
 			],
 			[
 				'10. Regeln festhalten',
-				'Haltet die wichtigsten Absprachen schriftlich fest, etwa Ruhezeiten, Umgang mit Besuch und Übernachtungsgästen, Gemeinschaftsräume und Vorgehen bei Streit. Eine Vorlage zum Übernehmen steht bei den [WG-Regeln](/wg-regeln). Es geht nicht um Paragrafen, sondern darum, dass später niemand sagen kann, davon habe er nichts gewusst. Die Pinnwand in ManaWG eignet sich dafür, weil Beschlüsse dort sichtbar bleiben und nicht im Chat untergehen.',
+				'Haltet die wichtigsten Absprachen schriftlich fest, etwa Ruhezeiten, Umgang mit Besuch und Übernachtungsgästen, Gemeinschaftsräume und Vorgehen bei Streit. Eine Vorlage zum Übernehmen steht bei den [WG-Regeln](/wg-regeln). Die Pinnwand in ManaWG eignet sich zum Festhalten, weil Beschlüsse dort sichtbar bleiben und nicht im Chat untergehen.',
 			],
 			[
 				'11. Einen Termin für die WG-Runde festlegen',
-				'Einmal im Monat eine halbe Stunde reicht. Ihr gleicht die Salden in der [WG-Kasse](/wg-kasse) aus; die Monatsabrechnung von ManaWG kommt am Monatsanfang per Mail und zeigt Summen je Kategorie und Überweisungsvorschläge. Dazu besprecht ihr Termine im gemeinsamen Kalender und klärt, ob eine eurer Regeln angepasst werden muss. Beschlüsse haltet ihr auf der Pinnwand fest, damit sie nicht im Chatverlauf verschwinden. Wie ihr Konflikte ansprecht, steht unter [Streit in der WG lösen](/wg-streit-loesen).',
+				'Einmal im Monat eine halbe Stunde reicht. Ihr gleicht die Salden in der [WG-Kasse](/wg-kasse) aus; die Monatsabrechnung von ManaWG für den Vormonat kommt am Monatsersten per Mail und zeigt Summen je Kategorie und Überweisungsvorschläge. Dazu besprecht ihr Termine im gemeinsamen Kalender und klärt, ob eine eurer Regeln angepasst werden muss. Wie ihr Konflikte ansprecht, steht unter [Streit in der WG lösen](/wg-streit-loesen).',
 			],
 			[
 				'Wenn jemand auszieht oder nicht zahlt',
@@ -130,7 +130,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Ist ManaWG für neue WGs geeignet?',
-				'Ja. Eine Person erstellt die WG und teilt den Einladungslink, die anderen sind sofort dabei. Die App ist kostenlos und braucht keine Installation aus dem App Store.',
+				'Ja. Eine Person erstellt die WG und teilt den Einladungslink, die anderen treten darüber bei. Die App ist kostenlos und braucht keine Installation aus dem App Store.',
 			],
 			[
 				'Welche Versicherungen braucht man in einer neuen WG?',
@@ -138,7 +138,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Zweck-WG oder Freundes-WG: Was passt zu uns?',
-				'In einer Zweck-WG teilt ihr vor allem Wohnung und Kosten, jede Person lebt weitgehend für sich. In einer Freundes-WG kommen gemeinsame Abende, gemeinsames Kochen und oft eine Haushaltskasse dazu. Entscheidet das vor der Suche, denn davon hängt ab, wie viel ihr teilt: Kühlschrankfächer oder gemeinsamer Vorrat, getrennte Einkäufe oder [WG-Haushaltskasse](/wg-haushaltskasse). Auch die [WG-Regeln](/wg-regeln) fallen anders aus, etwa bei Besuch und Ruhezeiten. Zwischen beiden Typen gibt es viele Mischformen. Wichtig ist, dass alle dasselbe Bild haben.',
+				'In einer Zweck-WG teilt ihr vor allem Wohnung und Kosten, jede Person lebt weitgehend für sich. In einer Freundes-WG kommen gemeinsame Abende, gemeinsames Kochen und oft eine Haushaltskasse dazu. Entscheidet das vor der Suche, denn davon hängt ab, wie viel ihr teilt: Kühlschrankfächer oder gemeinsamer Vorrat, getrennte Einkäufe oder [WG-Haushaltskasse](/wg-haushaltskasse). Auch die [WG-Regeln](/wg-regeln) fallen anders aus, etwa bei Besuch und Ruhezeiten. Zwischen beiden Typen gibt es viele Mischformen.',
 			],
 		],
 		tables: [
@@ -444,14 +444,14 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'wg-einzug-checkliste': {
 		link: 'WG-Einzug',
-		updated: '2026-11-06',
+		updated: '2026-12-22',
 		published: '2026-10-11',
 		title: 'Einzug in die WG: Checkliste für die ersten Wochen | ManaWG',
 		description:
 			'Checkliste für den Einzug in eine WG: Vertrag, Anmeldung, Schlüssel, Geld, Putzplan, Mitbewohner kennenlernen und die wichtigsten Dinge in der ersten Woche.',
 		h1: 'Einzug in die WG: die Checkliste',
 		intro:
-			'Wer neu in eine WG zieht, muss nicht nur Kisten tragen, sondern auch Gewohnheiten kennenlernen. Die Punkte unten sind nach Zeitpunkt geordnet: vor dem Einzug, am Einzugstag, in der ersten Woche und im ersten Monat. Wer die WG erst aufsetzt, findet den ganzen Ablauf von der Suche bis zur Anmeldung in der [Checkliste zum WG-Gründen](/wg-gruenden-checkliste).',
+			'Die Punkte unten sind nach Zeitpunkt geordnet: vor dem Einzug, am Einzugstag, in der ersten Woche und im ersten Monat. Wer die WG erst aufsetzt, findet den ganzen Ablauf von der Suche bis zur Anmeldung in der [Checkliste zum WG-Gründen](/wg-gruenden-checkliste).',
 		sections: [
 			[
 				'Vor dem Einzug: Vertrag und Formalien',
@@ -463,7 +463,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'In der ersten Woche',
-				'Lernt die Mitbewohner kennen, am besten bei einem gemeinsamen Abendessen. Lasst euch Mülltrennung, Abholtage und Waschmaschinenzeiten erklären. Tragt euch in den Putzplan ein und fragt, wie die Rotation funktioniert. Gibt es noch keinen, hilft die Anleitung [Putzplan erstellen](/putzplan-erstellen), und eine [Putzplan-Vorlage zum Ausdrucken](/putzplan-vorlage) spart den Anfang. Wenn die WG [ManaWG als WG-App](/wg-app) nutzt, tretet ihr per Einladungslink bei und seht Putzplan, Einkaufsliste, Kalender und Pinnwand sofort.',
+				'Lernt die Mitbewohner kennen, am besten bei einem gemeinsamen Abendessen. Lasst euch Mülltrennung, Abholtage und Waschmaschinenzeiten erklären. Tragt euch in den Putzplan ein und fragt, wie die Rotation funktioniert. Gibt es noch keinen, hilft die Anleitung [Putzplan erstellen](/putzplan-erstellen) oder eine [Putzplan-Vorlage zum Ausdrucken](/putzplan-vorlage). Wenn die WG [ManaWG als WG-App](/wg-app) nutzt, tretet ihr per Einladungslink bei und seht Putzplan, Einkaufsliste, Kalender und Pinnwand sofort.',
 			],
 			[
 				'Geld von Anfang an klären',
@@ -471,7 +471,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Gewohnheiten abgleichen',
-				'Sprecht früh an, was euch wichtig ist: Schlafenszeiten, Gäste über Nacht, Rauchen, Tiere, Lautstärke, gemeinsames Kochen. Kleine Unterschiede lassen sich besprechen, solange sie früh auf dem Tisch liegen. Wer nach drei Monaten zum ersten Mal sagt, dass ihn etwas stört, hat es schwerer. Was die WG vereinbart, könnt ihr auf der Pinnwand festhalten, damit es nicht nur im Gruppenchat untergeht.',
+				'Sprecht früh an, was euch wichtig ist: Schlafenszeiten, Gäste über Nacht, Rauchen, Tiere, Lautstärke, gemeinsames Kochen. Was die WG vereinbart, könnt ihr auf der Pinnwand festhalten, damit es nicht nur im Gruppenchat untergeht.',
 			],
 			[
 				'Was ins WG-Zimmer mitkommt',
@@ -507,22 +507,22 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'wg-anmeldung': {
 		link: 'Anmeldung in der WG',
-		updated: '2026-12-17',
+		updated: '2026-12-22',
 		published: '2026-10-20',
 		title: 'WG-Anmeldung: Wer stellt die Wohnungsgeberbestätigung aus?',
 		description:
 			'Bei Untermiete stellt der Hauptmieter die Wohnungsgeberbestätigung aus, binnen zwei Wochen. Mit Muster und Hilfe, falls er sich weigert (bis 1.000 € Bußgeld).',
 		h1: 'Anmeldung in der WG: Wohnungsgeberbestätigung und Frist',
 		intro:
-			'Wer in ein WG-Zimmer zieht, muss sich beim Bürgeramt anmelden, und dafür braucht es eine Wohnungsgeberbestätigung. Wer sie ausstellt, hängt vom Mietvertrag ab, und gerade bei Untermiete wissen viele Hauptmieter nicht, dass sie zuständig sind. Diese Seite fasst die Regeln des Bundesmeldegesetzes zusammen und ersetzt keine Rechtsberatung. Einzelheiten wie Formulare und Termine regelt eure Stadt.',
+			'Wer in ein WG-Zimmer zieht, muss sich beim Bürgeramt anmelden, und dafür braucht es eine Wohnungsgeberbestätigung. Wer sie ausstellt, hängt vom Mietvertrag ab. Diese Seite fasst die Regeln des Bundesmeldegesetzes zusammen und ersetzt keine Rechtsberatung. Einzelheiten wie Formulare und Termine regelt eure Stadt.',
 		sections: [
 			[
 				'Frist: zwei Wochen nach dem Einzug',
-				'Wer eine Wohnung bezieht, muss sich innerhalb von zwei Wochen nach dem Einzug bei der Meldebehörde anmelden, meist dem Bürgeramt. Das gilt auch für ein WG-Zimmer. In großen Städten sind Termine knapp. Bucht deshalb schon vor dem Umzug, die Frist läuft trotzdem. Viele Städte bieten die Anmeldung inzwischen auch online mit dem Personalausweis an.',
+				'Wer eine Wohnung bezieht, muss sich innerhalb von zwei Wochen nach dem Einzug bei der Meldebehörde anmelden, meist dem Bürgeramt. Das gilt auch für ein WG-Zimmer. In großen Städten sind Termine knapp. Bucht den Termin deshalb schon vor dem Umzug. Viele Städte bieten die Anmeldung inzwischen auch online mit dem Personalausweis an.',
 			],
 			[
 				'Wer stellt die Wohnungsgeberbestätigung aus?',
-				'Wohnungsgeber ist, wer euch die Wohnung überlässt. Habt ihr einen eigenen Vertrag mit dem Vermieter oder steht ihr im gemeinsamen Hauptmietvertrag, ist es der Vermieter oder die Hausverwaltung. Bei [Untermiete](/wg-mietvertrag) ist der Hauptmieter der Wohnungsgeber und muss die Bestätigung ausstellen. Er muss den Einzug innerhalb der zwei Wochen bestätigen. Weigert er sich oder kommt die Bestätigung nicht rechtzeitig, sagt ihr der Meldebehörde unverzüglich Bescheid. Kürzel wie KM, WM und NK in der Anzeige erklärt das [WG-Anzeigen-Glossar](/wg-abkuerzungen).',
+				'Wohnungsgeber ist, wer euch die Wohnung überlässt. Habt ihr einen eigenen Vertrag mit dem Vermieter oder steht ihr im gemeinsamen Hauptmietvertrag, ist es der Vermieter oder die Hausverwaltung. Bei [Untermiete](/wg-mietvertrag) ist der Hauptmieter der Wohnungsgeber und muss den Einzug innerhalb der zwei Wochen bestätigen. Kürzel wie KM, WM und NK in der Anzeige erklärt das [WG-Anzeigen-Glossar](/wg-abkuerzungen).',
 			],
 			[
 				'Wenn der Hauptmieter die Bestätigung verweigert',
@@ -554,7 +554,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Bußgelder',
-				'Wer sich nicht oder zu spät anmeldet, begeht eine Ordnungswidrigkeit, die mit bis zu 1.000 Euro geahndet werden kann. Dasselbe gilt für einen Wohnungsgeber, der die Bestätigung nicht oder falsch ausstellt. Eine Gefälligkeitsbestätigung für jemanden, der gar nicht einzieht, kann bis zu 50.000 Euro kosten.',
+				'Wer sich nicht oder zu spät anmeldet, begeht eine Ordnungswidrigkeit, die mit bis zu 1.000 Euro geahndet werden kann. Eine Gefälligkeitsbestätigung für jemanden, der gar nicht einzieht, kann bis zu 50.000 Euro kosten.',
 			],
 			[
 				'Nach der Anmeldung',
@@ -594,7 +594,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Wie lange habe ich Zeit, mich in der WG anzumelden?',
-				'Zwei Wochen ab dem Einzug. Ist kein Termin frei, bucht den nächsten möglichen und bewahrt die Bestätigung als Beleg auf.',
+				'Zwei Wochen ab dem Einzug. Ist kein Termin frei, bucht den nächsten möglichen und bewahrt die Terminbestätigung als Beleg auf.',
 			],
 			[
 				'Muss ich mich für ein WG-Zimmer anmelden, wenn ich nur ein paar Monate bleibe?',
@@ -622,14 +622,14 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'mitbewohner-kuendigen': {
 		link: 'Mitbewohner kündigen',
-		updated: '2026-12-15',
+		updated: '2026-12-22',
 		published: '2026-10-20',
 		title: 'Mitbewohner kündigen, auch ohne Mietvertrag | ManaWG',
 		description:
 			'Mitbewohner kündigen oder ohne Mietvertrag loswerden: was bei Untermiete, Hauptmietvertrag und Einzelverträgen gilt, mit Fristen, Schriftform und Muster.',
 		h1: 'Mitbewohner kündigen: was je nach Vertrag geht',
 		intro:
-			'Kann ich einem Mitbewohner kündigen? Das hängt davon ab, wer mit wem einen Vertrag hat: Nur wer selbst Vermieter des Mitbewohners ist, kann ihm kündigen. Beim gemeinsamen Hauptmietvertrag kann kein Mitbewohner einem anderen kündigen, bei Einzelverträgen kann es nur der Vermieter. Diese Seite gibt einen Überblick nach dem Bürgerlichen Gesetzbuch und ersetzt keine Rechtsberatung. Bei einem konkreten Fall helfen Mietervereine oder eine Anwältin für Mietrecht.',
+			'Ob ihr einem Mitbewohner kündigen könnt, hängt davon ab, wer mit wem einen Vertrag hat: Nur wer selbst Vermieter des Mitbewohners ist, kann ihm kündigen. Beim gemeinsamen Hauptmietvertrag kann kein Mitbewohner einem anderen kündigen, bei Einzelverträgen kann es nur der Vermieter. Diese Seite gibt einen Überblick nach dem Bürgerlichen Gesetzbuch und ersetzt keine Rechtsberatung. Bei einem konkreten Fall helfen Mietervereine oder eine Anwältin für Mietrecht.',
 		sections: [
 			[
 				'Erst klären: Wer hat welchen Vertrag?',
@@ -641,7 +641,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Gemeinsamer Hauptmietvertrag: Rauswerfen geht nicht',
-				'Stehen alle im Mietvertrag, sind alle gleichberechtigte Mieter. Niemand kann einem anderen kündigen, auch nicht die Mehrheit der WG. Der Vermieter kann ebenfalls nur allen gemeinsam kündigen. Ein Wechsel klappt nur, wenn alle einverstanden sind: Die Person zieht freiwillig aus, und Vermieter und übrige Mieter vereinbaren, dass sie aus dem Vertrag entlassen wird. Will jemand selbst raus und die anderen stellen sich quer, kann im Einzelfall ein Anspruch bestehen, an einer Kündigung mitzuwirken. Das ist umstritten und ein Fall für eine Beratung.',
+				'Stehen alle im Mietvertrag, sind alle gleichberechtigte Mieter. Niemand kann einem anderen kündigen, auch nicht die Mehrheit der WG. Der Vermieter kann ebenfalls nur allen gemeinsam kündigen. Ein Wechsel klappt nur, wenn alle einverstanden sind: Die Person zieht freiwillig aus, und Vermieter und übrige Mieter vereinbaren, dass sie aus dem Vertrag entlassen wird (Aufhebungsvereinbarung). Will jemand selbst raus und die anderen stellen sich quer, kann im Einzelfall ein Anspruch bestehen, an einer Kündigung mitzuwirken. Das ist umstritten und ein Fall für eine Beratung.',
 			],
 			[
 				'Einzelverträge: Nur der Vermieter kann kündigen',
@@ -653,15 +653,11 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Was verboten ist',
-				'Das Schloss austauschen, Sachen vor die Tür stellen oder Strom und Internet für ein Zimmer abklemmen ist verbotene Eigenmacht und kann strafbar sein, selbst wenn die Kündigung wirksam ist. Zieht jemand nach Ablauf der Frist nicht aus, bleibt nur die Räumungsklage beim Amtsgericht. Bei Gewalt oder Drohungen ruft ihr die Polizei. Das ist etwas anderes als ein Mietstreit.',
+				'Das Schloss austauschen, Sachen vor die Tür stellen oder Strom und Internet für ein Zimmer abklemmen ist verbotene Eigenmacht und kann strafbar sein, selbst wenn die Kündigung wirksam ist. Zieht jemand nach Ablauf der Frist nicht aus, bleibt nur die Räumungsklage beim Amtsgericht. Bei Gewalt oder Drohungen ruft ihr die Polizei.',
 			],
 			[
 				'Muster: Kündigung eines Untermieters',
 				'Absender: Name und Anschrift des Hauptmieters\nEmpfänger: Name des Untermieters und Anschrift der Wohnung\nDatum: Ort und Tag des Schreibens\nText: „Hiermit kündige ich das Untermietverhältnis über das Zimmer … zum …“\nGrundlage: Hinweis auf § 573a BGB oder § 549 Abs. 2 Nr. 2 BGB, je nach Fall\nUnterschrift: eigenhändig\nSchriftform: eigenhändig unterschrieben, nicht per Mail oder WhatsApp (§ 568 BGB).',
-			],
-			[
-				'Wenn der Mitbewohner nicht ausziehen will',
-				'Sprecht zuerst miteinander, am besten mit konkreten Vorfällen statt Vorwürfen, und haltet fest, was ihr vereinbart.\nBei Untermiete kündigt der Hauptmieter nach den Regeln oben. Zieht die Person danach nicht aus, bleibt nur die Räumungsklage beim Amtsgericht.\nBeim gemeinsamen Hauptmietvertrag hilft nur eine Einigung: Die Person zieht freiwillig aus, und Vermieter und alle übrigen Mieter vereinbaren, dass sie aus dem Vertrag entlassen wird (Aufhebungsvereinbarung).\nMietervereine und Anwälte für Mietrecht klären den Einzelfall.',
 			],
 			[
 				'Mitbewohner ohne Mietvertrag loswerden',
@@ -673,7 +669,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Bevor es so weit kommt',
-				'Die meisten Konflikte lassen sich lösen, bevor jemand an Kündigung denkt. Sprecht Probleme früh an und haltet Absprachen fest, damit nicht jedes Thema neu verhandelt wird. Wie das gelingt, steht im Ratgeber [Streit in der WG lösen](/wg-streit-loesen). Geht es um Geld, hilft eine gemeinsame Übersicht, siehe [Schulden unter Mitbewohnern](/schulden-mitbewohner). Steht der Auszug fest, klärt Kaution und offene Beträge mit der [Auszugs-Checkliste](/wg-auszug-checkliste).',
+				'Sprecht Probleme früh an und haltet Absprachen fest, damit nicht jedes Thema neu verhandelt wird. Wie das gelingt, steht im Ratgeber [Streit in der WG lösen](/wg-streit-loesen). Geht es um Geld, hilft eine gemeinsame Übersicht, siehe [Schulden unter Mitbewohnern](/schulden-mitbewohner). Steht der Auszug fest, klärt Kaution und offene Beträge mit der [Auszugs-Checkliste](/wg-auszug-checkliste).',
 			],
 		],
 		tables: [
@@ -789,14 +785,14 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'wg-zimmer-kuendigen': {
 		link: 'WG-Zimmer kündigen',
-		updated: '2026-10-29',
+		updated: '2026-12-22',
 		published: '2026-10-27',
 		title: 'WG-Zimmer kündigen: Fristen, Muster, Nachmieter | ManaWG',
 		description:
 			'WG-Zimmer kündigen: Kündigungsfrist je nach Vertrag, Beispiele mit Datum, Muster zum Anpassen, Nachmieter, gemeinsamer Mietvertrag und was danach kommt.',
 		h1: 'WG-Zimmer kündigen: Fristen und Muster',
 		intro:
-			'Ihr wollt aus der WG ausziehen und fragt euch, wann ihr kündigen müsst und an wen. Das hängt davon ab, mit wem ihr den Vertrag habt und ob das Zimmer möbliert in der Wohnung des Hauptmieters liegt. Hier stehen die Fristen nach dem Bürgerlichen Gesetzbuch, Beispiele mit Datum und ein Muster. Die Seite gibt einen Überblick und ersetzt keine Rechtsberatung. Bei einem konkreten Fall helfen Mietervereine.',
+			'Wann und bei wem ihr kündigen müsst, hängt davon ab, mit wem ihr den Vertrag habt und ob das Zimmer möbliert in der Wohnung des Hauptmieters liegt. Hier stehen die Fristen nach dem Bürgerlichen Gesetzbuch, Beispiele mit Datum und ein Muster. Die Seite gibt einen Überblick und ersetzt keine Rechtsberatung. Bei einem konkreten Fall helfen Mietervereine.',
 		sections: [
 			[
 				'Erst den Vertrag ansehen',
@@ -913,14 +909,14 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'wg-auszug-checkliste': {
 		link: 'WG-Auszug',
-		updated: '2026-12-15',
+		updated: '2026-12-22',
 		published: '2026-10-19',
 		title: 'WG-Auszug: Checkliste für Kündigung und Kaution | ManaWG',
 		description:
 			'Checkliste für den Auszug aus der WG: Kündigung, Nachmieter, Kaution, offene Kosten, Rundfunkbeitrag, Ummeldung und Übergabe ohne Streit.',
 		h1: 'Auszug aus der WG: die Checkliste',
 		intro:
-			'Beim Auszug aus einer WG hängt mehr dran als Kisten packen: Kündigung, ein Nachfolger fürs Zimmer, Kaution, offene Beträge und Verträge, die auf euren Namen laufen. Wer die Punkte früh angeht, vermeidet offene Rechnungen und Streit.',
+			'Zum Auszug aus einer WG gehören Kündigung, ein Nachfolger fürs Zimmer, Kaution, offene Beträge und Verträge, die auf euren Namen laufen.',
 		sections: [
 			[
 				'Kündigung und Fristen',
@@ -928,15 +924,15 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Nachmieter finden',
-				'Oft sucht die WG gemeinsam mit euch einen Nachfolger. Ob die neue Person euren Vertrag übernimmt oder einen eigenen bekommt, entscheidet der Vermieter beziehungsweise der Hauptmieter. Einen allgemeinen Anspruch darauf, durch einen Nachmieter früher aus dem Vertrag zu kommen, gibt es nicht, viele Vermieter lassen sich aber darauf ein. Helft bei [Anzeige und Casting](/mitbewohner-finden), ihr kennt das Zimmer am besten.',
+				'Oft sucht die WG gemeinsam mit euch einen Nachfolger. Ob die neue Person euren Vertrag übernimmt oder einen eigenen bekommt, entscheidet der Vermieter beziehungsweise der Hauptmieter. Einen allgemeinen Anspruch darauf, durch einen Nachmieter früher aus dem Vertrag zu kommen, gibt es nicht, viele Vermieter lassen sich aber darauf ein. Helft bei [Anzeige und Casting](/mitbewohner-finden).',
 			],
 			[
 				'Geld: offene Beträge und Kaution',
-				'Gleicht alle offenen Beträge vor dem Auszug aus, solange alle noch erreichbar sind. In der [WG-Kasse von ManaWG](/wg-kasse) seht ihr euren Saldo und die vorgeschlagenen Überweisungen. Wenn der Saldo auf null steht, ist alles erledigt. Läuft eine Rechnung über euren Auszugstag hinaus, teilt der [Tagesgenau-Rechner](/nebenkosten-tagesgenau-rechner) sie nach Tagen auf. Klärt außerdem, was mit gemeinsamen Anschaffungen passiert: Bleibt der Staubsauger in der WG, und zahlen die anderen euren Anteil? Die [Kaution](/wg-kaution) bekommt ihr vom Vermieter oder Hauptmieter zurück. Die Prüfung kann einige Monate dauern, vor allem wenn noch eine [Nebenkostenabrechnung](/wg-nebenkosten) aussteht.',
+				'Gleicht alle offenen Beträge vor dem Auszug aus, solange alle noch erreichbar sind. In der [WG-Kasse von ManaWG](/wg-kasse) seht ihr euren Saldo und die vorgeschlagenen Überweisungen. Läuft eine Rechnung über euren Auszugstag hinaus, teilt der [Tagesgenau-Rechner](/nebenkosten-tagesgenau-rechner) sie nach Tagen auf. Klärt außerdem, was mit gemeinsamen Anschaffungen passiert: Bleibt der Staubsauger in der WG, und zahlen die anderen euren Anteil? Die [Kaution](/wg-kaution) bekommt ihr vom Vermieter oder Hauptmieter zurück. Die Prüfung kann einige Monate dauern, vor allem wenn noch eine [Nebenkostenabrechnung](/wg-nebenkosten) aussteht.',
 			],
 			[
 				'Verträge und Behörden',
-				'Läuft der Internetvertrag, der Stromvertrag oder der [Rundfunkbeitrag](/rundfunkbeitrag-wg) auf euren Namen, muss jemand aus der WG übernehmen oder der Vertrag umgestellt werden. Sprecht das früh ab. In Deutschland meldet ihr euch innerhalb von zwei Wochen am neuen Wohnort [an](/wg-anmeldung). Eine eigene Abmeldung ist nur nötig, wenn ihr ins Ausland zieht oder keine neue Wohnung in Deutschland bezieht. Denkt auch an einen Nachsendeauftrag für die Post.',
+				'Läuft der Internetvertrag, der Stromvertrag oder der [Rundfunkbeitrag](/rundfunkbeitrag-wg) auf euren Namen, muss jemand aus der WG übernehmen oder der Vertrag umgestellt werden. Sprecht das früh ab. In Deutschland meldet ihr euch innerhalb von zwei Wochen am neuen Wohnort [an](/wg-anmeldung). Abmelden müsst ihr euch nur, wenn ihr keine neue Wohnung in Deutschland bezieht, etwa beim Umzug ins Ausland oder wenn ihr eine Nebenwohnung aufgebt. Denkt auch an einen Nachsendeauftrag für die Post.',
 			],
 			[
 				'Zwischenmiete statt Auszug',
@@ -980,7 +976,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'wg-abkuerzungen': {
 		link: 'WG-Abkürzungen',
-		updated: '2026-10-29',
+		updated: '2026-12-22',
 		published: '2026-10-29',
 		title: 'WG-Anzeigen-Abkürzungen: NK, KM, WM, ZW erklärt | ManaWG',
 		description:
@@ -1130,7 +1126,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 					[
 						'ab sofort',
 						'ab jetzt verfügbar',
-						'Prüft trotzdem Besichtigung, Vertragsbeginn und Kündigungsfrist des Vormieters',
+						'Seht euch das Zimmer trotzdem an und prüft Vertragsbeginn und Kündigungsfrist des Vormieters',
 					],
 					[
 						'NM',

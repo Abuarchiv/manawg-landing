@@ -4,7 +4,10 @@
 	--edge: 16px;
 	position: relative;
 	display: grid;
-	grid-template: "home action" auto "words words" auto "app app" minmax(300px, 1fr) / 1fr auto;
+	grid-template: "home action" auto "words words" auto "legal legal" auto "app app" minmax(
+			300px,
+			1fr
+		) / 1fr auto;
 	box-sizing: border-box;
 	min-height: 100dvh;
 	overflow: hidden;
@@ -38,7 +41,7 @@
 }
 .words {
 	grid-area: words;
-	padding: 6px var(--edge) 18px;
+	padding: 6px var(--edge) 0;
 }
 .words h1 {
 	margin: 0 0 8px;
@@ -53,11 +56,35 @@
 	line-height: 1.4;
 	text-wrap: pretty;
 }
+.legal {
+	grid-area: legal;
+	display: flex;
+	gap: 16px;
+	padding: 0 var(--edge) 10px;
+	font-size: 12px;
+}
+.legal a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	color: var(--ink);
+}
 @media (max-width: 759.98px) {
 	.action {
 		height: 38px;
 		padding: 0 16px;
 		font-size: 14px;
+	}
+}
+@media (max-width: 359.98px) {
+	.page {
+		--edge: 12px;
+	}
+	.home {
+		gap: 8px;
+	}
+	.action {
+		padding: 0 10px;
 	}
 }
 /* The app needs the room more than this sentence does */
@@ -103,6 +130,12 @@
 	.words .start {
 		display: block;
 		margin-top: 0.6em;
+	}
+	.legal {
+		position: absolute;
+		z-index: 1;
+		bottom: 20px;
+		left: 0;
 	}
 	.action {
 		z-index: 1;
