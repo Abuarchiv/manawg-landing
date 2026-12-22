@@ -9,6 +9,7 @@ import f from '../film/Film.module.css';
 import { Art, Type } from '../film/parts';
 import type { Plate } from '../film/plates';
 import s from './Closing.module.css';
+import { Dusk } from './dusk/Dusk';
 import { Sky } from './Sky';
 
 // The end of the page. The questions stand in the colours of the page as rows of large type under the
@@ -130,6 +131,7 @@ export function Closing() {
 				</div>
 			</section>
 
+			<Dusk />
 			<div className={`night ${s.night}`}>
 				<section id="bild-6" tabIndex={-1} className={s.finale}>
 					<Sky />

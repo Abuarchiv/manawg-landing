@@ -1,0 +1,49 @@
+/* The stage of the nightfall (fall.ts). It lies over the end of the questions and over the start of the night,
+   so the way is only as long as the fall itself. Without script, with reduced motion and without WebGL there is
+   no stage, and the night follows the questions as it is. */
+.dusk {
+	display: none;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+	.dusk {
+		/* The pinned way, in hundredths of the window */
+		--pin: 145;
+		display: block;
+		position: relative;
+		height: calc((var(--pin) + 100) * 1lvh);
+		/* It begins as the last question leaves the middle of the window */
+		margin-top: -66lvh;
+		pointer-events: none;
+	}
+	.stage {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		height: 100lvh;
+	}
+	.stage canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	/* The night comes up under the cloth once it covers the window */
+	.dusk + :global(.night) {
+		margin-top: -68lvh;
+	}
+	.dusk[data-off] {
+		display: none;
+	}
+	.dusk[data-off] + :global(.night) {
+		margin-top: 0;
+	}
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (
+		max-aspect-ratio: 4 / 5
+	) {
+	.dusk {
+		--pin: 120;
+	}
+	.dusk + :global(.night) {
+		margin-top: -58lvh;
+	}
+}
