@@ -15,7 +15,7 @@ export function Dawn({ title }: { title: ReactNode }) {
 			<div className={s.stage}>
 				<div className={s.title}>{title}</div>
 				<div className={`${film.scene} ${s.scene}`} data-p="" data-live="">
-					<Art name="olympus" w={31} x={74} y={-12} wide />
+					<Art name="olympus" w={31} x={68} y={-12} wide />
 					<Art name="helios" w={62} x={-10} y={-2} to={[14, -2]} span={[0.1, 0.62]} narrow={2.2} />
 				</div>
 			</div>
