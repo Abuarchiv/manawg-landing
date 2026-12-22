@@ -28,7 +28,7 @@ export default function NotFound() {
 			</head>
 			<body>
 				{/* Whoever is lost stands in the labyrinth; the thread of Ariadne leads to the home page */}
-				<main className="night min-h-dvh overflow-hidden flex flex-col items-center justify-between gap-6 pt-[max(1.25rem,env(safe-area-inset-top))] text-center">
+				<main className="night box-border h-dvh min-h-[600px] overflow-hidden flex flex-col items-center justify-between gap-6 pt-[max(1.25rem,env(safe-area-inset-top))] text-center">
 					<p className="m-0 inline-flex items-center gap-3 min-h-[44px]">
 						<span className="mark h-5" />
 						<span className="text-[16px] font-semibold tracking-[-0.02em]">ManaWG</span>
@@ -58,7 +58,7 @@ export default function NotFound() {
 						alt=""
 						width={w}
 						height={h}
-						className="block h-auto w-[min(84vw,110vh)] max-w-none -mb-[3vw] max-md:portrait:w-[130vw]"
+						className="block h-auto min-h-0 object-contain object-bottom w-[min(84vw,110vh)] max-w-none -mb-[3vw] max-md:portrait:w-[130vw]"
 					/>
 				</main>
 			</body>

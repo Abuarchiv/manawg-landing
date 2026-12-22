@@ -1,4 +1,4 @@
-/* A slip of paper at the foot of the window. It comes up once the page has opened. */
+/* A slip of paper at the foot of the window, or of the head of a text page. It comes up once the page has opened. */
 .hint {
 	position: absolute;
 	z-index: 30;
@@ -37,7 +37,23 @@
 	outline: 2px solid var(--ink);
 	outline-offset: 3px;
 }
-/* On a phone one row: the button already says it in the visitor's language */
+/* On the plate of the head, never on the title beside it (topics/frame.tsx) */
+@media (min-width: 768px) {
+	[data-hint] > .hint {
+		left: auto;
+		right: clamp(20px, 3.2vw, 48px);
+		translate: 0 0;
+		--off: 0;
+	}
+}
+/* There, and on a phone, one row: the button already says it in the visitor's language */
+[data-hint] > .hint {
+	flex-wrap: nowrap;
+	padding: 6px 16px 6px 8px;
+}
+[data-hint] > .hint p {
+	display: none;
+}
 @media (max-width: 760px), (max-height: 480px) {
 	.hint {
 		flex-wrap: nowrap;
@@ -50,7 +66,7 @@
 @keyframes rise {
 	from {
 		visibility: hidden;
-		translate: -50% calc(100% + 24px);
+		translate: var(--off, -50%) calc(100% + 24px);
 	}
 }
 @media (prefers-reduced-motion: reduce) {

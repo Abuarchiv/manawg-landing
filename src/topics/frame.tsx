@@ -93,7 +93,10 @@ export function TextPage({
 			<TopicHeader locale={locale} />
 			<main id="content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-hidden">
 				{/* From a tablet on the head is as high as its plate, so that no picture loses its top */}
-				<div className="night relative overflow-hidden pt-[calc(max(1.25rem,env(safe-area-inset-top))+68px)] md:min-h-[min(31vw,540px)] md:pb-14">
+				<div
+					data-hint
+					className="night relative overflow-hidden pt-[calc(max(1.25rem,env(safe-area-inset-top))+68px)] md:min-h-[min(31vw,540px)] md:pb-14"
+				>
 					{head}
 					<img
 						src={`/film/${art}-n-s.avif?v=${v}`}
