@@ -34,9 +34,6 @@ interface Life {
 	roll?: number;
 	/** How far away it is in a scene with a sea (sea.ts): nearer waves hide it. */
 	far?: number;
-	/** Its matte leaves a pale hem outside the drawn contour, which shows on ink: that share of the width is taken
-	 *  off where the picture is not solid ink, except among the thin spikes round this point. */
-	hem?: readonly [width: number, x: number, y: number];
 }
 
 const LIFE: Partial<Record<Plate, Life>> = {
@@ -164,7 +161,6 @@ const LIFE: Partial<Record<Plate, Life>> = {
 	cloud: { sea: [0.006, 1.6, 0.5, 1.1, 0.2] },
 	helios: {
 		roll: 1.3,
-		hem: [0.0016, 0.2551, 0.2072],
 		ride: [0.012, 0.45, 0.8, 0.007, 1.5],
 		cloth: [
 			[0.21, 0.32, -0.2, 0.16, 0.22, 0.024, 1.1, 2.4],
@@ -303,7 +299,6 @@ in vec2 uv;
 uniform sampler2D uPlate;
 uniform vec3 uInk, uPaper;
 uniform float uSpin, uShape;
-uniform vec3 uHem; // how far in shares of the width, and the point it spares
 out vec4 color;
 void main(){
 	vec2 at = uv;
@@ -319,11 +314,6 @@ void main(){
 	}
 	vec2 across = dFdx(uv) * .66, down = dFdy(uv) * .66;
 	vec2 s = textureGrad(uPlate, at, across, down).ra;
-	if(uHem.x > 0. && s.x > .2 && length((uv - uHem.yz) * vec2(1., uShape)) > .12)
-		for(int i = 0; i < 8; i++){
-			float a = float(i) * .785398;
-			s.y = min(s.y, textureGrad(uPlate, at + uHem.x * vec2(cos(a), sin(a) / uShape), across, down).a);
-		}
 	color = vec4(mix(uInk, uPaper, clamp((s.x - .04) / .95, 0., 1.)) * s.y, s.y);
 }`;
 
@@ -603,8 +593,6 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 			gl.uniform1f(u('uShape'), img.height / img.width);
 			gl.uniform1f(u('uDeep'), sea?.depth(life.far ?? 80) ?? 0);
 			gl.uniform1f(u('uSpin'), life.roll ? life.roll * time + 1e-4 : 0);
-			const [hem, hx, hy] = life.hem ?? [0, 0, 0];
-			gl.uniform3f(u('uHem'), hem, hx, hy);
 			// data-steady: something is drawn round this plate, so as a whole it keeps still
 			const ride = img.dataset.steady === undefined ? life.ride : undefined;
 			const [turn, rx, ry, rise, pace] = ride ?? [0, 0, 0, 0, 0];
