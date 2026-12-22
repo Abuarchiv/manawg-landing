@@ -18,7 +18,7 @@ const SHOW_ONE = LOCALES.map(
 ).join(',');
 
 export default function NotFound() {
-	const [w, h, v] = PLATES.ship;
+	const [w, h, v] = PLATES.labyrinth;
 	return (
 		<html lang="de" suppressHydrationWarning>
 			<head>
@@ -27,7 +27,12 @@ export default function NotFound() {
 				<script dangerouslySetInnerHTML={{ __html: PICK }} />
 			</head>
 			<body>
-				<main className="min-h-dvh overflow-hidden flex flex-col items-center justify-between gap-6 pt-[clamp(32px,7vh,72px)] text-center">
+				{/* Whoever is lost stands in the labyrinth; the thread of Ariadne leads to the home page */}
+				<main className="night box-border h-dvh min-h-[600px] overflow-hidden flex flex-col items-center justify-between gap-6 pt-[max(1.25rem,env(safe-area-inset-top))] text-center">
+					<p className="m-0 inline-flex items-center gap-3 min-h-[44px]">
+						<span className="mark h-5" />
+						<span className="text-[16px] font-semibold tracking-[-0.02em]">ManaWG</span>
+					</p>
 					{LOCALES.map((l) => (
 						<div
 							key={l}
@@ -35,7 +40,7 @@ export default function NotFound() {
 							data-not-found={l}
 							className="flex flex-col items-center px-5"
 						>
-							<h1 className="font-display font-normal m-0 mb-5 text-[clamp(40px,7vw,112px)] leading-[0.96] tracking-[-0.02em] uppercase text-balance">
+							<h1 className="font-display font-normal m-0 mb-5 text-[clamp(40px,7vw,112px)] leading-[1.04] tracking-[-0.02em] text-balance">
 								{SYSTEM[l].notFound.title}
 							</h1>
 							<p className="m-0 mb-7 max-w-[44ch] text-[17px] leading-[1.5]">
@@ -47,13 +52,13 @@ export default function NotFound() {
 						</div>
 					))}
 					<img
-						src={`/film/ship-s.avif?v=${v}`}
-						srcSet={`/film/ship-s.avif?v=${v} ${w / 2}w, /film/ship.avif?v=${v} ${w}w`}
-						sizes="max(100vw, 90vh)"
+						src={`/film/labyrinth-n-s.avif?v=${v}`}
+						srcSet={`/film/labyrinth-n-s.avif?v=${v} ${w / 2}w, /film/labyrinth-n.avif?v=${v} ${w}w`}
+						sizes="(max-aspect-ratio: 4/5) 130vw, min(84vw, 110vh)"
 						alt=""
 						width={w}
 						height={h}
-						className="block h-auto w-[max(100vw,90vh)] max-w-none"
+						className="block h-auto min-h-0 object-contain object-bottom w-[min(84vw,110vh)] max-w-none -mb-[3vw] max-md:portrait:w-[130vw]"
 					/>
 				</main>
 			</body>

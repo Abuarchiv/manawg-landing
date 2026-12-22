@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { SYSTEM } from '@/content/system';
 import { LOCALE_COOKIE, preferredLocale } from '@/lib/language';
 import { LANGUAGES, type Locale, localeOfPath, pageLanguages } from '@/lib/locale';
@@ -14,7 +15,8 @@ const CLOSED = 'manawg_hint=closed';
 /**
  * Offers the page in the visitor's own language, in that language. Only the German addresses redirect on arrival
  * (src/lib/language.ts); whoever follows a link to another language gets this slip of paper instead, until they
- * follow it, close it or choose a language in the footer.
+ * follow it, close it or choose a language in the footer. A text page says with data-hint where it may lie, so that it
+ * covers no line of the text; anywhere else it lies at the foot of the window.
  */
 export function LanguageHint() {
 	const [offer, setOffer] = useState<{ to: Locale; href: string } | null>(null);
@@ -28,7 +30,7 @@ export function LanguageHint() {
 	}, []);
 	if (!offer) return null;
 	const { text, go, close } = SYSTEM[offer.to].hint;
-	return (
+	return createPortal(
 		<aside className={s.hint} lang={LANGUAGES[offer.to].lang} aria-label={text}>
 			<p>{text}</p>
 			<LanguageLink to={offer.to} href={offer.href} className="btn btn--small">
@@ -44,6 +46,7 @@ export function LanguageHint() {
 			>
 				{close}
 			</button>
-		</aside>
+		</aside>,
+		document.querySelector('[data-hint]') ?? document.body,
 	);
 }

@@ -20,15 +20,15 @@
 </p>
 
 <p align="center">
-  <a href="https://manawg.com/en"><img src=".github/readme/home.jpg" alt="Home page: the title The flat app that counts and the button Create a flat, between green line engravings of a house, a winged horse, a ship and a procession on white"></a>
+  <a href="https://manawg.com/en"><img src=".github/readme/home.jpg" alt="Home page: the title The free app for shared flats and the button Create a flat, between green line engravings of a house, a winged horse, a ship and a procession on white"></a>
 </p>
 <p align="center">
-  <img src=".github/readme/column.jpg" alt="The noticeboard of the app: three cards float over a phone in front of the engraved column of the home page">
+  <img src=".github/readme/column.jpg" alt="The noticeboard of the app: a note comes off the screen of a phone in front of the engraved column of the home page">
 </p>
 
-The home page is an art page: green line engravings on white with black type. It opens on engraved
-motifs, runs six plates driven by the scroll, shows the app on an engraved column drawn in WebGL, and
-ends with the way onto a phone, the questions answered by a sphinx and a night scene with the footer.
+The home page sets plain words beside green line engravings. It says how ManaWG works, shows six parts
+of the app in front of an engraved column drawn in WebGL, and goes on with the import from other apps,
+splitting the rent, installing the app and three common questions.
 The site speaks nine languages. German and English have every page: topic pages, guides, calculators,
 the demo and the legal pages. The other seven have the home page.
 
@@ -86,16 +86,11 @@ The CSP allows only the configured endpoints.
 ### The home page
 
 - `film/` holds the opening, which is printed line by line (`opening.ts` gives it depth at the pointer),
-  and the plates. `drive.ts` gives every element marked `data-p` one number,
+  and the large plates. `drive.ts` gives every element marked `data-p` one number,
   `--p`, for how far it has travelled through the window, and the style sheet turns that into
-  everything that travels or appears. `live.ts` draws the plates of a scene marked `data-live` a second
-  time in WebGL, on a net that the wind bends: cloaks, wings and sails stir, the sea rolls, and the scroll
+  everything that travels. `live.ts` draws the plates of a scene marked `data-live` a second
+  time in WebGL, on a net that the wind bends: cloaks, wings and sails stir, waves roll, and the scroll
   and the pointer decide how hard it blows. Its `LIFE` table says what is cloth or water in which plate.
-- `film/dawn/` is the stage of the Olympus section, after the house, where the day breaks: Helios drives in
-  over the night, and from the halo round his head engraved strokes cut the ink away until the sky is paper,
-  leaving a crown of hairlines round him. `sheaves.ts` composes the flames of the sun, `rays.ts` draws them in
-  one WebGL shader and lets the light catch the clouds and Olympus, `field.ts` keeps the fine lines off the
-  god. `sunrise.ts` drives it by the scroll. Without WebGL 2, and with reduced motion, the plates stand on paper.
 - `show/` is the engraved column with the phone that shows the app. `gl.ts` draws it in WebGL,
   `scene.ts` is the way down it as one function of the scroll, `stations.ts` says what the phone and
   the pieces of the app do at each station, `stage.ts` how they are placed, and `sheets.ts` where they
@@ -103,14 +98,8 @@ The CSP allows only the configured endpoints.
   The statue of Athena is carved in the round (`relief.ts`): her engraving lies on a net as deep as a depth map says,
   and burin strokes shade it, as wide as the lamp that goes round her makes them. `node scripts/depths.mjs` writes
   both the map and the strokes (`scripts/hatch.mjs`) from the measures in `carved.ts`.
-- `house/`, `install/` and `closing/` are the house that goes dark room by room, where the visitor
-  carries an oil lamp that shows the day (`lamp.ts` draws it in WebGL, `lantern.ts` moves it), the way onto a phone,
-  and the questions, the night scene and the footer with the language menu. `shell/` is the header.
-- Behind the rider of the night scene lies an engraved star chart (`closing/Sky.tsx`, `closing/sky/`):
-  drawn in code on canvas, turned round its pole by the scroll, with constellations of a shared home
-  whose lines the scroll draws from star to star. The pointer makes a constellation draw them again.
-- Night rises with Nyx: between the questions and the rider she draws a star-strewn cloth up over the page. She is one
-  plate as wide as the window, moved by the same wind as the others.
+- `install/` is the way onto a phone. `closing/` holds the questions, Nyx, who draws the night up over the page,
+  and the footer with the language menu. `shell/` is the header.
 - `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
   [Lenis](https://lenis.darkroom.engineering), touch stays native, and with reduced motion Lenis is
   off.

@@ -13,21 +13,50 @@ export const gutter = 'px-5 md:px-8 lg:px-16 mx-auto w-full max-w-[1440px]';
 
 /** The title of a text page, white on the block of ink. */
 export const title =
-	'font-display font-normal m-0 text-[clamp(30px,3.7vw,56px)] leading-[1.04] tracking-[-0.018em] max-w-[22ch] md:max-w-[58%] [hyphenate-limit-chars:10_4_4] wrap-break-word';
+	'font-display font-normal m-0 text-[clamp(30px,3.7vw,56px)] leading-[1.04] tracking-[-0.018em] max-w-[22ch] md:max-w-[52%] [hyphenate-limit-chars:10_4_4] wrap-break-word';
 
 /** The plate at the head of a text page, chosen by what the page is about (German slug). */
 const ART: Array<[RegExp, Plate]> = [
 	[/putz/, 'bath'],
 	[/einkauf/, 'kitchen'],
-	[/alternative|beste|kostenlos|wechseln|schuld|kasse/, 'scales'],
+	[/wechseln|assistent/, 'loom'],
+	[/alternative|beste|kostenlos/, 'scales'],
 	[/zwischen|auszug|kuendigen|einlagern|urlaub/, 'ship'],
 	[/einzug|gruenden|anmeldung|finden/, 'house'],
-	[/kosten|miete|kaution|rundfunk|rechner/, 'market'],
-	[/streit|casting/, 'theatre'],
-	[/app|assistent|open-source|hosten/, 'messenger'],
+	[/kosten|miete|kaution|rundfunk|rechner|schuld|kasse/, 'market'],
+	[/streit|casting|regeln/, 'theatre'],
+	[/app|open-source|hosten/, 'messenger'],
 	[/ueber/, 'lyre'],
 ];
 export const artOf = (slug: string): Plate => ART.find(([re]) => re.test(slug))?.[1] ?? 'loom';
+
+/** The plate in the middle of a long text: another one than at its head, printed on paper. */
+const SECOND: Partial<Record<Plate, Plate>> = {
+	bath: 'house',
+	kitchen: 'cornucopia',
+	scales: 'messenger',
+	market: 'scales',
+	ship: 'house',
+	messenger: 'pegasus',
+};
+export function Interlude({ after }: { after: Plate }) {
+	const name = SECOND[after] ?? 'banquet';
+	const [w, h, v] = PLATES[name];
+	return (
+		<div className="no-print pointer-events-none overflow-x-clip my-4 md:my-8 max-md:-mx-5">
+			<img
+				src={`/film/${name}-s.avif?v=${v}`}
+				srcSet={`/film/${name}-s.avif?v=${v} ${w / 2}w, /film/${name}.avif?v=${v} ${w}w`}
+				sizes="(min-width: 768px) min(76vw, 1120px), 116vw"
+				alt=""
+				width={w}
+				height={h}
+				loading="lazy"
+				className="block h-auto max-w-none w-[116vw] -ml-[8vw] md:w-[min(76vw,1120px)] md:mx-auto"
+			/>
+		</div>
+	);
+}
 
 /**
  * The frame of a text page. Its head is a block of ink with the header, the breadcrumb and the title in white,
@@ -63,15 +92,21 @@ export function TextPage({
 			</a>
 			<TopicHeader locale={locale} />
 			<main id="content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-hidden">
-				<div className="night relative overflow-hidden pt-[calc(max(1.25rem,env(safe-area-inset-top))+68px)] md:pb-14">
+				{/* From a tablet on the head is as high as its plate, so that no picture loses its top */}
+				<div
+					data-hint
+					className="night relative overflow-hidden pt-[calc(max(1.25rem,env(safe-area-inset-top))+68px)] md:min-h-[min(31vw,540px)] md:pb-14"
+				>
 					{head}
 					<img
 						src={`/film/${art}-n-s.avif?v=${v}`}
+						srcSet={`/film/${art}-n-s.avif?v=${v} ${w / 2}w, /film/${art}-n.avif?v=${v} ${w}w`}
+						sizes="(min-width: 768px) min(46vw, 800px), 84vw"
 						alt=""
-						width={w / 2}
-						height={h / 2}
+						width={w}
+						height={h}
 						fetchPriority="high"
-						className="pointer-events-none block h-auto w-[84vw] max-w-none ml-auto -mr-[10vw] -mb-[9vw] mt-4 md:absolute md:m-0 md:-right-[3vw] md:-bottom-[4vw] md:w-[min(40vw,580px)]"
+						className="pointer-events-none block h-auto w-[84vw] max-w-none ml-auto -mr-[10vw] -mb-[9vw] mt-4 md:absolute md:m-0 md:-right-[2vw] md:-bottom-[2vw] md:w-[min(46vw,800px)]"
 					/>
 				</div>
 				{children}
@@ -188,7 +223,7 @@ function TopicFooter({
 				</div>
 				{/* py-1 lifts each link to a 24 px target (WCAG 2.5.8); on a phone the row wraps and the lines would touch */}
 				<p
-					className={`${mono} mt-12 mb-0 flex flex-wrap items-center gap-x-5 [&_a]:inline-block [&_a]:py-1`}
+					className={`${mono} mt-12 mb-0 flex flex-wrap items-center gap-x-3 md:gap-x-5 [&_a]:inline-block [&_a]:py-1`}
 				>
 					<span>{t.footerNote}</span>
 					<Link href={LEGAL_PAGES.notice[locale].path} prefetch={false}>

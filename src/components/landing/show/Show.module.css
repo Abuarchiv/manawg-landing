@@ -1,6 +1,6 @@
 /* The way down the column: a tall stretch of page with one window standing in it. */
 .way {
-	height: 1180svh; /* 58svh of them hold the statue while she turns (scene.ts) */
+	height: 830svh; /* 31svh of them hold the statue while she turns (scene.ts) */
 	contain: layout;
 }
 .stage {
@@ -15,7 +15,8 @@
 	position: absolute;
 	inset: 0;
 	width: 100%;
-	height: 100%;
+	/* a pixel more than the window, or a line of its ground shows under the picture between two pixels */
+	height: calc(100% + 1px);
 	pointer-events: none;
 }
 
@@ -34,7 +35,7 @@
 	right: var(--margin);
 	width: calc(31 * var(--u));
 }
-.fact h3,
+.fact h2,
 .fact p {
 	overflow-x: visible;
 	overflow-y: clip;
@@ -48,12 +49,11 @@
 .fact p span {
 	transition-delay: calc(var(--pace) / 14);
 }
-/* The card that turns the ground green takes the words of the day along */
-.fact[data-leap] span,
-.stage:global(.night) .fact:nth-child(-n + 5) span {
+/* A word that was scrolled past changes sides unseen */
+.fact[data-leap] span {
 	transition: none;
 }
-.fact h3 {
+.fact h2 {
 	font-family: var(--font-display);
 	font-size: calc(max(22px, 4.4 * var(--u)) * var(--fit));
 	font-weight: 400;
@@ -69,9 +69,9 @@
 	text-wrap: pretty;
 }
 
-@media (max-aspect-ratio: 9 / 10) {
+@media (max-aspect-ratio: 6 / 5) {
 	.way {
-		height: 1060svh;
+		height: 775svh;
 	}
 	.fact,
 	.fact[data-fact="right"] {
@@ -81,10 +81,10 @@
 		width: auto;
 		transform: none;
 	}
-	.fact h3 {
+	.fact h2 {
 		font-size: calc(
 			min(10vw, 64px) *
-			min(1, var(--fit) * 1.22)
+			min(1, var(--fit) * 1.36)
 		); /* the whole width: room for 19 letters */
 	}
 	.fact p {
@@ -101,10 +101,10 @@
 .way[data-still] .stage {
 	position: static;
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: calc(3 * var(--u)) var(--margin);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: calc(4 * var(--u)) var(--margin);
 	height: auto;
-	padding: 0 var(--margin);
+	padding: 0 var(--margin) calc(7 * var(--u));
 }
 .way[data-still] picture {
 	grid-column: 1 / -1;
@@ -125,7 +125,7 @@
 	width: auto;
 	transform: none;
 }
-@media (max-aspect-ratio: 9 / 10) {
+@media (max-aspect-ratio: 6 / 5) {
 	.way[data-still] .stage {
 		grid-template-columns: minmax(0, 1fr);
 	}

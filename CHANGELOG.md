@@ -2,25 +2,31 @@
 
 ## [Unreleased]
 
-- Let the ship sail out over a real sea. The water is drawn live as engraved lines, Poseidon rises from it with his sea horses, and the wave he raises breaks over the whole window and becomes the green ground of the procession, where a dolphin leaps after it. With reduced motion, and without WebGL, the ship stays on its printed waves.
-- Let the day break behind Helios. He drives in over the night, and from the halo round his head hundreds of engraved strokes cut the ink away and catch the clouds and Olympus, until the window is paper.
-- Let Nyx draw the night up over the page. She rises from under the questions, as wide as the window, with a star-strewn cloth in both hands, and the footer lies in its ink. The star chart behind the rider below her is now a whole circle.
+- Say plainly what the app does. Every title and sentence of the home page is written anew in all nine languages, without wordplay, and the phone shows an ordinary flat with ordinary shopping. The preview pictures carry the new title.
+- Set the titles of the home page like sentences instead of in capitals. Only the first and the last one stay in capitals.
+- Give the home page one course, and make it 45 percent shorter. It stays day from the opening to the questions; then Nyx draws the night up, once. The app comes right after the table of the gods, the ship and the house are one large plate each, and every title and sentence is there as soon as it is in the window.
+- Cut the questions to three, with plain answers beside an engraved drinking cup.
+- Engrave the back of the phone with a guilloche that turns with it, draw the clouds of the column aside for the words instead of cutting them, and write those words as whole sentences.
+- Show the plates of the text pages whole and in full size, give more guides a plate of their own subject, and set a second, large plate into every long guide. The trees on two of them end in whole twigs.
+- Lower the resolution of the scenes on machines that need more than a tenth of a second for a frame. Such frames were left out of the count until now, so the slowest machines never got any help.
+- Make the 404 page a labyrinth with the thread that leads out of it, as high as the window.
+- Lay the offer of another language on the plate of a text page, where it covers no line of the text.
+- Lay the three ways onto a home screen side by side under the winged sandal, with the button and the code at the top.
+- Let the fixed button rest while a title passes under it on a phone, and close the hairline under the column on displays with three pixels to one.
+- Let Nyx draw the night up over the page. She rises from under the questions, as wide as the window, with a star-strewn cloth in both hands, and the footer lies in its ink.
 - Carve Athena on the column in the round. She turns while the page is scrolled past her, and the engraved shadow on her cloak and shield moves with the light.
-- Bring the engravings of the home page to life. Cloaks, hair, wings and sails stir in the wind, the sea rolls under the ship, the ladder of Olympus swings and the wheel of the sun's chariot turns. Scrolling makes a gust, the pointer pushes the lines aside, and when nobody stirs the wind lies down. The pictures stay as they were without WebGL and with reduced motion.
+- Bring the engravings of the home page to life. Cloaks, hair, wings and sails stir in the wind, the waves roll under the ship and the ladder of the gods swings. Scrolling makes a gust, the pointer pushes the lines aside, and when nobody stirs the wind lies down. The pictures stay as they were without WebGL and with reduced motion.
 - Print the opening of the home page outwards from its title, line by line like a plate coming off the press. The motifs shift after the pointer, the near ones more than the far ones, and part like a curtain when the page is scrolled.
-- Carry an oil lamp through the night house. It is lit as the first room goes dark, follows the pointer or a finger, walks by itself where there is neither, and ends in the kitchen fire.
-- Draw an engraved star chart behind the rider of the night scene. It turns with the scroll, which also draws the constellations of a shared home from star to star.
-- Stage the app as a film that the scroll plays. One phone falls past the statue and stays in the picture down the whole column: its screens change, cards, chat bubbles and the days of the calendar leave the display and return to it, the cleaning rota goes round the column from phone to phone, and eleven phones close the scene. Twelve screens of the app appear in German, English and Spanish, among them fixed costs, supplies, the chat and the settled balance.
-- Move the column up to directly after the procession, so the app is on stage four screens into the page instead of nine, and mention fixed costs and the chat in its words.
+- Stage the app as a film that the scroll plays. One phone falls past the statue and stays in the picture down the whole column: its screens change, and at each station one thing comes straight out of the display: the balance, the shopping list ticked off line by line, the notes, the Saturday with its date. The cleaning rota goes round the column from phone to phone. Nothing flies past in front of the app. The screens of the app appear in German, English and Spanish, among them fixed costs, supplies, the chat and the settled balance.
+- Move the column up to directly after the table of the gods, so the app is on stage three screens into the page instead of nine, and mention fixed costs and the chat in its words.
 - Set the opening of the home page in under a second, and let no waiting picture show as a broken one. The arrow comes from behind the button instead of across the words.
-- Redraw the bead moulding of the column and the Greek key of the footer band exactly. Cards of the app stay whole and readable while their words stand, and the words roll as fast as the page scrolls.
+- Redraw the bead moulding of the column and the Greek key of the footer band exactly. The words roll as fast as the page scrolls.
 - With reduced motion a phone shows the whole house and the column runs out into the white. Headings keep a readable size when the page is zoomed, and the QR code keeps its light ground in forced colours.
-- Keep the title of the column in two rows in every language but Turkish, write iPhone and Android without Turkish capitals, and correct a Polish preposition.
+- Keep the title of the column in two rows in every language but Turkish, and correct a Polish preposition.
 - Give the form fields of the calculators a visible border, the lists of the privacy policy the size of its text, and the skip link its own ground.
 
-- Carve the plain stone of the column: a Greek key, hanging leaves and a row of flowers on the capital, the key and the leaves again on its foot. The words beside the column stay as long as the cards they describe, and nothing falls across a title. The calendar keeps clear of the edges of the window, and the closing phone fits on a tablet.
-- Let the calendar card turn over and grow evenly until it is the green ground of the next scene instead of bursting within a few pixels, and let the night spread over the house for as long as the scroll that drives it.
-- Light the bath in the night house round the woman who scrubs its floor instead of cutting through her, and keep "Settle Up" on one line.
+- Carve the plain stone of the column: a Greek key, hanging leaves and a row of flowers on the capital, the key and the leaves again on its foot. The words beside the column stay as long as the station they describe.
+- Keep "Settle Up" on one line.
 - Let the demo page scroll when the window is low or zoomed in, and keep the green ground when the home page is printed.
 - Set the demo page on the green of the site, with the engraved house beside the phone, and let its sample calendar follow the current week and month instead of standing still in October 2026.
 - Let the app in the demo scroll by wheel and by touch, show the pointer over it and return the keyboard to the button that opened a sheet.

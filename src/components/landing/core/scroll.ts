@@ -126,7 +126,7 @@ export function initScroll(root: HTMLElement): () => void {
 		});
 	};
 
-	// Content height changes (questions expand, fonts loaded): update the measures, move nothing.
+	// Content height changes (fonts loaded): update the measures, move nothing.
 	const ro = new ResizeObserver(() => {
 		if (pending) return;
 		m = measureAll(list);

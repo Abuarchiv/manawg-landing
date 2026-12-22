@@ -1,5 +1,5 @@
 // Life in the plates. A scene marked data-live draws its engravings a second time, on a fine net that the wind can
-// move: cloaks, hair, sails and wings stir, the sea rolls and the ship rides on it. The lines stay as sharp as they
+// move: cloaks, hair, sails and wings stir, and the ship rides on its waves. The lines stay as sharp as they
 // were cut, because it is the net that bends and not the picture. How hard it blows is up to the visitor: a breath
 // while the page stands, a gust while it is scrolled, and a hand passing over a plate pushes the lines aside. When
 // nobody has stirred for a while, the wind lies down and nothing is drawn until someone does.
@@ -7,8 +7,6 @@
 
 import { loop, onFrame } from '../core/loop';
 import type { Plate } from './plates';
-import { WATER, water } from './sea';
-import { silhouette } from './silhouette';
 
 /** Cloth held at x, y that reaches dx, dy to its free end. All in shares of the plate: within how far to either side it
  *  moves, and how far its end swings. Then how many waves run along it, and how fast. */
@@ -28,12 +26,6 @@ interface Life {
 	sea?: readonly [roll: number, waves: number, pace: number, still: number, free: number];
 	/** Riding: how far it turns, in radians, round which point, and how far it rises. */
 	ride?: readonly [turn: number, x: number, y: number, rise: number, pace: number];
-	/** It hides what is engraved behind it (closing/Sky.tsx). */
-	solid?: true;
-	/** The wheel rolls, that many radians in a second. */
-	roll?: number;
-	/** How far away it is in a scene with a sea (sea.ts): nearer waves hide it. */
-	far?: number;
 }
 
 const LIFE: Partial<Record<Plate, Life>> = {
@@ -111,7 +103,6 @@ const LIFE: Partial<Record<Plate, Life>> = {
 		],
 	},
 	ship: {
-		far: 10,
 		ride: [0.018, 0.5, 0.86, 0.007, 0.8],
 		sea: [0.005, 5, 1.5, 0.76, 0.9],
 		cloth: [
@@ -124,52 +115,8 @@ const LIFE: Partial<Record<Plate, Life>> = {
 			[0.89, 0.23, -0.04, -0.06, 0.06, 0.006, 0, 2.8],
 		],
 	},
-	poseidon: {
-		far: 8,
-		ride: [0.008, 0.5, 0.9, 0.005, 0.9],
-		cloth: [
-			[0.56, 0.36, 0.17, -0.09, 0.1, 0.016, 0.9, 1.8],
-			[0.21, 0.4, 0.12, 0.03, 0.1, 0.01, 0.9, 2.2],
-			[0.79, 0.4, -0.12, 0.03, 0.1, 0.01, 0.9, 2.3],
-			[0.48, 0.22, -0.09, 0.02, 0.05, 0.007, 0.9, 2.2],
-			[0.46, 0.5, -0.07, 0.22, 0.05, 0.005, 0.8, 1.6],
-		],
-	},
-	dolphin: { ride: [0.09, 0.5, 0.5, 0.012, 1] },
 	'wave-1': { sea: [0.0075, 4, 0.8, 0.98, 0.3] },
 	'wave-2': { sea: [0.0085, 5, 1.1, 0.98, 0.2] },
-	nike: {
-		ride: [0.014, 0.5, 0.5, 0.012, 0.9],
-		cloth: [
-			[0.42, 0.42, -0.4, 0.1, 0.12, 0.022, 1.1, 2.1],
-			[0.42, 0.66, -0.4, 0.07, 0.16, 0.024, 1, 1.8],
-			[0.47, 0.27, -0.44, -0.16, 0.24, 0.02, 0, 1.2],
-			[0.87, 0.19, -0.05, 0.16, 0.07, 0.012, 0.9, 2.6],
-		],
-	},
-	wind: {
-		ride: [0.01, 0.5, 0.5, 0.008, 0.7],
-		cloth: [
-			[0.36, 0.42, -0.36, 0.09, 0.19, 0.022, 1.1, 1.9],
-			[0.44, 0.7, -0.22, 0.12, 0.12, 0.014, 0.9, 1.7],
-			[0.5, 0.3, -0.33, -0.2, 0.22, 0.016, 0, 1.1],
-			[0.7, 0.31, 0.3, -0.04, 0.12, 0.013, 1.5, 3],
-			[0.66, 0.68, 0.32, -0.14, 0.09, 0.012, 1.3, 2.6],
-			[0.62, 0.2, -0.09, 0.03, 0.08, 0.005, 0.8, 2.6],
-		],
-	},
-	cloud: { sea: [0.006, 1.6, 0.5, 1.1, 0.2] },
-	helios: {
-		roll: 1.3,
-		ride: [0.012, 0.45, 0.8, 0.007, 1.5],
-		cloth: [
-			[0.21, 0.32, -0.2, 0.16, 0.22, 0.024, 1.1, 2.4],
-			[0.55, 0.42, -0.1, 0.04, 0.09, 0.01, 1, 3],
-			[0.5, 0.6, -0.15, 0.09, 0.08, 0.013, 1, 2.7],
-			[0.68, 0.22, -0.1, 0.05, 0.08, 0.009, 1, 3.1],
-			[0.18, 0.88, 0.72, 0, 0.13, 0.006, 1.6, 0.9],
-		],
-	},
 	nyx: {
 		cloth: [
 			[0.37, 0.27, -0.25, -0.2, 0.17, 0.014, 0.1, 1.3],
@@ -181,33 +128,6 @@ const LIFE: Partial<Record<Plate, Life>> = {
 			[0.69, 0.24, 0.02, 0.4, 0.13, 0.009, 0.7, 1.6],
 			[0.1, 0.5, -0.09, -0.01, 0.06, 0.008, 1, 2.7],
 			[0.9, 0.5, 0.09, 0.01, 0.06, 0.008, 1, 2.5],
-		],
-	},
-	selene: {
-		solid: true,
-		ride: [0.013, 0.5, 0.7, 0.007, 1.4],
-		cloth: [
-			[0.53, 0.26, 0.4, -0.05, 0.27, 0.024, 1.1, 1.9],
-			[0.5, 0.15, 0.11, 0.04, 0.07, 0.008, 1, 2.8],
-			[0.68, 0.5, 0.2, 0.14, 0.11, 0.018, 1, 2.4],
-			[0.335, 0.14, 0.07, -0.11, 0.05, 0.012, 0.9, 5],
-			[0.55, 0.6, 0.12, 0.13, 0.13, 0.008, 0.9, 1.8],
-			[0.2, 0.22, -0.1, -0.12, 0.09, 0.012, 0, 2.3],
-			[0.2, 0.22, 0.09, -0.02, 0.05, 0.009, 0, 2.3],
-			[0.31, 0.4, 0.09, 0, 0.09, 0.006, 1, 2.8],
-		],
-	},
-	frieze: {
-		cloth: [
-			[0.049, 0.27, -0.034, 0.12, 0.03, 0.003, 1, 2.6],
-			[0.07, 0.42, -0.055, 0.24, 0.03, 0.0035, 1, 1.9],
-			[0.365, 0.56, -0.03, 0.28, 0.03, 0.003, 0.8, 1.8],
-			[0.435, 0.56, -0.03, 0.28, 0.03, 0.003, 0.8, 1.7],
-			[0.5, 0.38, -0.02, 0.24, 0.018, 0.0025, 0.8, 2],
-			[0.612, 0.56, -0.03, 0.28, 0.03, 0.003, 0.8, 1.9],
-			[0.69, 0.56, -0.03, 0.28, 0.03, 0.003, 0.8, 1.7],
-			[0.785, 0.31, -0.05, 0.12, 0.026, 0.0035, 1, 2.3],
-			[0.735, 0.55, -0.014, 0.26, 0.014, 0.0025, 0.9, 2.2],
 		],
 	},
 	banquet: {
@@ -231,19 +151,6 @@ const LIFE: Partial<Record<Plate, Life>> = {
 			[0.23, 0.96, 0.7, -0.05, 0.06, 0.004, 1.4, 0.9],
 		],
 	},
-	sphinx: {
-		cloth: [
-			[0.51, 0.13, 0.22, 0.08, 0.13, 0.009, 0, 1.2],
-			[0.2, 0.55, -0.06, -0.24, 0.24, 0.007, 0.2, 1.3],
-			[0.55, 0.42, 0.16, -0.04, 0.09, 0.006, 0.4, 1.5],
-			[0.65, 0.61, 0.05, 0.13, 0.05, 0.006, 0.8, 2],
-			[0.87, 0.82, 0.03, -0.21, 0.09, 0.006, 0.2, 1.6],
-			[0.18, 0.86, 0, 0.09, 0.07, 0.005, 0.3, 1.4],
-			[0.59, 0.89, 0, 0.09, 0.06, 0.005, 0.3, 1.3],
-		],
-	},
-	lion: { cloth: [[0.2, 0.5, -0.04, -0.33, 0.2, 0.02, 0.4, 1.6]] },
-	comet: { cloth: [[0.22, 0.65, 0.65, -0.45, 0.35, 0.016, 0.9, 2.4]] },
 };
 
 const CLOTHS = 9;
@@ -251,13 +158,12 @@ const VERTEX = `#version 300 es
 precision highp float;
 in vec2 at;
 uniform vec4 uBox; // left, top, width and height in the canvas, from 0 to 1
-uniform float uFlip, uRatio, uTime, uWind;
+uniform float uRatio, uTime, uWind;
 uniform vec4 uRide; uniform float uRidePace;
 uniform vec4 uSea; uniform float uFree;
 uniform vec4 uHold[${CLOTHS}], uSwing[${CLOTHS}];
 uniform vec4 uHand; // where the hand is, and what it pushes, in shares of the canvas
 uniform vec2 uReach; // how far the hand reaches there
-uniform float uDeep;
 out vec2 uv;
 void main(){
 	uv = at;
@@ -287,37 +193,23 @@ void main(){
 	p = mid + vec2(r.x * cos(turn) - r.y * sin(turn), r.x * sin(turn) + r.y * cos(turn));
 	p.y += uRide.w * uWind * sin(uTime * uRidePace * .83 + 1.1);
 	vec2 q = p / grid;
-	if(uFlip > 0.) q.x = 1. - q.x;
 	q = uBox.xy + q * uBox.zw;
 	vec2 near = (q - uHand.xy) / uReach;
 	q += uHand.zw * exp(-dot(near, near));
-	gl_Position = vec4(q.x * 2. - 1., 1. - q.y * 2., uDeep, 1.);
+	gl_Position = vec4(q.x * 2. - 1., 1. - q.y * 2., 0., 1.);
 }`;
 const FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 uv;
 uniform sampler2D uPlate;
 uniform vec3 uInk, uPaper;
-uniform float uSpin, uShape;
 out vec4 color;
 void main(){
-	vec2 at = uv;
-	if(uSpin > 0.){
-		// The wheel of the sun's chariot: fourteen spokes, all printed from the one that stands clear, turn between
-		// the hub and the rim and behind the cloud
-		vec2 r = (uv - vec2(.197, .7833)) * vec2(1., uShape), right = (uv - vec2(.2393, .9096)) * vec2(1., uShape), left = (uv - vec2(.167, .905)) * vec2(1., uShape);
-		float d = length(r), step = 6.28319 / 14.;
-		if(d > .0182 && d < .0735 && uv.y < .8905 && min(length(right / vec2(.0395, .0278)), length(left / vec2(.028, .0125))) > 1.){
-			float a = 2.258 + mod(atan(r.y, r.x) - uSpin - 2.258 + step * .5, step) - step * .5;
-			at = vec2(.197, .7833) + d * vec2(cos(a), sin(a) / uShape);
-		}
-	}
 	vec2 across = dFdx(uv) * .66, down = dFdy(uv) * .66;
-	vec2 s = textureGrad(uPlate, at, across, down).ra;
+	vec2 s = textureGrad(uPlate, uv, across, down).ra;
 	color = vec4(mix(uInk, uPaper, clamp((s.x - .04) / .95, 0., 1.)) * s.y, s.y);
 }`;
 
-/** Fine enough for the cloaks of the procession, which is one very wide plate */
 const NET = [160, 48] as const;
 /** How long the wind blows on by itself, in milliseconds. */
 const BREATH = 20_000;
@@ -330,7 +222,6 @@ interface Sheet {
 	img: HTMLImageElement;
 	life: Life;
 	texture: WebGLTexture;
-	flip: boolean;
 }
 
 const pause = () => new Promise((done) => setTimeout(done, 16));
@@ -384,15 +275,11 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 		return null;
 	};
 	const free = () => gl.getExtension('WEBGL_lose_context')?.loseContext();
-	const [program, surface] = await Promise.all([
-		link(VERTEX, FRAGMENT),
-		scene.dataset.sea ? link(...WATER) : null,
-	]);
+	const program = await link(VERTEX, FRAGMENT);
 	if (gone.aborted || !program) {
 		free();
 		return null;
 	}
-	const sea = surface ? water(gl, surface, INK, PAPER) : null;
 	gl.useProgram(program);
 	const spot = new Map<string, WebGLUniformLocation | null>();
 	const u = (name: string) => {
@@ -442,7 +329,6 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	};
 	const sheets: Sheet[] = [];
 	for (const img of pictures) {
-		if (sea && img.dataset.art?.startsWith('wave')) continue; // the sea takes the place of the printed one
 		const reply = await fetch(img.currentSrc, { cache: 'force-cache' });
 		const bitmap = await createImageBitmap(await reply.blob(), {
 			premultiplyAlpha: 'none',
@@ -454,47 +340,27 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 			return null;
 		}
 		const life = LIFE[img.dataset.art as Plate] ?? {};
-		const flip = getComputedStyle(img).scale.startsWith('-1');
-		if (life.solid) {
-			const under = document.createElement('canvas');
-			silhouette(under, img, '#000');
-			sheets.push({ img, life, flip, texture: print(under) });
-		}
-		const texture = print(bitmap);
-		if (sea && img.dataset.art === 'crest') {
-			gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-			sea.crest = texture;
-		} else sheets.push({ img, life, flip, texture });
+		sheets.push({ img, life, texture: print(bitmap) });
 		bitmap.close();
 	}
 
 	// The canvas is as wide as the window and as high as everything in the scene, with room for what swings out
-	const frame = { top: 0, flat: 0, w: 0, h: 0 };
+	const frame = { top: 0, w: 0, h: 0 };
 	let stirred = performance.now();
 	const measure = () => {
 		stirred = performance.now();
 		const room = 0.05 * scene.offsetWidth;
-		// A scene with a sea stands on the lower edge of the window, and its last wave rises over the upper one
-		const sky = sea ? scene.offsetHeight - innerHeight : 0;
-		const flat = Math.min(0, ...sheets.map(({ img }) => img.offsetTop));
-		const top = Math.min(flat, sky) - room;
+		const top = Math.min(0, ...sheets.map(({ img }) => img.offsetTop)) - room;
 		// The motifs of the opening lag behind the page while it leaves
 		const lag = scene.dataset.live === 'late' ? 0.18 * loop.vh : 0;
-		// A steady plate is moved by what is drawn round it (dawn/), anywhere within its scene
-		const floor = sheets.some(({ img }) => img.dataset.steady !== undefined)
-			? scene.offsetHeight
-			: 0;
-		// and under its lower edge everything is cut off
-		const foot = sea
-			? scene.offsetHeight
-			: Math.max(floor, ...sheets.map(({ img }) => img.offsetTop + img.offsetHeight)) + room + lag;
-		Object.assign(frame, { top, flat, w: document.documentElement.clientWidth, h: foot - top });
+		const foot =
+			Math.max(...sheets.map(({ img }) => img.offsetTop + img.offsetHeight)) + room + lag;
+		Object.assign(frame, { top, w: document.documentElement.clientWidth, h: foot - top });
 		canvas.style.cssText = `position:absolute;left:${-scene.offsetLeft}px;top:${top}px;width:${frame.w}px;height:${frame.h}px`;
 	};
 	measure();
 	const resized = new ResizeObserver(measure);
 	resized.observe(scene);
-	addEventListener('resize', measure); // the height of the window alone moves the upper edge of the sea
 
 	const hand = { x: -9, y: -9, dx: 0, dy: 0, tx: 0, ty: 0 };
 	const point = (event: PointerEvent) => {
@@ -512,15 +378,11 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	let last = 0;
 	let was = 0;
 	let gust = 0;
-	let raised = 0; // how far the last wave drawn had risen
 	let wind = 0; // from nothing: the net takes over from the pictures without a jerk
 	const stop = onFrame((now) => {
 		const box = scene.getBoundingClientRect();
 		const top = box.top + frame.top;
-		const way = Number(scene.style.getPropertyValue('--p')) || 0;
-		// The room for the great wave is empty while the sea is flat
-		const upper = sea && !way && !raised ? box.top + frame.flat : top;
-		if (upper > loop.vh || top + frame.h < 0) {
+		if (top > loop.vh || top + frame.h < 0) {
 			last = 0;
 			return;
 		}
@@ -555,24 +417,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 		const to = Math.min(frame.h, loop.vh - top + 160) * dpr;
 		gl.scissor(0, Math.floor(h - to), w, Math.ceil(to - from));
 		gl.clearColor(0, 0, 0, 0);
-		gl.depthMask(true);
-		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-		if (sea) {
-			const unit = (scene.offsetWidth / 100) * dpr;
-			sea.draw({
-				w,
-				h,
-				unit,
-				horizon: -frame.top * dpr + Number(scene.dataset.sea) * unit,
-				line: Math.max(3.1, Math.min(4.6, (0.3 * unit) / dpr)) * dpr,
-				time,
-				way,
-			});
-			raised = way;
-			gl.useProgram(program);
-			// The clear parts of a plate do not hide the one behind it
-			gl.depthMask(false);
-		}
+		gl.clear(gl.COLOR_BUFFER_BIT);
 		gl.uniform1f(u('uTime'), time);
 		gl.uniform1f(u('uWind'), wind);
 		const push = Math.min(1, 26 / Math.max(1, Math.hypot(hand.dx, hand.dy)));
@@ -585,7 +430,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 		);
 		const reach = 0.07 * Math.max(frame.w, 900);
 		gl.uniform2f(u('uReach'), reach / frame.w, reach / frame.h);
-		for (const { img, texture, life, flip } of sheets) {
+		for (const { img, texture, life } of sheets) {
 			// The picture itself is still there, unseen, and says where it is
 			const b = img.getBoundingClientRect();
 			if (b.bottom < -160 || b.top > loop.vh + 160) continue;
@@ -598,13 +443,7 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 				b.height / frame.h,
 			);
 			gl.uniform1f(u('uRatio'), img.height / img.width);
-			gl.uniform1f(u('uFlip'), flip ? 1 : 0);
-			gl.uniform1f(u('uShape'), img.height / img.width);
-			gl.uniform1f(u('uDeep'), sea?.depth(life.far ?? 80) ?? 0);
-			gl.uniform1f(u('uSpin'), life.roll ? life.roll * time + 1e-4 : 0);
-			// data-steady: something is drawn round this plate, so as a whole it keeps still
-			const ride = img.dataset.steady === undefined ? life.ride : undefined;
-			const [turn, rx, ry, rise, pace] = ride ?? [0, 0, 0, 0, 0];
+			const [turn, rx, ry, rise, pace] = life.ride ?? [0, 0, 0, 0, 0];
 			gl.uniform4f(u('uRide'), turn, rx, ry, rise);
 			gl.uniform1f(u('uRidePace'), pace);
 			const [roll, waves, run, rest, free] = life.sea ?? [0, 0, 0, 0, 1];
@@ -624,7 +463,6 @@ async function light(scene: HTMLElement, gone: AbortSignal): Promise<(() => void
 	const dark = () => {
 		stop();
 		resized.disconnect();
-		removeEventListener('resize', measure);
 		removeEventListener('pointermove', point);
 		canvas.remove();
 		delete scene.dataset.net;

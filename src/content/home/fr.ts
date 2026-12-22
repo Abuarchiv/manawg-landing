@@ -7,68 +7,59 @@ export const fr: HomeCopy = {
 		description:
 			'L’appli de colocation gratuite et sans pub : dépenses partagées, planning ménage et courses, dans le navigateur. Appli en anglais, allemand ou espagnol.',
 		imageAlt:
-			'L’appli de coloc qui compte : le titre dans la clairière d’un jardin gravé en vert, avec des dieux, une maison et un navire',
+			'L’appli gratuite pour la coloc : titre et bouton entre des gravures vertes d’une maison, de personnages et d’un navire',
 	},
 	skip: 'Aller au contenu',
 	header: { cta: 'Créer une coloc' },
 	hero: {
-		title: ['L’appli coloc ', 'qui compte'],
-		sub: 'Dépenses, courses et planning ménage pour votre coloc. Gratuit et sans pub.',
+		title: ['L’appli gratuite ', 'pour la coloc'],
+		sub: 'Gérez ensemble les dépenses, les courses et le ménage. Sans pub, directement dans le navigateur.',
 		create: 'Créer une coloc',
-		next: 'Vers la première image',
+		next: 'Aller à la section suivante',
 	},
 	film: {
-		lines: [
-			'Vos anciennes listes vous suivent',
-			'Chacun porte sa part',
-			'Quatre dieux montrent l’appli',
-			'Une maison pour tous',
-			'Même les dieux partagent la cuisine',
-			'ManaWG arrive sur votre téléphone',
-		],
-		notes: [
-			'ManaWG importe les dépenses de Splitwise, Splid et Settle Up au format CSV.',
-			'Vous répartissez les dépenses à parts égales, au prorata ou au montant. La prochaine tâche va à la personne qui en a le moins sur les bras.',
-		],
-		statement:
-			'ManaWG est l’appli de votre coloc. Elle retient qui paie, qui fait les courses et qui fait le ménage. Il y a aussi un calendrier, un tableau d’affichage et un chat. Le code source est ouvert.',
-		olympus:
-			'Zeus paie l’huile d’olive, Héra achète le fromage, Dionysos oublie de descendre les bouteilles vides. Noter tout ça, c’est à vous. En fin de mois, on sait qui doit quoi à qui.',
-	},
-	show: {
-		facts: [
-			{
-				name: 'Les dépenses',
-				text: 'sont notées par la personne qui a payé. ManaWG calcule qui doit combien à qui et enregistre chaque mois les frais fixes comme le loyer.',
-			},
-			{
-				name: 'La liste de courses',
-				text: 'appartient à tout le monde. ManaWG propose ce que vous achetez souvent, et les stocks qui baissent s’y ajoutent tout seuls.',
-			},
-			{
-				name: 'Le planning ménage',
-				text: 'tient compte de l’effort et fait tourner chaque tâche tout seul. Les absents passent leur tour.',
-			},
-			{
-				name: 'Le tableau d’affichage',
-				text: 'réunit les demandes, les questions et les annonces jusqu’à ce qu’elles soient réglées. Pour tout le reste, il y a le chat.',
-			},
-			{
-				name: 'Le calendrier',
-				text: 'montre les événements et les tâches ménagères, vous prévient la veille et s’ajoute au calendrier de votre téléphone via iCal.',
-			},
-			{
-				name: 'Le bilan du mois',
-				text: 'arrive à la fin de chaque mois, aussi par e-mail. Vous payez en espèces ou par virement, et l’appli enregistre le règlement.',
-			},
-		],
-		end: {
-			name: 'Tout en une appli',
-			text: 'ManaWG tourne dans le navigateur de tous les téléphones, gratuitement et sans pub. L’appli elle-même n’existe qu’en anglais, en allemand et en espagnol.',
+		banquet: {
+			title: 'Comment fonctionne ManaWG',
+			text: 'Une personne crée la coloc et envoie un lien d’invitation. Ensuite, tout le monde voit et modifie les mêmes dépenses, les mêmes courses et les mêmes tâches.',
+		},
+		house: {
+			title: 'Répartir le loyer et les frais',
+			text: 'À parts égales, au prorata ou par montants fixes. Par exemple, la plus grande chambre peut payer un loyer plus élevé.',
+		},
+		ship: {
+			title: 'Importer les dépenses d’autres applis',
+			text: 'Exportez vos données de Splitwise, Splid ou Settle Up au format CSV et importez le fichier dans ManaWG.',
 		},
 	},
+	show: [
+		{
+			name: 'Dépenses',
+			text: 'Notez qui a payé quoi. ManaWG calcule qui doit combien à qui. Les frais fixes comme le loyer sont ajoutés chaque mois.',
+		},
+		{
+			name: 'Liste de courses',
+			text: 'Tout le monde peut ajouter des articles et les cocher. Quand un produit est presque épuisé, ManaWG le met sur la liste.',
+		},
+		{
+			name: 'Planning ménage',
+			text: 'Chaque tâche va automatiquement à la personne qui a le moins de travail. Les absents sont sautés.',
+		},
+		{
+			name: 'Tableau d’affichage',
+			text: 'Pour les questions, les demandes et les annonces à toute la coloc. Pour discuter, il y a le chat.',
+		},
+		{
+			name: 'Calendrier',
+			text: 'Il affiche les événements et les tâches et vous prévient la veille. Vous pouvez vous y abonner sur votre téléphone via iCal.',
+		},
+		{
+			name: 'Bilan du mois',
+			text: 'À la fin du mois, vous recevez un récapitulatif de toutes les dépenses, aussi par e-mail. Vous notez les paiements dans l’appli.',
+		},
+	],
 	install: {
-		lead: 'ManaWG n’a pas besoin d’un store. Vous ouvrez app.manawg.com et mettez l’appli sur votre écran d’accueil.',
+		title: 'Installer ManaWG',
+		lead: 'ManaWG fonctionne dans le navigateur. Vous pouvez aussi ajouter l’appli à votre écran d’accueil, sans passer par un store.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -92,41 +83,20 @@ export const fr: HomeCopy = {
 	},
 	faq: [
 		[
-			'Comment les autres rejoignent-ils la coloc ?',
-			'Avec un lien d’invitation. L’un de vous crée la coloc et envoie le lien. Les autres se connectent avec Google ou avec un code reçu par e-mail, et les voilà dedans.',
-		],
-		[
-			'Faut-il passer par un store ?',
-			'Non. ManaWG tourne dans le navigateur, sur app.manawg.com. Depuis l’écran d’accueil, il s’ouvre comme n’importe quelle appli. Pour l’instant, ManaWG n’est ni sur l’App Store ni sur Google Play. L’appli elle-même n’existe qu’en anglais, en allemand et en espagnol.',
+			'Comment se connecter ?',
+			'Avec Google ou avec un code reçu par e-mail. Si vous êtes invités, ouvrez le lien d’invitation et connectez-vous à partir de là.',
 		],
 		[
 			'Combien coûte ManaWG ?',
-			'Rien. ManaWG est gratuit, sans abonnement et sans pub. Le code source est ouvert, et ceux qui veulent peuvent l’héberger eux-mêmes.',
+			'ManaWG est gratuit, sans abonnement et sans pub. Le code source est public, et vous pouvez aussi héberger l’appli sur votre propre serveur. L’appli n’existe qu’en anglais, en allemand et en espagnol.',
 		],
 		[
-			'Qui fait le ménage ensuite ?',
-			'La personne qui a le moins à faire. ManaWG tient compte de l’effort. Les absents passent leur tour. Il n’y a pas d’ordre fixe.',
-		],
-		[
-			'Comment faire les comptes ?',
-			'Avec le moins de paiements possible. Vous notez les dépenses communes en euros et les répartissez entre les personnes concernées. ManaWG montre qui doit combien à qui et propose comment régler. Le paiement se fait en dehors de l’appli.',
+			'Comment se rembourser ?',
+			'En espèces ou par virement, en dehors de l’appli. ManaWG propose qui paie combien à qui, en euros, avec le moins de paiements possible. Vous notez ensuite le paiement dans l’appli.',
 		],
 	],
-	questions: {
-		title: 'Demandez au sphinx',
-		short: [
-			'Avec un lien d’invitation.',
-			'Non.',
-			'Rien.',
-			'La personne qui a le moins à faire.',
-			'Avec le moins de paiements possible.',
-		],
-	},
-	finale: {
-		title: ['Posez vos', 'valises'],
-		create: 'Créer une coloc',
-		invite: 'Rejoindre une coloc',
-	},
+	faqTitle: 'Questions fréquentes',
+	finale: { title: ['Commencez', 'ici'], create: 'Créer une coloc', invite: 'Rejoindre une coloc' },
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Langue',

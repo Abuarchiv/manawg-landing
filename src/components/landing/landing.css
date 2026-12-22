@@ -42,15 +42,19 @@
 }
 
 /* Shared classes of the home page.
-   Type: display lines are set in roman capitals, like the lettering under a plate. */
+   Type: titles are set like a sentence, so that a name keeps its own capitals. Only the first and the last title of the
+   page are lettered in roman capitals. */
 .display {
 	margin: 0;
 	font-family: var(--font-display);
 	font-weight: 400;
-	line-height: 0.98;
+	line-height: 1.06;
 	letter-spacing: -0.02em;
-	text-transform: uppercase;
 	text-wrap: balance;
+}
+.display--caps {
+	line-height: 0.98;
+	text-transform: uppercase;
 }
 /* screen readers only */
 .sr-only {

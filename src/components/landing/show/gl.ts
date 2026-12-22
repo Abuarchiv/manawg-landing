@@ -1,7 +1,7 @@
 // Draws the column and everything that circles it: a small WebGL 2 renderer for exactly four kinds of things.
 //
 //   column   a turned stone with a spiral band of figures, shaded by engraved lines whose width is the light
-//   slab     a sheet with round corners, two faces and an edge: a card of the app, a coin, a phone
+//   slab     a sheet with round corners, two faces and an edge: a card of the app, a phone
 //   plate    a cut-out engraving
 //   relief   the statue: her engraving on a net as deep as what it shows, carved of the same stone (relief.ts)
 //
@@ -13,14 +13,13 @@ export type Vec3 = [number, number, number];
 /** A piece of a sheet of pictures: left, top, width, height as shares of the sheet. */
 export type Rect = readonly [number, number, number, number];
 
-/** Where a thing is and how it is turned: position, turn about y, x and z (radians), size, bend about the axis behind it. */
+/** Where a thing is and how it is turned: position, turn about y, x and z (radians), size. */
 export interface Pose {
 	at: Vec3;
 	ry?: number;
 	rx?: number;
 	rz?: number;
 	size?: number;
-	bend?: number;
 	/** Lies on top of what has less of it, whatever is nearer to the eye: a card in front of its phone. */
 	above?: number;
 	/** The turns are meant within this frame (three columns) instead of the world: that of the eye. */
@@ -34,11 +33,13 @@ export interface Slab extends Pose {
 	/** Radius of the corners and thickness of the edge. */
 	r: number;
 	d: number;
-	/** Pictures of the two faces: a piece of the app sheet, a piece of the art sheet (printed in ink) or plain ink. */
+	/** Pictures of the two faces. */
 	front: Face;
 	back: Face;
 	/** Share of the shadow this slab throws on the column. */
 	shade?: number;
+	/** Makes room for the words (Plate). */
+	ends?: boolean;
 	/** Made of glass and metal, with a black frame round the screen. */
 	phone?: boolean;
 	/** What has been taken off the screen of a phone and left an empty place there: middle (from the middle of the screen, to
@@ -50,8 +51,6 @@ export interface Plate extends Pose {
 	w: number;
 	h: number;
 	art: Rect;
-	/** Out of focus by this many halvings of the picture. */
-	blur?: number;
 	/** Runs out towards the top together with the stone, and round the words. */
 	ends?: boolean;
 }
@@ -64,9 +63,8 @@ export interface Relief extends Pose {
 	/** Runs out towards the top together with the stone, and round the words. */
 	ends?: boolean;
 }
-/** A piece of the app, an engraving, plain ink, or a screen of the app that is pushed aside by the next one. */
-export type Face =
-	{ ui: Rect } | { art: Rect } | 'ink' | { screen: number; next?: number; slide?: number };
+/** A piece of the app, or a screen of the app that is pushed aside by the next one. */
+export type Face = { ui: Rect } | { screen: number; next?: number; slide?: number };
 export type Thing = Slab | Plate | Relief;
 
 export interface Shot {
@@ -87,10 +85,6 @@ export interface Shot {
 	fade: [number, number];
 	/** Where the words stand: middle and half size as shares of the picture from the lower left, and how much the sky makes room. */
 	words: readonly [number, number, number, number, number];
-	/** The ground behind the canvas is ink: edges turn to paper. */
-	night: boolean;
-	/** How much light there is on the stone: at 0 it is all ink, and out of that the lines come up. */
-	dawn: number;
 	things: Thing[];
 }
 
@@ -127,14 +121,13 @@ const vec3 LIGHT=vec3(${LIGHT.join(',')});
 const vec3 INK=vec3(${INK});
 const vec3 PAPER=vec3(${PAPER});
 const float TAU=6.2831853;
-uniform float uNight;
 `;
 /** What the slabs hold off the light at a point; the nearest ones only, from which they are at least so far away. */
 const SHADE = `
 uniform int uCount;
 uniform vec4 uAt[${SHADOWS}]; // place, share of the shadow
 uniform mat3 uRot[${SHADOWS}];
-uniform vec4 uBox[${SHADOWS}]; // half width, half height, radius of the corners, bend
+uniform vec3 uBox[${SHADOWS}]; // half width, half height, radius of the corners
 float shadow(vec3 p,float least){
 	float dark=0.;
 	for(int i=0;i<uCount;i++){
@@ -158,12 +151,16 @@ float engraved(float way,float open,out float g,out float near){
 	float cut=smoothstep(-near*1.6,near*1.6,open*1.12-.06-g);
 	return mix(cut,open,smoothstep(.35,.9,near));
 }`;
-/** Where a picture runs out, the lines part until nothing is left: towards the top, and round the words. */
+/** Where a picture runs out, towards the top and round the words: bared says how far, parted lets the lines part. */
 const PARTING = `
-uniform vec2 uFade; uniform vec4 uWords; uniform float uRoom, uBare;
+uniform vec2 uFade; uniform vec4 uWords; uniform float uRoom, uSoft;
+float bared(vec2 at){
+	float bare=uFade.y>uFade.x?smoothstep(uFade.x,uFade.y,at.y):0.;
+	if(uRoom>0.){ vec2 q=max(abs(at-uWords.xy)-uWords.zw,0.)/uSoft; bare=max(bare,uRoom*(1.-smoothstep(0.,1.,length(q)))); }
+	return bare;
+}
 float parted(){
-	float bare=max(uBare,uFade.y>uFade.x?smoothstep(uFade.x,uFade.y,gl_FragCoord.y):0.);
-	if(uRoom>0.){ vec2 q=abs(gl_FragCoord.xy-uWords.xy)/uWords.zw; bare=max(bare,uRoom*(1.-smoothstep(1.,1.75,length(q)))); }
+	float bare=bared(gl_FragCoord.xy);
 	return bare>0.?smoothstep(-.25,.25,abs(fract(gl_FragCoord.y/6.)-.5)*2.-bare*1.5+.25):1.;
 }`;
 
@@ -186,7 +183,7 @@ void main(){
 const COLUMN_FS = `${HEAD}
 in vec3 vP, vN; in vec2 vL; in vec3 vRun; in float vKind, vWay, vR;
 uniform sampler2DArray uBand;
-uniform float uPitch, uRadius, uLayers, uPer, uDawn;
+uniform float uPitch, uRadius, uLayers, uPer;
 uniform vec2 uFade; // from here up to there (pixels from below) the engraving runs out
 ${SHADE}
 ${ENGRAVE}
@@ -258,11 +255,11 @@ void main(){
 		float edge=min(vRun.x,vRun.y);
 		draw*=1.-line(edge,.012,fwidth(edge));
 	}
-	float g, near, lum=min(engraved(vWay,clamp(tone,0.,1.3)*uDawn,g,near),draw); // lines across the stone
+	float g, near, lum=min(engraved(vWay,clamp(tone,0.,1.3),g,near),draw); // lines across the stone
 	if(uFade.y>uFade.x){ // the lines get thinner until the paper is bare, as engravers let a picture end
 		float bare=smoothstep(uFade.x,uFade.y,gl_FragCoord.y), a=smoothstep(-near*1.6,near*1.6,bare*1.2-.1-g);
 		if(bare>=1.) discard;
-		lum=uNight>.5?min(lum,1.-a):max(lum,a);
+		lum=max(lum,a);
 	}
 	o=vec4(mix(INK,PAPER,lum),1.);
 }`;
@@ -270,14 +267,13 @@ void main(){
 const SHEET_VS = `${HEAD}
 layout(location=0) in vec4 aAt; // place on the sheet (shares of the half size), or direction of a corner
 layout(location=1) in vec2 aSide; // 0 front, 1 back, 2 edge; side of the edge
-uniform mat3 uTurnBy; uniform vec3 uPlace; uniform vec2 uHalf; uniform float uR, uThick, uCurve, uScale;
+uniform mat3 uTurnBy; uniform vec3 uPlace; uniform vec2 uHalf; uniform float uR, uThick, uScale;
 out vec2 vL; out vec3 vN, vP; out float vEdge; flat out float vSide;
 void main(){
 	vec3 p, n;
 	if(aSide.x<1.5){ float z=aSide.x<.5?1.:-1.; p=vec3(aAt.xy*uHalf,z*uThick*.5); n=vec3(0.,0.,z); }
 	else { p=vec3(aAt.xy*(uHalf-uR)+aAt.zw*uR,aSide.y*uThick*.5); n=vec3(aAt.zw,0.); }
 	vL=p.xy; vSide=aSide.x; vEdge=aSide.y;
-	if(abs(uCurve)>1e-4){ float a=p.x*uCurve, R=1./uCurve+p.z, s=sin(a), c=cos(a); p=vec3(R*s,p.y,R*c-1./uCurve); n=vec3(n.x*c+n.z*s,n.y,n.z*c-n.x*s); }
 	vN=uTurnBy*n; vP=uTurnBy*(p*uScale)+uPlace;
 	gl_Position=uCam*vec4(vP,1.);
 }`;
@@ -287,31 +283,41 @@ in vec2 vL; in vec3 vN, vP; in float vEdge; flat in float vSide;
 uniform sampler2D uUi, uArt; uniform sampler2DArray uScreens;
 uniform mat3 uTurnBy; uniform vec3 uEye; uniform float uThick, uScale;
 ${SHADE}
-uniform vec2 uHalf; uniform float uR, uCoin, uBlur;
-uniform vec4 uFace[2]; uniform vec2 uMode; // 0 app, 1 engraving on a round, 2 ink, 3 cut-out, 4 screen
+uniform vec2 uHalf; uniform float uR; uniform bool uPhone;
+uniform vec4 uFace[2]; uniform vec2 uMode; // 0 app, 3 cut-out, 4 screen
 ${PARTING}
 uniform int uGaps; uniform vec4 uGap[${GAPS}]; uniform float uFrom[${GAPS}]; // empty places on the screen
 out vec4 o;
 // Dark metal: two long lamps stand in it, and run along it as it turns
 float metal(vec3 n){ vec3 r=reflect(normalize(vP-uEye),n); return .07+.62*smoothstep(.62,.86,dot(r,LIGHT))+.3*smoothstep(.55,.8,dot(r,vec3(.8,-.1,.59))); }
+float round_(vec2 p,vec2 half_,float r){ vec2 q=abs(p)-half_+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
+// The back of the phone is engine-turned like the lid of a watch: scalloped rings go out from the coin, and as it turns
+// two gleams run round in them, where the cuts are wider. Pixels of the app, from the middle
+float turning(vec2 p,vec3 n){
+	vec2 v=p+vec2(0.,17.); float r=length(v), t=atan(v.y,v.x), way=r*(1.+.05*cos(28.*t))/9., px=max(fwidth(way),1e-3);
+	float wide=mix(.07,.27,.5+.5*cos(2.*t-9.*n.x+.8)), rings=mix(1.-smoothstep(wide-px*.7,wide+px*.7,abs(fract(way)-.5)),2.*wide,smoothstep(.35,.8,px));
+	float rim=round_(p,vec2(195.,422.),51.), eyes=round_(p-vec2(-135.,323.5),vec2(45.,83.5),45.), one=max(fwidth(rim),1e-3);
+	rings*=smoothstep(137.,138.5,r)*step(rim,-19.)*step(8.,eyes);
+	return max(rings,1.-smoothstep(.6,.6+one,abs(rim+15.)));
+}
 void main(){
 	vec3 n=normalize(vN); float light=dot(n,LIGHT);
-	if(vSide>1.5&&uCoin<0.){ // the band round the phone is round itself
+	if(vSide>1.5&&uPhone){ // the band round the phone is round itself
 		o=vec4(vec3(metal(normalize(n*sqrt(1.-.75*vEdge*vEdge)+uTurnBy[2]*vEdge*.86))),1.); return;
 	}
-	if(vSide>1.5){
-		float lum=uCoin>0.?smoothstep(.2,.32,abs(fract(atan(vL.y,vL.x)*14.)-.5)):0.;
-		vec3 c=mix(INK,PAPER,lum); if(uNight>.5&&uCoin<=0.) c=PAPER;
-		o=vec4(c,1.); return;
-	}
+	if(vSide>1.5){ o=vec4(INK,1.); return; }
 	bool back=vSide>.5; vec4 f=back?uFace[1]:uFace[0]; float mode=back?uMode.y:uMode.x;
 	vec2 uv=vL/uHalf*.5+.5; if(back) uv.x=1.-uv.x; uv.y=1.-uv.y;
 	vec2 at=f.xy+uv*f.zw; float crisp=max(1.,.8/(length(fwidth(at))*float(textureSize(uArt,0).x)));
 	if(mode>2.5&&mode<3.5){
-		vec2 t=texture(uArt,at,uBlur).rg; if(uBlur<.1) t=clamp((t-.5)*crisp+.5,0.,1.);
+		vec2 t=texture(uArt,at,-.4).rg; t=clamp((t-.5)*crisp+.5,0.,1.);
 		if(t.g<.004) discard;
-		float a=t.g*parted();
-		o=vec4(mix(INK,PAPER,clamp(t.r/max(t.g,.01),0.,1.))*a,a); return;
+		float lum=clamp(t.r/max(t.g,.01),0.,1.), a=t.g, bare=bared(gl_FragCoord.xy);
+		if(bare>0.){ // as an engraver lets a picture end: the strokes get thinner until they are gone
+			vec2 b=texture(uArt,at,1.).rg; lum=max(lum,smoothstep(0.,.3,bare*1.5+b.r/max(b.g,.05)-1.));
+			a*=1.-smoothstep(.9,1.,bare); // and the words show through
+		}
+		o=vec4(mix(INK,PAPER,lum)*a,a); return;
 	}
 	vec2 q=abs(vL)-uHalf+uR; float d=length(max(q,0.))+min(max(q.x,q.y),0.)-uR, px=max(fwidth(d),1e-4);
 	float a=1.-smoothstep(-px,0.,d); if(a<.004) discard;
@@ -323,7 +329,10 @@ void main(){
 		vec2 at=vec2(p.x/390.+.5,.5-p.y/844.), dx=dFdx(at), dy=dFdy(at);
 		vec2 e=abs(p)-vec2(144.,371.); float in0=length(max(e,0.))+min(max(e.x,e.y),0.)-51., w=max(fwidth(in0),1e-3);
 		float band=smoothstep(.35,.95,dot(reflect(normalize(vP-uEye),n),LIGHT)); // the lamp in the glass
-		if(back) c=textureGrad(uScreens,vec3(at,f.x),dx,dy).rgb*mix(.82,1.12,band);
+		if(back){
+			float cut=turning(p,n);
+			c=mix(textureGrad(uScreens,vec3(at,f.x),dx,dy).rgb*mix(.82,1.12,band),PAPER,cut);
+		}
 		else {
 			float x=at.x+(at.y*844.>50.?f.z:0.), next=step(1.,x); // the clock stays where it is
 			float shown=mix(f.x,f.y,next);
@@ -331,22 +340,19 @@ void main(){
 			for(int i=0;i<uGaps;i++) if(abs(uFrom[i]-shown)<.5){
 				vec2 g=abs(vec2(x-next-.5,.5-at.y)*vec2(390.,844.)-uGap[i].xy)-uGap[i].zw+6.;
 				float e=length(max(g,0.))+min(max(g.x,g.y),0.)-7.5;
-				c=mix(c,vec3(.955,.965,.96)-.05*smoothstep(-7.,0.,e),1.-smoothstep(-w,w,e));
+				vec3 ground=vec3(.955,.965,.96)-.05*smoothstep(-7.,0.,e); // an empty hollow
+				c=mix(c,ground,1.-smoothstep(-w,w,e));
 			}
 			c*=1.-.1*smoothstep(26.,0.,abs(x-1.)*390.)*step(.001,f.z)*(1.-next); // the next screen lies above
 			c*=mix(.95,1.,band);
 			c=mix(c,vec3(.043,.047,.047)+.05*band,smoothstep(-w,w,in0));
 		}
-		c*=1.-.24*shadow(vP,uThick*uScale);
+		c*=1.-.13*shadow(vP,uThick*uScale);
 		c=mix(c,vec3(metal(normalize(n+uTurnBy*vec3(normalize(vL),0.)))),smoothstep(-3.2,-2.2,d/uHalf.x*206.));
-	} else if(mode<.5){
-		c=texture(uUi,at,-.6).rgb; c*=mix(vec3(.93,.95,.94),vec3(1.),smoothstep(.45,.82,facing))*(1.-.3*shadow(vP,.12));
-		c=mix(c,INK,(1.-smoothstep(px*1.1,px*2.1,-d))*(uNight>.5?0.:.55));
-	} else if(mode<1.5){
-		float lum=clamp((texture(uArt,at,-.4).r-.5)*crisp+.5,0.,1.);
-		vec3 h=normalize(LIGHT+vec3(0.,0.,1.)); float glint=pow(max(dot(n,h),0.),60.);
-		c=mix(INK,PAPER,lum); c=mix(c,PAPER,.35*glint*(1.-lum)); c*=mix(vec3(.78,.86,.82),vec3(1.),smoothstep(.4,.8,facing));
-	} else c=uNight>.5?PAPER:INK;
+	} else {
+		c=texture(uUi,at,-.6).rgb; c*=mix(vec3(.93,.95,.94),vec3(1.),smoothstep(.45,.82,facing))*(1.-.16*shadow(vP,.12));
+		c=mix(c,INK,(1.-smoothstep(px*1.1,px*2.1,-d))*.55);
+	}
 	o=vec4(c*a,a);
 }`;
 
@@ -700,18 +706,14 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 	gl.enable(gl.BLEND);
 	gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-	const NONE: Rect = [0, 0, 0, 0];
 	const pictureOf = (f: Face): readonly [Rect, number] => {
-		if (f === 'ink') return [NONE, 2];
 		if ('ui' in f) return [f.ui, 0];
-		if ('art' in f) return [f.art, 1];
 		return [[f.screen, f.next ?? f.screen, f.slide ?? 0, 0], 4];
 	};
 
 	/** density: pixels of the canvas to one of the page. */
 	function draw(shot: Shot, density: number) {
 		const { width, height } = canvas;
-		const night = shot.night ? 1 : 0;
 		const { m, eye } = camera(shot, width / height);
 		gl.viewport(0, 0, width, height);
 		gl.clearColor(0, 0, 0, 0);
@@ -720,7 +722,6 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		// the stone
 		gl.useProgram(column.at);
 		gl.uniformMatrix4fv(column.u.uCam as WebGLUniformLocation, false, m);
-		gl.uniform1f(column.u.uNight as WebGLUniformLocation, night);
 		gl.uniform1f(column.u.uTurn as WebGLUniformLocation, shot.turn);
 		gl.uniform1f(column.u.uPitch as WebGLUniformLocation, stone.pitch);
 		gl.uniform1f(column.u.uRadius as WebGLUniformLocation, stone.radius);
@@ -731,7 +732,6 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			shot.fade[1] * height,
 		);
 		gl.uniform1f(column.u.uLayers as WebGLUniformLocation, sheets.bands.length);
-		gl.uniform1f(column.u.uDawn as WebGLUniformLocation, shot.dawn);
 		gl.uniform1i(column.u.uBand as WebGLUniformLocation, 2);
 		const line = Math.max(4.6, height / 330); // pixels to one engraved line, the same on the column and the statue
 		gl.uniform1f(column.u.uLine as WebGLUniformLocation, line);
@@ -743,13 +743,13 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			casting.flatMap((t) => [...of(t, t.size ?? 1)]);
 		const places = flat((t) => [...t.at, t.shade ?? 1]);
 		const turns = flat(turned);
-		const boxes = flat((t, k) => [(t.w / 2) * k, (t.h / 2) * k, t.r * k, t.bend ?? 0]);
+		const boxes = flat((t, k) => [(t.w / 2) * k, (t.h / 2) * k, t.r * k]);
 		const cast = ({ u }: Program) => {
 			gl.uniform1i(u.uCount as WebGLUniformLocation, casting.length);
 			if (!casting.length) return;
 			gl.uniform4fv(u.uAt as WebGLUniformLocation, places);
 			gl.uniformMatrix3fv(u.uRot as WebGLUniformLocation, false, turns);
-			gl.uniform4fv(u.uBox as WebGLUniformLocation, boxes);
+			gl.uniform3fv(u.uBox as WebGLUniformLocation, boxes);
 		};
 		cast(column);
 		gl.bindVertexArray(stoneMesh.vao);
@@ -761,7 +761,7 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			gl.uniform2f(u.uFade as WebGLUniformLocation, low * height, high * height);
 			const [wx, wy, ww, wh, room] = shot.words;
 			gl.uniform1f(u.uRoom as WebGLUniformLocation, ends ? room : 0);
-			gl.uniform1f(u.uBare as WebGLUniformLocation, ends ? 1 - shot.dawn : 0);
+			gl.uniform1f(u.uSoft as WebGLUniformLocation, 0.22 * height);
 			gl.uniform4f(
 				u.uWords as WebGLUniformLocation,
 				wx * width,
@@ -830,7 +830,6 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		const { u } = sheet;
 		gl.useProgram(sheet.at);
 		gl.uniformMatrix4fv(u.uCam as WebGLUniformLocation, false, m);
-		gl.uniform1f(u.uNight as WebGLUniformLocation, night);
 		gl.uniform1i(u.uUi as WebGLUniformLocation, 0);
 		gl.uniform1i(u.uArt as WebGLUniformLocation, 1);
 		gl.uniform1i(u.uScreens as WebGLUniformLocation, 3);
@@ -850,12 +849,10 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			gl.uniformMatrix3fv(u.uTurnBy as WebGLUniformLocation, false, turned(t));
 			gl.uniform3f(u.uPlace as WebGLUniformLocation, ...t.at);
 			gl.uniform2f(u.uHalf as WebGLUniformLocation, t.w / 2, t.h / 2);
-			gl.uniform1f(u.uCurve as WebGLUniformLocation, t.bend ?? 0);
 			gl.uniform1f(u.uScale as WebGLUniformLocation, t.size ?? 1);
 			if (t.kind === 'plate') {
 				gl.uniform1f(u.uR as WebGLUniformLocation, 0);
 				gl.uniform1f(u.uThick as WebGLUniformLocation, 0);
-				gl.uniform1f(u.uBlur as WebGLUniformLocation, (t.blur ?? 0) - 0.4);
 				gl.uniform2f(u.uMode as WebGLUniformLocation, 3, 3);
 				gl.uniform4fv(u.uFace as WebGLUniformLocation, [...t.art, ...t.art]);
 				part(u, t.ends);
@@ -868,8 +865,9 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			const [ba, bm] = pictureOf(t.back);
 			gl.uniform1f(u.uR as WebGLUniformLocation, t.r);
 			gl.uniform1f(u.uThick as WebGLUniformLocation, t.d);
-			gl.uniform1f(u.uCoin as WebGLUniformLocation, fm === 1 ? 1 : t.phone ? -1 : 0);
+			gl.uniform1i(u.uPhone as WebGLUniformLocation, t.phone ? 1 : 0);
 			gl.uniform2f(u.uMode as WebGLUniformLocation, fm, bm);
+			part(u, t.ends);
 			const gaps = (t.gone ?? []).slice(0, GAPS);
 			gl.uniform1i(u.uGaps as WebGLUniformLocation, gaps.length);
 			if (gaps.length) {

@@ -8,7 +8,7 @@ import { type FullLocale, LANGUAGES, localiseHref, PATHS, toGermanSlug } from '@
 import { pageMetadata } from '@/lib/page-metadata';
 import { schemaIds } from '@/lib/schema-ids';
 import DaySplit from './DaySplit';
-import { artOf, gutter, mono, TextPage, TopicCta, title } from './frame';
+import { artOf, gutter, Interlude, mono, TextPage, TopicCta, title } from './frame';
 import { glue, glueNumber } from './glue-number';
 import RentCalculator from './RentCalculator';
 import RotaGenerator from './RotaGenerator';
@@ -322,6 +322,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 			</ol>
 		</nav>
 	);
+	const middle = Math.ceil((t.sections.length + 1) / 2);
 	const section = ([heading, text]: Topic['sections'][number]) => {
 		// Only lines that all start with "1. " form a numbered list; otherwise it is a bullet list.
 		const lines = text.split('\n');
@@ -454,7 +455,9 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 				<div className={toolFirst || t.sections.length >= 4 ? 'mt-10 md:mt-16' : 'mt-20 md:mt-32'}>
 					{t.sections.slice(0, 1).map(section)}
 					{toolFirst && contents}
-					{t.sections.slice(1).map(section)}
+					{t.sections.slice(1, middle).map(section)}
+					{t.sections.length >= 4 && <Interlude after={artOf(deSlug)} />}
+					{t.sections.slice(middle).map(section)}
 				</div>
 
 				{t.faq && (
