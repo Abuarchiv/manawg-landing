@@ -274,7 +274,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			kind: 'rota-generator',
 			csv: '/en/cleaning-rota-template.csv',
 		},
-		updated: '2026-11-08',
+		updated: '2026-12-23',
 		published: '2026-10-29',
 		title: 'Roommate chore chart template: PDF & Excel, free | ManaWG',
 		description:
@@ -321,7 +321,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'When a sheet of paper is not enough',
-				'A printed plan does not rotate by itself and does not remind anyone. Someone who is away has to be swapped by hand. The [cleaning rota app](/cleaning-rota) from ManaWG sets up tasks with a rhythm, shows who is next, skips anyone who is away and sends a push reminder for tasks that are due. For that you create a flat, send the invite link and add the tasks, free and in the browser.',
+				'A printed plan does not rotate by itself and does not remind anyone. Someone who is away has to be swapped by hand. The [free cleaning rota app for flat shares](/free-cleaning-rota-app) from ManaWG sets up tasks with a rhythm, shows who is next, skips anyone who is away and sends a push reminder for tasks that are due. To use it together, create a flat, share its invite link and add the tasks; the app runs in the browser.',
 			],
 		],
 		tables: [
