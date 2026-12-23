@@ -62,36 +62,32 @@ export const pt: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'Abram app.manawg.com no Safari. No menu da página, toquem em “Partilhar”, deslizem pela lista e escolham “Adicionar ao ecrã principal”. Confirmem com “Adicionar”.',
+				steps: 'Safari: menu da página, “Partilhar”, “Adicionar ao ecrã principal”, “Adicionar”.',
 			},
 			{
 				name: 'Android',
-				steps:
-					'Abram app.manawg.com no Chrome. Toquem em “Mais”, depois em “Instalar e criar atalho” e confirmem com “Instalar”.',
+				steps: 'Chrome: “Mais”, “Instalar e criar atalho”, “Instalar”.',
 			},
 			{
 				name: 'Computador',
 				steps:
-					'No Chrome e no Edge, cliquem em “Instalar” na barra de endereço. No Safari, escolham “Ficheiro” e “Adicionar à Dock”.',
+					'Chrome e Edge: “Instalar” na barra de endereço. Safari: “Ficheiro”, “Adicionar à Dock”.',
 			},
 		],
 		open: 'Abrir o ManaWG',
-		scan: 'Ou leiam com o telemóvel',
-		codeAlt: 'Código QR: app.manawg.com',
 	},
 	faq: [
 		[
 			'Como iniciamos sessão?',
-			'Com a conta Google ou com um código enviado por e-mail. Quem recebeu um convite abre o link e inicia sessão aí.',
+			'Com a conta Google ou com um código por e-mail. Quem foi convidado entra pelo link.',
 		],
 		[
 			'Quanto custa o ManaWG?',
-			'O ManaWG é grátis, sem mensalidade e sem anúncios. O código-fonte é público e também podem pôr a app a correr num servidor próprio. A app só está em inglês, alemão e espanhol.',
+			'Nada, sem mensalidade e sem anúncios. O código é público e também podem usar um servidor próprio. A app só está em inglês, alemão e espanhol.',
 		],
 		[
 			'Como pagamos o que devemos?',
-			'Em dinheiro ou por transferência, fora da app. O ManaWG sugere quem paga quanto a quem, em euros, com o mínimo de pagamentos possível. Depois anotam o pagamento na app.',
+			'Em dinheiro ou por transferência. O ManaWG sugere quem paga quanto a quem, em euros, e depois anotam o pagamento.',
 		],
 	],
 	faqTitle: 'Perguntas frequentes',

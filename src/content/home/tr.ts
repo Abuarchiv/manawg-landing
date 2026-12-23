@@ -63,36 +63,31 @@ export const tr: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'app.manawg.com adresini Safari’de açın. Sayfa menüsünde “Paylaş”a dokunun, listede aşağı kaydırıp “Ana Ekrana Ekle”ye, ardından “Ekle”ye dokunun.',
+				steps: 'Safari: sayfa menüsü, “Paylaş”, “Ana Ekrana Ekle”, “Ekle”.',
 			},
 			{
 				name: 'Android',
-				steps:
-					'app.manawg.com adresini Chrome’da açın. “Diğer” menüsünde “Yükle ve kısayol oluştur”a, ardından “Yükle”ye dokunun.',
+				steps: 'Chrome: “Diğer”, “Yükle ve kısayol oluştur”, “Yükle”.',
 			},
 			{
 				name: 'Bilgisayar',
-				steps:
-					'Chrome’da ve Edge’de adres çubuğundaki “Yükle” düğmesine tıklayın. Safari’de “Dosya” menüsünden “Dock’a Ekle”yi seçin.',
+				steps: 'Chrome ve Edge: adres çubuğunda “Yükle”. Safari: “Dosya”, “Dock’a Ekle”.',
 			},
 		],
 		open: 'ManaWG’yi açın',
-		scan: 'Ya da telefonla tarayın',
-		codeAlt: 'QR kod: app.manawg.com',
 	},
 	faq: [
 		[
 			'Nasıl giriş yaparız?',
-			'Google hesabıyla ya da e-postayla gelen kodla. Davet edilenler davet bağlantısını açar ve oradan giriş yapar.',
+			'Google hesabıyla ya da e-postayla gelen kodla. Davetliler davet bağlantısından girer.',
 		],
 		[
 			'ManaWG’nin fiyatı ne?',
-			'ManaWG ücretsizdir, abonelik ve reklam yoktur. Kaynak kodu herkese açıktır, uygulamayı kendi sunucunuzda da çalıştırabilirsiniz. Uygulamanın dilleri şimdilik İngilizce, Almanca ve İspanyolca.',
+			'Ücretsiz, abonelik ve reklam yok. Kaynak kodu açık, kendi sunucunuzda da çalışır. Uygulama şimdilik yalnızca İngilizce, Almanca ve İspanyolca.',
 		],
 		[
 			'Borçlarımızı nasıl öderiz?',
-			'Nakit ya da havaleyle, uygulamanın dışında. ManaWG, en az sayıda ödemeyle kimin kime kaç euro ödeyeceğini önerir. Ödemeyi sonra uygulamaya girersiniz.',
+			'Nakit ya da havaleyle. ManaWG kimin kime kaç euro ödeyeceğini önerir, sonra ödemeyi girersiniz.',
 		],
 	],
 	faqTitle: 'Sık sorulan sorular',

@@ -25,10 +25,6 @@
 .art:not([src]) {
 	visibility: hidden;
 }
-/* The net draws them now (live.ts); they keep their place and tell it where they are */
-:global([data-net]) img[data-art] {
-	visibility: hidden;
-}
 /* Travels from its place to another one during a part of the pass */
 .fly {
 	--q: clamp(0, (var(--p, 0.5) - var(--a)) / var(--d), 1);
@@ -40,8 +36,8 @@
 }
 
 /* The opening. One drawing, cut into its motifs: each stands at its own edge of the window, so the
-   wreath fits every wide window without a cut and the white between them holds the name, the title, the
-   sentence, the button and the arrow. --v is a hundredth of the drawing's width (the drawing is 66.7 high),
+   wreath fits every wide window and the white between them holds the title, the sentence, the button and
+   the arrow. --v is a hundredth of the drawing's width (the drawing is 66.7 high),
    --u the measure of the type. */
 .hero {
 	position: relative;
@@ -97,21 +93,14 @@
 		mask-image: none;
 	}
 }
-/* A motif answers twice. It shifts after the pointer (--mx, --my from opening.ts), and while the opening leaves
-   the window it goes its own arc out of the way: first up or down with the page, then more and more aside. */
+/* A motif gives a little after the pointer (--mx, --my from opening.ts). */
 .piece {
-	--q: clamp(0, var(--p, 0.5) * 2 - 1, 1);
 	position: absolute;
 	width: calc(var(--w) * var(--v));
 	max-width: none;
 	height: auto;
 	user-select: none;
 	translate: calc(var(--mx, 0) * var(--d) * 1px) calc(var(--my, 0) * var(--d) * 1px);
-	transform: translate3d(
-		calc(var(--q) * (0.5 + 0.5 * var(--q)) * var(--ox) * 1vw),
-		calc(var(--q) * var(--oy) * 1svh),
-		0
-	);
 }
 /* A window nearly as high as wide: a smaller title leaves room for the motifs that stand beside it */
 @media (max-aspect-ratio: 23 / 20) {
@@ -123,10 +112,6 @@
 @media (max-height: 480px) {
 	.hero .scene {
 		--u: 0.84vw;
-	}
-	/* Zoomed to 400 percent it is narrow too, and the title must not end up as the smallest text */
-	.hero .title {
-		font-size: max(calc(4.5 * var(--u) * var(--fit)), min(22px * var(--fit), 11vw));
 	}
 	.hero .lead {
 		margin-inline: -3vw;
@@ -150,25 +135,23 @@
 .opening {
 	position: absolute;
 	top: calc((var(--ct) + 0.5) * var(--v));
-	bottom: calc((var(--cb) + 1.2) * var(--v));
-	left: calc(50% + var(--ax) * var(--v));
+	bottom: calc((var(--cb) + 3.2) * var(--v));
+	inset-inline: 0;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	width: calc(34 * var(--u));
-	translate: -50% 0;
 	text-align: center;
-	pointer-events: auto;
 }
 .opening > * {
 	flex-shrink: 0;
+	pointer-events: auto;
 }
 .brand {
 	display: flex;
 	align-items: center;
 	gap: 0.45em;
-	margin: 0 0 calc(1.2 * var(--u));
+	margin: 0 0 calc(1.6 * var(--u));
 	font-size: clamp(16px, calc(1.3 * var(--u)), 26px);
 	font-weight: 600;
 	letter-spacing: -0.02em;
@@ -181,38 +164,40 @@
 	background: currentColor;
 	mask: url(/manawg-mark-white-240.webp) center / contain no-repeat;
 }
+/* The floor of the size is for a page zoomed in */
 .title {
-	font-size: calc(4.5 * var(--u) * var(--fit));
-	line-height: 1;
+	font-size: max(calc(min(6.5 * var(--u), 6.6vw) * var(--fit)), min(28px * var(--fit), 9vw));
+	line-height: 0.88;
 	color: var(--ink);
 }
 .titleRow {
 	display: block;
 	white-space: nowrap;
 }
+/* The accents over Ó and Ł; the longest Polish word is wide and would reach the temple */
+.title:lang(pl) {
+	font-size: max(calc(min(5.8 * var(--u), 5.9vw) * var(--fit)), min(26px * var(--fit), 8vw));
+	line-height: 1;
+}
+/* The dot over a capital I and the hooks under S and C need the room between the rows */
+.title:lang(tr) {
+	line-height: 1.04;
+}
 /* The one sentence */
 .lead {
-	max-width: 23em;
-	margin: calc(1.1 * var(--u)) 0 calc(1.4 * var(--u));
-	font-size: clamp(15px, calc(1.2 * var(--u)), 36px);
-	line-height: 1.38;
+	max-width: 26em;
+	margin: 16px 0 18px;
+	font-size: 15px;
+	line-height: 1.35;
 	text-wrap: balance;
 }
 .lead span {
 	display: block;
 }
-/* In a wide window the button is measured like the plate around it, so it stays inside the clearing */
-@media (min-aspect-ratio: 4 / 5) {
-	.go {
-		height: clamp(44px, calc(4.3 * var(--u)), 84px);
-		padding-inline: clamp(18px, calc(2.1 * var(--u)), 44px);
-		font-size: clamp(17px, calc(1.05 * var(--u)), 24px);
-	}
-}
 /* Under the button an engraved arrow points on to the first plate. As the page opens it comes flying from
    above, strikes and quivers out around its tip; under the pointer it is drawn back a little. */
 .down {
-	margin-top: calc(1.5 * var(--u));
+	margin-top: 6px;
 	padding-inline: 16px;
 	/* The arrow comes from behind the button, not across the words above it */
 	clip-path: inset(-14px -100vw -300vh);
@@ -220,7 +205,7 @@
 .down img {
 	display: block;
 	width: auto;
-	height: clamp(88px, calc(8.8 * var(--u)), 160px);
+	height: clamp(60px, 8.5svh, 96px);
 	user-select: none;
 	transform-origin: 50% 100%;
 	transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
@@ -265,62 +250,59 @@
 .head {
 	display: flex;
 	flex-direction: column;
-	gap: calc(1.7 * var(--u));
+	gap: 20px;
 	padding: calc(6.5 * var(--u)) var(--margin) calc(3.4 * var(--u));
 }
-.title {
-	word-spacing: 0.07em;
-}
+/* 84px at 1440 wide, 100px at 1920, 49px on a phone */
 .line {
-	max-width: calc(70 * var(--u));
-	font-size: max(26px, calc(4.4 * var(--u))); /* the floor is for a page zoomed in */
+	max-width: 11em;
+	font-size: clamp(46px, calc(36px + 3.333vw), 120px);
 }
 /* The sentence of fact under a line: small, so that the line stays the only large thing beside the plate */
 .note {
-	max-width: 27em;
+	max-width: 26em;
 	margin: 0;
-	font-size: clamp(15px, calc(1.2 * var(--u)), 36px);
-	line-height: 1.4;
+	font-size: 15px;
+	line-height: 1.35;
 	text-wrap: balance;
 }
-/* The title stands in the sky of its plate */
-.sail .head {
-	position: absolute;
-	inset: 0 0 auto;
+/* One large statement on the margin, set in the text face. It starts below what hangs out of the
+   opening: the foot of the house reaches farthest, measured like the drawing */
+.statement {
+	padding: calc(17 * min(1vw, 1.5 * max(1svh, 5.6px)) + 48px) var(--margin) calc(5 * var(--u));
 }
-/* in two rows, clear of the lookout; and its text keeps clear of the gulls, however low the window is */
-.sail .line {
-	max-width: calc(46 * var(--u));
-}
-.sail .note {
-	max-width: calc(26 * var(--u));
+.statement p {
+	max-width: 22em;
+	margin: 0;
+	font-size: clamp(30px, 2.9vw, 44px);
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+	text-wrap: pretty;
 }
 @media (max-aspect-ratio: 4 / 5) {
+	.statement {
+		padding-block: 56px 32px;
+	}
+	.statement p {
+		font-size: clamp(24px, 6.6vw, 26px);
+	}
+	.brand {
+		margin-bottom: 20px;
+	}
 	.scene {
 		--f: var(--focus);
 		--u: calc(var(--narrow) * 1vw);
 	}
-	.sail .head {
-		position: static;
-	}
-
-	.sail .scene {
-		margin-top: calc(-10 * var(--u));
-	}
-	/* The same three steps as in the show and the questions: title, chapter or answer, text */
-	.line {
-		font-size: clamp(26px, 8.2vw, 60px);
-	}
-	.sail .line,
-	.sail .note {
-		max-width: 27em;
+	.note {
+		font-size: 14px;
 	}
 	/* A narrow window looks at half of the house and walks along it while it passes */
 	.walk {
 		--q: clamp(0, (var(--p, 0.5) - 0.25) * 2, 1);
 		transform: translate3d(calc((0.5 - var(--q)) * (var(--narrow) - 1) * 100vw), 0, 0);
 	}
-	/* The opening in a narrow window: name, title, sentence and button, then the upright plate; its empty sky
+	/* The opening in a narrow window: title, sentence and button, then the upright plate; its empty sky
 	   lies behind the button */
 	.hero .scene {
 		--u: 1vw;
@@ -334,23 +316,22 @@
 	.opening {
 		position: static;
 		order: -1;
-		display: flex;
-		width: auto;
-		padding: calc(var(--header-top) + 6px) var(--margin) 0;
-		translate: none;
+		padding: calc(var(--header-top) + 28px) var(--margin) 0;
 	}
-	.brand {
-		margin-bottom: 7vw;
-		font-size: clamp(16px, 4.2vw, 28px);
-	}
+	/* One word may take a row of its own; the longest one measures six ems */
 	.title {
-		/* The longer row of the title measures 7.5 em: it has to fit between the margins */
-		font-size: calc(min(11.6vw, 68px, (100vw - 2 * var(--margin)) / 7.6) * var(--fit));
-		word-spacing: normal;
+		font-size: calc(min(14.2vw, 84px) * var(--fit-word));
+	}
+	/* Ł and W are wide: the longest Polish word needs a smaller size */
+	.title:lang(pl) {
+		font-size: calc(min(12.4vw, 74px) * var(--fit-word));
+	}
+	.titleRow {
+		white-space: normal;
 	}
 	.lead {
-		margin: 5vw 0 6vw;
-		font-size: clamp(15px, 4vw, 26px);
+		margin: 18px 0 22px;
+		font-size: 14px;
 	}
 	.hero .scene {
 		--end: calc(125vw + 360px);

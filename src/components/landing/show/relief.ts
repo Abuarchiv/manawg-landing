@@ -47,8 +47,7 @@ float covered(vec2 uv,float layer){
 	return smoothstep(.5-edge,.5+edge,cover);
 }`;
 
-/** Vertex and fragment shader of the statue: head opens both, chunks brings the shadows, the engraved lines and the
- * parting. */
+/** Vertex and fragment shader of the statue: head opens both, chunks brings the engraved lines. */
 export const reliefShaders = (head: string, chunks: string): [string, string] => [
 	`${head}
 layout(location=0) in vec2 aUv;
@@ -85,7 +84,7 @@ void main(){
 	// ink or paper and there or not, cut with an edge one pixel soft, however close the drawing comes
 	float l=clamp(t.r/max(t.g,.01),0.,1.), lw=clamp(fwidth(l)*.6,.02,.5), there=clamp((t.g-.5)/max(fwidth(t.g),1e-3)+.5,0.,1.);
 	float round_=textureLod(uArt,at,2.6).g, rw=clamp(fwidth(round_)*.6,.004,.2);
-	float a=covered(vUv,uLayer)*there*parted();
+	float a=covered(vUv,uLayer)*there;
 	if(a<.004) discard;
 	// the lines of the drawing swell on the side turned away and get finer towards the light
 	float shade=smoothstep(.55,-.05,dot(normalize(vN),uLamp)), still=calm(p);
@@ -151,7 +150,7 @@ ${chunks}${OUTLINE}
 out vec4 o;
 void main(){
 	// what would be thinner than a burin cuts ends there, in a point
-	float a=clamp(vWide*.5-abs(vAcross)+.5,0.,1.)*smoothstep(.55*uFine,uFine,vWide)*parted();
+	float a=clamp(vWide*.5-abs(vAcross)+.5,0.,1.)*smoothstep(.55*uFine,uFine,vWide);
 	if(vLayer<1.5) a*=covered(vUv,vLayer)*smoothstep(.4,.6,texture(uArt,uRect.xy+vUv*uRect.zw).g);
 	if(a<.004) discard;
 	o=vec4(INK*a,a);
@@ -182,8 +181,7 @@ void main(){
 	float ink=max(rule(min(across-from,to-across),5.),max(rule(upper,4.5),rule(lower,top?4.:5.)));
 	// the side that comes into view is the dark one: close lines along the stone
 	if(side){ float g, near; engraved(vAt.y*uHalf.x*2./${W}.,1.,g,near); ink=max(ink,smoothstep(-near,near,g-.42)); }
-	float a=parted();
-	o=vec4(mix(PAPER,INK,ink)*a,a);
+	o=vec4(mix(PAPER,INK,ink),1.);
 }`,
 ];
 

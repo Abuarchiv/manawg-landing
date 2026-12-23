@@ -63,36 +63,32 @@ export const nl: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'Open app.manawg.com in Safari. Tik in het paginamenu op “Deel”, scrol omlaag en kies “Zet op beginscherm”. Tik daarna op “Voeg toe”.',
+				steps: 'Safari: paginamenu, “Deel”, “Zet op beginscherm”, “Voeg toe”.',
 			},
 			{
 				name: 'Android',
-				steps:
-					'Open app.manawg.com in Chrome. Tik op “Meer”, kies “Installeren en snelkoppeling maken” en bevestig met “Installeren”.',
+				steps: 'Chrome: “Meer”, “Installeren en snelkoppeling maken”, “Installeren”.',
 			},
 			{
 				name: 'Computer',
 				steps:
-					'In Chrome en Edge klikken jullie in de adresbalk op “Installeren”. In Safari kiezen jullie “Archief” en “Voeg toe aan Dock”.',
+					'Chrome en Edge: “Installeren” in de adresbalk. Safari: “Archief”, “Voeg toe aan Dock”.',
 			},
 		],
 		open: 'ManaWG openen',
-		scan: 'Of scan de code met de telefoon',
-		codeAlt: 'QR-code: app.manawg.com',
 	},
 	faq: [
 		[
 			'Hoe loggen we in?',
-			'Met Google of met een code die jullie per e-mail krijgen. Wie is uitgenodigd, opent de uitnodigingslink en logt daar in.',
+			'Met Google of met een code per e-mail. Wie is uitgenodigd, logt in via de link.',
 		],
 		[
 			'Wat kost ManaWG?',
-			'ManaWG is gratis, zonder abonnement en zonder reclame. De broncode is openbaar en jullie kunnen de app ook op een eigen server draaien. De app is alleen beschikbaar in het Engels, Duits en Spaans.',
+			'Niets, zonder abonnement en zonder reclame. De broncode is openbaar en een eigen server kan ook. De app is er alleen in het Engels, Duits en Spaans.',
 		],
 		[
 			'Hoe betalen we elkaar terug?',
-			'Contant of per overschrijving, buiten de app. ManaWG stelt voor wie hoeveel aan wie betaalt, in euro’s, met zo min mogelijk betalingen. Daarna voeren jullie de betaling in de app in.',
+			'Contant of per overschrijving. ManaWG stelt voor wie hoeveel aan wie betaalt, in euro’s, daarna voeren jullie de betaling in.',
 		],
 	],
 	faqTitle: 'Veelgestelde vragen',

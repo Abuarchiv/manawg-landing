@@ -63,36 +63,28 @@ export const pl: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'Otwórzcie app.manawg.com w Safari. W menu strony stuknijcie „Udostępnij”, przewińcie listę do „Dodaj do ekranu początkowego” i stuknijcie „Dodaj”.',
+				steps: 'Safari: menu strony, „Udostępnij”, „Dodaj do ekranu początkowego”, „Dodaj”.',
 			},
 			{
 				name: 'Android',
-				steps:
-					'Otwórzcie app.manawg.com w Chrome. Stuknijcie „Więcej”, wybierzcie „Zainstaluj i utwórz skrót”, a potem „Zainstaluj”.',
+				steps: 'Chrome: „Więcej”, „Zainstaluj i utwórz skrót”, „Zainstaluj”.',
 			},
 			{
 				name: 'Komputer',
-				steps:
-					'W Chrome i Edge kliknijcie przycisk instalacji na pasku adresu („Zainstaluj”). W Safari wybierzcie „Plik”, potem „Dodaj do Docka”.',
+				steps: 'Chrome i Edge: „Zainstaluj” na pasku adresu. Safari: „Plik”, „Dodaj do Docka”.',
 			},
 		],
 		open: 'Otwórzcie ManaWG',
-		scan: 'Albo zeskanujcie telefonem',
-		codeAlt: 'Kod QR: app.manawg.com',
 	},
 	faq: [
-		[
-			'Jak się logujemy?',
-			'Kontem Google albo kodem wysłanym e-mailem. Kto ma zaproszenie, otwiera link i tam się loguje.',
-		],
+		['Jak się logujemy?', 'Kontem Google albo kodem z e-maila. Zaproszeni logują się przez link.'],
 		[
 			'Ile kosztuje ManaWG?',
-			'Aplikacja jest darmowa, bez abonamentu i bez reklam. Kod źródłowy jest publiczny i możecie ją uruchomić także na własnym serwerze. Interfejs jest na razie tylko po angielsku, niemiecku i hiszpańsku.',
+			'Nic, bez abonamentu i bez reklam. Kod jest publiczny, można też użyć własnego serwera. Interfejs jest na razie tylko po angielsku, niemiecku i hiszpańsku.',
 		],
 		[
 			'Jak oddajemy sobie pieniądze?',
-			'Gotówką albo przelewem, poza aplikacją. ManaWG podpowiada, kto komu ile płaci w euro, tak żeby płatności było jak najmniej. Potem wpisujecie płatność w aplikacji.',
+			'Gotówką albo przelewem. ManaWG podpowiada, kto komu ile płaci w euro, potem wpisujecie płatność.',
 		],
 	],
 	faqTitle: 'Częste pytania',

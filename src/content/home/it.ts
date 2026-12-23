@@ -63,36 +63,29 @@ export const it: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'Aprite app.manawg.com in Safari. Toccate «Menu della pagina», poi «Condividi» e «Aggiungi alla schermata Home». Attivate «Apri come app web» e toccate «Aggiungi».',
+				steps: 'Safari: «Menu della pagina», «Condividi», «Aggiungi alla schermata Home».',
 			},
 			{
 				name: 'Android',
-				steps:
-					'Aprite app.manawg.com in Chrome. Toccate «Altro», poi «Installa e crea scorciatoia» e confermate con «Installa».',
+				steps: 'Chrome: «Altro», «Installa e crea scorciatoia», «Installa».',
 			},
 			{
 				name: 'Computer',
 				steps:
-					'In Chrome e Edge cliccate su «Installa» nella barra degli indirizzi. In Safari scegliete «File» e «Aggiungi al Dock».',
+					'Chrome e Edge: «Installa» nella barra degli indirizzi. Safari: «File», «Aggiungi al Dock».',
 			},
 		],
 		open: 'Apri ManaWG',
-		scan: 'Oppure inquadrate il codice con il telefono',
-		codeAlt: 'Codice QR: app.manawg.com',
 	},
 	faq: [
-		[
-			'Come si accede?',
-			'Con Google o con un codice ricevuto per e-mail. Chi ha un invito apre il link e accede da lì.',
-		],
+		['Come si accede?', 'Con Google o con un codice per e-mail. Chi è invitato accede dal link.'],
 		[
 			'Quanto costa ManaWG?',
-			'ManaWG è gratis, senza abbonamento e senza pubblicità. Il codice sorgente è pubblico e potete installare l’app anche su un vostro server. L’app è solo in inglese, tedesco e spagnolo.',
+			'Niente, senza abbonamento né pubblicità. Il codice è pubblico e potete usare un vostro server. L’app è solo in inglese, tedesco e spagnolo.',
 		],
 		[
 			'Come ci si rimborsa?',
-			'In contanti o con bonifico, fuori dall’app. ManaWG propone chi paga quanto a chi, in euro, con il minor numero di pagamenti. Poi inserite il pagamento nell’app.',
+			'In contanti o con bonifico. ManaWG propone chi paga quanto a chi, in euro, poi inserite il pagamento.',
 		],
 	],
 	faqTitle: 'Domande frequenti',

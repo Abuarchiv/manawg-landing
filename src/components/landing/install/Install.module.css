@@ -1,102 +1,74 @@
-/* On the phone: the button on the left, the sandal on the right, running off the edge of the window, and under both
-   the three ways side by side */
+/* The button and the three ways stand on the left margin; the sandal flies beside them and runs off the right edge
+   of the window. On a phone it lies between the title and the button, cut on both sides. */
 .install {
 	position: relative;
-	padding-bottom: calc(10 * var(--u));
+	padding-bottom: calc(6 * var(--u));
 	overflow-x: clip;
 }
+.plate {
+	--u: 1vw;
+	margin-left: 0;
+}
 .text {
+	position: absolute;
+	top: 0;
+	left: var(--margin);
 	display: flex;
 	flex-direction: column;
-	gap: calc(4 * var(--u));
-	width: calc(33 * var(--u));
-	min-height: calc(43 * var(--u));
-	margin-left: var(--margin);
+	align-items: flex-start;
+	gap: 40px;
+	width: min(19em, 25vw);
+	font-size: 15px;
 }
 .ways {
-	position: relative;
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: calc(5 * var(--u));
-	margin: 0 var(--margin);
+	gap: 24px;
+	margin: 0;
 }
 .name {
-	font-size: clamp(21px, calc(2.1 * var(--u)), 66px);
-	letter-spacing: -0.012em;
+	font-weight: 600;
+	font-size: 15px;
+	line-height: 1.35;
 }
 .steps {
-	max-width: 30em;
-	margin: calc(0.8 * var(--u)) 0 0;
-	font-size: clamp(14px, calc(1.12 * var(--u)), 34px);
-	line-height: 1.42;
+	max-width: 26em;
+	margin: 2px 0 0;
+	line-height: 1.35;
 	text-wrap: pretty;
 }
 .go {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: calc(3 * var(--u));
-}
-/* The code: for whoever reads this at a desk */
-.code {
-	display: flex;
-	align-items: center;
-	gap: calc(1.2 * var(--u));
-	white-space: nowrap;
-}
-.code img {
-	width: calc(6.4 * var(--u));
-	height: auto;
-	image-rendering: pixelated;
-}
-/* The code stays dark on light whatever colours the system forces, or no camera reads it */
-@media (forced-colors: active) {
-	.code img {
-		forced-color-adjust: none;
-		padding: 6px;
-		background: #fcfcfc;
-	}
-}
-.code p {
-	margin: 0;
-	font-size: clamp(15px, calc(0.9 * var(--u)), 26px);
-}
-.plate {
-	position: absolute;
-	top: 0;
-	left: 0;
-	margin-left: 0;
+	white-space: normal;
+	text-align: center;
 }
 
-@media (max-aspect-ratio: 4 / 5) {
+@media (max-aspect-ratio: 4 / 5), (max-width: 760px) {
 	.install {
-		display: flex;
-		flex-direction: column;
-		gap: calc(6 * var(--u));
+		padding-bottom: calc(8 * var(--u));
+	}
+	/* 143vw wide, moved left by 18vw: the herald and the wing tips leave the window */
+	.plate {
+		height: 95vw;
+	}
+	.plate img {
+		left: -18vw;
+		width: 143vw;
+		transform: none;
 	}
 	.text {
-		display: contents;
-	}
-	.go {
+		position: static;
+		gap: 32px;
+		width: auto;
+		margin-top: 16px;
 		margin-inline: var(--margin);
+		font-size: 14px;
 	}
 	.ways {
-		grid-template-columns: minmax(0, 1fr);
-		gap: calc(5 * var(--u));
-	}
-	.go {
-		order: 1;
+		gap: 20px;
 	}
 	.name {
-		font-size: min(calc(3.2 * var(--u)), 34px);
+		font-size: 14px;
 	}
-	.plate {
-		position: relative;
-		order: -1;
-		margin-left: calc(50% - var(--f) * var(--u));
-	}
-	/* On a phone the code would point at the phone itself, and nobody asks for the way onto a computer */
-	.code,
+	/* Nobody reads on a phone for the way onto a computer */
 	.ways > :last-child {
 		display: none;
 	}

@@ -63,36 +63,32 @@ export const de: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'Öffnet app.manawg.com in Safari. Tippt im Seitenmenü auf „Teilen“, dann auf „Mehr anzeigen“ und „Zum Home-Bildschirm“.',
+				steps: 'Safari: Seitenmenü, „Teilen“, „Mehr anzeigen“, „Zum Home-Bildschirm“.',
 			},
 			{
 				name: 'Android',
-				steps:
-					'Öffnet app.manawg.com in Chrome. Tippt im Menü auf „Installieren und Verknüpfung erstellen“ und bestätigt mit „Installieren“.',
+				steps: 'Chrome: Menü, „Installieren und Verknüpfung erstellen“, „Installieren“.',
 			},
 			{
 				name: 'Computer',
 				steps:
-					'In Chrome und Edge klickt ihr in der Adressleiste auf „Installieren“. In Safari wählt ihr „Ablage“ und „Zum Dock hinzufügen“.',
+					'Chrome und Edge: „Installieren“ in der Adressleiste. Safari: „Ablage“, „Zum Dock hinzufügen“.',
 			},
 		],
 		open: 'ManaWG öffnen',
-		scan: 'Oder mit dem Handy scannen',
-		codeAlt: 'QR-Code: app.manawg.com',
 	},
 	faq: [
 		[
 			'Wie melden wir uns an?',
-			'Mit Google oder mit einem Code, den ihr per E-Mail bekommt. Wer eingeladen ist, öffnet den Einladungslink und meldet sich dort an.',
+			'Mit Google oder mit einem Code per E-Mail. Eingeladene melden sich über den Einladungslink an.',
 		],
 		[
 			'Was kostet ManaWG?',
-			'ManaWG ist kostenlos, ohne Abo und ohne Werbung. Der Quellcode ist öffentlich, und ihr könnt die App auch auf einem eigenen Server betreiben.',
+			'Nichts, ohne Abo und ohne Werbung. Der Quellcode ist öffentlich, auch ein eigener Server geht.',
 		],
 		[
 			'Wie bezahlen wir unsere Schulden?',
-			'Bar oder per Überweisung, außerhalb der App. ManaWG schlägt vor, wer wem wie viel zahlt, mit möglichst wenigen Zahlungen. Danach tragt ihr die Zahlung in der App ein.',
+			'Bar oder per Überweisung. ManaWG schlägt vor, wer wem wie viel zahlt, danach tragt ihr die Zahlung ein.',
 		],
 	],
 	faqTitle: 'Häufige Fragen',

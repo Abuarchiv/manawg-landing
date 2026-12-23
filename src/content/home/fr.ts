@@ -63,36 +63,32 @@ export const fr: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'Ouvrez app.manawg.com dans Safari. Dans le menu de la page, touchez « Partager », faites défiler la liste, puis touchez « Sur l’écran d’accueil ».',
+				steps: 'Safari : menu de la page, « Partager », « Sur l’écran d’accueil ».',
 			},
 			{
 				name: 'Android',
-				steps:
-					'Ouvrez app.manawg.com dans Chrome. Touchez « Plus », puis « Installer et créer un raccourci » et confirmez avec « Installer ».',
+				steps: 'Chrome : « Plus », « Installer et créer un raccourci », « Installer ».',
 			},
 			{
 				name: 'Ordinateur',
 				steps:
-					'Dans Chrome et Edge, cliquez sur « Installer » dans la barre d’adresse. Dans Safari, choisissez « Fichier », puis « Ajouter au Dock ».',
+					'Chrome et Edge : « Installer » dans la barre d’adresse. Safari : « Fichier », « Ajouter au Dock ».',
 			},
 		],
 		open: 'Ouvrir ManaWG',
-		scan: 'Ou scannez avec votre téléphone',
-		codeAlt: 'Code QR : app.manawg.com',
 	},
 	faq: [
 		[
 			'Comment se connecter ?',
-			'Avec Google ou avec un code reçu par e-mail. Si vous êtes invités, ouvrez le lien d’invitation et connectez-vous à partir de là.',
+			'Avec Google ou avec un code reçu par e-mail. Sur invitation, connectez-vous depuis le lien.',
 		],
 		[
 			'Combien coûte ManaWG ?',
-			'ManaWG est gratuit, sans abonnement et sans pub. Le code source est public, et vous pouvez aussi héberger l’appli sur votre propre serveur. L’appli n’existe qu’en anglais, en allemand et en espagnol.',
+			'Rien, sans abonnement ni pub. Le code est public et vous pouvez l’héberger vous-mêmes. L’appli n’existe qu’en anglais, en allemand et en espagnol.',
 		],
 		[
 			'Comment se rembourser ?',
-			'En espèces ou par virement, en dehors de l’appli. ManaWG propose qui paie combien à qui, en euros, avec le moins de paiements possible. Vous notez ensuite le paiement dans l’appli.',
+			'En espèces ou par virement. ManaWG propose qui paie combien à qui, en euros, puis vous notez le paiement.',
 		],
 	],
 	faqTitle: 'Questions fréquentes',

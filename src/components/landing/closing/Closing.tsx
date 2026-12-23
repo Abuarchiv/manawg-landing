@@ -6,7 +6,7 @@ import { appUrl } from '@/lib/app-origin';
 import { fullLocale, homePath, LANGUAGES, LOCALES } from '@/lib/locale';
 import { useDict } from '../dict';
 import f from '../film/Film.module.css';
-import { Art } from '../film/parts';
+import { Art, fit } from '../film/parts';
 import s from './Closing.module.css';
 import { Questions } from './Questions';
 
@@ -35,12 +35,14 @@ export function Closing() {
 		<div data-closing="" className={s.closing}>
 			<Questions />
 
-			<div className={`${f.scene} ${s.nyx}`} data-p="" data-live="" style={scene(64, 50, 1.4)}>
-				<Art name="nyx" w={100} x={0} y={20} to={[0, 0]} span={[0, 0.5]} narrow={1.4} />
+			<div className={`${f.scene} ${s.nyx}`} data-p="" style={scene(64, 50, 1.4)}>
+				<Art name="nyx" w={100} x={0} y={3} to={[0, 0]} span={[0, 0.5]} narrow={1.4} />
 			</div>
 			<div className={`night ${s.night}`}>
 				<section id="bild-5" tabIndex={-1} className={s.finale}>
-					<h2 className={`display display--caps ${s.invite}`}>{finale.title.join(' ')}</h2>
+					<h2 className={`display display--caps ${s.invite}`} style={fit(7, ...finale.title)}>
+						{finale.title.join(' ')}
+					</h2>
 					<div className={s.go}>
 						<a href={appUrl(links.create)} data-cta="finale_create" className="btn btn--big">
 							{finale.create}
@@ -56,15 +58,17 @@ export function Closing() {
 							<span className="mark" />
 							ManaWG
 						</p>
-						<nav className={s.column} aria-label={footer.product}>
-							<a href="#fragen">{footer.questions}</a>
-							<SitePage href={links.guides}>{footer.guides}</SitePage>
-						</nav>
-						<nav className={s.column} aria-label={footer.account}>
-							<a href={appUrl(links.login)} data-cta="footer_login">
-								{footer.login}
-							</a>
-						</nav>
+						<div className={s.column}>
+							<nav className={s.column} aria-label={footer.product}>
+								<a href="#fragen">{footer.questions}</a>
+								<SitePage href={links.guides}>{footer.guides}</SitePage>
+							</nav>
+							<nav className={s.column} aria-label={footer.account}>
+								<a href={appUrl(links.login)} data-cta="footer_login">
+									{footer.login}
+								</a>
+							</nav>
+						</div>
 						<nav className={s.column} aria-label={footer.legal}>
 							<SitePage href={links.legalNotice}>{footer.legalNotice}</SitePage>
 							<SitePage href={links.privacy}>{footer.privacy}</SitePage>

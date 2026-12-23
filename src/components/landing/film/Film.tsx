@@ -7,14 +7,13 @@ import { Install } from '../install/Install';
 import { Show } from '../show/Show';
 import { drive } from './drive';
 import s from './Film.module.css';
-import { live } from './live';
 import { open } from './opening';
 import { Art, BLANK, fit, plate } from './parts';
 import { PLATES, type Plate } from './plates';
 
 // The home page: engraved plates printed large on the paper in one green ink, one after the other, each with a title and
-// a sentence. It stays day until the last plate, where the night is drawn up (closing/Closing.tsx). What is cloth, wing
-// or water in a plate stirs in the wind (live.ts). One scene stands still while the scroll plays it: the column with the
+// a sentence. It stays day until the last plate, where the night is drawn up (closing/Closing.tsx). The engravings
+// stand still while the page stands. One scene stands still while the scroll plays it: the column with the
 // phone (show/).
 
 declare global {
@@ -25,27 +24,18 @@ declare global {
 }
 
 /** One motif of the opening: its number (the picture is opening-<number>), left edge, top edge and width in
- *  hundredths of the drawing's width. The drawing is 100 wide and 66.7 high. The last three say how it answers:
- *  how many pixels it shifts after the pointer (the nearer it is meant to be, the more), and where it has gone
- *  when the opening has left the window, sideways in hundredths of the window's width and against the way of the
- *  page in hundredths of its height (negative: ahead of the page). */
-const MOTIFS: readonly (readonly [number, number, number, number, number, number, number])[] = [
-	[1, 0, 0, 19.53, 7, -24, 14], // the house
-	[2, 2.15, 43.75, 37.5, 15, -50, 4], // the procession
-	[3, 15.63, 19.92, 16.99, 4, -42, -18], // the sun
-	[4, 15.82, 33.79, 13.87, 9, -52, -4], // the shrub under it
-	[5, 15.6, 0, 25, 11, -46, -30], // the victory
-	[6, 41.21, -3, 33.59, 17, 0, -34], // the garland
-	[7, 39.1, 44.81, 29, 13, 0, 2], // the lemon tree
-	[8, 69.34, 13.67, 20.31, 8, 46, -24], // the ground under the horse
-	[9, 70.51, 0, 29.49, 11, 44, -32], // the winged horse
-	[10, 68.36, 39.65, 31.64, 16, 52, 4], // the ship
-	[11, 72.46, 16.02, 26.76, 12, 48, -14], // the eagle
-	[12, 72.85, 19.73, 27.15, 5, 34, 0], // the temple
+ *  hundredths of the drawing's width, and how many pixels it shifts after the pointer. The drawing is 100 wide and
+ *  66.7 high. The motifs overlap, a later one lies over an earlier one, and the window cuts the outer ones. */
+const MOTIFS: readonly (readonly [number, number, number, number, number])[] = [
+	[1, -7.5, -1.5, 29, 2], // the house
+	[6, 29, -4, 42, 3], // the garland
+	[12, 67, 12, 39.5, 2], // the temple
+	[8, 75, 12.8, 29, 2], // the ground under the horse
+	[9, 69, -2.5, 34, 3], // the winged horse
+	[10, 58.5, 35.5, 46, 4], // the ship
+	[2, -6, 47, 46, 4], // the procession
+	[7, 36, 54, 28, 3], // the lemon tree
 ];
-/** How far the axis of the title lies right of the middle of the drawing. */
-const AXIS = 2;
-
 /** The drawing laid out for the window: every motif stands at the edge it touched or lay closest to in the
  *  drawing, and those between the edges stay around the middle, so the drawing opens up in a window wider or
  *  higher than itself and is never cut. clear is the white that holds the title: under the motif that hangs
@@ -54,7 +44,7 @@ const { pieces, clear } = (() => {
 	const v = (n: number) => `calc(${+n.toFixed(2)} * var(--v))`;
 	let top = 0;
 	let foot = 0;
-	const pieces = MOTIFS.map(([n, x, y, w, d, ox, oy]) => {
+	const pieces = MOTIFS.map(([n, x, y, w, d]) => {
 		const name = `opening-${n}` as Plate;
 		const h = (w * PLATES[name][1]) / PLATES[name][0];
 		const [cx, cy] = [x + w / 2, y + h / 2];
@@ -70,8 +60,6 @@ const { pieces, clear } = (() => {
 		const at: Record<string, string | number> = {
 			'--w': w,
 			'--d': d,
-			'--ox': ox,
-			'--oy': oy,
 			...(side === 'left'
 				? { left: out(x < 1, x) }
 				: side === 'right'
@@ -85,7 +73,7 @@ const { pieces, clear } = (() => {
 		};
 		return { name, w, at: at as CSSProperties };
 	});
-	const clear = { '--ax': AXIS, '--ct': +top.toFixed(2), '--cb': +foot.toFixed(2) };
+	const clear = { '--ct': +top.toFixed(2), '--cb': +foot.toFixed(2) };
 	return { pieces, clear: clear as CSSProperties };
 })();
 
@@ -118,6 +106,16 @@ function Head({ title, text }: { title: string; text: string }) {
 	);
 }
 
+/** The first picture is introduced by one large statement instead; its title is only read out. */
+function Statement({ title, text }: { title: string; text: string }) {
+	return (
+		<div className={s.statement}>
+			<h2 className="sr-only">{title}</h2>
+			<p>{text}</p>
+		</div>
+	);
+}
+
 /** A click on the arrow: it is drawn back and shoots down out of the window; then the click is let through to
  *  the scroll (core/scroll.ts), and the page follows it. It is back in its place once the opening is gone. */
 const shoot = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -144,11 +142,7 @@ export function Film() {
 	const root = useRef<HTMLDivElement>(null);
 	useEffect(() => {
 		const page = root.current?.closest('#final') as HTMLElement;
-		const stops = [
-			drive(page),
-			live(page),
-			open(page.querySelector(`.${s.wreath}`) as HTMLElement),
-		];
+		const stops = [drive(page), open(page.querySelector(`.${s.wreath}`) as HTMLElement)];
 		if (new URLSearchParams(location.search).get('qa') === '1') window.__landing = { ready: true };
 		return () => {
 			for (const stop of stops) stop();
@@ -171,14 +165,21 @@ export function Film() {
 	// One sentence to a line
 	const sentences = hero.sub.match(/[^.]+\.\s*/g) ?? [hero.sub];
 
+	// A narrow window breaks the title between words, but never after an article or a short word that leads
+	// to the next one; there the longest piece, or most of the longest row, sets the size
+	const rows = hero.title.map((row) =>
+		row.trim().replace(/(?<=^| )(Die|The|De|La|A|a|el|la|pour|per|Ev|için) /g, '$1\u00a0'),
+	);
+	const words = rows.flatMap((row) => row.split(' '));
+
 	return (
 		<div ref={root} className={s.film}>
 			{/* The opening: the motifs of one drawing stand along the edges of the window, the title in the white
-			    between them. They are printed outwards from the title as the page opens, shift after the pointer and
-			    part like a curtain as the page is scrolled. A narrow window shows one upright plate instead. */}
+			    between them. They are printed outwards from the title as the page opens, give a little after the
+			    pointer and leave with the page as one picture. A narrow window shows one upright plate instead. */}
 			<section id="film" data-sec="film" tabIndex={-1} className={s.hero}>
 				<div className={s.scene} data-p="" style={{ ...scene(66.7), ...clear }}>
-					<div className={s.wreath} style={screen} data-live="late">
+					<div className={s.wreath} style={screen}>
 						{pieces.map(({ name, w, at }) => (
 							<picture key={name}>
 								<source media="(max-aspect-ratio: 4/5)" srcSet={BLANK} />
@@ -198,7 +199,7 @@ export function Film() {
 							</picture>
 						))}
 					</div>
-					<picture className={s.garden} style={screen} data-live="late">
+					<picture className={s.garden} style={screen}>
 						<source media="(min-aspect-ratio: 4/5)" srcSet={BLANK} />
 						<img
 							src={plate('garden')}
@@ -220,12 +221,21 @@ export function Film() {
 						</p>
 						<h1
 							className={`display display--caps ${s.title}`}
-							style={fit(11, ...hero.title)}
+							style={
+								{
+									...fit(14, ...hero.title),
+									'--fit-word': Math.min(
+										1,
+										10.6 /
+											Math.max(...words.map((w) => w.length), ...rows.map((r) => r.length * 0.8)),
+									),
+								} as CSSProperties
+							}
 							aria-label={`ManaWG. ${hero.title.join('')}`}
 						>
-							{hero.title.map((row) => (
+							{rows.map((row) => (
 								<span key={row} className={s.titleRow}>
-									{row.trim()}
+									{row}
 								</span>
 							))}
 						</h1>
@@ -257,9 +267,9 @@ export function Film() {
 
 			{/* The kitchen of the gods: the table on the clouds, and a rope ladder down from it */}
 			<section id="bild-1" tabIndex={-1} className={s.act}>
-				<Head {...film.banquet} />
-				<div className={s.scene} data-p="" data-live="" style={scene(70, 50, 1.3)}>
-					<Art held={!opened} name="banquet" w={104} x={-2} y={0} narrow={1.3} />
+				<Statement {...film.banquet} />
+				<div className={s.scene} data-p="" style={scene(75, 50, 1.3)}>
+					<Art held={!opened} name="banquet" w={112} x={-6} y={0} narrow={1.3} />
 				</div>
 			</section>
 
@@ -269,11 +279,11 @@ export function Film() {
 			</section>
 
 			{/* The move: the ship with the whole household, and in the sky over its bow what comes along */}
-			<section id="bild-3" tabIndex={-1} className={`${s.act} ${s.sail}`}>
+			<section id="bild-3" tabIndex={-1} className={s.act}>
 				<Head {...film.ship} />
-				<div className={s.scene} data-p="" data-live="" style={scene(68, 60, 1.5)}>
+				<div className={s.scene} data-p="" style={scene(68, 60, 1.5)}>
 					<Art name="wave-1" w={104} x={-2} y={51.5} narrow={1.5} />
-					<Art name="ship" w={70} x={18} y={14} to={[34, 14]} span={[0.1, 0.8]} narrow={1.5} />
+					<Art name="ship" w={94} x={10} y={2} to={[18, 2]} span={[0.1, 0.8]} narrow={1.5} />
 					<Art name="wave-2" w={104} x={-2} y={54.5} narrow={1.5} />
 				</div>
 			</section>
@@ -281,8 +291,8 @@ export function Film() {
 			{/* The house, cut open. A narrow window walks along it */}
 			<section id="bild-4" tabIndex={-1} className={s.act}>
 				<Head {...film.house} />
-				<div className={`${s.scene} ${s.walk}`} data-p="" style={scene(66.7, 50, 2)}>
-					<Art name="house" w={96} x={2} y={0} narrow={2} />
+				<div className={`${s.scene} ${s.walk}`} data-p="" style={scene(78, 50, 2)}>
+					<Art name="house" w={118} x={-9} y={0} narrow={2} />
 				</div>
 			</section>
 

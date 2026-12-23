@@ -63,36 +63,31 @@ export const en: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'Open app.manawg.com in Safari. In the page menu tap “Share”, then “View More” and “Add to Home Screen”.',
+				steps: 'Safari: page menu, “Share”, “View More”, “Add to Home Screen”.',
 			},
 			{
 				name: 'Android',
-				steps:
-					'Open app.manawg.com in Chrome. In the menu tap “Install and create shortcut” and confirm with “Install”.',
+				steps: 'Chrome: menu, “Install and create shortcut”, “Install”.',
 			},
 			{
 				name: 'Computer',
-				steps:
-					'In Chrome and Edge, click “Install” in the address bar. In Safari, choose “File” and “Add to Dock”.',
+				steps: 'Chrome and Edge: “Install” in the address bar. Safari: “File”, “Add to Dock”.',
 			},
 		],
 		open: 'Open ManaWG',
-		scan: 'Or scan with your phone',
-		codeAlt: 'QR code: app.manawg.com',
 	},
 	faq: [
 		[
 			'How do we sign in?',
-			'With Google or with a code sent to you by email. If you were invited, open the invite link and sign in there.',
+			'With Google or with a code by email. If you were invited, sign in through the invite link.',
 		],
 		[
 			'What does ManaWG cost?',
-			'ManaWG is free, with no subscription and no ads. The source code is public, and you can also run the app on your own server.',
+			'Nothing, with no subscription and no ads. The source code is public, and you can run your own server.',
 		],
 		[
 			'How do we pay each other back?',
-			'In cash or by bank transfer, outside the app. ManaWG suggests who pays whom how much in euros, with as few payments as possible. You then record the payment in the app.',
+			'In cash or by bank transfer. ManaWG suggests who pays whom how much in euros, then you record the payment.',
 		],
 	],
 	faqTitle: 'Common questions',

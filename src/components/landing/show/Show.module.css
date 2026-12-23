@@ -1,6 +1,6 @@
 /* The way down the column: a tall stretch of page with one window standing in it. */
 .way {
-	height: 830svh; /* 31svh of them hold the statue while she turns (scene.ts) */
+	height: 540svh;
 	contain: layout;
 }
 .stage {
@@ -20,78 +20,67 @@
 	pointer-events: none;
 }
 
-/* The words stand beside the column, left and right by turns; each rolls in from below and out above */
+/* The words stand left of the column, one at a time */
 .fact {
-	--roll: 1;
-	--pace: 0.7s;
 	position: absolute;
+	z-index: 2;
 	left: var(--margin);
 	top: 50%;
-	width: calc(29 * var(--u));
+	width: 34vw;
 	transform: translateY(-50%);
+	opacity: 0;
+	transition: opacity 0.16s linear;
 }
-.fact[data-fact="right"] {
-	left: auto;
-	right: var(--margin);
-	width: max-content;
-	min-width: calc(31 * var(--u));
-}
-.fact h2,
-.fact p {
-	overflow-x: visible;
-	overflow-y: clip;
-	margin: 0;
-}
-.fact span {
-	display: block;
-	transform: translateY(calc(var(--roll) * 104%));
-	transition: transform var(--pace) cubic-bezier(0.3, 0, 0.1, 1);
-}
-.fact p span {
-	transition-delay: calc(var(--pace) / 14);
-}
-/* A word that was scrolled past changes sides unseen */
-.fact[data-leap] span {
-	transition: none;
+.fact[data-on] {
+	opacity: 1;
+	transition: opacity 0.36s linear 0.16s;
 }
 .fact h2 {
+	margin: 0;
 	font-family: var(--font-display);
-	font-size: calc(max(22px, 4.4 * var(--u)) * var(--fit));
+	font-size: calc(clamp(44px, min(4.8vw, 10.4svh), 96px) * var(--fit));
 	font-weight: 400;
-	line-height: 1.12;
-	letter-spacing: -0.02em;
-	white-space: nowrap;
+	line-height: 0.92;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
 }
 .fact p {
-	max-width: 21em;
-	margin-top: calc(1.4 * var(--u));
-	font-size: clamp(15px, calc(1.2 * var(--u)), 36px);
-	line-height: 1.42;
+	max-width: 26em;
+	margin: 20px 0 0;
+	font-size: 15px;
+	line-height: 1.35;
 	text-wrap: pretty;
+}
+.stage[data-jump] .fact {
+	transition: none;
+}
+.sheet {
+	display: none;
 }
 
 @media (max-aspect-ratio: 6 / 5) {
-	.way {
-		height: 775svh;
-	}
-	.fact,
-	.fact[data-fact="right"] {
+	.fact {
 		top: calc(var(--header-top) + 54px);
-		left: var(--margin);
 		right: var(--margin);
 		width: auto;
 		transform: none;
 	}
 	.fact h2 {
-		font-size: calc(
-			min(10vw, 64px) *
-			min(1, var(--fit) * 1.36)
-		); /* the whole width: room for 19 letters */
+		font-size: calc(min(12.2vw, 72px) * var(--fit));
 	}
 	.fact p {
-		max-width: 27em;
 		margin-top: 10px;
-		font-size: clamp(16px, 2.5vw, 22px);
+		font-size: 14px;
+	}
+	/* The words stand on paper that runs out over the column */
+	.sheet {
+		display: block;
+		position: absolute;
+		z-index: 1;
+		inset: 0 0 auto;
+		height: var(--cut, 0px);
+		background: linear-gradient(var(--paper) calc(100% - 48px), transparent);
+		opacity: var(--paper-in, 0);
 	}
 }
 
@@ -102,7 +91,7 @@
 .way[data-still] .stage {
 	position: static;
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: calc(4 * var(--u)) var(--margin);
 	height: auto;
 	padding: 0 var(--margin) calc(7 * var(--u));
@@ -121,16 +110,10 @@
 	aspect-ratio: 16 / 9;
 }
 .way[data-still] .fact {
-	--roll: 0;
 	position: static;
 	width: auto;
-	min-width: 0;
 	transform: none;
-}
-@media (min-aspect-ratio: 6 / 5) {
-	.way[data-still] .fact h2 {
-		font-size: calc(3.4 * var(--u) * var(--fit)); /* a third of the page: room for 16 letters */
-	}
+	opacity: 1;
 }
 @media (max-aspect-ratio: 6 / 5) {
 	.way[data-still] .stage {
