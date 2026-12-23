@@ -270,7 +270,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			kind: 'rota-generator',
 			csv: '/putzplan-vorlage.csv',
 		},
-		updated: '2026-12-22',
+		updated: '2026-12-23',
 		published: '2026-10-11',
 		title: 'WG-Putzplan-Vorlage: PDF & Excel, 2 bis 5 Personen | ManaWG',
 		description:
@@ -317,7 +317,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Wann der Zettel nicht reicht',
-				'Ein ausgedruckter Plan rotiert nicht von selbst und erinnert niemanden. Ist jemand verreist, tauscht ihr von Hand. Die [WG-Putzplan-App](/putzplan) von ManaWG legt Aufgaben mit Rhythmus an, zeigt, wer als Nächstes dran ist, überspringt Abwesende und erinnert per Push an fällige Aufgaben. Dafür erstellt ihr eine WG, schickt den Einladungslink und legt die Aufgaben an, kostenlos und im Browser.',
+				'Ein ausgedruckter Plan rotiert nicht von selbst und erinnert niemanden. Ist jemand verreist, tauscht ihr von Hand. Die [kostenlose Putzplan-App für die WG](/putzplan-wg-app-kostenlos) von ManaWG legt Aufgaben mit Rhythmus an, zeigt, wer als Nächstes dran ist, überspringt Abwesende und erinnert per Push an fällige Aufgaben. Für die gemeinsame Nutzung erstellt ihr eine WG, verschickt den Einladungslink und legt Aufgaben an; die App läuft im Browser.',
 			],
 		],
 		tables: [
