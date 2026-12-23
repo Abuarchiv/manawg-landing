@@ -22,10 +22,6 @@ export const it: HomeCopy = {
 			title: 'Come funziona ManaWG',
 			text: 'Una persona crea la casa e invia un link d’invito. Poi tutti vedono e modificano le stesse spese, la stessa lista della spesa e gli stessi compiti.',
 		},
-		house: {
-			title: 'Dividere affitto e spese',
-			text: 'In parti uguali, per quote o con importi fissi. Per esempio, la stanza più grande può pagare un affitto più alto.',
-		},
 		ship: {
 			title: 'Importare spese da altre app',
 			text: 'Esportate i vostri dati da Splitwise, Splid o Settle Up come file CSV e caricatelo in ManaWG.',
@@ -34,7 +30,7 @@ export const it: HomeCopy = {
 	show: [
 		{
 			name: 'Spese',
-			text: 'Inserite chi ha pagato cosa. ManaWG calcola chi deve quanto a chi. Le spese fisse, come l’affitto, vengono aggiunte ogni mese.',
+			text: 'Inserite chi ha pagato cosa e dividete in parti uguali, per quote o con importi fissi. ManaWG calcola chi deve quanto a chi e aggiunge ogni mese le spese fisse, come l’affitto.',
 		},
 		{
 			name: 'Lista della spesa',

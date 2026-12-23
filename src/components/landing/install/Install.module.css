@@ -25,6 +25,9 @@
 	gap: 24px;
 	margin: 0;
 }
+.way {
+	padding-top: 14px;
+}
 .name {
 	font-weight: 600;
 	font-size: 15px;

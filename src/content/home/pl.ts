@@ -22,10 +22,6 @@ export const pl: HomeCopy = {
 			title: 'Jak działa ManaWG',
 			text: 'Jedna osoba tworzy mieszkanie i wysyła link z zaproszeniem. Potem wszyscy widzą i edytują te same wydatki, zakupy i obowiązki.',
 		},
-		house: {
-			title: 'Podział czynszu i kosztów',
-			text: 'Po równo, według udziałów albo ustalonych kwot. Na przykład za większy pokój można płacić wyższy czynsz.',
-		},
 		ship: {
 			title: 'Import wydatków z innych aplikacji',
 			text: 'Wyeksportujcie dane ze Splitwise, Splid albo Settle Up jako plik CSV i wgrajcie go do ManaWG.',
@@ -34,7 +30,7 @@ export const pl: HomeCopy = {
 	show: [
 		{
 			name: 'Wydatki',
-			text: 'Wpisujecie, kto za co zapłacił. ManaWG oblicza, kto komu ile jest winien. Stałe koszty, na przykład czynsz, dodaje co miesiąc.',
+			text: 'Wpisujecie, kto za co zapłacił, i dzielicie po równo, według udziałów albo ustalonych kwot. ManaWG oblicza, kto komu ile jest winien, i co miesiąc dodaje stałe koszty, na przykład czynsz.',
 		},
 		{
 			name: 'Lista zakupów',

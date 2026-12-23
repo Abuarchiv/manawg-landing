@@ -24,14 +24,20 @@ export function Install() {
 				<Art name="sandal" w={PLATE} x={36} y={0} to={[28, 0]} span={[0.05, 0.42]} narrow={1.7} />
 			</div>
 			<div className={s.text}>
-				<a href={appUrl(links.open)} data-cta="install_open" className={`btn btn--big ${s.go}`}>
-					{install.open}
-				</a>
+				<div data-reveal="87" data-cue="rise">
+					<a href={appUrl(links.open)} data-cta="install_open" className={`btn btn--big ${s.go}`}>
+						{install.open}
+					</a>
+				</div>
 				<dl className={s.ways}>
 					{install.ways.map((way) => (
-						<div key={way.name}>
-							<dt className={s.name}>{way.name}</dt>
-							<dd className={s.steps}>{way.steps}</dd>
+						<div key={way.name} className={s.way} data-reveal="87" data-cue="rule">
+							<dt className={s.name} data-cue="rise">
+								{way.name}
+							</dt>
+							<dd className={s.steps} data-cue="rise" style={{ '--d': '0.15s' } as CSSProperties}>
+								{way.steps}
+							</dd>
 						</div>
 					))}
 				</dl>

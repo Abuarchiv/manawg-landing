@@ -22,10 +22,6 @@ export const tr: HomeCopy = {
 			title: 'ManaWG nasıl çalışır?',
 			text: 'Bir kişi ortak evi kurar ve davet bağlantısını gönderir. Ardından herkes aynı giderleri, alışveriş listesini ve görevleri görür ve düzenler.',
 		},
-		house: {
-			title: 'Kirayı ve giderleri bölüşün',
-			text: 'Eşit olarak, paya göre ya da sabit tutarlarla. Örneğin büyük odada kalan daha fazla kira ödeyebilir.',
-		},
 		ship: {
 			title: 'Diğer uygulamalardan gider aktarın',
 			text: 'Verilerinizi Splitwise, Splid veya Settle Up’tan CSV dosyası olarak dışa aktarın ve ManaWG’ye yükleyin.',
@@ -34,7 +30,7 @@ export const tr: HomeCopy = {
 	show: [
 		{
 			name: 'Giderler',
-			text: 'Kimin ne ödediğini girin. ManaWG kimin kime ne kadar borcu olduğunu hesaplar. Kira gibi sabit giderler her ay otomatik eklenir.',
+			text: 'Kimin ne ödediğini girin ve eşit olarak, paya göre ya da sabit tutarlarla bölüşün. ManaWG kimin kime ne kadar borcu olduğunu hesaplar ve kira gibi sabit giderleri her ay otomatik ekler.',
 		},
 		{
 			name: 'Alışveriş listesi',

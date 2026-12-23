@@ -1,5 +1,7 @@
 'use client';
 
+import type { CSSProperties } from 'react';
+import { Split } from '../core/Split';
 import { useDict } from '../dict';
 import { plate } from '../film/parts';
 import { PLATES } from '../film/plates';
@@ -21,14 +23,16 @@ export function Questions() {
 			className={s.questions}
 		>
 			<div className={s.text}>
-				<h2 id="faq-title" className={`display ${s.title}`}>
-					{faqTitle}
+				<h2 id="faq-title" className={`display ${s.title}`} data-reveal="" data-cue="letters">
+					<Split text={faqTitle} by="letter" />
 				</h2>
 				<div className={s.list}>
 					{faq.map(([question, answer]) => (
-						<div key={question}>
-							<h3>{question}</h3>
-							<p>{answer}</p>
+						<div key={question} className={s.row} data-reveal="80" data-cue="rule">
+							<h3 data-cue="rise">{question}</h3>
+							<p data-cue="rise" style={{ '--d': '0.15s' } as CSSProperties}>
+								{answer}
+							</p>
 						</div>
 					))}
 				</div>

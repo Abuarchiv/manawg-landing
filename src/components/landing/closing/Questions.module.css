@@ -21,6 +21,9 @@
 	gap: clamp(40px, 11svh, 140px);
 	margin-top: clamp(48px, 11svh, 140px);
 }
+.row {
+	padding-top: 18px;
+}
 .list h3 {
 	max-width: 16em;
 	margin: 0;

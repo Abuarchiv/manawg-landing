@@ -22,10 +22,6 @@ export const es: HomeCopy = {
 			title: 'Cómo funciona ManaWG',
 			text: 'Una persona crea el piso y envía un enlace de invitación. Después, todos ven y editan los mismos gastos, la misma lista de la compra y las mismas tareas.',
 		},
-		house: {
-			title: 'Repartir el alquiler y los gastos',
-			text: 'A partes iguales, por partes o con importes fijos. Por ejemplo, la habitación más grande puede pagar más alquiler.',
-		},
 		ship: {
 			title: 'Importar gastos de otras apps',
 			text: 'Exportad vuestros datos de Splitwise, Splid o Settle Up como archivo CSV y subidlos a ManaWG.',
@@ -34,7 +30,7 @@ export const es: HomeCopy = {
 	show: [
 		{
 			name: 'Gastos',
-			text: 'Apuntad quién ha pagado qué. ManaWG calcula quién debe cuánto a quién. Los gastos fijos, como el alquiler, se añaden cada mes.',
+			text: 'Apuntad quién ha pagado qué y repartidlo a partes iguales, por partes o con importes fijos. ManaWG calcula quién debe cuánto a quién y añade cada mes los gastos fijos, como el alquiler.',
 		},
 		{
 			name: 'Lista de la compra',

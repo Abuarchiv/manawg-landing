@@ -22,10 +22,6 @@ export const nl: HomeCopy = {
 			title: 'Zo werkt ManaWG',
 			text: 'Eén persoon maakt het huis aan en stuurt een uitnodigingslink. Daarna ziet en bewerkt iedereen dezelfde uitgaven, boodschappen en taken.',
 		},
-		house: {
-			title: 'Huur en kosten verdelen',
-			text: 'In gelijke delen, naar aandeel of met vaste bedragen. Zo kan de grootste kamer bijvoorbeeld meer huur betalen.',
-		},
 		ship: {
 			title: 'Uitgaven uit andere apps importeren',
 			text: 'Exporteer jullie gegevens uit Splitwise, Splid of Settle Up als CSV-bestand en upload dat in ManaWG.',
@@ -34,7 +30,7 @@ export const nl: HomeCopy = {
 	show: [
 		{
 			name: 'Uitgaven',
-			text: 'Voer in wie wat heeft betaald. ManaWG berekent wie wie hoeveel schuldig is. Vaste lasten zoals de huur komen er elke maand bij.',
+			text: 'Voer in wie wat heeft betaald en verdeel in gelijke delen, naar aandeel of met vaste bedragen. ManaWG berekent wie wie hoeveel schuldig is en boekt vaste lasten zoals de huur elke maand.',
 		},
 		{
 			name: 'Boodschappenlijst',

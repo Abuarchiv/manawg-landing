@@ -22,10 +22,6 @@ export const fr: HomeCopy = {
 			title: 'Comment fonctionne ManaWG',
 			text: 'Une personne crée la coloc et envoie un lien d’invitation. Ensuite, tout le monde voit et modifie les mêmes dépenses, les mêmes courses et les mêmes tâches.',
 		},
-		house: {
-			title: 'Répartir le loyer et les frais',
-			text: 'À parts égales, au prorata ou par montants fixes. Par exemple, la plus grande chambre peut payer un loyer plus élevé.',
-		},
 		ship: {
 			title: 'Importer les dépenses d’autres applis',
 			text: 'Exportez vos données de Splitwise, Splid ou Settle Up au format CSV et importez le fichier dans ManaWG.',
@@ -34,7 +30,7 @@ export const fr: HomeCopy = {
 	show: [
 		{
 			name: 'Dépenses',
-			text: 'Notez qui a payé quoi. ManaWG calcule qui doit combien à qui. Les frais fixes comme le loyer sont ajoutés chaque mois.',
+			text: 'Notez qui a payé quoi et répartissez à parts égales, au prorata ou par montants fixes. ManaWG calcule qui doit combien à qui et ajoute chaque mois les frais fixes comme le loyer.',
 		},
 		{
 			name: 'Liste de courses',

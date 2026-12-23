@@ -100,7 +100,9 @@ The CSP allows only the configured endpoints.
   and the footer with the language menu. `shell/` is the header.
 - `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
   [Lenis](https://lenis.darkroom.engineering), touch stays native, and with reduced motion Lenis is
-  off.
+  off. `reveal.ts` with `Split.tsx` brings the words in: titles gain their ink letter by letter, lines
+  rise 40 px while they darken, and the large statement under the opening follows the scroll. Without
+  JavaScript or with reduced motion every word simply stands.
 
 ## Languages
 

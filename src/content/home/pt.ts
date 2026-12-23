@@ -21,10 +21,6 @@ export const pt: HomeCopy = {
 			title: 'Como funciona o ManaWG',
 			text: 'Uma pessoa cria a casa e envia um link de convite. Depois, todos veem e editam as mesmas despesas, compras e tarefas.',
 		},
-		house: {
-			title: 'Dividir a renda e as despesas',
-			text: 'Em partes iguais, proporcionalmente ou com valores fixos. Por exemplo, o quarto maior pode pagar mais renda.',
-		},
 		ship: {
 			title: 'Importar despesas de outras apps',
 			text: 'Exportem os dados do Splitwise, do Splid ou do Settle Up em CSV e carreguem o ficheiro no ManaWG.',
@@ -33,7 +29,7 @@ export const pt: HomeCopy = {
 	show: [
 		{
 			name: 'Despesas',
-			text: 'Anotem quem pagou o quê. O ManaWG calcula quem deve quanto a quem. As despesas fixas, como a renda, são lançadas todos os meses.',
+			text: 'Anotem quem pagou o quê e dividam em partes iguais, proporcionalmente ou com valores fixos. O ManaWG calcula quem deve quanto a quem e lança todos os meses as despesas fixas, como a renda.',
 		},
 		{
 			name: 'Lista de compras',

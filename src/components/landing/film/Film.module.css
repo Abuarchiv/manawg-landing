@@ -194,6 +194,37 @@
 .lead span {
 	display: block;
 }
+/* As the page opens the title gains its ink letter by letter from a fifth of it, as on the engraved references;
+   then the sentence and the button rise into place. They hold their start only while they wait, so hover and the
+   reduced-motion rule keep the last word. */
+.lead span,
+.hero .go {
+	animation: rise 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+}
+.lead span {
+	animation-delay: 0.5s;
+}
+.lead span + span {
+	animation-delay: 0.54s;
+}
+.hero .go {
+	animation-delay: 0.65s;
+}
+.title [data-shown] > span {
+	animation: ink 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+	animation-delay: calc(0.15s + var(--i) * min(0.04s, 0.7s / var(--n, 1)));
+}
+@keyframes ink {
+	from {
+		opacity: 0.2;
+	}
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(40px);
+	}
+}
 /* Under the button an engraved arrow points on to the first plate. As the page opens it comes flying from
    above, strikes and quivers out around its tip; under the pointer it is drawn back a little. */
 .down {
@@ -373,7 +404,10 @@
 	}
 	.down img,
 	.wreath,
-	.garden {
+	.garden,
+	.lead span,
+	.hero .go,
+	.title [data-shown] > span {
 		mask-image: none;
 		animation: none;
 	}

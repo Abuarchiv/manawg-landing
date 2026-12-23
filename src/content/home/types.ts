@@ -22,7 +22,6 @@ export interface HomeCopy {
 	/** The large plates: a title and what stands beside it. */
 	film: {
 		banquet: { title: string; text: string };
-		house: { title: string; text: string };
 		ship: { title: string; text: string };
 	};
 	/** The way down the column (show/): a name and a sentence for each of its six stations. */

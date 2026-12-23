@@ -2,6 +2,7 @@
 
 import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from 'react';
 import { appUrl } from '@/lib/app-origin';
+import { letters, Split } from '../core/Split';
 import { useDict } from '../dict';
 import { Install } from '../install/Install';
 import { Show } from '../show/Show';
@@ -99,9 +100,13 @@ const scene = (h: number, focus = 50, narrow = 1.75) =>
 /** The title of a picture and what there is to say beside it. */
 function Head({ title, text }: { title: string; text: string }) {
 	return (
-		<div className={s.head}>
-			<h2 className={`display ${s.line}`}>{title}</h2>
-			<p className={s.note}>{text}</p>
+		<div className={s.head} data-reveal="">
+			<h2 className={`display ${s.line}`} data-cue="letters">
+				<Split text={title} by="letter" />
+			</h2>
+			<p className={s.note} data-cue="lines" style={{ '--d': '0.6s' } as CSSProperties}>
+				<Split text={text} by="word" />
+			</p>
 		</div>
 	);
 }
@@ -111,7 +116,9 @@ function Statement({ title, text }: { title: string; text: string }) {
 	return (
 		<div className={s.statement}>
 			<h2 className="sr-only">{title}</h2>
-			<p>{text}</p>
+			<p data-scrub="">
+				<Split text={text} by="letter" />
+			</p>
 		</div>
 	);
 }
@@ -233,9 +240,15 @@ export function Film() {
 							}
 							aria-label={`ManaWG. ${hero.title.join('')}`}
 						>
-							{rows.map((row) => (
+							{rows.map((row, k) => (
 								<span key={row} className={s.titleRow}>
-									{row}
+									<Split
+										text={row}
+										by="letter"
+										from={rows.slice(0, k).reduce((n, r) => n + letters(r), 0)}
+										of={rows.reduce((n, r) => n + letters(r), 0)}
+										spoken={false}
+									/>
 								</span>
 							))}
 						</h1>
@@ -269,7 +282,7 @@ export function Film() {
 			<section id="bild-1" tabIndex={-1} className={s.act}>
 				<Statement {...film.banquet} />
 				<div className={s.scene} data-p="" style={scene(75, 50, 1.3)}>
-					<Art held={!opened} name="banquet" w={112} x={-6} y={0} narrow={1.3} />
+					<Art held={!opened} name="banquet" w={112} x={-6} y={-3} to={[-6, 3]} narrow={1.3} />
 				</div>
 			</section>
 
@@ -282,17 +295,17 @@ export function Film() {
 			<section id="bild-3" tabIndex={-1} className={s.act}>
 				<Head {...film.ship} />
 				<div className={s.scene} data-p="" style={scene(68, 60, 1.5)}>
-					<Art name="wave-1" w={104} x={-2} y={51.5} narrow={1.5} />
+					<Art name="wave-1" w={104} x={-0.5} y={51.5} to={[-3.5, 51.5]} narrow={1.5} />
 					<Art name="ship" w={94} x={10} y={2} to={[18, 2]} span={[0.1, 0.8]} narrow={1.5} />
-					<Art name="wave-2" w={104} x={-2} y={54.5} narrow={1.5} />
+					<Art name="wave-2" w={104} x={-3.5} y={54.5} to={[-0.5, 54.5]} narrow={1.5} />
 				</div>
 			</section>
 
-			{/* The house, cut open. A narrow window walks along it */}
+			{/* The house, cut open, without words: the rent is split under the expenses on the column. A narrow window
+			    walks along it */}
 			<section id="bild-4" tabIndex={-1} className={s.act}>
-				<Head {...film.house} />
 				<div className={`${s.scene} ${s.walk}`} data-p="" style={scene(78, 50, 2)}>
-					<Art name="house" w={118} x={-9} y={0} narrow={2} />
+					<Art name="house" w={118} x={-9} y={-3} to={[-9, 3]} narrow={2} />
 				</div>
 			</section>
 

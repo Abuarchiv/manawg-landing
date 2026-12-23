@@ -22,10 +22,6 @@ export const en: HomeCopy = {
 			title: 'How ManaWG works',
 			text: 'One person creates the flat and sends an invite link. After that, everyone sees and edits the same expenses, shopping list and chores.',
 		},
-		house: {
-			title: 'Split the rent and other costs',
-			text: 'Evenly, by shares or by fixed amounts. For example, the larger room can pay more rent.',
-		},
 		ship: {
 			title: 'Import expenses from other apps',
 			text: 'Export your data from Splitwise, Splid or Settle Up as a CSV file and upload it to ManaWG.',
@@ -34,7 +30,7 @@ export const en: HomeCopy = {
 	show: [
 		{
 			name: 'Expenses',
-			text: 'Enter who paid for what. ManaWG works out who owes whom how much. Fixed costs such as the rent are added every month.',
+			text: 'Enter who paid for what and split it evenly, by shares or by fixed amounts. ManaWG works out who owes whom how much and adds fixed costs such as the rent every month.',
 		},
 		{
 			name: 'Shopping list',

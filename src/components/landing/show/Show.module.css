@@ -33,7 +33,14 @@
 }
 .fact[data-on] {
 	opacity: 1;
-	transition: opacity 0.36s linear 0.16s;
+	transition: opacity 0s linear 0.16s;
+}
+/* The words of a station come in like every title of the page (landing.css, data-cue), once the last ones are gone */
+.fact h2 {
+	--d: 0.16s;
+}
+.fact p {
+	--d: 0.6s;
 }
 .fact h2 {
 	margin: 0;
@@ -51,7 +58,8 @@
 	line-height: 1.35;
 	text-wrap: pretty;
 }
-.stage[data-jump] .fact {
+.stage[data-jump] .fact,
+.stage[data-jump] .fact :global([data-shown]) > span {
 	transition: none;
 }
 .sheet {
@@ -71,6 +79,10 @@
 	.fact p {
 		margin-top: 10px;
 		font-size: 14px;
+	}
+	/* Between the words and the plate there is no room for a line to rise far */
+	.fact {
+		--rise: 8px;
 	}
 	/* The words stand on paper that runs out over the column */
 	.sheet {
@@ -114,6 +126,10 @@
 	width: auto;
 	transform: none;
 	opacity: 1;
+}
+.way[data-still] .fact :global([data-shown]) > span {
+	opacity: 1;
+	transform: none;
 }
 @media (max-aspect-ratio: 6 / 5) {
 	.way[data-still] .stage {

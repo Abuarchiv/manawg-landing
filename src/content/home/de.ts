@@ -22,10 +22,6 @@ export const de: HomeCopy = {
 			title: 'So funktioniert ManaWG',
 			text: 'Eine Person erstellt die WG und verschickt einen Einladungslink. Danach sehen und bearbeiten alle dieselben Ausgaben, Einkäufe und Aufgaben.',
 		},
-		house: {
-			title: 'Miete und Kosten aufteilen',
-			text: 'Gleichmäßig, nach Anteilen oder mit festen Beträgen. So zahlt zum Beispiel das größere Zimmer mehr Miete.',
-		},
 		ship: {
 			title: 'Ausgaben aus anderen Apps importieren',
 			text: 'Exportiert eure Daten aus Splitwise, Splid oder Settle Up als CSV-Datei und ladet sie in ManaWG hoch.',
@@ -34,7 +30,7 @@ export const de: HomeCopy = {
 	show: [
 		{
 			name: 'Ausgaben',
-			text: 'Tragt ein, wer was bezahlt hat. ManaWG berechnet, wer wem wie viel schuldet. Fixkosten wie die Miete bucht die App jeden Monat.',
+			text: 'Tragt ein, wer was bezahlt hat, und teilt gleichmäßig, nach Anteilen oder mit festen Beträgen. ManaWG berechnet, wer wem wie viel schuldet, und bucht Fixkosten wie die Miete jeden Monat.',
 		},
 		{
 			name: 'Einkaufsliste',

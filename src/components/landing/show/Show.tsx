@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { APP_LOCALES } from '@/lib/locale';
 import { loop, onFrame } from '../core/loop';
+import { Split } from '../core/Split';
 import { useDict } from '../dict';
 import { fit } from '../film/parts';
 import { renderer } from './gl';
@@ -200,10 +201,14 @@ export function Show() {
 				{show.map(({ name, text }) => (
 					<div key={name} data-fact className={s.fact}>
 						{/* a title may break between words; --fit makes room for one long word */}
-						<h2 style={fit(13, ...name.split(' '))}>
-							<span>{name}</span>
+						<h2 style={fit(13, ...name.split(' '))} data-cue="letters">
+							<span>
+								<Split text={name} by="letter" />
+							</span>
 						</h2>
-						<p>{text}</p>
+						<p data-cue="lines">
+							<Split text={text} by="word" />
+						</p>
 					</div>
 				))}
 				{still ? (

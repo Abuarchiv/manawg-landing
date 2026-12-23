@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import { LanguageLink } from '@/components/LanguageLink';
 import { appUrl } from '@/lib/app-origin';
 import { fullLocale, homePath, LANGUAGES, LOCALES } from '@/lib/locale';
+import { letters, Split } from '../core/Split';
 import { useDict } from '../dict';
 import f from '../film/Film.module.css';
 import { Art, fit } from '../film/parts';
@@ -39,11 +40,19 @@ export function Closing() {
 				<Art name="nyx" w={100} x={0} y={3} to={[0, 0]} span={[0, 0.5]} narrow={1.4} />
 			</div>
 			<div className={`night ${s.night}`}>
-				<section id="bild-5" tabIndex={-1} className={s.finale}>
-					<h2 className={`display display--caps ${s.invite}`} style={fit(7, ...finale.title)}>
-						{finale.title.join(' ')}
+				<section id="bild-5" tabIndex={-1} className={s.finale} data-reveal="">
+					<h2
+						className={`display display--caps ${s.invite}`}
+						style={fit(7, ...finale.title)}
+						data-cue="letters"
+					>
+						<Split text={finale.title.join(' ')} by="letter" />
 					</h2>
-					<div className={s.go}>
+					<div
+						className={s.go}
+						data-cue="rise"
+						style={{ '--d': `${0.5 + letters(finale.title.join(' ')) * 0.04}s` } as CSSProperties}
+					>
 						<a href={appUrl(links.create)} data-cta="finale_create" className="btn btn--big">
 							{finale.create}
 						</a>
@@ -53,12 +62,12 @@ export function Closing() {
 					</div>
 				</section>
 				<footer id="fusszeile" data-sec="fusszeile" tabIndex={-1} className={s.foot}>
-					<div className={s.columns}>
-						<p className={s.brand}>
+					<div className={s.columns} data-reveal="95">
+						<p className={s.brand} data-cue="rise">
 							<span className="mark" />
 							ManaWG
 						</p>
-						<div className={s.column}>
+						<div className={s.column} data-cue="rise" style={{ '--d': '0.04s' } as CSSProperties}>
 							<nav className={s.column} aria-label={footer.product}>
 								<a href="#fragen">{footer.questions}</a>
 								<SitePage href={links.guides}>{footer.guides}</SitePage>
@@ -69,7 +78,12 @@ export function Closing() {
 								</a>
 							</nav>
 						</div>
-						<nav className={s.column} aria-label={footer.legal}>
+						<nav
+							className={s.column}
+							aria-label={footer.legal}
+							data-cue="rise"
+							style={{ '--d': '0.08s' } as CSSProperties}
+						>
 							<SitePage href={links.legalNotice}>{footer.legalNotice}</SitePage>
 							<SitePage href={links.privacy}>{footer.privacy}</SitePage>
 							<SitePage href={links.terms}>{footer.terms}</SitePage>

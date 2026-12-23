@@ -70,6 +70,96 @@
 	border: 0;
 }
 
+/* How the words come in (core/reveal.ts, core/Split.tsx), measured on the engraved references: letters gain their
+   ink one after another every 0.04 s, lines and single elements rise 40 px while they darken, 0.5 s each, and a rule
+   draws from the left before what stands under it. Nothing moves sideways, blurs or swaps a character. The hidden
+   state holds only once the script runs (data-reveal-ready); a block is written with data-in, a station of the
+   column with data-on. --d delays a part within its block. */
+[data-cue="rule"] {
+	position: relative;
+}
+[data-cue="rule"]::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 1px;
+	background: currentColor;
+	transform-origin: left;
+}
+/* 0.04 s from letter to letter, but a long title is written within 0.7 s */
+[data-shown] > span {
+	--d0: calc(var(--d, 0s) + var(--i, 0) * min(0.04s, 0.7s / var(--n, 1)));
+}
+[data-cue="lines"] [data-shown] > span {
+	display: inline-block;
+	--d0: calc(var(--d, 0s) + var(--l, 0) * 0.04s);
+}
+[data-reveal-ready] [data-cue] [data-shown] > span,
+[data-reveal-ready] [data-cue="rise"],
+[data-reveal-ready] [data-cue="rule"]::before {
+	transition:
+		opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--d0),
+		transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--d0);
+}
+[data-reveal-ready] [data-cue="rise"] {
+	--d0: var(--d, 0s);
+}
+[data-reveal-ready] [data-cue="letters"] [data-shown] > span {
+	opacity: 0;
+}
+[data-reveal-ready] [data-cue="lines"] [data-shown] > span,
+[data-reveal-ready] [data-cue="rise"] {
+	opacity: 0;
+	transform: translateY(var(--rise, 40px));
+}
+[data-reveal-ready] [data-cue="rule"]::before {
+	--d0: 0s;
+	transform: scaleX(0);
+	transition-timing-function: linear;
+}
+:is([data-in], [data-on]) [data-cue] [data-shown] > span,
+:is([data-in], [data-on]) [data-cue="rise"],
+[data-cue][data-in] [data-shown] > span,
+[data-cue="rise"][data-in],
+:is([data-in], [data-on]) [data-cue="rule"]::before,
+[data-cue="rule"][data-in]::before {
+	opacity: 1;
+	transform: none;
+}
+/* Going back the ink leaves at once, all together */
+[data-reveal-ready] [data-reveal]:not([data-in]) [data-shown] > span,
+[data-reveal-ready] [data-reveal]:not([data-in]) [data-cue="rise"],
+[data-reveal-ready] [data-reveal]:not([data-in])[data-cue="rise"],
+[data-reveal-ready] [data-reveal]:not([data-in]) [data-cue="rule"]::before,
+[data-reveal-ready] [data-reveal]:not([data-in])[data-cue="rule"]::before {
+	transition-duration: 0.3s;
+	transition-delay: 0s;
+}
+/* Reached by keyboard, a block stands at once; on paper everything stands */
+[data-reveal-ready] [data-reveal]:focus-within :is([data-shown] > span, [data-cue="rise"]),
+[data-reveal-ready] [data-reveal][data-cue="rise"]:focus-within {
+	opacity: 1;
+	transform: none;
+}
+@media print {
+	[data-cue] [data-shown] > span,
+	[data-scrub] [data-shown] > span,
+	[data-cue="rise"],
+	[data-cue="rule"]::before {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-reveal-ready] [data-cue] [data-shown] > span,
+	[data-reveal-ready] [data-cue="rise"],
+	[data-reveal-ready] [data-cue="rule"]::before {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+
 /* "Skip to content": the first tab stop, hidden until focused by keyboard, then below the header */
 .skip-link {
 	position: fixed;
