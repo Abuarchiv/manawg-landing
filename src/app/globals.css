@@ -114,7 +114,8 @@ a:hover {
 	mask: url("/manawg-mark-white-240.webp") center / contain no-repeat;
 }
 /* Button: an engraved label, a block of ink with scooped corners; the quiet one is paper with a line of ink
-   around it. The shape is drawn behind the words, so the focus ring is not cut. */
+   around it. The shape is drawn behind the words, so the focus ring is not cut. Under the pointer a filled button
+   stays filled and takes a second engraved line inside its edge; the quiet one fills up. */
 :where(.btn) {
 	position: relative;
 }
@@ -181,24 +182,45 @@ a:hover {
 	padding: 0 18px;
 	font-size: 14px;
 }
+/* The inner line: a pixel of paper, four pixels inside the edge, its corners scooped around those of the block.
+   Two masks of which only the difference is kept leave the ring. */
+.btn:not(.btn--line)::after,
+.btn--line:focus-visible::after {
+	--outer: calc(var(--scoop) + 4px);
+	--inner: calc(var(--scoop) + 5px);
+	inset: 4px;
+	padding: 1px;
+	mask:
+		radial-gradient(var(--outer) at var(--outer) var(--outer), #0000 97%, #000)
+		calc(-4px - var(--outer)) calc(-4px - var(--outer)) / calc(100% + 8px) calc(100% + 8px)
+		border-box,
+		radial-gradient(var(--inner) at var(--inner) var(--inner), #0000 97%, #000)
+		calc(-5px - var(--inner)) calc(-5px - var(--inner)) / calc(100% + 10px) calc(100% + 10px)
+		content-box;
+	mask-composite: exclude;
+	transition: opacity 200ms;
+}
 .btn:focus-visible {
 	outline: 2px solid var(--ink);
-	outline-offset: 3px;
+	outline-offset: 4px;
+}
+.btn:focus-visible::after {
+	opacity: 1;
+}
+.btn--line:focus-visible {
+	color: var(--paper);
 }
 .btn:active {
 	translate: 0 1px;
 }
 @media (hover: hover) {
-	.btn:not(:disabled):hover {
-		color: var(--ink);
-	}
-	.btn:not(:disabled):hover::after {
+	.btn:not(.btn--line, :disabled):hover::after {
 		opacity: 1;
 	}
 	.btn--line:not(:disabled):hover {
 		color: var(--paper);
 	}
-	.btn--line:not(:disabled):hover::after {
+	.btn--line:not(:disabled, :focus-visible):hover::after {
 		opacity: 0;
 	}
 }

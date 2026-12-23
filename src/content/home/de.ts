@@ -20,42 +20,46 @@ export const de: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'So funktioniert ManaWG',
-			text: 'Eine Person erstellt die WG und verschickt einen Einladungslink. Danach sehen und bearbeiten alle dieselben Ausgaben, Einkäufe und Aufgaben.',
+			text: 'Wer was bezahlt hat, was eingekauft werden muss und wer das Bad putzt, steht für alle an einem Ort. Eine Person erstellt die WG und schickt den anderen einen Link.',
+		},
+		house: {
+			title: 'Kostenlos und offen',
+			text: 'ManaWG kostet nichts, ohne Abo und ohne Werbung. Der Quellcode ist öffentlich, ihr könnt die App auch auf einem eigenen Server betreiben.',
 		},
 		ship: {
-			title: 'Ausgaben aus anderen Apps importieren',
-			text: 'Exportiert eure Daten aus Splitwise, Splid oder Settle Up als CSV-Datei und ladet sie in ManaWG hoch.',
+			title: 'Von Splitwise wechseln',
+			text: 'Ladet eure Ausgaben aus Splitwise, Splid oder Settle Up als CSV-Datei hoch.',
 		},
 	},
 	show: [
 		{
 			name: 'Ausgaben',
-			text: 'Tragt ein, wer was bezahlt hat, und teilt gleichmäßig, nach Anteilen oder mit festen Beträgen. ManaWG berechnet, wer wem wie viel schuldet, und bucht Fixkosten wie die Miete jeden Monat.',
+			text: 'Ihr tragt ein, wer bezahlt hat, auch bei der Miete, teilt gleich, nach Anteilen oder festen Beträgen, und ManaWG rechnet aus, wer wem wie viel schuldet.',
 		},
 		{
 			name: 'Einkaufsliste',
-			text: 'Alle können Artikel eintragen und abhaken. Geht ein Vorrat zur Neige, setzt ManaWG ihn automatisch auf die Liste.',
+			text: 'Alle tragen ein und haken ab, knappe Vorräte kommen von selbst auf die Liste.',
 		},
 		{
 			name: 'Putzplan',
-			text: 'Jede Aufgabe geht automatisch an die Person mit der wenigsten Arbeit. Wer abwesend ist, wird übersprungen.',
+			text: 'Die nächste Aufgabe bekommt, wer bisher am wenigsten gemacht hat.',
 		},
 		{
 			name: 'Pinnwand',
-			text: 'Für Fragen, Bitten und Ankündigungen an die ganze WG. Für Gespräche gibt es den Chat.',
+			text: 'Fragen, Bitten und Ankündigungen an die ganze WG, dazu ein Chat.',
 		},
 		{
 			name: 'Kalender',
-			text: 'Zeigt Termine und Putzaufgaben. An Termine erinnert euch die App am Vortag, und ihr könnt sie per iCal auf dem Handy abonnieren.',
+			text: 'Termine und Putzaufgaben, auf Wunsch im Handykalender.',
 		},
 		{
-			name: 'Monatsabrechnung',
-			text: 'Am Monatsanfang bekommt ihr eine Übersicht aller Ausgaben des Vormonats, auch per E-Mail. Zahlungen tragt ihr in der App ein.',
+			name: 'Abrechnung',
+			text: 'Am Monatsanfang alle Ausgaben des Vormonats, auch per E-Mail.',
 		},
 	],
 	install: {
-		title: 'ManaWG installieren',
-		lead: 'ManaWG läuft im Browser. Ihr könnt die App auch zum Startbildschirm hinzufügen, ohne App Store.',
+		title: 'Ohne App Store',
+		lead: 'ManaWG läuft im Browser und lässt sich zum Startbildschirm hinzufügen.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -71,7 +75,6 @@ export const de: HomeCopy = {
 					'Chrome und Edge: „Installieren“ in der Adressleiste. Safari: „Ablage“, „Zum Dock hinzufügen“.',
 			},
 		],
-		open: 'ManaWG öffnen',
 	},
 	faq: [
 		[
@@ -79,16 +82,12 @@ export const de: HomeCopy = {
 			'Mit Google oder mit einem Code per E-Mail. Eingeladene melden sich über den Einladungslink an.',
 		],
 		[
-			'Was kostet ManaWG?',
-			'Nichts, ohne Abo und ohne Werbung. Der Quellcode ist öffentlich, auch ein eigener Server geht.',
-		],
-		[
 			'Wie bezahlen wir unsere Schulden?',
 			'Bar oder per Überweisung. ManaWG schlägt vor, wer wem wie viel zahlt, danach tragt ihr die Zahlung ein.',
 		],
 	],
 	faqTitle: 'Häufige Fragen',
-	finale: { title: ['Jetzt', 'starten'], create: 'WG erstellen', invite: 'WG beitreten' },
+	finale: { title: ['Kostenlos für', 'eure WG'], create: 'WG erstellen', invite: 'WG beitreten' },
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Sprache',

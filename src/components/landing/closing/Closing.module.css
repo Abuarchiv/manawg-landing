@@ -4,7 +4,8 @@
 }
 
 /* Nyx draws the night up behind her. Her cloth runs off both sides of the window and lies over the edge of the block
-   of ink below; she is so large that the two small ones at her sides leave the window, and she rises a little faster than the page. */
+   of ink below; she is so large that the two small ones at her sides leave the window. As the page is scrolled she
+   comes up out of the night far faster than the page and draws it after her. */
 .nyx {
 	--u: 1.34vw;
 	z-index: 1;
@@ -15,8 +16,6 @@
 .night {
 	display: flow-root;
 	overflow: clip;
-	/* up under her hem, so the title stands in the starred cloth, just under the train of her gown */
-	margin-top: calc(-3.5 * var(--u));
 }
 .finale {
 	/* over the hem of her cloth, so that it never covers the accents of a title */
@@ -25,24 +24,34 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	/* room for the accents of a title, which the night would cut off at its upper edge */
-	padding: calc(1.5 * var(--u)) 0 calc(4 * var(--u));
+	/* the title starts under the last star and hem of her cloth */
+	padding: clamp(16px, 3.6svh, calc(2.4 * var(--u))) 0 0;
 	text-align: center;
 }
 .finale:focus {
 	outline: none;
 }
+/* The largest word of the page. A low window holds it back, so that it still stands whole over the footer */
 .invite {
-	font-size: clamp(46px, 5.83vw, 100px);
-	line-height: 0.92;
-	letter-spacing: -0.03em;
+	font-size: min(clamp(64px, min(11.5vw, 18svh), 210px), calc(150vw / var(--row)));
+	line-height: 0.86;
+}
+/* The dot over a capital I and the accents over capitals need room between the rows */
+.invite:lang(tr),
+.invite:lang(pl),
+.invite:lang(fr) {
+	font-size: min(clamp(64px, min(11.5vw, 15.5svh), 210px), calc(150vw / var(--row)));
+	line-height: 1;
+}
+.row {
+	display: block;
 }
 .go {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 2px;
-	margin-top: calc(2.4 * var(--u));
+	margin-top: clamp(14px, 2.6svh, calc(1.8 * var(--u)));
 }
 /* Whoever was invited needs a way in, not a second button */
 .join {
@@ -54,12 +63,13 @@
 }
 
 .foot {
-	padding: calc(7 * var(--u)) var(--margin) 0;
+	padding: clamp(16px, 4svh, calc(3 * var(--u))) var(--margin) 0;
 	overflow: clip;
 }
-/* The page ends on a band of ornament */
-.band {
-	margin: calc(2 * var(--u)) 0 calc(2.4 * var(--u));
+/* The page ends on a band of ornament, cut by the foot of the window: nothing stands under it */
+.closing .band {
+	height: min(14vw, 19svh);
+	margin-top: clamp(4px, 1svh, 16px);
 }
 .foot:focus {
 	outline: none;
@@ -78,7 +88,7 @@
 	gap: 0.22em;
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: clamp(64px, 7.4vw, 140px);
+	font-size: clamp(48px, min(7.4vw, 11svh), 140px);
 	font-weight: 400;
 	line-height: 0.92;
 	letter-spacing: -0.03em;
@@ -95,9 +105,9 @@
 	display: flex;
 	align-items: center;
 	width: fit-content;
-	min-height: 36px;
+	min-height: 32px;
 	text-decoration: none;
-	background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 28px / 0 1px;
+	background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 26px / 0 1px;
 	transition: background-size 0.3s ease;
 }
 .column a:hover,
@@ -115,8 +125,8 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--sp-16) var(--sp-40);
-	margin-top: var(--sp-72);
-	padding-bottom: var(--sp-32);
+	margin-top: clamp(12px, 3svh, var(--sp-72));
+	padding-bottom: clamp(6px, 1.4svh, var(--sp-32));
 	font-size: 14px;
 }
 .base > :first-child {
@@ -134,38 +144,83 @@
 		--u: 1.9vw;
 		margin-top: 0;
 	}
-	.night {
-		margin-top: -24px;
-	}
 	.finale {
-		padding-top: 16px;
+		padding-top: 14px;
 	}
-	.invite {
-		padding-inline: var(--margin);
-		font-size: calc(clamp(52px, 16vw, 88px) * var(--fit));
+	/* The two rows of the title stay two rows, and the longer one sets the size: its characters at about 0.6em each,
+	   and a little over for the wide letters of a short row. Never a word left alone, the same in every engine. */
+	.invite,
+	.invite:lang(tr),
+	.invite:lang(pl),
+	.invite:lang(fr) {
+		--fit: calc((100vw - 24px) / (0.6 * var(--row) + 0.4));
+		padding-inline: 12px;
+		font-size: min(19vw, 104px, var(--fit), 10svh);
+		/* one row under another: room for the dots of Ü */
+		line-height: 1;
+	}
+	.row {
+		white-space: nowrap;
 	}
 	.go {
-		margin-top: 20px;
+		margin-top: 14px;
+	}
+	.foot {
+		padding-top: 16px;
 	}
 	.columns {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		column-gap: var(--sp-28);
-		row-gap: var(--sp-32);
+		row-gap: 8px;
 	}
 	.brand {
 		grid-column: 1 / -1;
-		font-size: clamp(52px, 16.5vw, 96px);
+		font-size: clamp(36px, 11vw, 64px);
 	}
+	/* a finger's height for every link */
 	.column a,
 	.languages > * {
-		min-height: 40px;
-		background-position-y: 30px;
+		min-height: 44px;
+		background-position-y: 32px;
 	}
 	.base {
-		margin-top: var(--sp-32);
+		gap: 0 var(--sp-40);
+		margin-top: 8px;
+		padding-bottom: 4px;
 	}
 	/* the band closes the page under the languages and runs off it */
-	.band {
+	.closing .band {
+		height: min(30vw, 12svh);
 		margin: 0;
+	}
+}
+/* A short phone: the name stands in the header already, and the links run in two rows */
+@media (max-aspect-ratio: 4 / 5) and (max-height: 700px), (max-width: 760px) and (max-height: 700px) {
+	/* a smaller title leaves the footer its room */
+	.invite,
+	.invite:lang(tr),
+	.invite:lang(pl),
+	.invite:lang(fr) {
+		font-size: min(19vw, var(--fit), 6.6svh);
+	}
+	.brand {
+		display: none;
+	}
+	.columns {
+		display: block;
+	}
+	.column {
+		flex-direction: row;
+		flex-wrap: wrap;
+		column-gap: var(--sp-28);
+	}
+	.base > :first-child {
+		margin-block: 4px 0;
+	}
+	.languages {
+		column-gap: 14px;
+	}
+	.closing .band {
+		height: 5svh;
 	}
 }

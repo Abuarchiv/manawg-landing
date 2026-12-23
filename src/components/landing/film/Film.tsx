@@ -1,6 +1,13 @@
 'use client';
 
-import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from 'react';
+import {
+	type CSSProperties,
+	type MouseEvent,
+	type ReactNode,
+	useEffect,
+	useRef,
+	useState,
+} from 'react';
 import { appUrl } from '@/lib/app-origin';
 import { letters, Split } from '../core/Split';
 import { useDict } from '../dict';
@@ -97,28 +104,52 @@ const screen = { '--screen': SCREEN } as CSSProperties;
 const scene = (h: number, focus = 50, narrow = 1.75) =>
 	({ '--h': h, '--focus': focus, '--narrow': narrow }) as CSSProperties;
 
+/** A section title is set smaller when it would not fit two rows of a wide window, or three of a narrow one
+ *  (about 12 letters of the display face to a row there, and the longest word has to fit one). */
+const rows = (title: string) =>
+	({
+		'--wide': Math.min(1, 38 / title.length),
+		'--small': Math.min(
+			1,
+			32 / title.length,
+			10.6 / Math.max(...title.split(' ').map((w) => w.length)),
+		),
+	}) as CSSProperties;
+
 /** The title of a picture and what there is to say beside it. */
 function Head({ title, text }: { title: string; text: string }) {
 	return (
 		<div className={s.head} data-reveal="">
-			<h2 className={`display ${s.line}`} data-cue="letters">
+			<h2 className={`display ${s.line}`} data-cue="letters" style={rows(title)}>
 				<Split text={title} by="letter" />
 			</h2>
-			<p className={s.note} data-cue="lines" style={{ '--d': '0.6s' } as CSSProperties}>
+			<p className={s.note} data-cue="lines" style={{ '--d': '0.2s' } as CSSProperties}>
 				<Split text={text} by="word" />
 			</p>
 		</div>
 	);
 }
 
-/** The first picture is introduced by one large statement instead; its title is only read out. */
-function Statement({ title, text }: { title: string; text: string }) {
+/** Some pictures are introduced by one large statement instead; its title is only read out. next is a statement
+ *  further down the page, with no motif of the opening hanging into it. */
+function Statement({
+	title,
+	text,
+	next,
+	children,
+}: {
+	title: string;
+	text: string;
+	next?: boolean;
+	children?: ReactNode;
+}) {
 	return (
-		<div className={s.statement}>
+		<div className={next ? `${s.statement} ${s.next}` : s.statement}>
 			<h2 className="sr-only">{title}</h2>
 			<p data-scrub="">
 				<Split text={text} by="letter" />
 			</p>
+			{children}
 		</div>
 	);
 }
@@ -156,6 +187,20 @@ export function Film() {
 			window.__landing = undefined;
 		};
 	}, []);
+	// The print of the opening waits for its pictures, so that on a slow line it does not run over bare paper and
+	// let them all pop in afterwards. The title and the button keep their own time.
+	const opening = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		const scene = opening.current;
+		if (!scene) return;
+		const shown = [...scene.querySelectorAll('img')].filter(
+			(img) => img.getClientRects().length > 0,
+		);
+		const print = () => scene.setAttribute('data-ready', '');
+		const late = setTimeout(print, 2500);
+		void Promise.all(shown.map((img) => img.decode().catch(() => {}))).then(print);
+		return () => clearTimeout(late);
+	}, []);
 	// On a slow line plates that load together all arrive late: the opening has it to itself until it is there or the
 	// visitor scrolls.
 	const [opened, setOpened] = useState(false);
@@ -185,7 +230,7 @@ export function Film() {
 			    between them. They are printed outwards from the title as the page opens, give a little after the
 			    pointer and leave with the page as one picture. A narrow window shows one upright plate instead. */}
 			<section id="film" data-sec="film" tabIndex={-1} className={s.hero}>
-				<div className={s.scene} data-p="" style={{ ...scene(66.7), ...clear }}>
+				<div ref={opening} className={s.scene} data-p="" style={{ ...scene(66.7), ...clear }}>
 					<div className={s.wreath} style={screen}>
 						{pieces.map(({ name, w, at }) => (
 							<picture key={name}>
@@ -206,6 +251,22 @@ export function Film() {
 							</picture>
 						))}
 					</div>
+					{/* A narrow window has the garland above the title as well, cut by the upper edge */}
+					<picture className={s.crown} style={screen}>
+						<source media="(min-aspect-ratio: 4/5)" srcSet={BLANK} />
+						<img
+							src={plate('opening-6')}
+							srcSet={`${plate('opening-6', '-s')} 688w, ${plate('opening-6')} 1376w`}
+							sizes="112vw"
+							width={PLATES['opening-6'][0]}
+							height={PLATES['opening-6'][1]}
+							alt=""
+							fetchPriority="high"
+							decoding="async"
+							draggable={false}
+							data-art="crown"
+						/>
+					</picture>
 					<picture className={s.garden} style={screen}>
 						<source media="(min-aspect-ratio: 4/5)" srcSet={BLANK} />
 						<img
@@ -294,16 +355,31 @@ export function Film() {
 			{/* The move: the ship with the whole household, and in the sky over its bow what comes along */}
 			<section id="bild-3" tabIndex={-1} className={s.act}>
 				<Head {...film.ship} />
-				<div className={s.scene} data-p="" style={scene(68, 60, 1.5)}>
-					<Art name="wave-1" w={104} x={-0.5} y={51.5} to={[-3.5, 51.5]} narrow={1.5} />
-					<Art name="ship" w={94} x={10} y={2} to={[18, 2]} span={[0.1, 0.8]} narrow={1.5} />
-					<Art name="wave-2" w={104} x={-3.5} y={54.5} to={[-0.5, 54.5]} narrow={1.5} />
+				{/* It sails the whole pass, in from the left edge and on towards the right one, the water running
+				    against it. Half way it stands where a narrow window looks */}
+				<div className={s.scene} data-p="" style={scene(80, 50, 1.5)}>
+					<Art name="wave-1" w={118} x={-2} y={62} to={[-14, 62]} narrow={1.5} />
+					<Art name="ship" w={112} x={-29} y={3} to={[17, 1]} narrow={1.5} />
+					<Art name="wave-2" w={118} x={-14} y={65} to={[-2, 65]} narrow={1.5} />
 				</div>
 			</section>
 
-			{/* The house, cut open, without words: the rent is split under the expenses on the column. A narrow window
-			    walks along it */}
+			{/* The house, cut open, under what ManaWG costs: the rent is split under the expenses on the column. A
+			    narrow window walks along it */}
 			<section id="bild-4" tabIndex={-1} className={s.act}>
+				<Statement {...film.house} next>
+					{/* The one way into the app between the opening and the last plate */}
+					<div className={s.start} data-reveal="">
+						<a
+							href={appUrl(links.create)}
+							data-cta="story_create"
+							data-cue="rise"
+							className="btn btn--big"
+						>
+							{hero.create}
+						</a>
+					</div>
+				</Statement>
 				<div className={`${s.scene} ${s.walk}`} data-p="" style={scene(78, 50, 2)}>
 					<Art name="house" w={118} x={-9} y={-3} to={[-9, 3]} narrow={2} />
 				</div>

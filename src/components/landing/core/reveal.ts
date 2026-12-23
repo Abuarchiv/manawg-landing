@@ -7,7 +7,7 @@
 //   data-cue      what moves inside it: "letters" (opacity per letter), "lines" (words numbered by their line
 //                 rise line by line), "rise" (the element as a whole)
 //   data-scrub    a large statement whose letters follow the scroll itself, one after another, from a fifth of
-//                 their ink: written once its top enters the window and complete when its top reaches the middle
+//                 their ink: written once its top enters the window and complete when its bottom stands at three quarters of the window
 //
 // The hidden state only holds under data-reveal-ready, set here: without JavaScript every word simply stands.
 
@@ -39,6 +39,7 @@ function scrub(els: HTMLElement[]) {
 		section: el.closest('section'),
 		letters: [...el.querySelectorAll<HTMLElement>('[data-shown] span')],
 		top: 0,
+		h: 0,
 		land: 0,
 		shown: -1,
 		last: [] as number[],
@@ -46,7 +47,9 @@ function scrub(els: HTMLElement[]) {
 	const measure = () => {
 		const y = scrollY;
 		for (const item of items) {
-			item.top = item.el.getBoundingClientRect().top + y;
+			const r = item.el.getBoundingClientRect();
+			item.top = r.top + y;
+			item.h = r.height;
 			// Where a link to the section brings the page: the statement is written by then, however low the window
 			const section = item.section ?? item.el;
 			const margin = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
@@ -67,9 +70,10 @@ function scrub(els: HTMLElement[]) {
 		const dt = then ? Math.min(100, now - then) : 100;
 		then = now;
 		for (const item of items) {
-			// From its top entering the window to its top at the middle, or to where a link lands, if that comes first
+			// From its top entering the window until its bottom stands at three quarters of it, or to where a link lands,
+			// if that comes first: a statement that has come up into the window is written
 			const from = item.top - H;
-			const to = Math.max(from + H / 4, Math.min(item.top - H / 2, item.land));
+			const to = Math.max(from + H / 4, Math.min(item.top + item.h - H * 0.75, item.land));
 			const target = Math.min(1, Math.max(0, (y - from) / (to - from)));
 			if (item.shown < 0) item.shown = target;
 			item.shown += (target - item.shown) * (1 - Math.exp(-dt / 160));

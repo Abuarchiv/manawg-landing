@@ -20,42 +20,46 @@ export const nl: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Zo werkt ManaWG',
-			text: 'Eén persoon maakt het huis aan en stuurt een uitnodigingslink. Daarna ziet en bewerkt iedereen dezelfde uitgaven, boodschappen en taken.',
+			text: 'Wie wat heeft betaald, wat er gekocht moet worden en wie de badkamer schoonmaakt, staat voor iedereen op één plek. Eén persoon maakt het huis aan en stuurt de anderen een link.',
+		},
+		house: {
+			title: 'Gratis en open',
+			text: 'ManaWG kost niets, zonder abonnement en zonder reclame. De broncode is openbaar en jullie kunnen de app ook op een eigen server draaien.',
 		},
 		ship: {
-			title: 'Uitgaven uit andere apps importeren',
-			text: 'Exporteer jullie gegevens uit Splitwise, Splid of Settle Up als CSV-bestand en upload dat in ManaWG.',
+			title: 'Overstappen van Splitwise',
+			text: 'Upload jullie uitgaven uit Splitwise, Splid of Settle Up als CSV-bestand.',
 		},
 	},
 	show: [
 		{
 			name: 'Uitgaven',
-			text: 'Voer in wie wat heeft betaald en verdeel in gelijke delen, naar aandeel of met vaste bedragen. ManaWG berekent wie wie hoeveel schuldig is en boekt vaste lasten zoals de huur elke maand.',
+			text: 'Jullie voeren in wie heeft betaald, ook de huur, verdelen gelijk, naar aandeel of met vaste bedragen, en ManaWG berekent wie wie hoeveel schuldig is.',
 		},
 		{
-			name: 'Boodschappenlijst',
-			text: 'Iedereen kan producten toevoegen en afvinken. Raakt een voorraad op, dan zet ManaWG die automatisch op de lijst.',
+			name: 'Boodschappen',
+			text: 'Iedereen voegt toe en vinkt af, en wat bijna op is, komt vanzelf op de lijst.',
 		},
 		{
-			name: 'Schoonmaakrooster',
-			text: 'Elke taak gaat automatisch naar de persoon met het minste werk. Wie afwezig is, wordt overgeslagen.',
+			name: 'Poetsrooster',
+			text: 'De volgende taak is voor wie tot nu toe het minst heeft gedaan.',
 		},
 		{
 			name: 'Prikbord',
-			text: 'Voor vragen, verzoeken en mededelingen aan het hele huis. Voor gesprekken is er de chat.',
+			text: 'Vragen, verzoeken en mededelingen aan het hele huis, plus een chat.',
 		},
 		{
 			name: 'Agenda',
-			text: 'Toont afspraken en schoonmaaktaken. De app herinnert jullie de dag ervoor aan afspraken, en via iCal staan die ook in de agenda van de telefoon.',
+			text: 'Afspraken en schoonmaaktaken, als jullie willen ook in de agenda van de telefoon.',
 		},
 		{
-			name: 'Maandafrekening',
-			text: 'Aan het begin van de maand krijgen jullie een overzicht van alle uitgaven van de vorige maand, ook per e-mail. Betalingen voeren jullie in de app in.',
+			name: 'Afrekening',
+			text: 'Aan het begin van de maand alle uitgaven van de vorige maand, ook per e-mail.',
 		},
 	],
 	install: {
-		title: 'ManaWG installeren',
-		lead: 'ManaWG werkt in de browser. Jullie kunnen de app ook op het beginscherm zetten, zonder app store.',
+		title: 'Zonder app store',
+		lead: 'ManaWG werkt in de browser en kan op het beginscherm. De app is er alleen in het Engels, Duits en Spaans.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -71,7 +75,6 @@ export const nl: HomeCopy = {
 					'Chrome en Edge: “Installeren” in de adresbalk. Safari: “Archief”, “Voeg toe aan Dock”.',
 			},
 		],
-		open: 'ManaWG openen',
 	},
 	faq: [
 		[
@@ -79,16 +82,16 @@ export const nl: HomeCopy = {
 			'Met Google of met een code per e-mail. Wie is uitgenodigd, logt in via de link.',
 		],
 		[
-			'Wat kost ManaWG?',
-			'Niets, zonder abonnement en zonder reclame. De broncode is openbaar en een eigen server kan ook. De app is er alleen in het Engels, Duits en Spaans.',
-		],
-		[
 			'Hoe betalen we elkaar terug?',
-			'Contant of per overschrijving. ManaWG stelt voor wie hoeveel aan wie betaalt, in euro’s, daarna voeren jullie de betaling in.',
+			'Contant of per overschrijving. ManaWG stelt voor wie hoeveel aan wie betaalt, daarna voeren jullie de betaling in.',
 		],
 	],
 	faqTitle: 'Veelgestelde vragen',
-	finale: { title: ['Nu', 'beginnen'], create: 'Huis aanmaken', invite: 'Deelnemen aan een huis' },
+	finale: {
+		title: ['Gratis voor', 'jullie huis'],
+		create: 'Huis aanmaken',
+		invite: 'Deelnemen aan een huis',
+	},
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Taal',

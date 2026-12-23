@@ -8,8 +8,6 @@ export function homeLinks(locale: Locale) {
 		create: PATHS[full].signup,
 		invite: '/signup',
 		login: '/login',
-		/** The app itself, behind the button of the way onto a phone. */
-		open: '/?source=landing-install',
 		guides: PATHS[full].guides,
 		legalNotice: LEGAL_PAGES.notice[full].path,
 		privacy: LEGAL_PAGES.privacy[full].path,

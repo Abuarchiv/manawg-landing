@@ -41,7 +41,7 @@ export function Questions() {
 				className={s.sphinx}
 				src={plate('sphinx')}
 				srcSet={`${plate('sphinx', '-s')} ${WIDTH / 2}w, ${plate('sphinx')} ${WIDTH}w`}
-				sizes="(max-aspect-ratio: 4/5) 130vw, 50vw"
+				sizes="(max-aspect-ratio: 4/5) 150vw, 62vw"
 				width={WIDTH}
 				height={HEIGHT}
 				alt=""

@@ -70,11 +70,19 @@
 	animation: print 2.6s 0.1s cubic-bezier(0.42, 0.1, 0.4, 1) both;
 }
 .wreath,
+.crown,
 .garden {
 	--line: clamp(5px, 0.38vw, 9px);
 	--q: calc(round(down, var(--r), var(--line)) - 40 * var(--line));
 	mask-image: var(--screen);
 	animation: printed 0s 2.7s forwards;
+}
+/* Until the pictures are there (data-ready, Film.tsx) the print waits; without scripts it runs at once */
+@media (scripting: enabled) {
+	.hero .scene:not([data-ready]),
+	.hero .scene:not([data-ready]) :is(.wreath, .crown, .garden) {
+		animation-play-state: paused;
+	}
 }
 /* --end: far enough for the hairlines to have left the farthest corner */
 .wreath {
@@ -120,7 +128,17 @@
 		height: 68px;
 	}
 }
-/* The upright plate of a narrow window */
+/* The garland and the upright plate of a narrow window */
+.crown {
+	--from: 50% 100%;
+	display: none;
+}
+.crown img {
+	display: block;
+	width: 100%;
+	height: auto;
+	user-select: none;
+}
 .garden {
 	--from: 50% 0%;
 	display: none;
@@ -284,10 +302,11 @@
 	gap: 20px;
 	padding: calc(6.5 * var(--u)) var(--margin) calc(3.4 * var(--u));
 }
-/* 84px at 1440 wide, 100px at 1920, 49px on a phone */
+/* 104px at 1440 wide, 138px at 1920, 64px on a phone; a long title gives way (--wide, --small: Film.tsx) */
 .line {
 	max-width: 11em;
-	font-size: clamp(46px, calc(36px + 3.333vw), 120px);
+	font-size: calc(clamp(64px, 7.2vw, 140px) * var(--wide, 1));
+	line-height: 0.9;
 }
 /* The sentence of fact under a line: small, so that the line stays the only large thing beside the plate */
 .note {
@@ -302,6 +321,9 @@
 .statement {
 	padding: calc(17 * min(1vw, 1.5 * max(1svh, 5.6px)) + 48px) var(--margin) calc(5 * var(--u));
 }
+.next {
+	padding-top: calc(6.5 * var(--u));
+}
 .statement p {
 	max-width: 22em;
 	margin: 0;
@@ -311,12 +333,19 @@
 	letter-spacing: -0.02em;
 	text-wrap: pretty;
 }
+/* The button under the statement */
+.start {
+	margin-top: 32px;
+}
 @media (max-aspect-ratio: 4 / 5) {
 	.statement {
 		padding-block: 56px 32px;
 	}
 	.statement p {
 		font-size: clamp(24px, 6.6vw, 26px);
+	}
+	.line {
+		font-size: calc(clamp(56px, 16.4vw, 72px) * var(--small, 1));
 	}
 	.brand {
 		margin-bottom: 20px;
@@ -344,10 +373,16 @@
 	.wreath {
 		display: none;
 	}
+	.crown {
+		display: block;
+		order: -2;
+		width: 112vw;
+		margin: -4vw 0 0 -6vw;
+	}
 	.opening {
 		position: static;
 		order: -1;
-		padding: calc(var(--header-top) + 28px) var(--margin) 0;
+		padding: 8px var(--margin) 0;
 	}
 	/* One word may take a row of its own; the longest one measures six ems */
 	.title {
@@ -404,6 +439,7 @@
 	}
 	.down img,
 	.wreath,
+	.crown,
 	.garden,
 	.lead span,
 	.hero .go,

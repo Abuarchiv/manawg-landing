@@ -79,24 +79,29 @@ export const STONE: Stone = {
 type View = readonly [number, number, number, number, number, number];
 const FOV = 0.72;
 const WIDE: readonly [View, View] = [
-	[5.9, 2.2, -0.12, -0.2, 0, 0.62],
-	[4.35, 0.5, 0, 0, 0.34, FOV],
+	[4.8, 2.5, -0.12, -0.2, 0, 0.62],
+	[3.6, 0.5, 0, 0, 0.42, FOV],
 ];
 const TALL: readonly [View, View] = [
 	[8.3, 1.9, -0.12, -0.2, 0, 0.62],
 	[9.6, -0.8, 0, 0, 0, FOV],
 ];
-/** In a narrow window the column takes this share of the width, whatever its height. */
-const BROAD = 0.85;
+/** In a narrow window the column takes this share of the width: less than all of it while the statue stands on top,
+ * then nearly all of it, so that both flanks of the drum still turn away just inside its edges. */
+const BROAD = [0.85, 0.98] as const;
 /** The lower edge of the base at the end of the way, and its radius. */
 const BASE = [0.86 - 1.86, 1.62] as const;
 /** From which place on the words stand: in a narrow window only once the statue has left, she is never covered. */
-export const spoken = (aspect: number) => (aspect < NARROW ? -0.15 : -0.5);
+export const spoken = (aspect: number) => (aspect < NARROW ? -0.31 : -0.5);
+/** How far the paper under the words has come down in a narrow window (0 to 1): it starts when the statue has gone and
+ * lies before the first words are written. */
+export const papered = (q: number) => ease(-0.55, spoken(0), q);
 
-/** The two clouds beside the statue: figure, place in the window (-1 to 1), width as a share of a wide window. */
-const ABOVE: readonly (readonly [Figure, number, number, number])[] = [
-	['wolke', 0.94, -0.3, 0.42],
-	['bank', -0.8, 0.28, 0.56],
+/** The two clouds beside the statue: figure, place in a wide window and in a narrow one (x from -1 to 1), height in the
+ * window, width as a share of a wide window and of a narrow one. */
+const ABOVE: readonly (readonly [Figure, number, number, number, number, number])[] = [
+	['wolke', 1, 0.94, -0.3, 0.7, 0.84],
+	['bank', -1, -0.8, 0.28, 0.85, 1.12],
 ];
 
 /** The place q of the way and how far the statue has turned (0 to 1), at the scroll s of a way that is long window
@@ -120,13 +125,17 @@ export function at(
 ): Shot {
 	const narrow = aspect < NARROW;
 	const [before, way] = narrow ? TALL : WIDE;
+	const broad = mix(BROAD[0], BROAD[1], ease(-0.65, -0.33, q)); // it widens as the phone comes up
 	const far = narrow
-		? Math.max(7, Math.hypot(RADIUS / (BROAD * Math.tan(FOV / 2) * aspect), RADIUS))
+		? Math.max(5, Math.hypot(RADIUS / (broad * Math.tan(FOV / 2) * aspect), RADIUS))
 		: way[0] * Math.max(1, 1.6 / aspect); // as wide beside the words in every window
 	// at the end the eye settles so that the base stands whole on the foot of the window
 	const rest = BASE[0] + 0.94 * Math.tan(FOV / 2) * (far - BASE[1]);
-	const down = [far, mix(way[1], rest, ease(3.8, END, q)), ...way.slice(2)];
-	const t = ease(FIRST, 0, q);
+	// The base is wider than the shaft: beside the words the column steps aside as it comes, so that it never reaches them
+	const aside = narrow ? 0 : way[4] + 0.11 * ease(3.6, 4.8, q);
+	const down = [far, mix(way[1], rest, ease(3.8, END, q)), way[2], way[3], aside, way[5]];
+	// in a narrow window the eye comes down sooner: the statue has to make room for the paper and the words
+	const t = ease(FIRST, narrow ? -0.6 : 0, q);
 	const [dist, look, yaw, pitch, x, fov] = before.map((v, i) => mix(v, down[i] as number, t)) as [
 		number,
 		number,
@@ -136,7 +145,9 @@ export function at(
 		number,
 	];
 	const shot: Omit<Shot, 'things'> = {
-		turn: q * SPIN,
+		// In a narrow window the column also climbs a little ahead of the scroll while it leaves the statue behind, and
+		// gives the start back on the way down, so that the base still ends on the foot of the window
+		turn: (q + (narrow ? 0.4 * ease(FIRST, -0.55, q) * (1 - ease(0.5, 4.5, q)) : 0)) * SPIN,
 		dist,
 		fov,
 		yaw,
@@ -148,13 +159,13 @@ export function at(
 	const things: Thing[] = [];
 	/** A cloud: centred at x, y in the window, so wide, behind the column or in front of it. */
 	const cloud = (name: Figure, cx: number, cy: number, share: number, depth: number) => {
-		const size = narrow ? share * 2 : share;
-		const w = view.tall(size * aspect, 1, depth); // a share of the width, in units
+		const w = view.tall(share * aspect, 1, depth); // a share of the width, in units
 		things.push(plate(name, w, view.over(cx, cy, depth)));
 	};
 	const gone = (q - FIRST) * 3;
 	if (gone < 2)
-		for (const [name, cx, cy, share] of ABOVE) cloud(name, cx, cy + gone, share, shot.dist + 4);
+		for (const [name, wideX, narrowX, cy, wide, slim] of ABOVE)
+			cloud(name, narrow ? narrowX : wideX, cy + gone, narrow ? slim : wide, shot.dist + 4);
 	if (q < 1.6) {
 		const w = 1.95;
 		const foot = STONE.top + 1.87 + PITCH * shot.turn;
@@ -166,15 +177,17 @@ export function at(
 		);
 	}
 	// The phone comes up from below once, before the first words
-	const rise = narrow ? ease(-0.45, 0, q) : ease(-0.65, -0.15, q);
+	const rise = narrow ? ease(-0.6, -0.33, q) : ease(-0.65, -0.15, q);
 	if (rise > 0) {
 		const top = narrow ? cut : 0;
 		const share = narrow ? Math.min((1 - top) * 0.93, (0.64 * aspect * 866) / 412) : 0.8;
-		// beside the words the phone stands left of the axis, so far right that the column shows on both its sides
+		// beside the words the phone stands left of the axis, on the left third of the drum, so that the carving stays
+		// open to the right of it (Show.module.css keeps the words clear of it)
 		const column = RADIUS / Math.hypot(far, RADIUS) / Math.tan(FOV / 2) / aspect;
-		const half = (share * 412) / 866 / aspect;
-		const x = narrow ? 0 : Math.min(0.2, Math.max(-0.04, way[4] - column + 0.09 + half));
-		const up = view.over(x, -top - 2.2 * (1 - rise), 1.5);
+		const x = narrow ? 0 : Math.min(0.02, Math.max(-0.14, way[4] - column * 0.8));
+		// in a narrow window it stands a little low, where there is room, so that more of the carving shows above it
+		const low = narrow ? 2 * Math.max(0, Math.min(0.04, (1 - top - share) / 2 - 0.005)) : 0;
+		const up = view.over(x, -top - low - 2.2 * (1 - rise), 1.5);
 		const one = phone(up, ROW, screen);
 		things.push({ ...one, size: view.tall(share, one.h, 1.5) });
 	}

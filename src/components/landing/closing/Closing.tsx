@@ -1,18 +1,18 @@
 'use client';
 
-import type { CSSProperties } from 'react';
+import { type CSSProperties, Fragment } from 'react';
 import { LanguageLink } from '@/components/LanguageLink';
 import { appUrl } from '@/lib/app-origin';
 import { fullLocale, homePath, LANGUAGES, LOCALES } from '@/lib/locale';
 import { letters, Split } from '../core/Split';
 import { useDict } from '../dict';
 import f from '../film/Film.module.css';
-import { Art, fit } from '../film/parts';
+import { Art } from '../film/parts';
 import s from './Closing.module.css';
 import { Questions } from './Questions';
 
 // The end of the page: the questions put to the sphinx (Questions.tsx). Then Nyx draws the night up over the page, a
-// star-strewn cloth in both hands. In it the title and the button, and in the same block of ink the footer. The page ends
+// star-strewn cloth in both hands, rising faster than the page does. In it the title and the button, and in the same block of ink the footer. The page ends
 // on an engraved band.
 
 const scene = (h: number, focus: number, narrow: number) =>
@@ -30,6 +30,30 @@ function SitePage({ href, children }: { href: string; children: string }) {
 	);
 }
 
+/** The title of the finale, its letters numbered through both rows. */
+function Invite({ rows }: { rows: readonly string[] }) {
+	const all = rows.join(' ');
+	// The size follows the longest row, on every window
+	const size = { '--row': Math.max(...rows.map((row) => row.length)) } as CSSProperties;
+	return (
+		<h2 className={`display display--caps ${s.invite}`} style={size} data-cue="letters">
+			{rows.map((row, i) => (
+				<Fragment key={row}>
+					{i > 0 && ' '}
+					<span className={s.row}>
+						<Split
+							text={row}
+							by="letter"
+							from={letters(rows.slice(0, i).join(' '))}
+							of={letters(all)}
+						/>
+					</span>
+				</Fragment>
+			))}
+		</h2>
+	);
+}
+
 export function Closing() {
 	const { footer, links, finale, locale } = useDict();
 	return (
@@ -37,22 +61,12 @@ export function Closing() {
 			<Questions />
 
 			<div className={`${f.scene} ${s.nyx}`} data-p="" style={scene(64, 50, 1.4)}>
-				<Art name="nyx" w={100} x={0} y={3} to={[0, 0]} span={[0, 0.5]} narrow={1.4} />
+				<Art name="nyx" w={100} x={0} y={20} to={[0, -2]} span={[0.05, 0.55]} narrow={1.4} />
 			</div>
 			<div className={`night ${s.night}`}>
-				<section id="bild-5" tabIndex={-1} className={s.finale} data-reveal="">
-					<h2
-						className={`display display--caps ${s.invite}`}
-						style={fit(7, ...finale.title)}
-						data-cue="letters"
-					>
-						<Split text={finale.title.join(' ')} by="letter" />
-					</h2>
-					<div
-						className={s.go}
-						data-cue="rise"
-						style={{ '--d': `${0.5 + letters(finale.title.join(' ')) * 0.04}s` } as CSSProperties}
-					>
+				<section id="bild-5" tabIndex={-1} className={s.finale} data-reveal="92">
+					<Invite rows={finale.title} />
+					<div className={s.go} data-cue="rise" style={{ '--d': '0.3s' } as CSSProperties}>
 						<a href={appUrl(links.create)} data-cta="finale_create" className="btn btn--big">
 							{finale.create}
 						</a>

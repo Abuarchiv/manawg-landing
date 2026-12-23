@@ -131,6 +131,7 @@ const COLUMN_FS = `${HEAD}
 in vec3 vP, vN; in vec2 vL; in vec3 vRun; in float vKind, vWay, vR;
 uniform sampler2DArray uBand;
 uniform float uPitch, uRadius, uLayers, uPer;
+uniform vec3 uEye;
 ${ENGRAVE}
 out vec4 o;
 float line(float d,float w,float px){ return 1.-smoothstep(w-px,w+px,abs(d)); }
@@ -199,7 +200,13 @@ void main(){
 		float edge=min(vRun.x,vRun.y);
 		draw*=1.-line(edge,.012,fwidth(edge));
 	}
+	// towards its flanks the drum turns away from the eye: there the lines swell until they close
+	float facing=max(dot(normalize(vec2(vP.x,vP.z)),normalize(uEye.xz-vP.xz)),0.);
+	float turn_away=smoothstep(.05,.9,facing);
+	tone*=mix(.04,1.,turn_away);
+	draw*=mix(.1,1.,turn_away);
 	float g, near, lum=min(engraved(vWay,clamp(tone,0.,1.3),g,near),draw); // lines across the stone
+	lum*=mix(.08,1.,smoothstep(.04,.6,facing)); // at the very edge the field is all but solid
 	o=vec4(mix(INK,PAPER,lum),1.);
 }`;
 
@@ -605,6 +612,7 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		// the stone
 		gl.useProgram(column.at);
 		gl.uniformMatrix4fv(column.u.uCam as WebGLUniformLocation, false, m);
+		gl.uniform3f(column.u.uEye as WebGLUniformLocation, ...eye);
 		gl.uniform1f(column.u.uTurn as WebGLUniformLocation, shot.turn);
 		gl.uniform1f(column.u.uPitch as WebGLUniformLocation, stone.pitch);
 		gl.uniform1f(column.u.uRadius as WebGLUniformLocation, stone.radius);

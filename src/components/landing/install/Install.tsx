@@ -1,19 +1,18 @@
 import type { CSSProperties } from 'react';
-import { appUrl } from '@/lib/app-origin';
 import { useDict } from '../dict';
 import f from '../film/Film.module.css';
 import { Art } from '../film/parts';
 import s from './Install.module.css';
 
-// On the phone: ManaWG is a web app, so the way onto a home screen leads through the browser's own menu. The
-// button opens the app, under it the three ways in the words the systems themselves use, and beside them the
-// winged sandal, large enough to leave the window.
+// On the phone: ManaWG is a web app, so the way onto a home screen leads through the browser's own menu. Under the
+// title the three ways in the words the systems themselves use, and beside both the winged sandal, which flies in
+// from the right edge of the window as the page is scrolled (on a phone it follows the ways). No button: the page asks for one thing only.
 
 /** Plate width in hundredths of the window. */
-const PLATE = 84;
+const PLATE = 80;
 
 export function Install() {
-	const { install, links } = useDict();
+	const { install } = useDict();
 	return (
 		<div className={s.install}>
 			<div
@@ -21,27 +20,20 @@ export function Install() {
 				data-p=""
 				style={{ '--h': PLATE / 1.5, '--focus': 50, '--narrow': 1 } as CSSProperties}
 			>
-				<Art name="sandal" w={PLATE} x={36} y={0} to={[28, 0]} span={[0.05, 0.42]} narrow={1.7} />
+				<Art name="sandal" w={PLATE} x={74} y={14} to={[42, -2]} span={[0, 0.5]} narrow={1.7} />
 			</div>
-			<div className={s.text}>
-				<div data-reveal="87" data-cue="rise">
-					<a href={appUrl(links.open)} data-cta="install_open" className={`btn btn--big ${s.go}`}>
-						{install.open}
-					</a>
-				</div>
-				<dl className={s.ways}>
-					{install.ways.map((way) => (
-						<div key={way.name} data-reveal="87">
-							<dt className={s.name} data-cue="rise">
-								{way.name}
-							</dt>
-							<dd className={s.steps} data-cue="rise" style={{ '--d': '0.15s' } as CSSProperties}>
-								{way.steps}
-							</dd>
-						</div>
-					))}
-				</dl>
-			</div>
+			<dl className={s.ways}>
+				{install.ways.map((way) => (
+					<div key={way.name} data-reveal="87">
+						<dt className={s.name} data-cue="rise">
+							{way.name}
+						</dt>
+						<dd className={s.steps} data-cue="rise" style={{ '--d': '0.15s' } as CSSProperties}>
+							{way.steps}
+						</dd>
+					</div>
+				))}
+			</dl>
 		</div>
 	);
 }

@@ -22,11 +22,13 @@
 
 /* The words stand left of the column, one at a time */
 .fact {
+	/* up to the phone, which stands a little left of the middle and is as wide as 0.38 of the window is high */
+	--w: min(31vw, calc(46.5vw - 19svh - var(--margin) - 24px));
 	position: absolute;
 	z-index: 2;
 	left: var(--margin);
 	top: 50%;
-	width: 34vw;
+	width: var(--w);
 	transform: translateY(-50%);
 	opacity: 0;
 	transition: opacity 0.16s linear;
@@ -37,18 +39,22 @@
 }
 /* The words of a station come in like every title of the page (landing.css, data-cue), once the last ones are gone */
 .fact h2 {
-	--d: 0.16s;
+	--d: 0.08s;
 }
 .fact p {
-	--d: 0.6s;
+	--d: 0.22s;
+}
+/* the scroll passes a station quickly: its letters follow one another faster than those of other titles */
+.fact h2 :global([data-shown]) > span {
+	--d0: calc(var(--d, 0s) + var(--i, 0) * min(0.025s, 0.35s / var(--n, 1)));
 }
 .fact h2 {
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: calc(clamp(44px, min(4.8vw, 10.4svh), 96px) * var(--fit));
+	font-size: min(clamp(64px, 7.2vw, 140px), 18svh, var(--w) / var(--em));
 	font-weight: 400;
-	line-height: 0.92;
-	letter-spacing: -0.03em;
+	line-height: 0.9;
+	letter-spacing: -0.035em;
 	text-wrap: balance;
 }
 .fact p {
@@ -68,13 +74,14 @@
 
 @media (max-aspect-ratio: 6 / 5) {
 	.fact {
+		--w: calc(100vw - 2 * var(--margin) - 4px);
 		top: calc(var(--header-top) + 54px);
 		right: var(--margin);
 		width: auto;
 		transform: none;
 	}
 	.fact h2 {
-		font-size: calc(min(12.2vw, 72px) * var(--fit));
+		font-size: min(15vw, 80px, var(--w) / var(--em));
 	}
 	.fact p {
 		margin-top: 10px;
@@ -84,15 +91,26 @@
 	.fact {
 		--rise: 8px;
 	}
-	/* The words stand on paper that runs out over the column */
+	/* The words stand on paper that comes down over the column. It ends on one row of the meander between two rules,
+	   drawn on the paper itself, and then on a clean edge: the column starts below it */
 	.sheet {
 		display: block;
 		position: absolute;
 		z-index: 1;
 		inset: 0 0 auto;
 		height: var(--cut, 0px);
-		background: linear-gradient(var(--paper) calc(100% - 48px), transparent);
-		opacity: var(--paper-in, 0);
+		background: var(--paper);
+		translate: 0 calc((var(--paper-in, 0) - 1) * 100%);
+	}
+	.sheet::after {
+		content: "";
+		position: absolute;
+		inset: auto 0 6px;
+		height: 20px;
+		background: var(--ink);
+		mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='20'%3E%3Cpath d='M0 1h14M0 19h14' stroke='%23000' stroke-width='2' fill='none'/%3E%3Cpath d='M0 15h14M3 15V5h10v7H7V9h3' stroke='%23000' stroke-width='1.8' fill='none'/%3E%3C/svg%3E")
+			center / 14px 20px repeat-x;
 	}
 }
 
@@ -122,6 +140,7 @@
 	aspect-ratio: 16 / 9;
 }
 .way[data-still] .fact {
+	--w: calc(50vw - 1.5 * var(--margin) - 8px);
 	position: static;
 	width: auto;
 	transform: none;
@@ -134,6 +153,9 @@
 @media (max-aspect-ratio: 6 / 5) {
 	.way[data-still] .stage {
 		grid-template-columns: minmax(0, 1fr);
+	}
+	.way[data-still] .fact {
+		--w: calc(100vw - 2 * var(--margin) - 4px);
 	}
 	.way[data-still] img {
 		aspect-ratio: 4 / 5;

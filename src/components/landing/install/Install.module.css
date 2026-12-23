@@ -1,72 +1,64 @@
-/* The button and the three ways stand on the left margin; the sandal flies beside them and runs off the right edge
-   of the window. On a phone it lies between the title and the button, cut on both sides. */
+/* Title, three ways and sandal make one screen: the ways stand side by side under the title, and the plate is
+   lifted beside them, leaving the window on the right. On a phone it follows the ways, cut on both sides. */
 .install {
 	position: relative;
-	padding-bottom: calc(6 * var(--u));
+	display: flow-root;
+	padding-bottom: calc(4 * var(--u));
 	overflow-x: clip;
 }
 .plate {
 	--u: 1vw;
-	margin-left: 0;
+	/* up beside the title, which stands above this block */
+	margin: calc(-15 * var(--u)) 0 0;
 }
-.text {
+.ways {
 	position: absolute;
 	top: 0;
 	left: var(--margin);
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 40px;
-	width: min(19em, 25vw);
-	font-size: 15px;
-}
-.ways {
 	display: grid;
-	gap: 24px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--sp-28);
+	width: min(40em, 39vw);
 	margin: 0;
+	font-size: 14px;
 }
 .name {
 	font-weight: 600;
-	font-size: 15px;
 	line-height: 1.35;
 }
 .steps {
-	max-width: 26em;
 	margin: 2px 0 0;
 	line-height: 1.35;
 	text-wrap: pretty;
 }
-.go {
-	white-space: normal;
-	text-align: center;
-}
 
 @media (max-aspect-ratio: 4 / 5), (max-width: 760px) {
+	/* Title, lead, the three ways, then the sandal, which leads the eye down to the questions */
 	.install {
+		display: flex;
+		flex-direction: column;
 		padding-bottom: calc(8 * var(--u));
 	}
-	/* 143vw wide, moved left by 18vw: the herald and the wing tips leave the window */
+	/* 150vw wide, moved left by 22vw: the herald and the wing tips leave the window */
 	.plate {
-		height: 95vw;
+		height: 112vw;
+		/* the plate is empty above the herald: drawn up, so that the sandal follows the ways closely */
+		margin-top: -8vw;
 	}
+	/* the same diagonal as on a wide window, over a shorter way */
 	.plate img {
-		left: -18vw;
-		width: 143vw;
-		transform: none;
-	}
-	.text {
-		position: static;
-		gap: 32px;
-		width: auto;
-		margin-top: 16px;
-		margin-inline: var(--margin);
-		font-size: 14px;
+		--q: clamp(0, var(--p, 0.5) / 0.5, 1);
+		left: -22vw;
+		width: 150vw;
+		transform: translate3d(calc((1 - var(--q)) * 20vw), calc((1 - var(--q)) * 8vw), 0);
 	}
 	.ways {
+		position: static;
+		order: -1;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 20px;
-	}
-	.name {
-		font-size: 14px;
+		width: auto;
+		margin: 0 var(--margin);
 	}
 	/* Nobody reads on a phone for the way onto a computer */
 	.ways > :last-child {

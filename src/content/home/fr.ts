@@ -20,42 +20,46 @@ export const fr: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Comment fonctionne ManaWG',
-			text: 'Une personne crée la coloc et envoie un lien d’invitation. Ensuite, tout le monde voit et modifie les mêmes dépenses, les mêmes courses et les mêmes tâches.',
+			text: 'Qui a payé quoi, ce qu’il faut acheter et qui nettoie la salle de bain, tout est au même endroit pour tout le monde. Une personne crée la coloc et envoie un lien aux autres.',
+		},
+		house: {
+			title: 'Gratuit et ouvert',
+			text: 'ManaWG est gratuit, sans abonnement ni pub. Le code est public et vous pouvez aussi héberger l’appli sur votre propre serveur.',
 		},
 		ship: {
-			title: 'Importer les dépenses d’autres applis',
-			text: 'Exportez vos données de Splitwise, Splid ou Settle Up au format CSV et importez le fichier dans ManaWG.',
+			title: 'Quitter Splitwise',
+			text: 'Importez vos dépenses de Splitwise, Splid ou Settle Up sous forme de fichier CSV.',
 		},
 	},
 	show: [
 		{
 			name: 'Dépenses',
-			text: 'Notez qui a payé quoi et répartissez à parts égales, au prorata ou par montants fixes. ManaWG calcule qui doit combien à qui et ajoute chaque mois les frais fixes comme le loyer.',
+			text: 'Vous notez qui a payé, loyer compris, répartissez à parts égales, au prorata ou par montants fixes, et ManaWG calcule qui doit combien à qui.',
 		},
 		{
 			name: 'Liste de courses',
-			text: 'Tout le monde peut ajouter des articles et les cocher. Quand un produit est presque épuisé, ManaWG le met sur la liste.',
+			text: 'Tout le monde ajoute et coche, et les produits presque épuisés arrivent tout seuls sur la liste.',
 		},
 		{
 			name: 'Planning ménage',
-			text: 'Chaque tâche va automatiquement à la personne qui a le moins de travail. Les absents ne reçoivent pas de tâche.',
+			text: 'La tâche suivante revient à la personne qui en a fait le moins jusqu’ici.',
 		},
 		{
 			name: 'Tableau d’affichage',
-			text: 'Pour les questions, les demandes et les annonces à toute la coloc. Pour discuter, il y a le chat.',
+			text: 'Questions, demandes et annonces à toute la coloc, avec un chat en plus.',
 		},
 		{
 			name: 'Calendrier',
-			text: 'Il affiche les événements et les tâches. L’appli vous rappelle les événements la veille, et vous pouvez vous y abonner sur votre téléphone via iCal.',
+			text: 'Événements et tâches ménagères, si vous voulez dans l’agenda du téléphone.',
 		},
 		{
-			name: 'Bilan du mois',
-			text: 'Au début du mois, vous recevez un récapitulatif de toutes les dépenses du mois précédent, aussi par e-mail. Vous notez les paiements dans l’appli.',
+			name: 'Bilan',
+			text: 'En début de mois, toutes les dépenses du mois précédent, aussi par e-mail.',
 		},
 	],
 	install: {
-		title: 'Installer ManaWG',
-		lead: 'ManaWG fonctionne dans le navigateur. Vous pouvez aussi ajouter l’appli à votre écran d’accueil, sans passer par un store.',
+		title: 'Sans store',
+		lead: 'ManaWG fonctionne dans le navigateur et s’ajoute à l’écran d’accueil. L’appli n’existe qu’en anglais, en allemand et en espagnol.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -71,7 +75,6 @@ export const fr: HomeCopy = {
 					'Chrome et Edge : « Installer » dans la barre d’adresse. Safari : « Fichier », « Ajouter au Dock ».',
 			},
 		],
-		open: 'Ouvrir ManaWG',
 	},
 	faq: [
 		[
@@ -79,16 +82,16 @@ export const fr: HomeCopy = {
 			'Avec Google ou avec un code reçu par e-mail. Sur invitation, connectez-vous depuis le lien.',
 		],
 		[
-			'Combien coûte ManaWG ?',
-			'Rien, sans abonnement ni pub. Le code est public et vous pouvez l’héberger vous-mêmes. L’appli n’existe qu’en anglais, en allemand et en espagnol.',
-		],
-		[
 			'Comment se rembourser ?',
-			'En espèces ou par virement. ManaWG propose qui paie combien à qui, en euros, puis vous notez le paiement.',
+			'En espèces ou par virement. ManaWG propose qui paie combien à qui, puis vous notez le paiement.',
 		],
 	],
 	faqTitle: 'Questions fréquentes',
-	finale: { title: ['Commencez', 'ici'], create: 'Créer une coloc', invite: 'Rejoindre une coloc' },
+	finale: {
+		title: ['Gratuit pour', 'la coloc'],
+		create: 'Créer une coloc',
+		invite: 'Rejoindre une coloc',
+	},
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Langue',

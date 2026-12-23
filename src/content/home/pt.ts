@@ -19,42 +19,46 @@ export const pt: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Como funciona o ManaWG',
-			text: 'Uma pessoa cria a casa e envia um link de convite. Depois, todos veem e editam as mesmas despesas, compras e tarefas.',
+			text: 'Quem pagou o quê, o que é preciso comprar e quem limpa a casa de banho, está tudo num só sítio para todos. Uma pessoa cria a casa e envia um link aos outros.',
+		},
+		house: {
+			title: 'Grátis e aberto',
+			text: 'O ManaWG não custa nada, sem mensalidade e sem anúncios. O código é público e também podem usar a app num servidor próprio.',
 		},
 		ship: {
-			title: 'Importar despesas de outras apps',
-			text: 'Exportem os dados do Splitwise, do Splid ou do Settle Up em CSV e carreguem o ficheiro no ManaWG.',
+			title: 'Mudar do Splitwise',
+			text: 'Carreguem as despesas do Splitwise, do Splid ou do Settle Up num ficheiro CSV.',
 		},
 	},
 	show: [
 		{
 			name: 'Despesas',
-			text: 'Anotem quem pagou o quê e dividam em partes iguais, proporcionalmente ou com valores fixos. O ManaWG calcula quem deve quanto a quem e lança todos os meses as despesas fixas, como a renda.',
+			text: 'Anotam quem pagou, incluindo a renda, dividem em partes iguais, proporcionalmente ou com valores fixos, e o ManaWG calcula quem deve quanto a quem.',
 		},
 		{
 			name: 'Lista de compras',
-			text: 'Todos podem acrescentar produtos e riscá-los. Quando algo está a acabar, o ManaWG põe-no automaticamente na lista.',
+			text: 'Todos acrescentam e riscam, e o que está a acabar vai sozinho para a lista.',
 		},
 		{
 			name: 'Escala de limpezas',
-			text: 'Cada tarefa passa automaticamente para a pessoa com menos trabalho. Quem está ausente fica de fora.',
+			text: 'A próxima tarefa calha a quem fez menos até agora.',
 		},
 		{
 			name: 'Quadro de avisos',
-			text: 'Para perguntas, pedidos e avisos a toda a casa. Para conversar há o chat.',
+			text: 'Perguntas, pedidos e avisos para toda a casa, e ainda um chat.',
 		},
 		{
 			name: 'Calendário',
-			text: 'Mostra eventos e tarefas. A app lembra-vos dos eventos na véspera, e podem subscrevê-los no telemóvel por iCal.',
+			text: 'Eventos e tarefas, se quiserem também no calendário do telemóvel.',
 		},
 		{
-			name: 'Resumo mensal',
-			text: 'No início do mês recebem um resumo de todas as despesas do mês anterior, também por e-mail. Os pagamentos são anotados na app.',
+			name: 'Resumo',
+			text: 'No início do mês, todas as despesas do mês anterior, também por e-mail.',
 		},
 	],
 	install: {
-		title: 'Instalar o ManaWG',
-		lead: 'O ManaWG funciona no browser. Também podem adicionar a app ao ecrã principal, sem loja de apps.',
+		title: 'Sem loja de apps',
+		lead: 'O ManaWG funciona no browser e pode ser adicionado ao ecrã principal. A app só está em inglês, alemão e espanhol.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -70,7 +74,6 @@ export const pt: HomeCopy = {
 					'Chrome e Edge: “Instalar” na barra de endereço. Safari: “Ficheiro”, “Adicionar à Dock”.',
 			},
 		],
-		open: 'Abrir o ManaWG',
 	},
 	faq: [
 		[
@@ -78,16 +81,16 @@ export const pt: HomeCopy = {
 			'Com a conta Google ou com um código por e-mail. Quem foi convidado entra pelo link.',
 		],
 		[
-			'Quanto custa o ManaWG?',
-			'Nada, sem mensalidade e sem anúncios. O código é público e também podem usar um servidor próprio. A app só está em inglês, alemão e espanhol.',
-		],
-		[
 			'Como pagamos o que devemos?',
-			'Em dinheiro ou por transferência. O ManaWG sugere quem paga quanto a quem, em euros, e depois anotam o pagamento.',
+			'Em dinheiro ou por transferência. O ManaWG sugere quem paga quanto a quem, e depois anotam o pagamento.',
 		],
 	],
 	faqTitle: 'Perguntas frequentes',
-	finale: { title: ['Comecem', 'agora'], create: 'Criar uma casa', invite: 'Aceitar convite' },
+	finale: {
+		title: ['Grátis para', 'a vossa casa'],
+		create: 'Criar uma casa',
+		invite: 'Aceitar convite',
+	},
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Idioma',

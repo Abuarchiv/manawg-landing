@@ -1,15 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { APP_LOCALES } from '@/lib/locale';
 import { loop, onFrame } from '../core/loop';
 import { Split } from '../core/Split';
 import { useDict } from '../dict';
-import { fit } from '../film/parts';
 import { renderer } from './gl';
 import s from './Show.module.css';
-import { at, paced, STONE, spoken } from './scene';
-import { ease, NARROW } from './stage';
+import { at, paced, papered, STONE, spoken } from './scene';
+import { NARROW } from './stage';
 import { screenAt } from './stations';
 
 // The app on a column: an engraved column stands in the window, and the scroll walks down along it. In front of it one
@@ -19,8 +18,8 @@ import { screenAt } from './stations';
 
 /** The screens come in the languages the app speaks. */
 const SPOKEN = ['de', 'en', 'es'];
-/** Room under the words in which the paper runs out, in pixels (Show.module.css). */
-const EDGE = 48;
+/** Room under the words for the ornament the paper ends on, in pixels (Show.module.css). */
+const EDGE = 44;
 /** How long one screen takes to push the other one out, in milliseconds. */
 const SLIDE = 380;
 
@@ -28,7 +27,7 @@ const SLIDE = 380;
 const MOST_PIXELS = 8e6;
 
 /** One up whenever a sheet or a still picture is made anew: a browser may keep the old one for a week. */
-const EDITION = 4;
+const EDITION = 5;
 
 const load = async (name: string, small: boolean) => {
 	const reply = await fetch(`/show/${name}${small ? '-s' : ''}.avif?v=${EDITION}`, {
@@ -47,6 +46,29 @@ export function Show() {
 	const stage = useRef<HTMLDivElement>(null);
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const [still, setStill] = useState(false);
+	// All station titles have one size, set so that the longest word of any of them fits. --em is the width of that word
+	// in ems: guessed from its letters for the first paint, then measured in the font.
+	const longest = Math.max(...show.flatMap(({ name }) => name.split(' ').map((w) => w.length)));
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: the titles are measured anew when the words change
+	useEffect(() => {
+		const frame = stage.current;
+		if (!frame) return;
+		let off = false;
+		document.fonts.ready.then(() => {
+			if (off) return;
+			const widths = [...frame.querySelectorAll('h2')].map((title) => {
+				title.style.width = 'min-content';
+				const em = title.scrollWidth / Number.parseFloat(getComputedStyle(title).fontSize);
+				title.style.width = '';
+				return em;
+			});
+			frame.style.setProperty('--em', (Math.max(...widths) * 1.03).toFixed(3));
+		});
+		return () => {
+			off = true;
+		};
+	}, [show]);
 
 	useEffect(() => {
 		const root = way.current;
@@ -142,7 +164,8 @@ export function Show() {
 						el.toggleAttribute('data-on', i === word);
 					});
 				}
-				const now = `${q.toFixed(4)} ${turned.toFixed(4)} ${screen.toFixed(3)} ${W} ${H} ${dpr} ${after.toFixed(3)}`;
+				const em = frame.style.getPropertyValue('--em'); // the words grow or shrink with it
+				const now = `${q.toFixed(4)} ${turned.toFixed(4)} ${screen.toFixed(3)} ${W} ${H} ${dpr} ${after.toFixed(3)} ${em}`;
 				if (now === seen || !draw) return;
 				seen = now;
 				const w = Math.round(W * dpr);
@@ -152,14 +175,13 @@ export function Show() {
 					cv.height = h;
 				}
 				const aspect = W / H;
-				if (size !== `${W} ${H}`) {
-					size = `${W} ${H}`;
+				if (size !== `${W} ${H} ${em}`) {
+					size = `${W} ${H} ${em}`;
 					const under = Math.max(...words.map((el) => el.offsetTop + el.offsetHeight)) + EDGE;
 					cut = aspect < NARROW ? under / H : 0;
 					frame.style.setProperty('--cut', `${under}px`);
 				}
-				// the paper under the words comes with them, when the statue has left
-				frame.style.setProperty('--paper-in', ease(-0.2, 0, q).toFixed(4));
+				frame.style.setProperty('--paper-in', papered(q).toFixed(4));
 				draw.draw(at(q, aspect, cut, screen, turned, after), dpr);
 			});
 		};
@@ -196,12 +218,16 @@ export function Show() {
 
 	return (
 		<div ref={way} className={s.way} data-still={still || undefined}>
-			<div ref={stage} className={s.stage}>
+			<div
+				ref={stage}
+				className={s.stage}
+				style={{ '--em': (longest * 0.45).toFixed(3) } as CSSProperties}
+			>
 				{!still && <div className={s.sheet} aria-hidden="true" />}
 				{show.map(({ name, text }) => (
 					<div key={name} data-fact className={s.fact}>
-						{/* a title may break between words; --fit makes room for one long word */}
-						<h2 style={fit(13, ...name.split(' '))} data-cue="letters">
+						{/* a title may break between words */}
+						<h2 data-cue="letters">
 							<span>
 								<Split text={name} by="letter" />
 							</span>

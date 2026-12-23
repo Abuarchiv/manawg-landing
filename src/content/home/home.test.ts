@@ -50,7 +50,7 @@ for (const locale of LOCALES) {
 	test(`${locale}: the titles fit their places`, () => {
 		for (const l of copy.hero.title) assert.ok(l.trim().length <= 16, `${l} is too long`);
 		for (const [question] of copy.faq) assert.match(question, /[?]$/);
-		for (const l of copy.finale.title) assert.ok(l.length <= 9, `${l} is too long`);
+		for (const l of copy.finale.title) assert.ok(l.length <= 13, `${l} is too long`);
 		assert.ok(copy.meta.title.length <= 62, `${copy.meta.title.length} characters`);
 		assert.ok(copy.meta.description.length <= 165, `${copy.meta.description.length} characters`);
 	});
