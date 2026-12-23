@@ -31,7 +31,7 @@ export function Install() {
 				</div>
 				<dl className={s.ways}>
 					{install.ways.map((way) => (
-						<div key={way.name} className={s.way} data-reveal="87" data-cue="rule">
+						<div key={way.name} data-reveal="87">
 							<dt className={s.name} data-cue="rise">
 								{way.name}
 							</dt>

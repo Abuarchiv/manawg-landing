@@ -28,7 +28,7 @@ export function Questions() {
 				</h2>
 				<div className={s.list}>
 					{faq.map(([question, answer]) => (
-						<div key={question} className={s.row} data-reveal="80" data-cue="rule">
+						<div key={question} data-reveal="80">
 							<h3 data-cue="rise">{question}</h3>
 							<p data-cue="rise" style={{ '--d': '0.15s' } as CSSProperties}>
 								{answer}
