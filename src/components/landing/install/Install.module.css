@@ -1,37 +1,26 @@
-/* The three platforms very large in the display face, each with its small steps; then the winged sandal flies over the
-   window, in at the right edge and out at the upper left, as far as the page is scrolled. A wide window sets the steps
-   beside each name on one baseline, with the sandal right of them, cut by the edge. An upright window sets the steps
-   under each name, and the plate comes under them, cut on both sides. */
+/* The three ways in small type across the window, under the title; then the winged sandal
+   flies over the whole window, in at the right edge and out at the upper left, as far as the page is scrolled. On
+   a phone the ways stand one under another and the plate is cut on both sides. */
 .install {
 	display: flow-root;
 	padding-bottom: calc(2 * var(--u));
 	overflow-x: clip;
 }
 .ways {
-	--name: clamp(40px, min(7.6vw, 15svh), 148px);
 	display: grid;
-	/* the steps of all three ways start on one edge, after the longest name */
-	grid-template-columns: max-content minmax(0, 28ch);
-	column-gap: clamp(16px, 2.2vw, 40px);
-	row-gap: 48px;
-	margin: clamp(20px, 5svh, 64px) var(--margin) 0;
-}
-.ways > div {
-	display: grid;
-	grid-column: 1 / -1;
-	grid-template-columns: subgrid;
-	align-items: baseline;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: var(--margin);
+	margin: clamp(24px, 7svh, 88px) var(--margin) 0;
 }
 .name {
-	font-family: var(--font-display);
-	font-size: var(--name);
-	line-height: 0.96;
-	letter-spacing: -0.03em;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.35;
 }
 .steps {
-	max-width: 28ch;
-	margin: 0;
-	font-size: 15px;
+	max-width: 20em;
+	margin: 2px 0 0;
+	font-size: 14px;
 	line-height: 1.35;
 	text-wrap: pretty;
 }
@@ -45,118 +34,35 @@
 /* The whole pass, bound to the scroll: it stands when the page stands */
 .plate img {
 	--q: clamp(0, var(--p, 0.5), 1);
-	/* the loose birds over the herald are left off: alone they are specks in the white */
-	clip-path: polygon(0 30%, 13.5% 30%, 13.5% 41%, 55% 41%, 55% 0, 100% 0, 100% 100%, 0 100%);
 	transform: translate3d(calc((0.5 - var(--q)) * 52vw), calc((0.5 - var(--q)) * 14vw), 0);
 }
 
-@media (max-aspect-ratio: 4 / 5), (max-width: 760px) and (min-height: 481px) {
+@media (max-aspect-ratio: 4 / 5), (max-width: 760px) {
 	.install {
 		padding-bottom: calc(3 * var(--u));
 	}
 	.ways {
-		--name: min(15.5vw, 100px, 9svh);
-		/* with the leading of the names, more than 48 px from one pair to the next */
-		row-gap: 36px;
-		margin-top: 8px;
-	}
-	.ways > div {
-		display: block;
-	}
-	.steps {
-		max-width: 30ch;
-		margin-top: 4px;
-		font-size: 14px;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 20px;
+		margin-top: 36px;
 	}
 	/* Nobody reads on a phone for the way onto a computer */
 	.ways > :last-child {
 		display: none;
 	}
-	/* 130vw wide, moved left by 17vw: the herald and the wing tips leave the window */
+	/* 150vw wide, moved left by 22vw: the herald and the wing tips leave the window */
 	.plate {
-		height: 85vw;
+		height: 112vw;
 		/* the plate is empty above the herald: drawn up, so that the sandal follows the ways closely */
-		margin-top: -13vw;
-	}
-	/* a short way across that ends early, so that the wing stays off the last steps */
-	.plate img {
-		--q: clamp(0, var(--p, 0.5), 0.68);
-		left: -17vw;
-		width: 130vw;
-		transform: translate3d(calc((0.5 - var(--q)) * 28vw), calc((0.5 - var(--q)) * 6vw), 0);
-	}
-}
-/* The narrowest phones */
-@media (max-width: 359px) and (min-height: 481px) {
-	.ways {
-		margin-top: 0;
-	}
-	.steps {
-		margin-top: 2px;
-	}
-	/* a little smaller, so that the wing stays off the last steps */
-	.plate {
-		height: 80vw;
 		margin-top: -8vw;
 	}
 	.plate img {
-		--q: clamp(0, var(--p, 0.5), 0.6);
-		left: -13vw;
-		width: 122vw;
-	}
-}
-/* One column and the plate in the same place: the sandal stands right of the words as long as they are in the
-   window */
-@media (min-aspect-ratio: 4 / 5) and (min-width: 761px),
-	(min-aspect-ratio: 4 / 5) and (max-height: 480px) {
-	.install {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-	}
-	.ways,
-	.plate {
-		grid-area: 1 / 1;
-	}
-	.ways {
-		align-self: start;
-		justify-self: start;
-		position: relative;
-		z-index: 1;
-	}
-	/* drawn up beside the title of the part, so that its first window already holds the sandal */
-	.plate {
-		margin-top: calc(-11 * var(--u) - 24svh);
-	}
-	/* a column narrow enough that the sandal never crosses it, and a shorter way across for the same reason */
-	.steps {
-		max-width: min(28ch, 21vw);
-	}
-	.plate img {
-		margin-left: 45vw;
-		transform: translate3d(calc((0.5 - var(--q)) * 9vw), calc((0.5 - var(--q)) * 24vw), 0);
-	}
-	/* the longest names and steps: set a little smaller, and the sandal further right */
-	.ways:lang(pt) {
-		--name: clamp(40px, min(6.4vw, 12svh), 128px);
-	}
-	.plate img:lang(pt) {
-		margin-left: 48vw;
-	}
-}
-/* A phone on its side: the steps need more of the width than a hundredth share gives them */
-@media (min-aspect-ratio: 4 / 5) and (max-height: 480px) {
-	.steps {
-		max-width: min(28ch, 25vw);
+		left: -22vw;
+		width: 150vw;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
 	.plate img {
 		--q: 0.5;
-	}
-}
-/* At rest in a wide window the sandal stands high, clear of the questions under it */
-@media (prefers-reduced-motion: reduce) and (min-aspect-ratio: 4 / 5) and (min-width: 761px) {
-	.plate img {
-		--q: 0.62;
 	}
 }

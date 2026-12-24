@@ -2,16 +2,14 @@
 // and lines only gain their ink, and they lose it again when the page goes back up above them. The spans come from
 // core/Split.tsx; the style sheet (landing.css, [data-cue]) holds the timing.
 //
-//   data-reveal   a block that is written once its top passes 92 % of the window (or the share it names, data-in),
-//                 so that it stands whole when it has come a little way up, and taken back when it has gone down
-//                 out of the window again
+//   data-reveal   a block that is written once its top passes 70 % of the window (or the share it names, data-in),
+//                 and taken back when it has gone down out of the window again
 //   data-cue      what moves inside it: "letters" (opacity per letter), "lines" (words numbered by their line
 //                 rise line by line), "rise" (the element as a whole)
-//   data-scrub    a large statement whose letters follow the scroll itself, one after another, from a quarter of
-//                 their ink: written from the moment its top enters the window and complete once about two thirds of
-//                 it stand in the window, over no less than 12 % of the window's height, so that wherever the page
-//                 comes to rest, a statement that can be read is whole. In an upright window it starts from a little
-//                 more ink
+//   data-scrub    a large statement whose letters follow the scroll itself, one after another, from a fifth of
+//                 their ink: written from the moment its top enters the window and complete when its bottom stands
+//                 at 95 % of it, so that a page at rest shows the sentence whole. In an upright window the reader
+//                 stops sooner: it starts from a little more ink
 //
 // The hidden state only holds under data-reveal-ready, set here: without JavaScript every word simply stands.
 
@@ -77,10 +75,10 @@ function scrub(els: HTMLElement[]) {
 		const dt = then ? Math.min(100, now - then) : 100;
 		then = now;
 		for (const item of items) {
-			// From its top entering the window until about two thirds of it are in, or to where a link lands, if that
-			// comes first: a statement that can be read is written
+			// From its top entering the window until its bottom stands at that share of it, or to where a link lands,
+			// if that comes first: a statement that has come up into the window is written
 			const from = item.top - H;
-			const to = Math.max(from + 1, Math.min(from + Math.max(item.h * 0.65, H * 0.12), item.land));
+			const to = Math.max(from + H / 5, Math.min(item.top + item.h - H * 0.95, item.land));
 			const target = clamp((y - from) / (to - from));
 			if (item.shown < 0) item.shown = target;
 			item.shown += (target - item.shown) * (1 - Math.exp(-dt / 160));
@@ -107,7 +105,7 @@ function scrub(els: HTMLElement[]) {
 
 export function reveal(root: HTMLElement): () => void {
 	const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-	// A block is written once its top is above 92 % of the window (or the share given in data-reveal). It is taken
+	// A block is written once its top is above 70 % of the window (or the share given in data-reveal). It is taken
 	// back only when it has gone down out of the window again; above the window it stays written.
 	const H = innerHeight;
 	const out = new IntersectionObserver((entries) => {
@@ -117,7 +115,7 @@ export function reveal(root: HTMLElement): () => void {
 	});
 	const observers = new Map<string, IntersectionObserver>([['out', out]]);
 	for (const el of root.querySelectorAll<HTMLElement>('[data-reveal]')) {
-		const at = el.dataset.reveal || '92';
+		const at = el.dataset.reveal || '70';
 		// What the window shows when the page opens in the middle (a link, a reload) is written already
 		if (el.getBoundingClientRect().top < H) el.setAttribute('data-in', '');
 		let seen = observers.get(at);

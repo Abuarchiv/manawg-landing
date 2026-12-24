@@ -3,57 +3,30 @@
 	position: relative;
 }
 
-/* The last window is one frame: Nyx in what the night leaves of it, hung from the top so that her crescent always
-   stands whole under the edge, and under her the night with the title and the footer. The night opens with the
-   meander of the band and covers the rest of her. As the page is scrolled she comes up out of it far faster than the
-   page. */
-.end {
-	display: flex;
-	flex-direction: column;
-	min-height: 100svh;
-	overflow: clip;
-}
-.closing .nyx {
-	--u: min(1.2vw, 1.9svh);
-	/* paper over her crescent */
-	--crown: 32px;
-	flex: 1 0 0;
+/* Nyx draws the night up behind her. Her cloth runs off both sides of the window and lies over the edge of the block
+   of ink below; she is so large that the two small ones at her sides leave the window. As the page is scrolled she
+   comes up out of the night far faster than the page and draws it after her. */
+/* Wide enough that the two small ones have their heads wholly outside the window, never sliced */
+.nyx {
+	--u: 1.45vw;
 	z-index: 1;
-	height: auto;
-	min-height: 34svh;
 	margin-left: calc(50% - 50 * var(--u));
-}
-/* the crescent starts 6.8 hundredths under the top of the plate */
-.nyx img {
-	margin-top: calc(var(--crown) - 6.8 * var(--u));
+	margin-top: calc(-4 * var(--u));
 }
 /* The night: the title, and the footer in the same block of ink */
 .night {
-	position: relative;
-	z-index: 2;
 	display: flow-root;
 	overflow: clip;
 }
-/* Only the meander of the band, whole: the vine under it stays behind the title's block. --bw is the width the plate is
-   printed at, the meander lies between 1.2 and 4.6 hundredths of it */
-.closing .band {
-	--bw: 104vw;
-	width: 100%;
-	height: calc(0.0322 * var(--bw));
-	margin: 0;
-	overflow: clip;
-}
-.band img {
-	top: calc(-0.012 * var(--bw));
-	left: calc(50% - var(--bw) / 2);
-	width: var(--bw);
-}
 .finale {
+	/* over the hem of her cloth, so that it never covers the accents of a title */
+	position: relative;
+	z-index: 2;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	/* room for the dots over a capital under the meander */
-	padding-top: clamp(24px, 5svh, 56px);
+	/* the title starts under the last star and hem of her cloth */
+	padding: clamp(16px, 3.6svh, calc(2.4 * var(--u))) 0 0;
 	text-align: center;
 }
 .finale:focus {
@@ -61,31 +34,97 @@
 }
 /* The largest word of the page. A low window holds it back, so that it still stands whole over the footer */
 .invite {
-	font-size: min(clamp(56px, min(8.4vw, 14svh), 170px), calc(122vw / var(--row)));
+	font-size: min(clamp(64px, min(10vw, 16svh), 190px), calc(122vw / var(--row)));
 	line-height: 0.86;
+	/* a rim of night around every letter: the stars of her cloth stop short of it */
+	-webkit-text-stroke: 0.09em var(--paper);
+	paint-order: stroke fill;
+	/* the rim narrows the space between two words */
+	word-spacing: 0.08em;
 	white-space: nowrap;
-}
-.invite:lang(de) {
-	line-height: 0.94;
 }
 /* The dot over a capital I and the accents over capitals need room between the rows */
 .invite:lang(tr),
 .invite:lang(pl),
 .invite:lang(fr) {
-	font-size: min(clamp(56px, min(8.4vw, 12.5svh), 170px), calc(122vw / var(--row)));
+	font-size: min(clamp(64px, min(11.5vw, 15.5svh), 210px), calc(122vw / var(--row)));
 	line-height: 1;
 }
 /* Each window has its own breaks (Invite in Closing.tsx) */
 .narrowBreak {
 	display: none;
 }
+/* A wide window ends with her in it, her face and both hands above the title. The night starts high up behind her and
+   is transparent down to the hem of her cloth, so that the paper still stands over it; her gown goes down into the
+   night before it reaches the title. Measures of the veil are those of the plate (1440 by 960), which stands at
+   20 in her scene and travels to 3 (Art in Closing.tsx). */
+@media (min-aspect-ratio: 4 / 5) and (min-width: 761px) and (min-height: 600px) {
+	/* her plate runs on below the last row: cut there, or the page would run on with it */
+	.end {
+		overflow: clip;
+	}
+	.closing .nyx {
+		/* a low window has less room over the title: she stands that much further down, or it would cut her face */
+		--lower: max(0px, 800px - 100svh);
+		height: calc(24.5 * var(--u) - var(--lower));
+		/* clear of the island of the sphinx */
+		margin-top: var(--u);
+	}
+	/* under 700 px her face and two rows of title do not both fit: one row */
+	@media (max-height: 700px) {
+		.closing .nyx {
+			--lower: 80px;
+		}
+		.finale .invite {
+			font-size: min(12.5svh, calc(76vw / var(--row)));
+		}
+		.invite br {
+			display: none;
+		}
+		/* she stands low enough for her lines to reach the footer: they stop above it, on solid night */
+		.foot,
+		.closing .band {
+			background: #0a6938;
+		}
+		.closing .night .band {
+			margin-top: 0;
+		}
+		/* the 1 svh the margin was goes into the footer: no line of the veil between it and the band */
+		.closing .foot {
+			padding-bottom: clamp(6px, 2svh, 24px);
+		}
+	}
+	/* she is large: what is read stands over her */
+	.foot,
+	.closing .band {
+		position: relative;
+		z-index: 2;
+	}
+	.closing .night {
+		background: linear-gradient(#0000 calc(40.5 * 1.45vw), #0a6938 0);
+	}
+	/* The night stands still with the page and she rises out of it */
+	.nyx::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		/* from 260 of 960 down to the foot of the plate, as it stands at the end */
+		top: calc((3 + 18.06) * var(--u) - var(--lower));
+		width: calc(100 * var(--u));
+		height: calc(48.61 * var(--u));
+		/* cut in lines that swell downwards, like the print of the plates: behind the title and the button from
+		   the breast down, and across the foot */
+		background:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 660' preserveAspectRatio='none'%3E%3Cpath fill='%230a6938' d='M330 20L450 19.8H990L1110 20L990 20.2H450ZM321.6 27L441.6 26.5H998.4L1118.4 27L998.4 27.5H441.6ZM313.2 34L433.2 33.2H1006.8L1126.8 34L1006.8 34.8H433.2ZM304.8 41L424.8 40H1015.2L1135.2 41L1015.2 42H424.8ZM296.4 48L416.4 46.7H1023.6L1143.6 48L1023.6 49.3H416.4ZM288 55L408 53.4H1032L1152 55L1032 56.6H408ZM279.6 62L399.6 60.2H1040.4L1160.4 62L1040.4 63.8H399.6ZM271.2 69L391.2 66.9H1048.8L1168.8 69L1048.8 71.1H391.2ZM265.7 76L385.7 73.6H1054.3L1174.3 76L1054.3 78.4H385.7ZM260.7 83L380.7 80.4H1059.3L1179.3 83L1059.3 85.6H380.7ZM255.7 90L375.7 87.1H1064.3L1184.3 90L1064.3 92.9H375.7ZM250.7 97L370.7 93.8H1069.3L1189.3 97L1069.3 100.2H370.7ZM245.7 104L365.7 100.6H1074.3L1194.3 104L1074.3 107.4H365.7ZM240.7 111L360.7 107.3H1079.3L1199.3 111L1079.3 114.7H360.7ZM235.7 118L355.7 114.2H1084.3L1204.3 118L1084.3 121.8H355.7ZM230.7 125L350.7 121.2H1089.3L1209.3 125L1089.3 128.8H350.7ZM225.7 132L345.7 128.2H1094.3L1214.3 132L1094.3 135.8H345.7ZM220.7 139L340.7 135.2H1099.3L1219.3 139L1099.3 142.8H340.7ZM217.4 146L337.4 142.2H1102.6L1222.6 146L1102.6 149.8H337.4ZM214.3 153L334.3 149.2H1105.7L1225.7 153L1105.7 156.8H334.3ZM211.2 160L331.2 156.2H1108.8L1228.8 160L1108.8 163.8H331.2ZM208.2 167L328.2 163.2H1111.8L1231.8 167L1111.8 170.8H328.2ZM205.1 174L325.1 170.2H1114.9L1234.9 174L1114.9 177.8H325.1ZM202.1 181L322.1 177.2H1117.9L1237.9 181L1117.9 184.8H322.1ZM199 188L319 184.2H1121L1241 188L1121 191.8H319ZM195.9 195L315.9 191.2H1124.1L1244.1 195L1124.1 198.8H315.9ZM192.9 202L312.9 198.2H1127.1L1247.1 202L1127.1 205.8H312.9ZM189.8 209L309.8 205.2H1130.2L1250.2 209L1130.2 212.8H309.8ZM186.8 216L306.8 212.2H1133.2L1253.2 216L1133.2 219.8H306.8ZM-30 216L-10 216H1450L1470 216L1450 216H-10ZM183.7 223L303.7 219.2H1136.3L1256.3 223L1136.3 226.8H303.7ZM-30 223L-10 222.6H1450L1470 223L1450 223.4H-10ZM180.6 230L300.6 226.2H1139.4L1259.4 230L1139.4 233.8H300.6ZM-30 230L-10 229.3H1450L1470 230L1450 230.7H-10ZM177.6 237L297.6 233.2H1142.4L1262.4 237L1142.4 240.8H297.6ZM-30 237L-10 236H1450L1470 237L1450 238H-10ZM174.5 244L294.5 240.2H1145.5L1265.5 244L1145.5 247.8H294.5ZM-30 244L-10 242.7H1450L1470 244L1450 245.3H-10ZM171.4 251L291.4 247.2H1148.6L1268.6 251L1148.6 254.8H291.4ZM-30 251L-10 249.4H1450L1470 251L1450 252.6H-10ZM168.4 258L288.4 254.2H1151.6L1271.6 258L1151.6 261.8H288.4ZM-30 258L-10 256.1H1450L1470 258L1450 259.9H-10ZM165.3 265L285.3 261.2H1154.7L1274.7 265L1154.7 268.8H285.3ZM-30 265L-10 262.8H1450L1470 265L1450 267.2H-10ZM162.2 272L282.2 268.2H1157.8L1277.8 272L1157.8 275.8H282.2ZM-30 272L-10 269.5H1450L1470 272L1450 274.5H-10ZM159.2 279L279.2 275.2H1160.8L1280.8 279L1160.8 282.8H279.2ZM-30 279L-10 276.1H1450L1470 279L1450 281.9H-10ZM156.1 286L276.1 282.2H1163.9L1283.9 286L1163.9 289.8H276.1ZM-30 286L-10 282.8H1450L1470 286L1450 289.2H-10ZM153.1 293L273.1 289.2H1166.9L1286.9 293L1166.9 296.8H273.1ZM-30 293L-10 289.5H1450L1470 293L1450 296.5H-10ZM150 300L270 296.2H1170L1290 300L1170 303.8H270ZM-30 300L-10 296.2H1450L1470 300L1450 303.8H-10ZM150 307L270 303.2H1170L1290 307L1170 310.8H270ZM-30 307L-10 303.2H1450L1470 307L1450 310.8H-10ZM-30 310.5H1470V680H-30Z'/%3E%3C/svg%3E")
+			0 0 / 100% 100% no-repeat;
+	}
+}
 .go {
 	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
+	flex-direction: column;
 	align-items: center;
-	gap: 2px var(--sp-28);
-	margin-top: clamp(14px, 2.6svh, 32px);
+	gap: 2px;
+	margin-top: clamp(14px, 2.6svh, calc(1.8 * var(--u)));
 }
 /* Whoever was invited needs a way in, not a second button */
 .join {
@@ -97,8 +136,14 @@
 }
 
 .foot {
-	padding: clamp(16px, 3svh, 40px) var(--margin) 0;
+	padding: clamp(16px, 3svh, calc(2.4 * var(--u))) var(--margin) 0;
 	overflow: clip;
+}
+/* The page ends on a band of ornament, cut by the foot of the window: nothing stands under it */
+.closing .band {
+	/* the meander of the band, whole: the vine under it stays below the window */
+	height: min(5.7vw, 11svh);
+	margin-top: clamp(4px, 1svh, 16px);
 }
 .foot:focus {
 	outline: none;
@@ -145,8 +190,8 @@
 	background-size: 100% 1px;
 }
 .finale :global(.btn--big) {
-	height: 60px;
-	padding-inline: 38px;
+	height: clamp(60px, calc(3.2 * var(--u)), 84px);
+	padding-inline: clamp(34px, calc(1.8 * var(--u)), 48px);
 }
 .base {
 	display: flex;
@@ -227,16 +272,13 @@
 	}
 }
 @media (max-aspect-ratio: 4 / 5), (max-width: 760px) {
-	.closing .nyx {
-		--u: 1.65vw;
-		--crown: 64px;
-		min-height: 38svh;
-	}
-	.closing .band {
-		--bw: 200vw;
+	/* Nyx fills well over half the height of the phone, and the title and the button follow in the same window */
+	.nyx {
+		--u: 1.9vw;
+		margin-top: -24px;
 	}
 	.finale {
-		padding-top: 14px;
+		padding-top: 36px;
 	}
 	/* The two rows of the title stay two rows, and the longer one sets the size: its characters at about 0.6em each,
 	   and a little over for the wide letters of a short row. Never a word left alone, the same in every engine. */
@@ -246,7 +288,7 @@
 	.invite:lang(fr) {
 		--fit: calc((100vw - 24px) / (0.6 * var(--row-narrow) + 0.4));
 		padding-inline: 12px;
-		font-size: min(19vw, 120px, var(--fit), 9svh);
+		font-size: min(21vw, 120px, var(--fit), 12svh);
 		/* one row under another: room for the dots of Ü */
 		line-height: 1;
 	}
@@ -257,128 +299,67 @@
 		display: none;
 	}
 	.go {
-		flex-direction: column;
 		margin-top: 14px;
 	}
 	.foot {
-		padding-top: 8px;
+		padding-top: 16px;
 	}
-	/* The name stands in the header and in the copyright: all links run in one wrapping row */
+	/* The name stands in the header and in the copyright: the links run in rows, so that more of her cloth stays in
+	   the last window */
 	.brand {
 		display: none;
 	}
 	.columns {
-		display: flex;
-		flex-wrap: wrap;
-		column-gap: 20px;
+		display: block;
 	}
 	.column {
-		display: contents;
+		flex-direction: row;
+		flex-wrap: wrap;
+		column-gap: var(--sp-28);
+	}
+	/* a finger's height for every link */
+	.column a,
+	.languages > * {
+		min-height: 44px;
+		background-position-y: 32px;
 	}
 	.base {
-		gap: 0;
+		gap: 0 var(--sp-40);
 		margin-top: 8px;
-		padding-bottom: 8px;
+		padding-bottom: 4px;
 	}
-	.base > :first-child {
-		width: 100%;
-	}
-	.languages {
-		column-gap: 16px;
+	/* the band closes the page under the languages and runs off it */
+	.closing .band {
+		height: min(30vw, 12svh);
+		margin: 0;
 	}
 }
 /* A short phone */
 @media (max-aspect-ratio: 4 / 5) and (max-height: 700px), (max-width: 760px) and (max-height: 700px) {
-	/* she gives up cloth before her crescent leaves the window: a footer in a long language takes four rows */
-	.closing .nyx {
-		--u: 1.45vw;
-		--crown: 40px;
-		min-height: 22svh;
-	}
-	.columns {
-		column-gap: 16px;
-		font-size: 13px;
-	}
-	.foot {
-		padding-top: 0;
-	}
-	.base {
-		margin-top: 4px;
-		font-size: 13px;
-	}
-	.languages {
-		column-gap: 9px;
-	}
 	/* a smaller title leaves the footer its room */
 	.invite,
 	.invite:lang(tr),
 	.invite:lang(pl),
 	.invite:lang(fr) {
-		font-size: min(17vw, var(--fit), 7svh);
+		font-size: min(19vw, var(--fit), 6.6svh);
 	}
-	.finale {
-		padding-top: 8px;
+	.base > :first-child {
+		margin-block: 4px 0;
 	}
-	/* the dot over a capital I stays clear of the meander */
-	.invite:lang(tr) {
-		margin-top: 6px;
-	}
-	.finale :global(.btn--big) {
-		height: 48px;
-	}
-	.go {
-		margin-top: 6px;
-	}
-	.join {
-		min-height: 36px;
-	}
-}
-/* A wide window: the title takes one line, so the night stands lower and more of Nyx comes out above its meander */
-@media (min-aspect-ratio: 4 / 3) and (min-height: 600px) {
-	.invite,
-	.invite:lang(tr),
-	.invite:lang(pl),
-	.invite:lang(fr) {
-		font-size: min(96px, 11svh, calc(142vw / var(--all)));
-		line-height: 1;
-	}
-	.invite br {
-		display: none;
-	}
-}
-/* A phone on its side: the last window in two halves, Nyx in the left one, the night with title and footer in the
-   right one */
-@media (min-aspect-ratio: 4 / 5) and (max-height: 480px) {
-	.end {
-		flex-direction: row;
-	}
-	.closing .nyx {
-		--u: max(0.72vw, 1.65svh);
-		--crown: 24px;
-		/* the footer of a long language needs about 430px to stay in four rows */
-		--half: clamp(34vw, 100vw - 428px, 46vw);
-		flex: 0 0 var(--half);
-		width: var(--half);
-		margin: 0;
-		overflow: clip;
-	}
-	.nyx img {
-		margin-left: calc(var(--half) / 2 - 50 * var(--u));
-	}
-	.night {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
+	.languages {
+		column-gap: 14px;
 	}
 	.closing .band {
-		display: none;
+		height: 5svh;
 	}
+}
+/* A phone on its side: title, button and footer close up, so that the title stands whole in the last window */
+@media (min-aspect-ratio: 4 / 5) and (max-height: 480px) {
 	.invite,
 	.invite:lang(tr),
 	.invite:lang(pl),
 	.invite:lang(fr) {
-		font-size: min(11svh, calc(82vw / var(--row)));
+		font-size: min(12svh, calc(150vw / var(--row)));
 	}
 	.narrowBreak {
 		display: none;
@@ -387,67 +368,27 @@
 		display: inline;
 	}
 	.finale {
-		padding-top: 8px;
+		padding-top: 34px;
 	}
 	.go {
-		flex-direction: row;
-		column-gap: var(--sp-28);
-		margin-top: 4px;
+		margin-top: 8px;
 	}
 	.finale :global(.btn--big) {
 		height: 44px;
 	}
+	.join {
+		min-height: 28px;
+	}
 	.foot {
-		display: block;
-		padding: 2px 12px;
+		padding-top: 6px;
 	}
-	.columns,
+	.column a,
+	.languages > * {
+		min-height: 28px;
+		background-position-y: 22px;
+	}
 	.languages {
-		display: flex;
-		flex-direction: row;
-		flex-wrap: wrap;
-		justify-content: center;
-		column-gap: 12px;
-		white-space: nowrap;
-	}
-	/* all links run in one wrapping row: a row less, and the title keeps its air */
-	.column {
-		display: contents;
-	}
-	.base {
-		display: flex;
-		justify-content: center;
-		margin: 0;
-		padding: 0;
-	}
-	.base > :first-child {
-		display: none;
-	}
-	.column a,
-	.languages > * {
-		font-size: 13px;
-	}
-}
-/* The narrowest phones on their side: a long footer takes four rows, and what room is left stands over the title */
-@media (min-aspect-ratio: 4 / 5) and (max-height: 480px) and (max-width: 740px) {
-	.night {
-		justify-content: flex-end;
-	}
-}
-/* On a phone, upright or on its side, every link is a finger high and the rows of a wrapped footer stand one
-   under another, so that no hit area lies over the next. Short words take their width from the gaps beside them. */
-@media (max-aspect-ratio: 4 / 5), (max-width: 760px), (max-height: 480px) {
-	.column a,
-	.languages > * {
-		position: relative;
-		min-height: 44px;
-		background-position-y: 30px;
-	}
-	.column a::after,
-	.languages > a::after {
-		content: "";
-		position: absolute;
-		inset: 0 -8px;
+		column-gap: var(--sp-16);
 	}
 }
 /* At rest she stands where the page ends: her cloth never lies over the title */

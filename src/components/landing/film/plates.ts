@@ -26,6 +26,7 @@ export const PLATES = {
 	pegasus: [2200, 1467, '3eccbfc8'],
 	sandal: [2400, 1600, '43df195b'],
 	ship: [2880, 1920, '77fe3caf'],
+	sphinx: [1600, 2400, '1a9a8762'],
 	theatre: [1920, 1280, 'ffe7243d'],
 	scales: [2200, 1467, '06d777e7'],
 	loom: [2200, 1467, 'c8b29429'],

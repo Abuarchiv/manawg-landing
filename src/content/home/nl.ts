@@ -20,11 +20,11 @@ export const nl: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Zo werkt ManaWG',
-			text: 'Huur, boodschappen en schoonmaak, alles op één plek',
+			text: 'Wie wat heeft betaald, wat er gekocht moet worden en wie de badkamer schoonmaakt, staat voor iedereen op één plek.',
 		},
 		house: {
 			title: 'Open broncode',
-			text: 'Geen abonnement, geen reclame, open broncode',
+			text: 'Geen abonnement, geen reclame, open broncode.',
 		},
 		ship: {
 			title: 'Overstappen van Splitwise',

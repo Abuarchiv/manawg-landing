@@ -3,7 +3,6 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { APP_LOCALES } from '@/lib/locale';
 import { loop, onFrame } from '../core/loop';
-import { ease } from '../core/math';
 import { Split } from '../core/Split';
 import { useDict } from '../dict';
 import { renderer } from './gl';
@@ -17,23 +16,16 @@ import { screenAt } from './stations';
 // text at a time. In a narrow window the text stands above, on paper that runs out over the column. Without WebGL, and for
 // whoever asked for less motion, one picture and the six facts stand there instead.
 
-/** Where the words of each station stand in a wide window, and how large its title may be (Show.module.css). */
-const AT = ['high', 'low', 'middle', 'low', 'high', 'middle'];
-const SIZE = ['large', 'huge', 'small', 'large', 'small', 'huge'];
-
 /** Room under the words for the ornament the paper ends on, in pixels (Show.module.css). */
-const EDGE = 38;
+const EDGE = 44;
 /** How long one screen takes to push the other one out, in milliseconds. */
 const SLIDE = 380;
-
-/** A wide window lower than this is a phone held sideways (Show.module.css has the same number). */
-const LOW = 500;
 
 /** Largest area the canvas draws in pixels: a 5K window gets a smaller density. */
 const MOST_PIXELS = 8e6;
 
 /** One up whenever a sheet or a still picture is made anew: a browser may keep the old one for a week. */
-const EDITION = 9;
+const EDITION = 5;
 
 const load = async (name: string, small: boolean) => {
 	const reply = await fetch(`/show/${name}${small ? '-s' : ''}.avif?v=${EDITION}`, {
@@ -64,20 +56,12 @@ export function Show() {
 		document.fonts.ready.then(() => {
 			if (off) return;
 			const widths = [...frame.querySelectorAll('h2')].map((title) => {
-				const size = () => title.scrollWidth / Number.parseFloat(getComputedStyle(title).fontSize);
 				title.style.width = 'min-content';
-				const word = size();
-				title.style.width = 'max-content';
-				const whole = size();
+				const em = title.scrollWidth / Number.parseFloat(getComputedStyle(title).fontSize);
 				title.style.width = '';
-				return { word, whole };
+				return em;
 			});
-			frame.style.setProperty('--em', (Math.max(...widths.map((w) => w.word)) * 1.03).toFixed(3));
-			// in motion each title is set for itself: a short word stands larger, but no title takes a third row
-			const facts = frame.querySelectorAll<HTMLElement>('[data-fact]');
-			widths.forEach(({ word, whole }, i) => {
-				facts[i]?.style.setProperty('--own', (Math.max(word, whole * 0.68) * 1.03).toFixed(3));
-			});
+			frame.style.setProperty('--em', (Math.max(...widths) * 1.03).toFixed(3));
 		});
 		return () => {
 			off = true;
@@ -108,16 +92,15 @@ export function Show() {
 			const small = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) < 2000;
 			// half way down a wide window comes close to the carving: its friezes are loaded in full
 			const smallBands = small && innerWidth < innerHeight * NARROW;
-			const [lines, depth, art, sheet, pedestal, meander, ...bands] = await Promise.all([
+			const [lines, depth, art, sheet, ...bands] = await Promise.all([
 				fetch('/show/athena-lines.bin', { priority: 'low' })
 					.then((reply) => reply.arrayBuffer())
 					.then((bytes) => new Int16Array(bytes)),
 				load('athena-depth', false), // one size for every window: it is small
 				...['figures', `screens-${app}`].map((n) => load(n, small)),
-				...['pedestal', 'meander'].map((n) => load(n, smallBands)),
 				...Array.from({ length: 6 }, (_, i) => load(`band-${i}`, smallBands)),
 			]);
-			if (off || !lines || !depth || !art || !sheet || !pedestal || !meander) return;
+			if (off || !lines || !depth || !art || !sheet) return;
 			// the screens lie three by three on their sheet
 			const [width, height] = [sheet.width / 3, sheet.height / 3];
 			const screens = await Promise.all(
@@ -128,10 +111,8 @@ export function Show() {
 					}),
 				),
 			);
-			const sheets = { art, bands, screens, depth, lines, pedestal, meander };
-			draw = await renderer(cv, STONE, sheets);
-			for (const picture of [depth, art, sheet, pedestal, meander, ...screens, ...bands])
-				picture.close();
+			draw = await renderer(cv, STONE, { art, bands, screens, depth, lines });
+			for (const picture of [depth, art, sheet, ...screens, ...bands]) picture.close();
 			if (off) return draw?.dispose();
 			if (!draw) {
 				setStill(true);
@@ -151,7 +132,7 @@ export function Show() {
 				const W = frame.clientWidth;
 				const H = frame.clientHeight;
 				if (box.top > loop.vh * 1.1 || box.bottom < -loop.vh * 0.1) return;
-				const { q, turned, out, back, part } = paced(-box.top / H, box.height / H - 1, W / H);
+				const { q, turned } = paced(-box.top / H, box.height / H - 1, W / H);
 				const dpr = Math.max(
 					1,
 					Math.min(devicePixelRatio, 2, Math.sqrt(MOST_PIXELS / (W * H))) * loop.quality,
@@ -188,7 +169,7 @@ export function Show() {
 					});
 				}
 				const em = frame.style.getPropertyValue('--em'); // the words grow or shrink with it
-				const now = `${q.toFixed(4)} ${turned.toFixed(4)} ${screen.toFixed(3)} ${W} ${H} ${dpr} ${after.toFixed(3)} ${out.toFixed(3)} ${back.toFixed(4)} ${part.toFixed(4)} ${em}`;
+				const now = `${q.toFixed(4)} ${turned.toFixed(4)} ${screen.toFixed(3)} ${W} ${H} ${dpr} ${after.toFixed(3)} ${em}`;
 				if (now === seen || !draw) return;
 				seen = now;
 				const w = Math.round(W * dpr);
@@ -204,20 +185,14 @@ export function Show() {
 					cut = aspect < NARROW ? under / H : 0;
 					frame.style.setProperty('--cut', `${under}px`);
 				}
-				// for the closing picture the words leave upwards. In a narrow window they ride on their paper, which leaves
-				// for it with the phone
-				const narrow = aspect < NARROW;
-				const paper = papered(q) * (narrow ? 1 - out : 1);
-				frame.style.setProperty('--paper-in', paper.toFixed(4));
-				frame.style.setProperty('--out', ease(0, 1, out).toFixed(4)); // the phone's own curve (scene.ts)
+				frame.style.setProperty('--paper-in', papered(q, W / H).toFixed(4));
 				// beside the column each text rises with it, from below its place to above it (Show.module.css)
 				words.forEach((el, i) => {
 					// the last one stays at the middle: it leaves with the stage
 					const top = i < words.length - 1 ? 0.5 : 0;
 					el.style.setProperty('--ride', Math.min(top, Math.max(-0.5, q - i)).toFixed(4));
 				});
-				const low = aspect >= NARROW && H < LOW;
-				draw.draw(at(q, aspect, cut, screen, turned, after, low, out, back, part), dpr);
+				draw.draw(at(q, aspect, cut, screen, turned, after), dpr);
 			});
 		};
 		// Set up when its turn comes (film/drive.ts), or when it is near because someone jumped there
@@ -261,14 +236,7 @@ export function Show() {
 				{!still && <div className={s.sheet} aria-hidden="true" />}
 				{show.map(({ name, text }, i) => (
 					// the second half of the stations stands on the other side of the column (scene.ts)
-					<div
-						key={name}
-						data-fact
-						data-side={i > 2 || undefined}
-						data-at={AT[i]}
-						data-size={SIZE[i]}
-						className={s.fact}
-					>
+					<div key={name} data-fact data-side={i > 2 || undefined} className={s.fact}>
 						{/* a title may break between words */}
 						<h2 data-cue="letters">
 							<span>

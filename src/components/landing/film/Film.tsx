@@ -112,22 +112,11 @@ const pair = (title: string) => {
 };
 const longest = (rows: string[]) => Math.max(...rows.map((row) => row.length));
 
-/** The title of a picture and what there is to say beside it. two sets it in two rows in a narrow window, early
- *  writes it as soon as it enters the window, without the wait of the others (core/reveal.ts). */
-function Head({
-	title,
-	text,
-	two,
-	early,
-}: {
-	title: string;
-	text: string;
-	two?: boolean;
-	early?: boolean;
-}) {
+/** The title of a picture and what there is to say beside it. two sets it in two rows in a narrow window. */
+function Head({ title, text, two }: { title: string; text: string; two?: boolean }) {
 	const head = two ? pair(title) : { text: title, style: rows(title) };
 	return (
-		<div className={s.head} data-reveal={early ? '100' : ''}>
+		<div className={s.head} data-reveal="">
 			<h2 className={`display ${s.line}`} data-cue="letters" style={head.style}>
 				<Split text={head.text} by="letter" />
 			</h2>
@@ -367,8 +356,17 @@ export function Film() {
 			{/* The kitchen of the gods: the table on the clouds, and a rope ladder down from it */}
 			<section id="bild-1" tabIndex={-1} className={s.act}>
 				<Statement {...film.banquet} art="messenger" held={!opened} />
-				<div className={`${s.scene} ${s.table}`} data-p="" style={scene(75, 50, 1.8)}>
-					<Art held={!opened} name="banquet" w={112} x={-6} y={-7} to={[-6, 7]} narrow={1.8} />
+				<div className={`${s.scene} ${s.table}`} data-p="" style={scene(75, 50, 1.3)}>
+					<Art
+						held={!opened}
+						print
+						name="banquet"
+						w={112}
+						x={-6}
+						y={-3}
+						to={[-6, 3]}
+						narrow={1.3}
+					/>
 				</div>
 			</section>
 
@@ -379,17 +377,18 @@ export function Film() {
 
 			{/* The move: the ship with the whole household, and in the sky over its bow what comes along */}
 			<section id="bild-3" tabIndex={-1} className={`${s.act} ${s.sail}`}>
-				<Head {...film.ship} two early />
+				<Head {...film.ship} two />
 				{/* It sails the whole pass, in from the left edge and on towards the right one, the water running
 				    against it. Half way it stands where a narrow window looks */}
 				<div className={s.scene} data-p="" style={scene(80, 50, 1.5)}>
 					<Art name="wave-1" w={132} x={6} y={62} to={[-24, 62]} narrow={1.5} />
-					<Art name="ship" w={112} x={-44} y={6} to={[30, -1]} narrow={1.5} />
+					<Art print name="ship" w={112} x={-44} y={6} to={[30, -1]} narrow={1.5} />
 					<Art name="wave-2" w={132} x={-22} y={65} to={[4, 65]} narrow={1.5} />
 				</div>
 			</section>
 
-			{/* The house, cut open, under what ManaWG costs: the rent is split under the expenses on the column */}
+			{/* The house, cut open, under what ManaWG costs: the rent is split under the expenses on the column. A
+			    narrow window walks along it */}
 			<section id="bild-4" tabIndex={-1} className={s.act}>
 				<Statement {...film.house} art="cornucopia" after>
 					{/* The one way into the app between the opening and the last plate */}
@@ -399,8 +398,8 @@ export function Film() {
 						</a>
 					</div>
 				</Statement>
-				<div className={`${s.scene} ${s.walk}`} style={scene(75)}>
-					<Art name="house" w={112} x={-6} y={0} narrow={1.23} />
+				<div className={`${s.scene} ${s.walk}`} data-p="" style={scene(78, 50, 2)}>
+					<Art print name="house" w={118} x={-9} y={-3} to={[-9, 3]} narrow={2} />
 				</div>
 			</section>
 

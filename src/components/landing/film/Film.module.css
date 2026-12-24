@@ -127,8 +127,11 @@
 	translate: calc(var(--mx, 0) * var(--d) * 1px + var(--out, 0) * var(--go-x))
 		calc(var(--my, 0) * var(--d) * 1px + var(--out, 0) * var(--go-y, 0px));
 }
-/* The whole drawing parts around the title, the near motifs faster than the far ones. The lemon tree in the middle
-   of the foot has no edge to leave by and goes with the page in full ink */
+/* The whole drawing parts around the title, the near motifs faster than the far ones; the lemon tree in the middle
+   of the foot has no edge to leave by and fades */
+.piece[data-art="opening-7"] {
+	opacity: calc(1 - var(--out, 0) * 1.5);
+}
 .piece[data-art="opening-1"] {
 	--go-x: -18vw;
 }
@@ -341,10 +344,9 @@
 	}
 }
 
-/* The ladder hangs out of the foot of its scene, over the top of the column's window, down to the spear */
+/* The ladder hangs out of the foot of its scene; the white under it keeps it clear of the spear on the column */
 .table {
-	z-index: 1;
-	margin-bottom: calc(-1.4 * var(--u));
+	margin-bottom: calc(6 * var(--u));
 }
 
 /* A picture: its title on the left margin, the plate under it */
@@ -377,14 +379,14 @@
 	padding: calc(17 * min(1vw, 1.5 * max(1svh, 5.6px)) + 48px) var(--margin) calc(5 * var(--u));
 }
 .statement p {
-	max-width: 14em;
+	max-width: 22em;
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: clamp(36px, min(5.4vw, 9.6svh), 104px);
+	font-size: clamp(32px, min(4vw, 7.2svh), 80px);
 	font-weight: 400;
-	line-height: 0.98;
-	letter-spacing: -0.01em;
-	text-wrap: balance;
+	line-height: 1.04;
+	letter-spacing: -0.022em;
+	text-wrap: pretty;
 }
 /* The plate beside the statement of a wide window: it comes in from the right edge as the statement rises */
 .statement {
@@ -394,7 +396,7 @@
 .beside {
 	--u: min(0.6vw, 1svh);
 	position: absolute;
-	right: -18vw;
+	right: -14vw;
 	bottom: calc(-4 * var(--u));
 	width: calc(100 * var(--u));
 	height: calc(100 * var(--ratio) * var(--u));
@@ -402,24 +404,12 @@
 }
 .beside .art {
 	--in: clamp(0, (var(--p, 0.5) - 0.05) / 0.45, 1);
-	transform: translate3d(calc((1 - var(--in)) * 24vw), var(--rise, 0px), 0);
-}
-@media (min-aspect-ratio: 1 / 1) and (min-width: 901px) {
-	/* Beside the statement it also climbs faster than the words, so the two pass each other */
-	.beside .art {
-		--rise: calc((0.5 - var(--p, 0.5)) * 18svh);
-	}
-	/* The horn of plenty is printed larger, so that the window edge cuts it and it does not float in the white */
-	.after .beside {
-		--u: min(0.66vw, 1.1svh);
-		right: -22vw;
-		bottom: calc(-8 * var(--u));
-	}
+	transform: translate3d(calc((1 - var(--in)) * 24vw), 0, 0);
 }
 /* The measure leaves the plate its place */
 @media (min-aspect-ratio: 1 / 1) {
 	.statement p {
-		max-width: 10em;
+		max-width: 12.6em;
 	}
 }
 /* In a wide window the move's title breaks into two rows and the ship rises into the white beside it, so words
@@ -429,13 +419,12 @@
 		position: relative;
 		z-index: 1;
 		width: fit-content;
-		padding-block: 0;
+		padding-block: calc(2.5 * var(--u)) 0;
 	}
 	.sail .line {
 		max-width: min(40vw, 6.5em);
 		text-wrap: balance;
 	}
-	/* The mast comes up beside the title, close behind the column */
 	.sail .scene {
 		margin-top: calc(-6 * var(--u));
 	}
@@ -444,22 +433,18 @@
 		margin-left: calc(22 * var(--u));
 	}
 }
-/* The cut-open house is the largest picture after the move: wider than the window, so both edges cut its garden while
-   the rooms stay whole. It passes with the page, and the next title comes up while its foot is still in view */
-.walk {
-	width: 100%;
-	height: auto;
-	margin: calc(-4 * var(--u)) 0 calc(-4 * var(--u));
-}
-.walk .art {
-	position: static;
-	display: block;
-	width: 112%;
-	margin-left: -6%;
+/* Printed through the line screen as the scroll brings it in, from its upper edge. --seen is how much of its upper
+   part is in the window; the front runs ahead of it, so the plate (3 by 2) is whole once a quarter of it shows. */
+.print {
+	--line: clamp(5px, 0.38vw, 9px);
+	--from: 50% 0%;
+	--seen: calc(var(--p, 1) * (100svh + var(--h) * var(--u)) - var(--y) * var(--u));
+	--front: round(down, var(--seen) * 5, var(--line));
+	mask-image: var(--screen);
 }
 /* The second statement: the house follows it, and the button into the app stands under it */
 .statement.after {
-	padding-top: calc(3.5 * var(--u));
+	padding-top: calc(7 * var(--u));
 }
 .start {
 	margin-top: 32px;
@@ -476,16 +461,8 @@
 		position: relative;
 		right: auto;
 		bottom: auto;
-		/* It begins level with the button, right of it, and ends close over the roof */
-		margin: calc(-8 * var(--u)) 0 calc(-10 * var(--u)) auto;
+		margin: 16px 0 calc(-5 * var(--u)) auto;
 		translate: calc(var(--margin) + 22 * var(--u)) 0;
-	}
-}
-/* A phone on its side has room beside the words: the plate stands there and not a window further down */
-@media (max-height: 500px) and (min-aspect-ratio: 1 / 1) {
-	.after .beside {
-		--u: 0.62vw;
-		margin-top: -200px;
 	}
 }
 @media (max-aspect-ratio: 4 / 5) {
@@ -493,10 +470,10 @@
 		padding-block: 56px 32px;
 	}
 	.statement.after {
-		padding-top: 32px;
+		padding-top: 64px;
 	}
 	.statement p {
-		font-size: clamp(36px, 11vw, 52px);
+		font-size: clamp(32px, 9.2vw, 42px);
 	}
 	/* The arrow stood alone between the button and the plate; without it the house comes into the first screen */
 	.down {
@@ -515,30 +492,14 @@
 	.note {
 		font-size: 14px;
 	}
-	/* The move and the house stand close to their words, so the stretch after the column stays dense */
-	.sail .head {
-		padding-block: 8px 0;
-	}
-	.sail .scene {
-		margin-top: -4vw;
-	}
 	/* The column starts close under the scene's foot */
 	.table {
-		margin-bottom: calc(1.5 * var(--u));
+		margin-bottom: calc(12 * var(--u));
 	}
-	/* The horn of plenty under the button stays smaller than the house below it, set to the right and cut by that
-	   edge */
-	.after .beside {
-		--u: 1.06vw;
-		margin: 4px 0 calc(-9 * var(--u)) 12vw;
-		translate: none;
-	}
+	/* A narrow window looks at half of the house and walks along it while it passes */
 	.walk {
-		margin-block: 0 calc(-2 * var(--u));
-	}
-	.walk .art {
-		width: 138%;
-		margin-left: -19%;
+		--q: clamp(0, (var(--p, 0.5) - 0.25) * 2, 1);
+		transform: translate3d(calc((0.5 - var(--q)) * (var(--narrow) - 1) * 100vw), 0, 0);
 	}
 	/* The opening in a narrow window: title, sentence and button, then the upright plate; its empty sky
 	   lies behind the button */
@@ -645,9 +606,15 @@
 	:global([data-closing]) [data-p] {
 		--p: 0.5 !important;
 	}
+	/* and a narrow window shows the whole house */
+	.walk {
+		--narrow: 1 !important;
+		transform: none;
+	}
 	.beside .art {
 		transform: none;
 	}
+	.print,
 	.down img,
 	.wreath,
 	.crown,

@@ -20,11 +20,11 @@ export const it: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Come funziona ManaWG',
-			text: 'Affitto, spesa e pulizie, tutto in un unico posto',
+			text: 'Chi ha pagato cosa, cosa c’è da comprare e chi pulisce il bagno, tutto in un unico posto per tutti.',
 		},
 		house: {
 			title: 'Codice aperto',
-			text: 'Senza abbonamento, senza pubblicità, con codice aperto',
+			text: 'Senza abbonamento, senza pubblicità, con codice aperto.',
 		},
 		ship: {
 			title: 'Lasciare Splitwise',

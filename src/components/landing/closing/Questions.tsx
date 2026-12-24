@@ -3,10 +3,14 @@
 import type { CSSProperties } from 'react';
 import { Split } from '../core/Split';
 import { useDict } from '../dict';
+import { screen } from '../film/parts';
+import { PLATES, plate, plateSrcSet } from '../film/plates';
 import s from './Questions.module.css';
 
-// The last questions, on the white between the winged sandal and Nyx, side by side where the window has the room.
-// The words are plain text, nothing has to be opened.
+// The questions, put to the sphinx. She sits on her column, free on the paper and larger than the window, beside the
+// questions. The words are plain text, nothing has to be opened.
+
+const [WIDTH, HEIGHT] = PLATES.sphinx;
 
 export function Questions() {
 	const { faq, faqTitle } = useDict();
@@ -18,20 +22,35 @@ export function Questions() {
 			aria-labelledby="faq-title"
 			className={s.questions}
 		>
-			<h2 id="faq-title" className={`display ${s.title}`} data-reveal="96" data-cue="letters">
-				<Split text={faqTitle} by="letter" />
-			</h2>
-			<div className={s.list}>
-				{faq.map(([question, answer]) => (
-					<div key={question} data-reveal="96">
-						<h3 data-cue="letters">
-							<Split text={question} by="letter" />
-						</h3>
-						<p data-cue="rise" style={{ '--d': '0.08s' } as CSSProperties}>
-							{answer}
-						</p>
-					</div>
-				))}
+			<div className={s.text}>
+				<h2 id="faq-title" className={`display ${s.title}`} data-reveal="96" data-cue="letters">
+					<Split text={faqTitle} by="letter" />
+				</h2>
+				<div className={s.list}>
+					{faq.map(([question, answer]) => (
+						<div key={question} data-reveal="96">
+							<h3 data-cue="rise">{question}</h3>
+							<p data-cue="rise" style={{ '--d': '0.08s' } as CSSProperties}>
+								{answer}
+							</p>
+						</div>
+					))}
+				</div>
+			</div>
+			{/* She is printed as she comes up (--p from drive.ts) */}
+			<div className={s.sphinx} data-p="">
+				<img
+					style={screen}
+					src={plate('sphinx')}
+					srcSet={plateSrcSet('sphinx')}
+					sizes="(max-aspect-ratio: 4/5) 150vw, 62vw"
+					width={WIDTH}
+					height={HEIGHT}
+					alt=""
+					loading="lazy"
+					decoding="async"
+					draggable={false}
+				/>
 			</div>
 		</section>
 	);

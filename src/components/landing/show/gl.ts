@@ -66,25 +66,13 @@ export interface Shot {
 	look: Vec3;
 	/** Shift of the whole picture as a share of half the width and half the height. */
 	shift: [number, number];
-	/** By how much the shaft is shortened: everything on top of it comes down (0 on the way). */
-	drop?: number;
-	/** 0 to 1: the column is seen from far off, its cuts are deeper and its flanks closer hatched. */
-	deep?: number;
-	/** 0 to 1: the lit flank is hatched like the other one, so that the drum ends softly where the window crosses it. */
-	round?: number;
 	things: Thing[];
 }
 
 /** What a course of the stone carries. The number is what the shader calls it; 0 is the band of figures. */
-const COURSE = { base: 1, plain: 2, key: 3, leaves: 4 } as const;
-/** The strips of ornament (public/show/pedestal.avif, meander.avif) laid round a course: how many times each goes
- * round, so that a key and an egg keep their shape. The meander is 12 times as long as high, the row of eggs of the
- * pedestal 11.75 times; the whole pedestal goes round the base twice. */
-const repeats = (kind: number, radius: number, high: number) => {
-	if (kind === COURSE.base) return 2;
-	const long = kind === COURSE.key ? 12 : 11.75;
-	return Math.max(1, Math.round((2 * Math.PI * radius) / (long * high)));
-};
+const COURSE = { flutes: 1, plain: 2, key: 3, leaves: 4, flowers: 5 } as const;
+/** How wide one piece of an ornament is, measured by the height of its course. */
+const PIECE: Record<number, number> = { 3: 6 / 11, 4: 0.6, 5: 1.02 };
 /** A point of the turned profile: height, radius, and the ornament from here down to the next point. */
 type Point = readonly [number, number, (keyof typeof COURSE)?];
 
@@ -127,42 +115,59 @@ const COLUMN_VS = `${HEAD}
 layout(location=0) in vec4 aAt; // share of a turn, height, radius, what the course carries (COURSE)
 layout(location=1) in vec3 aSlope; // normal in the plane of the profile: outwards, up; way along the profile
 layout(location=2) in vec3 aRun; // way from the upper edge of the course and to its lower edge; pieces of ornament to one turn
-uniform float uTurn, uPitch, uTop, uDrop;
+uniform float uTurn, uPitch;
 out vec3 vP, vN; out vec2 vL; out vec3 vRun; out float vKind, vWay, vR;
 void main(){
-	float f=TAU*(aAt.x-uTurn), h=aAt.y-(aAt.y>uTop-.001?uDrop:0.);
-	vP=vec3(aAt.z*sin(f),h+uPitch*uTurn,aAt.z*cos(f));
+	float f=TAU*(aAt.x-uTurn);
+	vP=vec3(aAt.z*sin(f),aAt.y+uPitch*uTurn,aAt.z*cos(f));
 	vN=vec3(aSlope.x*sin(f),aSlope.y,aSlope.x*cos(f));
-	vL=vec2(aAt.x,h); vKind=aAt.w; vWay=aSlope.z; vRun=aRun; vR=aAt.z;
+	vL=aAt.xy; vKind=aAt.w; vWay=aSlope.z; vRun=aRun; vR=aAt.z;
 	gl_Position=uCam*vec4(vP,1.);
 }`;
 
 // The band runs down the column, one step for every turn. Along it stand the friezes, one after the other: red is the drawing,
-// green the room its figures fill. It is printed like every plate: ink on bare paper, one contour round each figure,
-// hatched only where the stone turns away.
+// green the room its figures fill. Behind the figures the stone is dark, as on a painted vase.
 const COLUMN_FS = `${HEAD}
 in vec3 vP, vN; in vec2 vL; in vec3 vRun; in float vKind, vWay, vR;
 uniform sampler2DArray uBand;
-uniform sampler2D uPedestal, uMeander;
-uniform float uPitch, uLayers, uPer, uFine, uBase, uDeep, uRound;
+uniform float uPitch, uRadius, uLayers, uPer;
 uniform vec3 uEye;
 ${ENGRAVE}
 out vec4 o;
 float line(float d,float w,float px){ return 1.-smoothstep(w-px,w+px,abs(d)); }
-// A strip of ornament: red is the drawing. From close by its edges stay cut, not blurred
-float strip(sampler2D t,vec2 at,vec2 gx,vec2 gy){
-	float r=textureGrad(t,at,gx,gy).r;
-	return clamp((r-.5)*max(1.,.8/(length(vec2(gx.x,gy.x))*float(textureSize(t,0).x)))+.5,0.,1.);
+float inside(float d,float px){ return 1.-smoothstep(-px,px,d); }
+float bar(vec2 p,vec2 a,vec2 b){ vec2 q=abs(p-.5*(a+b))-.5*abs(b-a)-.5; return max(q.x,q.y); } // one stroke wide
+float tongue(vec2 p,float r){ return p.y>r?abs(p.x)-r:length(p-vec2(0.,r))-r; }
+// Carved courses, white on ink like the friezes: x is what stands out, y the drawing on it
+vec2 carve(){
+	float high=vRun.x+vRun.y, up=vRun.y, a=vL.x*vRun.z, w=TAU*vR/vRun.z, px=max(fwidth(vRun.x),fwidth(vL.x)*TAU*vR)*.75;
+	if(vKind<3.5){ // a Greek key between two rails, eleven strokes high
+		float k=high/11.; vec2 p=vec2(fract(a)*6.-1.,up/k-3.5); px/=k;
+		float d=bar(p,vec2(-2.,0.),vec2(6.,0.));
+		d=min(d,min(bar(p,vec2(0.),vec2(0.,4.)),bar(p,vec2(0.,4.),vec2(4.,4.))));
+		d=min(d,min(bar(p,vec2(4.,4.),vec2(4.,2.)),bar(p,vec2(4.,2.),vec2(2.,2.))));
+		d=min(d,min(abs(p.y+2.5),abs(p.y-6.5))-.55);
+		return vec2(inside(d,px),1.);
+	}
+	if(vKind<4.5){ // hanging leaves, and the tips of a second row between them
+		float top=high*.93;
+		vec2 p=vec2((fract(a)-.5)*w,up-.13*high), b=vec2((fract(a+.5)-.5)*w,up-.03*high);
+		float d=tongue(p,.38*w), e=tongue(b,.075*w), front=inside(d,px);
+		float ribs=max(line(p.x,.022*w,px)*step(.2*w,p.y),line(d+.11*w,.02*w,px));
+		front*=1.-.5*smoothstep(.1*w,.36*w,abs(p.x)); // a leaf is round
+		return vec2(max(max(front,.8*inside(e,px)),inside(top-up,px)),1.-max(inside(d,px)*ribs,line(up-top,.02*w,px)));
+	}
+	// flowers, eight petals each
+	vec2 p=vec2((fract(a)-.5)*w,up-.5*high);
+	float r=length(p)/high, b=atan(p.y,p.x); px/=high;
+	float petals=r-.40*(.62+.38*sqrt(abs(cos(4.*b)))), rail=min(up,high-up)/high-.05;
+	return vec2(max(inside(petals,px),inside(rail,px)),1.-max(line(r-.13,.022,px),line(sin(8.*b)*r*.12,.006,px)*step(.13,r)*step(r,.27)*step(0.,cos(8.*b))));
 }
-// From far off a thin cut averages to a pale grey: it is printed darker, as deep as the clouds beside it
-float inked(float d){ return mix(d,smoothstep(.5,.98,d),uDeep); }
 void main(){
 	vec3 n=normalize(vN);
 	float light=max(dot(n,LIGHT),0.);
 	float s=.5-vL.y/uPitch, w=s-vL.x, turn=floor(w), v=w-turn, L=turn+vL.x;
-	// taken before the branches: inside them neighbouring pixels may not agree
-	float ax=dFdx(vL.x), ay=dFdy(vL.x), sx=dFdx(s-vL.x), sy=dFdy(s-vL.x);
-	float hx=dFdx(vL.y), hy=dFdy(vL.y), cx=dFdx(vRun.x), cy=dFdy(vRun.x);
+	float py=fwidth(vL.y), px=fwidth(vL.x)*TAU*uRadius;
 	float lit=mix(.24,1.,smoothstep(0.,.62,light));
 	float tone, draw=1.;
 	if(vKind<.5){
@@ -172,50 +177,40 @@ void main(){
 		vec2 art=vec2(1.,0.);
 		if(vv>0.&&vv<1.) art=textureGrad(uBand,vec3(u,vv,mod(k,uLayers)),gx,gy).rg;
 		art=clamp((art-.5)*max(1.,.8/(length(vec2(gx.x,gy.x))*float(textureSize(uBand,0).x)))+.5,0.,1.); // from close by the edges stay cut, not blurred
-		// paper stone, ink drawing: bare ground, and one contour round each figure. It runs where the room of the figures
-		// changes within uFine pixels, so it is as wide at every distance and has no steps
-		float low=art.g, high=art.g;
-		if(vv>0.&&vv<1.) for(int i=0;i<8;i++){
-			float turns=float(i)*.7853982;
-			float room=textureGrad(uBand,vec3(vec2(u,vv)+(gx*cos(turns)+gy*sin(turns))*uFine,mod(k,uLayers)),gx,gy).g;
-			low=min(low,room); high=max(high,room);
-		}
-		tone=mix(1.3,.95*lit+.4,art.g);
-		draw=mix(1.,inked(art.r),art.g)*(1.-smoothstep(.15,.7,high-low));
-		// the border between two turns: the meander, twice round, so what lies on the next turn of the band meets it
-		float t=yy<.5*uPitch?yy:yy-uPitch;
-		if(abs(t)<.18){
-			tone=.95*lit+.4;
-			draw=strip(uMeander,vec2(vL.x*2.,(t+.18)/.36),vec2(2.*ax,sx*uPitch/.36),vec2(2.*ay,sy*uPitch/.36));
-		}
+		tone=mix(.13+.17*lit,.82*lit+.36,art.g);
+		draw=mix(1.,art.r,art.g);
+		// the border between two turns: beads and reels between two raised lines. A whole number of them goes round,
+		// so the lower half of a bead, which lies on the next turn of the band, meets its upper half
+		float e=min(yy,uPitch-yy), rule=line(e-.182,.014,py), pb=max(px,py), one=TAU*uRadius/20.;
+		vec2 b=vec2((fract(vL.x*20.)-.5)*one,yy<.5*uPitch?-yy:uPitch-yy);
+		float bead=length(b)-.13, reel=max(abs(abs(b.x)-.5*one+.026)-.014,abs(b.y)-.1);
+		float ball=clamp(.62+(b.y*3.2-b.x*2.6)*1.1,.12,1.1)*lit; // lit from the upper left, like everything
+		tone=mix(tone,1.1*lit,clamp(rule+inside(reel,pb),0.,1.));
+		tone=mix(tone,ball,inside(bead,pb));
 	} else if(vKind<1.5){
-		// the base: flutes, beads and eggs in one strip, laid on by height, so the swelling of the profile keeps them whole
-		tone=.95*lit+.4;
-		draw=strip(uPedestal,vec2(vL.x*vRun.z,(uBase-vL.y)/1.04),vec2(ax*vRun.z,-hx/1.04),vec2(ay*vRun.z,-hy/1.04));
+		float f=fract(vL.x*28.)-.5; // flutes: every one a hollow with a lit and a dark side
+		tone=(.34+.66*smoothstep(.5,-.42,f))*lit*1.1*(1.-.8*smoothstep(.40,.5,abs(f)));
 	} else if(vKind<2.5) tone=1.3*lit;
 	else {
-		float high=vRun.x+vRun.y, v=vRun.x/high;
-		tone=.95*lit+.4;
-		if(vKind<3.5) draw=strip(uMeander,vec2(vL.x*vRun.z,v),vec2(ax*vRun.z,cx/high),vec2(ay*vRun.z,cy/high));
-		else draw=strip(uPedestal,vec2(vL.x*vRun.z,.617+.383*v),vec2(ax*vRun.z,.383*cx/high),vec2(ay*vRun.z,.383*cy/high));
+		vec2 art=carve();
+		tone=mix(.13+.17*lit,.82*lit+.36,art.x);
+		draw=art.y;
 	}
-	if(vKind>1.5){ // every course ends in a line of ink; the base strip brings its own rules
+	if(vKind>1.5){ // every course ends in a line of ink
 		float edge=min(vRun.x,vRun.y);
 		draw*=1.-line(edge,.012,fwidth(edge));
 	}
 	// towards its flanks the drum turns away from the eye: there the lines swell until they close
 	float facing=max(dot(normalize(vec2(vP.x,vP.z)),normalize(uEye.xz-vP.xz)),0.);
-	// far off the flanks are hatched further round, so that the drum stays round as a thin shaft
-	float turn_away=smoothstep(.05,.9+.25*max(uDeep,uRound),facing);
+	float turn_away=smoothstep(.05,.9,facing);
 	// except on the side of the lamp (the left one), where reflected light opens the lines again and the body reads round
 	vec2 out_=normalize(vP.xz), to=normalize(uEye.xz-vP.xz);
-	float lamp=smoothstep(.1,-.5,out_.x*to.y-out_.y*to.x)*(1.-uRound);
-	tone*=mix(mix(.3,.8,lamp),1.,turn_away); // only the lines say so: no wash of colour over paper or drawing
-	float g, near, lum=min(engraved(vWay,clamp(tone,0.,1.3),g,near),vKind<.5?draw:inked(draw)); // lines across the stone
-	// one drawn contour closes the silhouette, as heavy from close by as the outlines of the plates. facing over its
-	// slope is about twice the distance to the edge in pixels, and uFine about half a pixel of the page
-	float rim=uFine*mix(13.,6.,uDeep);
-	lum*=smoothstep(rim-1.,rim+1.,facing/max(fwidth(facing),1e-5));
+	float lamp=smoothstep(.1,-.5,out_.x*to.y-out_.y*to.x);
+	tone*=mix(mix(.04,.8,lamp),1.,turn_away);
+	draw*=mix(mix(.1,.85,lamp),1.,turn_away);
+	float g, near, lum=min(engraved(vWay,clamp(tone,0.,1.3),g,near),draw); // lines across the stone
+	lum*=mix(mix(.08,.85,lamp),1.,smoothstep(.04,.6,facing)); // at the very edge the field is all but solid
+	lum*=smoothstep(2.,3.5,facing/max(fwidth(facing),1e-5)); // one contour line closes the silhouette
 	o=vec4(mix(INK,PAPER,lum),1.);
 }`;
 
@@ -336,24 +331,13 @@ export interface Sheets {
 	art: ImageBitmap;
 	bands: ImageBitmap[];
 	screens: ImageBitmap[];
-	/** The ornament of the column: the base, and the Greek key. */
-	pedestal: ImageBitmap;
-	meander: ImageBitmap;
 	/** How deep the statue is (public/show/athena-depth.avif) and the strokes that shade her (athena-lines.bin). */
 	depth: ImageBitmap;
 	lines: Int16Array;
 }
 
-/** The next frame: shaders and textures are set up one at a time, so that the page keeps scrolling meanwhile. A tab in
- * the background asks for none until it is seen again. */
-const pause = () =>
-	new Promise<void>((done) => {
-		const next = () => {
-			if (!document.hidden) return requestAnimationFrame(() => done());
-			document.addEventListener('visibilitychange', next, { once: true });
-		};
-		next();
-	});
+/** The next frame: shaders and textures are set up one at a time, so that the page keeps scrolling meanwhile. */
+const pause = () => new Promise(requestAnimationFrame);
 
 export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: Sheets) {
 	const context = canvas.getContext('webgl2', {
@@ -439,7 +423,7 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			});
 			const high = slopes.reduce((sum, [, , l]) => sum + l, 0);
 			const mean = points.reduce((sum, [, r]) => sum + r, 0) / points.length;
-			const pieces = repeats(kind, mean, high);
+			const pieces = Math.round((2 * Math.PI * mean) / (high * (PIECE[kind] ?? 1)));
 			let done = 0;
 			points.forEach(([h, r], j) => {
 				const [x0, y0] = slopes[Math.max(0, j - 1)] as (typeof slopes)[number];
@@ -606,17 +590,6 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		gl.activeTexture(unit);
 		finish(gl.TEXTURE_2D_ARRAY);
 	};
-	for (const [unit, picture] of [
-		[gl.TEXTURE5, sheets.pedestal],
-		[gl.TEXTURE6, sheets.meander],
-	] as const) {
-		gl.activeTexture(unit);
-		gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-		gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, picture);
-		finish(gl.TEXTURE_2D);
-		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-		await pause();
-	}
 	await stack(gl.TEXTURE2, gl.RG8, gl.RG, sheets.bands);
 	await stack(gl.TEXTURE3, gl.RGBA8, gl.RGBA, sheets.screens);
 	gl.activeTexture(gl.TEXTURE4);
@@ -646,17 +619,10 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		gl.uniform3f(column.u.uEye as WebGLUniformLocation, ...eye);
 		gl.uniform1f(column.u.uTurn as WebGLUniformLocation, shot.turn);
 		gl.uniform1f(column.u.uPitch as WebGLUniformLocation, stone.pitch);
-		gl.uniform1f(column.u.uBase as WebGLUniformLocation, stone.foot - 0.3);
-		gl.uniform1f(column.u.uTop as WebGLUniformLocation, stone.top);
-		gl.uniform1f(column.u.uDrop as WebGLUniformLocation, shot.drop ?? 0);
-		gl.uniform1f(column.u.uDeep as WebGLUniformLocation, shot.deep ?? 0);
-		gl.uniform1f(column.u.uRound as WebGLUniformLocation, shot.round ?? 0);
-		gl.uniform1i(column.u.uPedestal as WebGLUniformLocation, 5);
-		gl.uniform1i(column.u.uMeander as WebGLUniformLocation, 6);
+		gl.uniform1f(column.u.uRadius as WebGLUniformLocation, stone.radius);
 		gl.uniform1f(column.u.uPer as WebGLUniformLocation, stone.per);
 		gl.uniform1f(column.u.uLayers as WebGLUniformLocation, sheets.bands.length);
 		gl.uniform1i(column.u.uBand as WebGLUniformLocation, 2);
-		gl.uniform1f(column.u.uFine as WebGLUniformLocation, 0.55 * density); // half the width of a contour
 		const line = Math.max(4.6, height / 330); // pixels to one engraved line, the same on the column and the statue
 		gl.uniform1f(column.u.uLine as WebGLUniformLocation, line);
 		gl.bindVertexArray(stoneMesh.vao);
