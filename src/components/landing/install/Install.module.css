@@ -10,13 +10,17 @@
 .ways {
 	--name: clamp(40px, min(7.6vw, 15svh), 148px);
 	display: grid;
+	/* the steps of all three ways start on one edge, after the longest name */
+	grid-template-columns: max-content minmax(0, 28ch);
+	column-gap: clamp(16px, 2.2vw, 40px);
 	row-gap: 48px;
 	margin: clamp(20px, 5svh, 64px) var(--margin) 0;
 }
 .ways > div {
-	display: flex;
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
 	align-items: baseline;
-	gap: clamp(16px, 2.2vw, 40px);
 }
 .name {
 	font-family: var(--font-display);

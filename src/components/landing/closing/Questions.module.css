@@ -19,13 +19,14 @@
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 48px var(--margin);
-	margin-top: clamp(8px, 1.6svh, 16px);
+	margin-top: clamp(20px, 4svh, 40px);
 }
 .list h3 {
 	max-width: 9em;
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: clamp(34px, 4.4vw, 84px);
+	/* clearly under the title, so that the title reads as the head of the part */
+	font-size: clamp(28px, 2.6vw, 46px);
 	font-weight: 400;
 	line-height: 1;
 	letter-spacing: -0.025em;
@@ -70,10 +71,10 @@
 		grid-template-columns: minmax(0, 1fr);
 		/* with the leading of the questions, 48 px from one pair to the next */
 		row-gap: 36px;
-		margin-top: 8px;
+		margin-top: 20px;
 	}
 	.list h3 {
-		font-size: min(10vw, 68px);
+		font-size: min(7.6vw, 40px);
 		line-height: 0.98;
 	}
 	.list p {
