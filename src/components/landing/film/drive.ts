@@ -3,6 +3,7 @@
 // turns the number into everything that travels. Nothing here plays on its own; when the page stands, the picture stands.
 
 import { onFrame } from '../core/loop';
+import { clamp } from '../core/math';
 
 interface Mark {
 	el: HTMLElement;
@@ -76,7 +77,7 @@ export function drive(root: HTMLElement): () => void {
 		if (y === seen) return;
 		seen = y;
 		for (const m of marks) {
-			const p = Math.round(Math.min(1, Math.max(0, (y + H - m.top) / m.way)) * 1000) / 1000;
+			const p = Math.round(clamp((y + H - m.top) / m.way) * 1000) / 1000;
 			if (p === m.p) continue;
 			m.p = p;
 			m.el.style.setProperty('--p', String(p));

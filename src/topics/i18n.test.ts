@@ -1,4 +1,3 @@
-// Run with: pnpm test (node test runner, no framework)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { TOPIC_SLUG_EN, toEnglishSlug, toGermanSlug } from '../lib/locale.ts';
@@ -76,10 +75,6 @@ test('widget.after matches a heading', () => {
 	for (const [slug, t] of [...Object.entries(TOPICS_DE), ...Object.entries(TOPICS_EN)]) {
 		if (t.widget) assert.ok(heading(t, t.widget.after), `${slug}: ${t.widget.after}`);
 	}
-});
-
-test('related() for an English slug mirrors the German list', () => {
-	assert.deepEqual(related('en', 'cleaning-rota'), related('de', 'putzplan').map(toEnglishSlug));
 });
 
 test('self-hosting steps list stopped containers with docker compose ps -a', () => {

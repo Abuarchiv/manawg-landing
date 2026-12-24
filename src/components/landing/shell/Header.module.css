@@ -10,8 +10,6 @@
 	z-index: 20;
 	top: calc(var(--header-top) + 1px);
 	right: calc(var(--margin) + env(safe-area-inset-right));
-}
-.cta {
 	transition:
 		opacity 0.25s,
 		visibility 0.25s;

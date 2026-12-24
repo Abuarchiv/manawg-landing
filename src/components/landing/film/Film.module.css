@@ -261,7 +261,7 @@
 .lead span {
 	display: block;
 }
-/* As the page opens the title gains its ink letter by letter from a fifth of it, as on the engraved references;
+/* As the page opens the title gains its ink letter by letter from a fifth of it;
    then the sentence and the button rise into place. They hold their start only while they wait, so hover and the
    reduced-motion rule keep the last word. */
 .lead span,
@@ -404,14 +404,12 @@
 	--in: clamp(0, (var(--p, 0.5) - 0.05) / 0.45, 1);
 	transform: translate3d(calc((1 - var(--in)) * 24vw), var(--rise, 0px), 0);
 }
-/* Beside the statement it also climbs faster than the words, so the two pass each other */
 @media (min-aspect-ratio: 1 / 1) and (min-width: 901px) {
+	/* Beside the statement it also climbs faster than the words, so the two pass each other */
 	.beside .art {
 		--rise: calc((0.5 - var(--p, 0.5)) * 18svh);
 	}
-}
-/* The horn of plenty is printed larger, so that the window edge cuts it and it does not float in the white */
-@media (min-aspect-ratio: 1 / 1) and (min-width: 901px) {
+	/* The horn of plenty is printed larger, so that the window edge cuts it and it does not float in the white */
 	.after .beside {
 		--u: min(0.66vw, 1.1svh);
 		right: -22vw;

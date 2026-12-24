@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { Split } from '../core/Split';
 import { useDict } from '../dict';
 import f from '../film/Film.module.css';
-import { Art } from '../film/parts';
+import { Art, scene } from '../film/parts';
 import s from './Install.module.css';
 
 // On the phone: ManaWG is a web app, so the way onto a home screen leads through the browser's own menu. Under the
@@ -28,11 +28,7 @@ export function Install() {
 					</div>
 				))}
 			</dl>
-			<div
-				className={`${f.scene} ${s.plate}`}
-				data-p=""
-				style={{ '--h': PLATE / 1.5, '--focus': 50, '--narrow': 1 } as CSSProperties}
-			>
+			<div className={`${f.scene} ${s.plate}`} data-p="" style={scene(PLATE / 1.5, 50, 1)}>
 				<Art name="sandal" w={PLATE} x={19} y={2} narrow={1.7} />
 			</div>
 		</div>

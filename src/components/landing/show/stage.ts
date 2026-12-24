@@ -1,21 +1,15 @@
 // How things are placed round the column: in the window as the eye sees it.
 
+import { ease } from '../core/math';
 import { gaze, type Phone, type Pose, type Shot, type Vec3 } from './gl';
 import { SCREENS } from './sheets';
 
 export const TAU = Math.PI * 2;
 /** Below this width to height the words stand above the column, not beside it (Show.module.css says the same). */
 export const NARROW = 1.2;
-export const clamp = (x: number) => Math.min(1, Math.max(0, x));
-export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-/** From 0 at a to 1 at b, with a soft start and a soft end. */
-export const ease = (a: number, b: number, x: number) => {
-	const t = clamp((x - a) / (b - a));
-	return t * t * t * (t * (6 * t - 15) + 10);
-};
 
 /** The window as the things see it, and the way from there into the room. */
-export interface Stage {
+interface Stage {
 	/** A pose at x, y (-1 to 1 within the window) and so far from the eye, facing it. */
 	over: (x: number, y: number, depth: number) => Pose & { frame: Float32Array };
 	/** How large something this high has to be drawn at that depth to take this share of the height of the window. */

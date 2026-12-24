@@ -6,11 +6,10 @@ import { LANGUAGES } from '@/lib/locale';
 import { glueNumber } from './glue-number';
 import { euro, rentShares } from './rent-calculator';
 import { parseCents } from './settle-up';
+import { fieldBase, invalidCls, mono } from './tool-styles';
 
-const fieldCls =
-	'min-h-[44px] px-3 rounded border border-(--ink) bg-transparent text-(--text) text-[16px] aria-invalid:border-(--ink) aria-invalid:border-2';
+const fieldCls = `px-3 ${fieldBase} ${invalidCls}`;
 const cellCls = 'px-2 sm:px-3 first:pl-0 last:pr-0 py-2 border-b border-[rgb(var(--ink-rgb)/0.14)]';
-const mono = 'text-[12px] tracking-[0.01em] tabular-nums text-(--text)';
 
 const TEXT: Record<
 	FullLocale,

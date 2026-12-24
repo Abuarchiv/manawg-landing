@@ -14,7 +14,7 @@ export const ui = (locale: FullLocale) => (locale === 'de' ? UI_DE : UI_EN);
 export const topics = (locale: FullLocale): Record<string, Topic> =>
 	locale === 'de' ? TOPICS_DE : TOPICS_EN;
 
-const germanSlug = (locale: FullLocale, slug: string) =>
+export const germanSlug = (locale: FullLocale, slug: string) =>
 	locale === 'de' ? slug : (toGermanSlug(slug) ?? slug);
 
 /** Group of a topic (looked up through the German slug), or undefined. */

@@ -597,7 +597,7 @@ for (const [path, locale] of [
 	});
 }
 
-// The app in the demo page scrolls by itself: it used to hand every wheel and swipe to the page around it.
+// The app in the demo page keeps its own wheel and swipe scrolling instead of handing it to the page around it.
 test('the demo app scrolls', async ({ page }) => {
 	await page.goto('/demo');
 	const app = page.frameLocator('iframe').locator('html[data-ready]');

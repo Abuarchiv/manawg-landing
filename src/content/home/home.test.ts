@@ -1,4 +1,3 @@
-// Run: pnpm test (Node test runner, no framework)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { LOCALES, type Locale } from '../../lib/locale.ts';

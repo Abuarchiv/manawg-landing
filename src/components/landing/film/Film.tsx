@@ -16,8 +16,8 @@ import { Show } from '../show/Show';
 import { drive } from './drive';
 import s from './Film.module.css';
 import { open } from './opening';
-import { Art, BLANK, fit, plate, screen } from './parts';
-import { PLATES, type Plate } from './plates';
+import { Art, BLANK, fit, scene, screen } from './parts';
+import { PLATES, type Plate, plate, plateSrcSet } from './plates';
 
 // The home page: engraved plates printed large on the paper in one green ink, one after the other, each with a title and
 // a sentence. It stays day until the last plate, where the night is drawn up (closing/Closing.tsx). The engravings
@@ -84,11 +84,6 @@ const { pieces, clear } = (() => {
 	const clear = { '--ct': +top.toFixed(2), '--cb': +foot.toFixed(2) };
 	return { pieces, clear: clear as CSSProperties };
 })();
-
-/** Height of a scene in hundredths of its width; the part of it a narrow window looks at, and how many
- *  hundredths of the window width one hundredth of the scene measures there. */
-const scene = (h: number, focus = 50, narrow = 1.75) =>
-	({ '--h': h, '--focus': focus, '--narrow': narrow }) as CSSProperties;
 
 /** A section title is set smaller when it would not fit two rows of a wide window, or three of a narrow one
  *  (about 12 letters of the display face to a row there, and the longest word has to fit one). */
@@ -265,7 +260,7 @@ export function Film() {
 									className={s.piece}
 									style={at}
 									src={plate(name)}
-									srcSet={`${plate(name, '-s')} ${Math.round(PLATES[name][0] / 2)}w, ${plate(name)} ${PLATES[name][0]}w`}
+									srcSet={plateSrcSet(name)}
 									sizes={`${Math.round(w)}vw`}
 									width={PLATES[name][0]}
 									height={PLATES[name][1]}

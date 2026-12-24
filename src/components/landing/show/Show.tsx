@@ -3,12 +3,13 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { APP_LOCALES } from '@/lib/locale';
 import { loop, onFrame } from '../core/loop';
+import { ease } from '../core/math';
 import { Split } from '../core/Split';
 import { useDict } from '../dict';
 import { renderer } from './gl';
 import s from './Show.module.css';
 import { at, crossing, paced, papered, STONE, spoken } from './scene';
-import { ease, NARROW } from './stage';
+import { NARROW } from './stage';
 import { screenAt } from './stations';
 
 // The app on a column: an engraved column stands in the window, and the scroll walks down along it. In front of it one
@@ -20,8 +21,6 @@ import { screenAt } from './stations';
 const AT = ['high', 'low', 'middle', 'low', 'high', 'middle'];
 const SIZE = ['large', 'huge', 'small', 'large', 'small', 'huge'];
 
-/** The screens come in the languages the app speaks. */
-const SPOKEN = ['de', 'en', 'es'];
 /** Room under the words for the ornament the paper ends on, in pixels (Show.module.css). */
 const EDGE = 38;
 /** How long one screen takes to push the other one out, in milliseconds. */
@@ -48,7 +47,7 @@ const load = async (name: string, small: boolean) => {
 
 export function Show() {
 	const { show, locale } = useDict();
-	const app = APP_LOCALES.includes(locale) && SPOKEN.includes(locale) ? locale : 'en';
+	const app = APP_LOCALES.includes(locale) ? locale : 'en';
 	const way = useRef<HTMLDivElement>(null);
 	const stage = useRef<HTMLDivElement>(null);
 	const canvas = useRef<HTMLCanvasElement>(null);

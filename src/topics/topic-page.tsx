@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Fragment } from 'react';
 import { JsonLd } from '@/components/JsonLd';
 import { appUrl } from '@/lib/app-origin';
-import { type FullLocale, LANGUAGES, localiseHref, PATHS, toGermanSlug } from '@/lib/locale';
+import { type FullLocale, LANGUAGES, localiseHref, PATHS, SIGNUP_PATH } from '@/lib/locale';
 import { pageMetadata } from '@/lib/page-metadata';
 import { schemaIds } from '@/lib/schema-ids';
 import DaySplit from './DaySplit';
@@ -12,7 +12,7 @@ import { artOf, gutter, Interlude, mono, TextPage, TopicCta, title } from './fra
 import { glue, glueNumber } from './glue-number';
 import RentCalculator from './RentCalculator';
 import RotaGenerator from './RotaGenerator';
-import { groupOf, related, topics, ui } from './registry';
+import { germanSlug, groupOf, related, topics, ui } from './registry';
 import SettleUp from './SettleUp';
 import type { Topic } from './types';
 
@@ -200,7 +200,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 	const t = topics(locale)[topicSlug];
 	if (!t) notFound();
 	const txt = ui(locale);
-	const deSlug = locale === 'de' ? topicSlug : (toGermanSlug(topicSlug) ?? topicSlug);
+	const deSlug = germanSlug(locale, topicSlug);
 	const groupId = groupOf(locale, topicSlug)?.id;
 	const path = pathOf(locale, topicSlug);
 
@@ -533,11 +533,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 						{txt.ctaTagline}
 					</p>
 					<div className="mt-8 lg:mt-0 lg:col-start-6 lg:col-span-6">
-						<a
-							href={appUrl(PATHS[locale].signup)}
-							data-cta="topic_bottom_create"
-							className="btn btn--big"
-						>
+						<a href={appUrl(SIGNUP_PATH)} data-cta="topic_bottom_create" className="btn btn--big">
 							{txt.ctaTopCreate}
 						</a>
 						<p className={`${mono} mt-4 mb-0`}>{txt.ctaNote}</p>

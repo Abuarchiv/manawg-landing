@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import s from './Film.module.css';
-import { PLATES, type Plate } from './plates';
+import { PLATES, type Plate, plate, plateSrcSet } from './plates';
 
 /** A row of display type has room for so many letters; a language that needs more sets them smaller. */
 export const fit = (letters: number, ...rows: string[]) =>
@@ -29,8 +29,10 @@ export const screen = { '--screen': SCREEN } as CSSProperties;
 /** A picture of one transparent pixel: a window that does not show a picture fetches this instead of it. */
 export const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
-/** The address of a picture: its file, and the hash of that file, so that a reprint is fetched again. */
-export const plate = (name: Plate, cut = '') => `/film/${name}${cut}.avif?v=${PLATES[name][2]}`;
+/** Height of a scene in hundredths of its width; the part of it a narrow window looks at, and how many
+ *  hundredths of the window width one hundredth of the scene measures there. */
+export const scene = (h: number, focus = 50, narrow = 1.75) =>
+	({ '--h': h, '--focus': focus, '--narrow': narrow }) as CSSProperties;
 
 /**
  * One engraving inside a scene. Measures are hundredths of the scene width: w wide, x from the left, y from
@@ -64,11 +66,7 @@ export function Art({
 	return (
 		<img
 			src={held ? undefined : plate(name, cut)}
-			srcSet={
-				held
-					? undefined
-					: `${plate(name, `${cut}-s`)} ${Math.round(pw / 2)}w, ${plate(name, cut)} ${pw}w`
-			}
+			srcSet={held ? undefined : plateSrcSet(name, cut)}
 			sizes={`(max-aspect-ratio: 4/5) ${Math.round(w * narrow)}vw, ${Math.round(w)}vw`}
 			width={pw}
 			height={ph}

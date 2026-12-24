@@ -34,3 +34,10 @@ export const PLATES = {
 } as const;
 
 export type Plate = keyof typeof PLATES;
+
+/** The address of a picture: its file, and the hash of that file, so that a reprint is fetched again. */
+export const plate = (name: Plate, cut = '') => `/film/${name}${cut}.avif?v=${PLATES[name][2]}`;
+
+/** A srcset of a plate: the half size (name-s) and the full size. */
+export const plateSrcSet = (name: Plate, cut = '') =>
+	`${plate(name, `${cut}-s`)} ${Math.round(PLATES[name][0] / 2)}w, ${plate(name, cut)} ${PLATES[name][0]}w`;

@@ -1,4 +1,4 @@
-// How the words of the home page come in, after the engraved references: nothing is replaced or scrambled, letters
+// How the words of the home page come in: nothing is replaced or scrambled, letters
 // and lines only gain their ink, and they lose it again when the page goes back up above them. The spans come from
 // core/Split.tsx; the style sheet (landing.css, [data-cue]) holds the timing.
 //
@@ -16,6 +16,7 @@
 // The hidden state only holds under data-reveal-ready, set here: without JavaScript every word simply stands.
 
 import { onFrame } from './loop';
+import { clamp } from './math';
 
 /** Numbers the words of a block by the line they stand on, again whenever the block changes its width. */
 function number(el: HTMLElement) {
@@ -80,7 +81,7 @@ function scrub(els: HTMLElement[]) {
 			// comes first: a statement that can be read is written
 			const from = item.top - H;
 			const to = Math.max(from + 1, Math.min(from + Math.max(item.h * 0.65, H * 0.12), item.land));
-			const target = Math.min(1, Math.max(0, (y - from) / (to - from)));
+			const target = clamp((y - from) / (to - from));
 			if (item.shown < 0) item.shown = target;
 			item.shown += (target - item.shown) * (1 - Math.exp(-dt / 160));
 			if (Math.abs(target - item.shown) < 0.0005) item.shown = target;
@@ -88,7 +89,7 @@ function scrub(els: HTMLElement[]) {
 			const fade = 1 / 12;
 			const step = n > 1 ? (1 - fade) / (n - 1) : 0;
 			item.letters.forEach((letter, i) => {
-				const t = Math.min(1, Math.max(0, (item.shown - i * step) / fade));
+				const t = clamp((item.shown - i * step) / fade);
 				const ink = Math.round((faint + (1 - faint) * (1 - (1 - t) ** 2)) * 100) / 100;
 				if (item.last[i] === ink) return;
 				item.last[i] = ink;

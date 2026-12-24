@@ -11,7 +11,7 @@ import { BOXES, net, plinthShaders, reliefShaders, ribbon, slab, strokeShaders }
 
 export type Vec3 = [number, number, number];
 /** A piece of a sheet of pictures: left, top, width, height as shares of the sheet. */
-export type Rect = readonly [number, number, number, number];
+type Rect = readonly [number, number, number, number];
 
 /** Where a thing is and how it is turned: position, turn about y, x and z (radians), size. */
 export interface Pose {
@@ -274,7 +274,7 @@ interface Program {
 }
 
 /** Turn about y, then x, then z, as the three columns of a matrix. */
-export function turned({ ry = 0, rx = 0, rz = 0, frame }: Omit<Pose, 'at'>): Float32Array {
+function turned({ ry = 0, rx = 0, rz = 0, frame }: Omit<Pose, 'at'>): Float32Array {
 	const cy = Math.cos(ry);
 	const sy = Math.sin(ry);
 	const cx = Math.cos(rx);
@@ -333,14 +333,14 @@ function camera(shot: Shot, aspect: number): { m: Float32Array; eye: Vec3 } {
 }
 
 export interface Sheets {
-	art: ImageBitmap | HTMLImageElement;
-	bands: (ImageBitmap | HTMLImageElement)[];
-	screens: (ImageBitmap | HTMLImageElement)[];
+	art: ImageBitmap;
+	bands: ImageBitmap[];
+	screens: ImageBitmap[];
 	/** The ornament of the column: the base, and the Greek key. */
-	pedestal: ImageBitmap | HTMLImageElement;
-	meander: ImageBitmap | HTMLImageElement;
+	pedestal: ImageBitmap;
+	meander: ImageBitmap;
 	/** How deep the statue is (public/show/athena-depth.avif) and the strokes that shade her (athena-lines.bin). */
-	depth: ImageBitmap | HTMLImageElement;
+	depth: ImageBitmap;
 	lines: Int16Array;
 }
 

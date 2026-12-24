@@ -5,6 +5,7 @@ import type { FullLocale } from '@/lib/locale';
 import { cleaningRota, tableToCsv } from './cleaning-rota';
 import { glueNumber } from './glue-number';
 import { uniqueLabels } from './settle-up';
+import { fieldBase, mono } from './tool-styles';
 
 const TEXT: Record<
 	FullLocale,
@@ -70,10 +71,8 @@ const TEXT: Record<
 		download: 'Download as CSV',
 	},
 };
-const fieldCls =
-	'min-h-[44px] px-3 rounded border border-(--ink) bg-transparent text-(--text) text-[16px]';
+const fieldCls = `px-3 ${fieldBase}`;
 const cellCls = 'px-3 first:pl-0 last:pr-0 py-2 border-b border-[rgb(var(--ink-rgb)/0.14)]';
-const mono = 'text-[12px] tracking-[0.01em] tabular-nums text-(--text)';
 
 // No storage and no account: inputs and plan live in the browser only.
 export default function RotaGenerator({ locale }: { locale: FullLocale }) {

@@ -1,9 +1,6 @@
 /* Tokens and shared classes of the landing.
    Rule for a design value d: clamp(MIN, min(d/12,8 vw, d/8 svh), MAX). At 1280 x 800 this yields exactly d. */
 :root {
-	/* Type */
-	--t-17: clamp(15px, min(1.328125vw, 2.125svh), 18.5px);
-
 	/* Margins and section spacing */
 	--margin: clamp(20px, min(3.125vw, 5svh), 48px);
 	--margin-header: clamp(16px, min(2.1875vw, 3.5svh), 32px);
@@ -59,21 +56,9 @@
 	word-spacing: 0.05em;
 	text-transform: uppercase;
 }
-/* screen readers only */
-.sr-only {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	margin: -1px;
-	padding: 0;
-	overflow: hidden;
-	clip: rect(0 0 0 0);
-	white-space: nowrap;
-	border: 0;
-}
-
-/* How the words come in (core/reveal.ts, core/Split.tsx), measured on the engraved references: letters gain their
-   ink one after another, at most 0.022 s apart, lines and single elements rise 40 px while they darken, 0.35 s each. Nothing moves sideways, blurs or swaps a character. The hidden
+/* How the words come in (core/reveal.ts, core/Split.tsx): letters gain their
+   ink one after another, at most 0.022 s apart, lines and single elements rise 40 px while they darken, 0.35 s each.
+   Nothing moves sideways, blurs or swaps a character. The hidden
    state holds only once the script runs (data-reveal-ready); a block is written with data-in, a station of the
    column with data-on. --d delays a part within its block. */
 /* 0.022 s from letter to letter, but a long title is written within 0.6 s: a page at rest has no half-grey words */

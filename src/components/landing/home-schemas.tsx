@@ -6,8 +6,9 @@ import { APP_LOCALES, LANGUAGES, type Locale } from '@/lib/locale';
 import { schemaIds } from '@/lib/schema-ids';
 
 /** SoftwareApplication and FAQPage of the home page in the given language. */
-function schemasOf(locale: Locale) {
+export function HomeSchemas({ locale }: { locale: Locale }) {
 	const dict = HOME_COPY[locale];
+	const ids = schemaIds();
 	const faqSchema = {
 		'@context': 'https://schema.org',
 		'@type': 'FAQPage',
@@ -21,9 +22,9 @@ function schemasOf(locale: Locale) {
 	const softwareApplicationSchema = {
 		'@context': 'https://schema.org',
 		'@type': 'SoftwareApplication',
-		'@id': schemaIds().app,
+		'@id': ids.app,
 		name: 'ManaWG',
-		publisher: { '@id': schemaIds().organisation },
+		publisher: { '@id': ids.organisation },
 		description: dict.schema.description,
 		url: APP_ORIGIN,
 		applicationCategory: 'LifestyleApplication',
@@ -35,11 +36,6 @@ function schemasOf(locale: Locale) {
 		image: `${getAppUrl()}/og-${locale}.jpg`,
 		offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
 	};
-	return { softwareApplicationSchema, faqSchema };
-}
-
-export function HomeSchemas({ locale }: { locale: Locale }) {
-	const { softwareApplicationSchema, faqSchema } = schemasOf(locale);
 	return (
 		<>
 			<JsonLd data={softwareApplicationSchema} />

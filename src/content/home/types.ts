@@ -2,7 +2,7 @@
 // the language; only the copy changes.
 
 /** The rows of a title, set one under the other. */
-export type Lines = readonly string[];
+type Lines = readonly string[];
 
 export interface HomeCopy {
 	/** What search engines and shared links show. title: at most 62 characters, description: at most 165. imageAlt

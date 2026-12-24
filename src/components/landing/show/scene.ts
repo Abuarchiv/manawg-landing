@@ -5,9 +5,10 @@
 // keeps its place while the column turns and rises past it. The phone stands still and faces the visitor; only its
 // screen changes. Nothing here keeps state: the same place in the page is always the same picture, forwards and backwards.
 
+import { clamp, ease, mix } from '../core/math';
 import type { Shot, Stone, Thing } from './gl';
 import { ART } from './sheets';
-import { clamp, ease, mix, NARROW, phone, stage, TAU } from './stage';
+import { NARROW, phone, stage, TAU } from './stage';
 import { type Figure, plate, ROW, statue } from './stations';
 
 /** Where the way begins: later in a narrow window, where the statue would take swipes without a word. */
@@ -185,12 +186,12 @@ const BROADEST = 1.6;
  * comes in with the page, as every plate does. */
 export const paced = (s: number, long: number, aspect: number) => {
 	const pace: readonly (readonly [number, number])[] = aspect < NARROW ? TALL_PACE : WIDE_PACE;
-	const here = (s * (pace.at(-1)?.[0] ?? long)) / long;
+	const last = pace.at(-1)?.[0] ?? long;
+	const here = (s * last) / long;
 	const next = pace.findIndex(([to]) => to > here);
 	const [from, a] = pace[next < 0 ? pace.length - 1 : Math.max(0, next - 1)] ?? [0, END];
 	const [to, b] = pace[next] ?? [from, a];
 	const close = aspect < NARROW ? CLOSE.tall : CLOSE.wide;
-	const last = pace.at(-1)?.[0] ?? long;
 	return {
 		q: mix(a, b, clamp((here - from) / (to - from || 1))),
 		turned: ease(-0.3, 0.45, s),

@@ -1,4 +1,3 @@
-// Run with: pnpm test (node test runner, no framework)
 // Topic copy quotes labels and mail kinds exactly as the app shows them.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
