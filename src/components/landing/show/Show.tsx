@@ -7,7 +7,7 @@ import { Split } from '../core/Split';
 import { useDict } from '../dict';
 import { renderer } from './gl';
 import s from './Show.module.css';
-import { at, away, crossing, paced, papered, STONE, spoken } from './scene';
+import { at, crossing, paced, papered, STONE, spoken } from './scene';
 import { ease, NARROW } from './stage';
 import { screenAt } from './stations';
 
@@ -206,9 +206,9 @@ export function Show() {
 					frame.style.setProperty('--cut', `${under}px`);
 				}
 				// for the closing picture the words leave upwards. In a narrow window they ride on their paper, which leaves
-				// for it too, and whenever the phone does: words and phone are never seen one without the other
+				// for it with the phone
 				const narrow = aspect < NARROW;
-				const paper = papered(q) * (narrow ? (1 - out) * (1 - away(q, aspect)) : 1);
+				const paper = papered(q) * (narrow ? 1 - out : 1);
 				frame.style.setProperty('--paper-in', paper.toFixed(4));
 				frame.style.setProperty('--out', ease(0, 1, out).toFixed(4)); // the phone's own curve (scene.ts)
 				// beside the column each text rises with it, from below its place to above it (Show.module.css)

@@ -446,51 +446,22 @@
 		margin-left: calc(22 * var(--u));
 	}
 }
-/* In a wide window the cut-open house is sized by the window's height, so it is seen whole from roof to roots;
-   its sides are cut where the window is narrow. It comes to rest there for a moment. */
-@media (min-aspect-ratio: 4 / 5) {
-	.walk {
-		--ph: min(94svh, 80vw);
-		width: 100%;
-		height: var(--ph);
-		margin-left: 0;
-	}
-	.walk .art {
-		position: relative;
-		display: block;
-		left: auto;
-		top: 0;
-		width: calc(1.5 * var(--ph));
-		height: var(--ph);
-		margin-left: calc(50% - 0.75 * var(--ph));
-		transform: none;
-	}
+/* The cut-open house is the largest picture after the move: wider than the window, so both edges cut its garden while
+   the rooms stay whole. It passes with the page, and the next title comes up while its foot is still in view */
+.walk {
+	width: 100%;
+	height: auto;
+	margin: calc(-4 * var(--u)) 0 calc(-4 * var(--u));
 }
-@media (min-aspect-ratio: 4 / 5) and (prefers-reduced-motion: no-preference) {
-	.walk {
-		height: calc(var(--ph) + 45svh);
-	}
-	.walk .art {
-		position: sticky;
-		top: calc((100svh - var(--ph)) / 2);
-	}
-}
-/* A phone on its side: whole, the house would be a small island; it is wider than the window and passes with the
-   page */
-@media (max-height: 500px) and (min-aspect-ratio: 1 / 1) {
-	.walk.walk {
-		height: auto;
-	}
-	.walk.walk .art {
-		position: static;
-		width: 116%;
-		height: auto;
-		margin-left: -8%;
-	}
+.walk .art {
+	position: static;
+	display: block;
+	width: 112%;
+	margin-left: -6%;
 }
 /* The second statement: the house follows it, and the button into the app stands under it */
 .statement.after {
-	padding-top: calc(7 * var(--u));
+	padding-top: calc(3.5 * var(--u));
 }
 .start {
 	margin-top: 32px;
@@ -557,25 +528,19 @@
 	.table {
 		margin-bottom: calc(1.5 * var(--u));
 	}
-	/* The horn of plenty under the button, wider than the window and cut by its right edge */
+	/* The horn of plenty under the button stays smaller than the house below it, set to the right and cut by that
+	   edge */
 	.after .beside {
-		--u: 1.3vw;
-		margin: 4px 0 calc(-9 * var(--u)) calc(-1 * var(--margin) - 2vw);
+		--u: 1.06vw;
+		margin: 4px 0 calc(-9 * var(--u)) 12vw;
 		translate: none;
 	}
-	/* A narrow window has the house larger than itself: both edges cut the garden, the rooms stay whole, and it
-	   passes with the page */
 	.walk {
-		width: 100%;
-		height: auto;
-		margin-left: 0;
+		margin-block: 0 calc(-2 * var(--u));
 	}
 	.walk .art {
-		position: static;
-		display: block;
-		width: 124%;
-		margin-left: -12%;
-		transform: none;
+		width: 138%;
+		margin-left: -19%;
 	}
 	/* The opening in a narrow window: title, sentence and button, then the upright plate; its empty sky
 	   lies behind the button */

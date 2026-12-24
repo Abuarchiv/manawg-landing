@@ -1,5 +1,5 @@
-/* The questions fill the white under the winged sandal and over the wings of Nyx: the title, and under it each
-   question very large, one under another, changing sides. No plate of their own, so that the night
+/* The questions fill the white under the winged sandal and over the wings of Nyx: the title and the questions very
+   large, all on the left axis of the ways. No plate of their own, so that the night
    follows at once. */
 .questions {
 	position: relative;
@@ -14,75 +14,49 @@
 	line-height: 0.92;
 	letter-spacing: -0.03em;
 }
-/* Each question across most of the window in one row with its answer; every second one changes sides */
+/* Each answer directly under its own question; a wide window sets the two side by side on one top line */
 .list {
 	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	gap: clamp(14px, 2.6svh, 26px) clamp(16px, 2.2vw, 40px);
-	margin-top: clamp(16px, 2.6svh, 26px);
-}
-.list > div {
-	display: grid;
-	grid-column: 1 / -1;
-	grid-template-columns: subgrid;
-	grid-auto-flow: row dense;
-	align-items: baseline;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 48px var(--margin);
+	margin-top: clamp(8px, 1.6svh, 16px);
 }
 .list h3 {
-	grid-column: 1 / 10;
+	max-width: 9em;
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: clamp(30px, 4.7vw, 92px);
+	font-size: clamp(34px, 4.4vw, 84px);
 	font-weight: 400;
 	line-height: 1;
 	letter-spacing: -0.025em;
 	text-wrap: balance;
 }
 .list p {
-	grid-column: 10 / -1;
-	max-width: 34ch;
-	margin: 0;
+	max-width: 44ch;
+	margin: clamp(8px, 1.4svh, 12px) 0 0;
 	font-size: 15px;
 	line-height: 1.35;
 	text-wrap: pretty;
 }
-.list > :nth-child(even) h3 {
-	grid-column: 4 / -1;
-	justify-self: end;
-}
-.list > :nth-child(even) p {
-	grid-column: 1 / 4;
-}
-/* A phone on its side: smaller questions, so that each answer keeps a column it can be read in */
+/* A phone on its side: the questions on one line where they fit, and white before the night */
 @media (min-aspect-ratio: 4 / 5) and (max-height: 480px) {
 	.questions {
 		padding-top: 8px;
+		padding-bottom: 20px;
 	}
 	.list {
-		gap: 10px 16px;
 		margin-top: 10px;
 	}
-	.list h3,
-	.list > :nth-child(even) h3 {
-		font-size: 4.2vw;
-	}
-	.list > :nth-child(odd) h3 {
-		grid-column: 1 / 9;
-	}
-	.list > :nth-child(odd) p {
-		grid-column: 9 / -1;
-	}
-	.list > :nth-child(even) h3 {
-		grid-column: 5 / -1;
-	}
-	.list > :nth-child(even) p {
-		grid-column: 1 / 5;
+	.list h3 {
+		max-width: none;
 	}
 }
 /* A wide window: the title comes up beside the foot of the sandal, close under the ways */
 @media (min-aspect-ratio: 4 / 5) and (min-width: 761px) and (min-height: 481px) {
 	.questions {
 		margin-top: -18svh;
+		/* Nyx rises faster than the page: white under the answers, so that her wings stay off them */
+		padding-bottom: clamp(12px, 2.2svh, 24px);
 	}
 }
 @media (max-aspect-ratio: 4 / 5), (max-width: 760px) and (min-height: 481px) {
@@ -93,13 +67,10 @@
 		font-size: clamp(36px, 12vw, 60px);
 	}
 	.list {
-		display: flex;
-		flex-direction: column;
-		gap: 12px;
-		margin-top: 12px;
-	}
-	.list > div {
-		display: block;
+		grid-template-columns: minmax(0, 1fr);
+		/* with the leading of the questions, 48 px from one pair to the next */
+		row-gap: 36px;
+		margin-top: 8px;
 	}
 	.list h3 {
 		font-size: min(10vw, 68px);
@@ -108,15 +79,5 @@
 	.list p {
 		margin-top: 8px;
 		font-size: 14px;
-	}
-	.list > :nth-child(even) {
-		align-self: flex-end;
-		text-align: right;
-	}
-	/* the answer keeps its left edge, under the end of its question */
-	.list > :nth-child(even) p {
-		width: min(100%, 30ch);
-		margin-left: auto;
-		text-align: left;
 	}
 }

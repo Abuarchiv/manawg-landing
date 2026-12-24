@@ -212,7 +212,10 @@ void main(){
 	float lamp=smoothstep(.1,-.5,out_.x*to.y-out_.y*to.x)*(1.-uRound);
 	tone*=mix(mix(.3,.8,lamp),1.,turn_away); // only the lines say so: no wash of colour over paper or drawing
 	float g, near, lum=min(engraved(vWay,clamp(tone,0.,1.3),g,near),vKind<.5?draw:inked(draw)); // lines across the stone
-	lum*=smoothstep(2.,3.5+1.5*uDeep,facing/max(fwidth(facing),1e-5)); // one contour line closes the silhouette
+	// one drawn contour closes the silhouette, as heavy from close by as the outlines of the plates. facing over its
+	// slope is about twice the distance to the edge in pixels, and uFine about half a pixel of the page
+	float rim=uFine*mix(13.,6.,uDeep);
+	lum*=smoothstep(rim-1.,rim+1.,facing/max(fwidth(facing),1e-5));
 	o=vec4(mix(INK,PAPER,lum),1.);
 }`;
 

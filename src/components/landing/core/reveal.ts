@@ -2,8 +2,9 @@
 // and lines only gain their ink, and they lose it again when the page goes back up above them. The spans come from
 // core/Split.tsx; the style sheet (landing.css, [data-cue]) holds the timing.
 //
-//   data-reveal   a block that is written once its top passes 70 % of the window (or the share it names, data-in),
-//                 and taken back when it has gone down out of the window again
+//   data-reveal   a block that is written once its top passes 92 % of the window (or the share it names, data-in),
+//                 so that it stands whole when it has come a little way up, and taken back when it has gone down
+//                 out of the window again
 //   data-cue      what moves inside it: "letters" (opacity per letter), "lines" (words numbered by their line
 //                 rise line by line), "rise" (the element as a whole)
 //   data-scrub    a large statement whose letters follow the scroll itself, one after another, from a quarter of
@@ -105,7 +106,7 @@ function scrub(els: HTMLElement[]) {
 
 export function reveal(root: HTMLElement): () => void {
 	const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-	// A block is written once its top is above 70 % of the window (or the share given in data-reveal). It is taken
+	// A block is written once its top is above 92 % of the window (or the share given in data-reveal). It is taken
 	// back only when it has gone down out of the window again; above the window it stays written.
 	const H = innerHeight;
 	const out = new IntersectionObserver((entries) => {
@@ -115,7 +116,7 @@ export function reveal(root: HTMLElement): () => void {
 	});
 	const observers = new Map<string, IntersectionObserver>([['out', out]]);
 	for (const el of root.querySelectorAll<HTMLElement>('[data-reveal]')) {
-		const at = el.dataset.reveal || '70';
+		const at = el.dataset.reveal || '92';
 		// What the window shows when the page opens in the middle (a link, a reload) is written already
 		if (el.getBoundingClientRect().top < H) el.setAttribute('data-in', '');
 		let seen = observers.get(at);

@@ -404,8 +404,8 @@ export function Film() {
 						</a>
 					</div>
 				</Statement>
-				<div className={`${s.scene} ${s.walk}`} data-p="" style={scene(78)}>
-					<Art name="house" w={118} x={-9} y={-7} to={[-9, 7]} narrow={1} />
+				<div className={`${s.scene} ${s.walk}`} style={scene(75)}>
+					<Art name="house" w={112} x={-6} y={0} narrow={1.23} />
 				</div>
 			</section>
 

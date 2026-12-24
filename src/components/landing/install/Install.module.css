@@ -1,8 +1,7 @@
-/* The three platforms very large in the display face, their steps small beside each on one baseline; then the winged
-   sandal flies over the window, in at the right edge and out at the upper left, as far as the page is scrolled. A wide
-   window sets names and steps on the left with the sandal tight beside them, cut by the right edge. An upright window
-   stands the names alternately right and left, the last one clear of the wing, and the plate comes under them, cut on
-   both sides. */
+/* The three platforms very large in the display face, each with its small steps; then the winged sandal flies over the
+   window, in at the right edge and out at the upper left, as far as the page is scrolled. A wide window sets the steps
+   beside each name on one baseline, with the sandal right of them, cut by the edge. An upright window sets the steps
+   under each name, and the plate comes under them, cut on both sides. */
 .install {
 	display: flow-root;
 	padding-bottom: calc(2 * var(--u));
@@ -11,15 +10,13 @@
 .ways {
 	--name: clamp(40px, min(7.6vw, 15svh), 148px);
 	display: grid;
-	grid-template-columns: max-content minmax(0, 1fr);
-	column-gap: clamp(16px, 2.2vw, 40px);
+	row-gap: 48px;
 	margin: clamp(20px, 5svh, 64px) var(--margin) 0;
 }
 .ways > div {
-	display: grid;
-	grid-column: 1 / -1;
-	grid-template-columns: subgrid;
+	display: flex;
 	align-items: baseline;
+	gap: clamp(16px, 2.2vw, 40px);
 }
 .name {
 	font-family: var(--font-display);
@@ -55,39 +52,53 @@
 	}
 	.ways {
 		--name: min(15.5vw, 100px, 9svh);
-		grid-template-columns: minmax(0, 1fr);
-		row-gap: 6px;
+		/* with the leading of the names, more than 48 px from one pair to the next */
+		row-gap: 36px;
 		margin-top: 8px;
 	}
 	.ways > div {
-		justify-items: start;
-	}
-	.ways > div:nth-child(odd) {
-		justify-items: end;
-		text-align: right;
+		display: block;
 	}
 	.steps {
 		max-width: 30ch;
 		margin-top: 4px;
 		font-size: 14px;
 	}
-	/* the last steps stop short of the wing that rises on the right */
-	.ways > :nth-child(even) .steps {
-		max-width: 26ch;
-	}
 	/* Nobody reads on a phone for the way onto a computer */
 	.ways > :last-child {
 		display: none;
 	}
-	/* 150vw wide, moved left by 22vw: the herald and the wing tips leave the window */
+	/* 130vw wide, moved left by 17vw: the herald and the wing tips leave the window */
 	.plate {
-		height: 96vw;
+		height: 85vw;
 		/* the plate is empty above the herald: drawn up, so that the sandal follows the ways closely */
-		margin-top: -11vw;
+		margin-top: -13vw;
+	}
+	/* a short way across that ends early, so that the wing stays off the last steps */
+	.plate img {
+		--q: clamp(0, var(--p, 0.5), 0.68);
+		left: -17vw;
+		width: 130vw;
+		transform: translate3d(calc((0.5 - var(--q)) * 28vw), calc((0.5 - var(--q)) * 6vw), 0);
+	}
+}
+/* The narrowest phones */
+@media (max-width: 359px) and (min-height: 481px) {
+	.ways {
+		margin-top: 0;
+	}
+	.steps {
+		margin-top: 2px;
+	}
+	/* a little smaller, so that the wing stays off the last steps */
+	.plate {
+		height: 80vw;
+		margin-top: -8vw;
 	}
 	.plate img {
-		left: -22vw;
-		width: 150vw;
+		--q: clamp(0, var(--p, 0.5), 0.6);
+		left: -13vw;
+		width: 122vw;
 	}
 }
 /* One column and the plate in the same place: the sandal stands right of the words as long as they are in the
