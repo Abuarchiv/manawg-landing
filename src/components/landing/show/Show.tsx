@@ -30,7 +30,7 @@ const LOW = 500;
 const MOST_PIXELS = 8e6;
 
 /** One up whenever a sheet or a still picture is made anew: a browser may keep the old one for a week. */
-const EDITION = 8;
+const EDITION = 9;
 
 const load = async (name: string, small: boolean) => {
 	const reply = await fetch(`/show/${name}${small ? '-s' : ''}.avif?v=${EDITION}`, {
@@ -97,15 +97,16 @@ export function Show() {
 			const small = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) < 2000;
 			// half way down a wide window comes close to the carving: its friezes are loaded in full
 			const smallBands = small && innerWidth < innerHeight * NARROW;
-			const [lines, depth, art, sheet, ...bands] = await Promise.all([
+			const [lines, depth, art, sheet, pedestal, meander, ...bands] = await Promise.all([
 				fetch('/show/athena-lines.bin', { priority: 'low' })
 					.then((reply) => reply.arrayBuffer())
 					.then((bytes) => new Int16Array(bytes)),
 				load('athena-depth', false), // one size for every window: it is small
 				...['figures', `screens-${app}`].map((n) => load(n, small)),
+				...['pedestal', 'meander'].map((n) => load(n, smallBands)),
 				...Array.from({ length: 6 }, (_, i) => load(`band-${i}`, smallBands)),
 			]);
-			if (off || !lines || !depth || !art || !sheet) return;
+			if (off || !lines || !depth || !art || !sheet || !pedestal || !meander) return;
 			// the screens lie three by three on their sheet
 			const [width, height] = [sheet.width / 3, sheet.height / 3];
 			const screens = await Promise.all(
@@ -116,8 +117,10 @@ export function Show() {
 					}),
 				),
 			);
-			draw = await renderer(cv, STONE, { art, bands, screens, depth, lines });
-			for (const picture of [depth, art, sheet, ...screens, ...bands]) picture.close();
+			const sheets = { art, bands, screens, depth, lines, pedestal, meander };
+			draw = await renderer(cv, STONE, sheets);
+			for (const picture of [depth, art, sheet, pedestal, meander, ...screens, ...bands])
+				picture.close();
 			if (off) return draw?.dispose();
 			if (!draw) {
 				setStill(true);
@@ -137,7 +140,7 @@ export function Show() {
 				const W = frame.clientWidth;
 				const H = frame.clientHeight;
 				if (box.top > loop.vh * 1.1 || box.bottom < -loop.vh * 0.1) return;
-				const { q, turned } = paced(-box.top / H, box.height / H - 1, W / H);
+				const { q, turned, out, back } = paced(-box.top / H, box.height / H - 1, W / H);
 				const dpr = Math.max(
 					1,
 					Math.min(devicePixelRatio, 2, Math.sqrt(MOST_PIXELS / (W * H))) * loop.quality,
@@ -174,7 +177,7 @@ export function Show() {
 					});
 				}
 				const em = frame.style.getPropertyValue('--em'); // the words grow or shrink with it
-				const now = `${q.toFixed(4)} ${turned.toFixed(4)} ${screen.toFixed(3)} ${W} ${H} ${dpr} ${after.toFixed(3)} ${em}`;
+				const now = `${q.toFixed(4)} ${turned.toFixed(4)} ${screen.toFixed(3)} ${W} ${H} ${dpr} ${after.toFixed(3)} ${out.toFixed(3)} ${back.toFixed(4)} ${em}`;
 				if (now === seen || !draw) return;
 				seen = now;
 				const w = Math.round(W * dpr);
@@ -190,7 +193,10 @@ export function Show() {
 					cut = aspect < NARROW ? under / H : 0;
 					frame.style.setProperty('--cut', `${under}px`);
 				}
-				frame.style.setProperty('--paper-in', papered(q).toFixed(4));
+				// for the closing picture the words leave upwards, in a narrow window together with their paper
+				const narrow = aspect < NARROW;
+				frame.style.setProperty('--paper-in', (papered(q) * (narrow ? 1 - out : 1)).toFixed(4));
+				frame.style.setProperty('--out', out.toFixed(4));
 				// beside the column each text rises with it, from below its place to above it (Show.module.css)
 				words.forEach((el, i) => {
 					// the last one stays at the middle: it leaves with the stage
@@ -198,7 +204,7 @@ export function Show() {
 					el.style.setProperty('--ride', Math.min(top, Math.max(-0.5, q - i)).toFixed(4));
 				});
 				const low = aspect >= NARROW && H < LOW;
-				draw.draw(at(q, aspect, cut, screen, turned, after, low), dpr);
+				draw.draw(at(q, aspect, cut, screen, turned, after, low, out, back), dpr);
 			});
 		};
 		// Set up when its turn comes (film/drive.ts), or when it is near because someone jumped there

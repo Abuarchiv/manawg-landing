@@ -70,9 +70,15 @@ export interface Shot {
 }
 
 /** What a course of the stone carries. The number is what the shader calls it; 0 is the band of figures. */
-const COURSE = { flutes: 1, plain: 2, key: 3, leaves: 4 } as const;
-/** How wide one piece of an ornament is, measured by the height of its course. */
-const PIECE: Record<number, number> = { 3: 6 / 11, 4: 0.6 };
+const COURSE = { base: 1, plain: 2, key: 3, leaves: 4 } as const;
+/** The strips of ornament (public/show/pedestal.avif, meander.avif) laid round a course: how many times each goes
+ * round, so that a key and an egg keep their shape. The meander is 12 times as long as high, the row of eggs of the
+ * pedestal 11.75 times; the whole pedestal goes round the base twice. */
+const repeats = (kind: number, radius: number, high: number) => {
+	if (kind === COURSE.base) return 2;
+	const long = kind === COURSE.key ? 12 : 11.75;
+	return Math.max(1, Math.round((2 * Math.PI * radius) / (long * high)));
+};
 /** A point of the turned profile: height, radius, and the ornament from here down to the next point. */
 type Point = readonly [number, number, (keyof typeof COURSE)?];
 
@@ -131,41 +137,24 @@ void main(){
 const COLUMN_FS = `${HEAD}
 in vec3 vP, vN; in vec2 vL; in vec3 vRun; in float vKind, vWay, vR;
 uniform sampler2DArray uBand;
-uniform float uPitch, uRadius, uLayers, uPer, uFine;
+uniform sampler2D uPedestal, uMeander;
+uniform float uPitch, uLayers, uPer, uFine, uBase;
 uniform vec3 uEye;
 ${ENGRAVE}
 out vec4 o;
 float line(float d,float w,float px){ return 1.-smoothstep(w-px,w+px,abs(d)); }
-float inside(float d,float px){ return 1.-smoothstep(-px,px,d); }
-float bar(vec2 p,vec2 a,vec2 b){ vec2 q=abs(p-.5*(a+b))-.5*abs(b-a)-.5; return max(q.x,q.y); } // one stroke wide
-float tongue(vec2 p,float r){ return p.y>r?abs(p.x)-r:length(p-vec2(0.,r))-r; }
-// One turn of a Greek key, six strokes wide and seven high from the foot of p
-float key(vec2 p){
-	float d=bar(p,vec2(-2.,0.),vec2(6.,0.));
-	d=min(d,min(bar(p,vec2(0.),vec2(0.,4.)),bar(p,vec2(0.,4.),vec2(4.,4.))));
-	return min(d,min(bar(p,vec2(4.,4.),vec2(4.,2.)),bar(p,vec2(4.,2.),vec2(2.,2.))));
-}
-// Carved courses: x is what stands out, y the drawing on it
-vec2 carve(){
-	float high=vRun.x+vRun.y, up=vRun.y, a=vL.x*vRun.z, w=TAU*vR/vRun.z, px=max(fwidth(vRun.x),fwidth(vL.x)*TAU*vR)*.75;
-	if(vKind<3.5){ // a Greek key between two rails, eleven strokes high
-		float k=high/11.; vec2 p=vec2(fract(a)*6.-1.,up/k-3.5); px/=k;
-		float d=min(key(p),min(abs(p.y+2.5),abs(p.y-6.5))-.55);
-		return vec2(inside(d,px),1.);
-	}
-	// hanging leaves, and the tips of a second row between them
-	float top=high*.93;
-	vec2 p=vec2((fract(a)-.5)*w,up-.13*high), b=vec2((fract(a+.5)-.5)*w,up-.03*high);
-	float d=tongue(p,.38*w), e=tongue(b,.075*w), front=inside(d,px);
-	float ribs=max(line(p.x,.022*w,px)*step(.2*w,p.y),line(d+.11*w,.02*w,px));
-	front*=1.-.5*smoothstep(.1*w,.36*w,abs(p.x)); // a leaf is round
-	return vec2(max(max(front,.8*inside(e,px)),inside(top-up,px)),1.-max(inside(d,px)*ribs,line(up-top,.02*w,px)));
+// A strip of ornament: red is the drawing. From close by its edges stay cut, not blurred
+float strip(sampler2D t,vec2 at,vec2 gx,vec2 gy){
+	float r=textureGrad(t,at,gx,gy).r;
+	return clamp((r-.5)*max(1.,.8/(length(vec2(gx.x,gy.x))*float(textureSize(t,0).x)))+.5,0.,1.);
 }
 void main(){
 	vec3 n=normalize(vN);
 	float light=max(dot(n,LIGHT),0.);
 	float s=.5-vL.y/uPitch, w=s-vL.x, turn=floor(w), v=w-turn, L=turn+vL.x;
-	float py=fwidth(vL.y), px=fwidth(vL.x)*TAU*uRadius;
+	// taken before the branches: inside them neighbouring pixels may not agree
+	float ax=dFdx(vL.x), ay=dFdy(vL.x), sx=dFdx(s-vL.x), sy=dFdy(s-vL.x);
+	float hx=dFdx(vL.y), hy=dFdy(vL.y), cx=dFdx(vRun.x), cy=dFdy(vRun.x);
 	float lit=mix(.24,1.,smoothstep(0.,.62,light));
 	float tone, draw=1.;
 	if(vKind<.5){
@@ -185,31 +174,24 @@ void main(){
 		}
 		tone=mix(1.3,.95*lit+.4,art.g);
 		draw=mix(1.,art.r,art.g)*(1.-smoothstep(.15,.7,high-low));
-		// the border between two turns: a small Greek key between two fillets. A whole number of keys goes round, so
-		// what lies on the next turn of the band meets it
-		float t=yy<.5*uPitch?yy:yy-uPitch, stroke=.26/11., many=floor(TAU*uRadius/(6.*stroke)+.5);
-		vec2 m=vec2(fract(vL.x*many)*6.-1.,(t+.13)/stroke-2.);
-		float cutkey=inside(key(m),max(px/(TAU*uRadius/many/6.),py/stroke)*.75)*step(abs(t),.13);
-		float rails=max(line(abs(t)-.13,.011,py),line(abs(t)-.175,.008,py));
-		tone=mix(tone,1.3,step(abs(t),.18));
-		draw=mix(draw,1.,step(abs(t),.18))*(1.-max(cutkey,rails));
+		// the border between two turns: the meander, twice round, so what lies on the next turn of the band meets it
+		float t=yy<.5*uPitch?yy:yy-uPitch;
+		if(abs(t)<.18){
+			tone=.95*lit+.4;
+			draw=strip(uMeander,vec2(vL.x*2.,(t+.18)/.36),vec2(2.*ax,sx*uPitch/.36),vec2(2.*ay,sy*uPitch/.36));
+		}
 	} else if(vKind<1.5){
-		// flutes: every one a hollow with round ends, drawn in outline, and three strokes on its shaded side
-		float w=TAU*vR/44., x=(fract(vL.x*44.)-.5)*w, r=.39*w, end=min(vRun.x,vRun.y)-.025;
-		float px=max(fwidth(vL.x)*TAU*vR,fwidth(vRun.x))*.75, d=end>r?abs(x)-r:length(vec2(x,r-end))-r;
-		float shade=max(line(x+.7*r,.11*r,px),max(line(x+.36*r,.065*r,px),line(x+.04*r,.035*r,px)));
+		// the base: flutes, beads and eggs in one strip, laid on by height, so the swelling of the profile keeps them whole
 		tone=.95*lit+.4;
-		draw=1.-max(line(d,.011,px),shade*inside(d+.1*r,px));
+		draw=strip(uPedestal,vec2(vL.x*vRun.z,(uBase-vL.y)/1.04),vec2(ax*vRun.z,-hx/1.04),vec2(ay*vRun.z,-hy/1.04));
 	} else if(vKind<2.5) tone=1.3*lit;
 	else {
-		vec2 art=carve();
-		if(vKind<3.5){ tone=.95*lit+.4; draw=1.-art.x; } // the key itself is the cut
-		else{
-			tone=mix(.34+.42*lit,.95*lit+.4,art.x);
-			draw=art.y*smoothstep(.4,1.4,abs(art.x-.5)/max(fwidth(art.x),.02));
-		}
+		float high=vRun.x+vRun.y, v=vRun.x/high;
+		tone=.95*lit+.4;
+		if(vKind<3.5) draw=strip(uMeander,vec2(vL.x*vRun.z,v),vec2(ax*vRun.z,cx/high),vec2(ay*vRun.z,cy/high));
+		else draw=strip(uPedestal,vec2(vL.x*vRun.z,.617+.383*v),vec2(ax*vRun.z,.383*cx/high),vec2(ay*vRun.z,.383*cy/high));
 	}
-	if(vKind>.5){ // every course ends in a line of ink
+	if(vKind>1.5){ // every course ends in a line of ink; the base strip brings its own rules
 		float edge=min(vRun.x,vRun.y);
 		draw*=1.-line(edge,.012,fwidth(edge));
 	}
@@ -342,6 +324,9 @@ export interface Sheets {
 	art: ImageBitmap | HTMLImageElement;
 	bands: (ImageBitmap | HTMLImageElement)[];
 	screens: (ImageBitmap | HTMLImageElement)[];
+	/** The ornament of the column: the base, and the Greek key. */
+	pedestal: ImageBitmap | HTMLImageElement;
+	meander: ImageBitmap | HTMLImageElement;
 	/** How deep the statue is (public/show/athena-depth.avif) and the strokes that shade her (athena-lines.bin). */
 	depth: ImageBitmap | HTMLImageElement;
 	lines: Int16Array;
@@ -442,7 +427,7 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 			});
 			const high = slopes.reduce((sum, [, , l]) => sum + l, 0);
 			const mean = points.reduce((sum, [, r]) => sum + r, 0) / points.length;
-			const pieces = Math.round((2 * Math.PI * mean) / (high * (PIECE[kind] ?? 1)));
+			const pieces = repeats(kind, mean, high);
 			let done = 0;
 			points.forEach(([h, r], j) => {
 				const [x0, y0] = slopes[Math.max(0, j - 1)] as (typeof slopes)[number];
@@ -609,6 +594,17 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		gl.activeTexture(unit);
 		finish(gl.TEXTURE_2D_ARRAY);
 	};
+	for (const [unit, picture] of [
+		[gl.TEXTURE5, sheets.pedestal],
+		[gl.TEXTURE6, sheets.meander],
+	] as const) {
+		gl.activeTexture(unit);
+		gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, picture);
+		finish(gl.TEXTURE_2D);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+		await pause();
+	}
 	await stack(gl.TEXTURE2, gl.RG8, gl.RG, sheets.bands);
 	await stack(gl.TEXTURE3, gl.RGBA8, gl.RGBA, sheets.screens);
 	gl.activeTexture(gl.TEXTURE4);
@@ -638,7 +634,9 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		gl.uniform3f(column.u.uEye as WebGLUniformLocation, ...eye);
 		gl.uniform1f(column.u.uTurn as WebGLUniformLocation, shot.turn);
 		gl.uniform1f(column.u.uPitch as WebGLUniformLocation, stone.pitch);
-		gl.uniform1f(column.u.uRadius as WebGLUniformLocation, stone.radius);
+		gl.uniform1f(column.u.uBase as WebGLUniformLocation, stone.foot - 0.3);
+		gl.uniform1i(column.u.uPedestal as WebGLUniformLocation, 5);
+		gl.uniform1i(column.u.uMeander as WebGLUniformLocation, 6);
 		gl.uniform1f(column.u.uPer as WebGLUniformLocation, stone.per);
 		gl.uniform1f(column.u.uLayers as WebGLUniformLocation, sheets.bands.length);
 		gl.uniform1i(column.u.uBand as WebGLUniformLocation, 2);

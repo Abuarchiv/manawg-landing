@@ -56,15 +56,15 @@ export const STONE: Stone = {
 		[0, 1.432],
 		[-0.08, 1.444],
 		[-0.16, 1.426],
-		[-0.3, 1.432, 'flutes'],
-		[-0.42, 1.48, 'flutes'],
-		[-0.56, 1.51, 'flutes'],
-		[-0.7, 1.504, 'flutes'],
-		[-0.78, 1.474],
-		[-0.86, 1.474, 'leaves'],
-		[-0.94, 1.534, 'leaves'],
-		[-1.1, 1.57, 'leaves'],
-		[-1.26, 1.564, 'leaves'],
+		[-0.3, 1.432, 'base'],
+		[-0.42, 1.48, 'base'],
+		[-0.56, 1.51, 'base'],
+		[-0.7, 1.504, 'base'],
+		[-0.78, 1.474, 'base'],
+		[-0.86, 1.474, 'base'],
+		[-0.94, 1.534, 'base'],
+		[-1.1, 1.57, 'base'],
+		[-1.26, 1.564, 'base'],
 		[-1.34, 1.546],
 		[-1.34, 1.624, 'key'],
 		[-1.72, 1.624],
@@ -102,8 +102,9 @@ const BASE = [0.86 - 1.86, 1.62] as const;
 export const spoken = (aspect: number) => (aspect < NARROW ? -0.31 : -0.38);
 
 // The way through the stations: at which scroll (window heights since the stage stuck) it is at which place q. Every
-// station holds its words for about as long; between them the pace is higher. In a wide window the last station holds on
-// while the stage leaves. Show.module.css gives .way the same length: one window more than the last scroll here.
+// station holds its words for about as long; between them the pace is higher. Then the closing picture: the words and
+// the phone leave, the eye draws back until the whole column stands in the window, and there it rests before the stage
+// leaves. Show.module.css gives .way the same length: one window more than the last scroll here.
 const WIDE_PACE = [
 	[0, -0.78],
 	// the statue stands whole for a moment
@@ -116,18 +117,29 @@ const WIDE_PACE = [
 	[2.5, 2.78],
 	[3.05, 3.5],
 	[3.6, 4.5],
-	[3.88, END],
+	[4.05, END],
+	[5.5, END],
 ] as const;
+/** In a narrow window the pace slows twice, around the places 1.5 and 4.5: the phone leaves and the carving is seen. */
 const TALL_PACE = [
 	[0, -0.62],
 	[0.12, -0.31],
 	[0.45, 0.5],
-	[0.95, 1.5],
-	[1.45, 2.5],
-	[1.95, 3.5],
-	[2.45, 4.5],
-	[2.69, END],
+	[0.77, 1.18],
+	[1.37, 1.82],
+	[1.75, 2.5],
+	[2.25, 3.5],
+	[2.59, 4.18],
+	[3.19, 4.82],
+	[3.55, END],
+	[4.8, END],
 ] as const;
+/** At which scroll of the way the words and the phone begin to leave. They take 0.15 window heights; the eye starts to
+ * draw back 0.05 after them and takes 0.7, and what is left of the way it rests. */
+const CLOSE = { wide: 4.1, tall: 3.6 };
+/** How far the phone has left a narrow window (0 to 1) as the way passes the place c. */
+const dip = (q: number, c: number) =>
+	ease(c - 0.32, c - 0.13, q) * (1 - ease(c + 0.13, c + 0.32, q));
 
 // Half way down, a wide window composes anew: the column crosses from the right of it to the left, the words from the
 // left to the right. While it is under way there are no words and no phone: the eye goes up to the carving until it
@@ -144,29 +156,42 @@ export const papered = (q: number) => ease(-0.5, spoken(0), q);
 
 /** The two clouds beside the statue: figure, place in a wide window and in a narrow one (x from -1 to 1), height in the
  * window, width as a share of a wide window and of a narrow one. */
-const ABOVE: readonly (readonly [Figure, number, number, number, number, number])[] = [
+type Sky = readonly (readonly [Figure, number, number, number, number, number])[];
+const ABOVE: Sky = [
 	['wolke', 0.94, 0.94, -0.3, 0.96, 0.84],
 	['bank', -0.92, -0.8, 0.26, 1.15, 1.12],
 ];
+/** The clouds of the closing picture, in the same terms: the window cuts every one of them. */
+const BEHIND: Sky = [
+	['wolke', 0.9, 1, 0.36, 0.66, 1.05],
+	['bank', -0.82, -0.9, 0.62, 0.8, 1.2],
+	['wolke', -0.9, -1.02, -0.66, 0.62, 0.95],
+	['bank', 0.72, 0.8, -0.9, 0.85, 1.3],
+];
 
-/** The place q of the way and how far the statue has turned (0 to 1), at the scroll s of a way that is long window
- * heights. Until the stage sticks she comes in with the page, as every plate does. */
+/** The place q of the way, how far the statue has turned, how far words and phone have left and how far the eye has
+ * drawn back (all 0 to 1), at the scroll s of a way that is long window heights. Until the stage sticks the statue
+ * comes in with the page, as every plate does. */
 export const paced = (s: number, long: number, aspect: number) => {
 	const pace: readonly (readonly [number, number])[] = aspect < NARROW ? TALL_PACE : WIDE_PACE;
 	const here = (s * (pace.at(-1)?.[0] ?? long)) / long;
 	const next = pace.findIndex(([to]) => to > here);
 	const [from, a] = pace[next < 0 ? pace.length - 1 : Math.max(0, next - 1)] ?? [0, END];
 	const [to, b] = pace[next] ?? [from, a];
+	const close = aspect < NARROW ? CLOSE.tall : CLOSE.wide;
 	return {
 		q: mix(a, b, clamp((here - from) / (to - from || 1))),
 		turned: ease(-0.3, 0.45, s),
+		out: clamp((here - close) / 0.15),
+		back: clamp((here - close - 0.05) / 0.7),
 	};
 };
 
 /** aspect is that of the window. cut is the share of a narrow window that the words above the column take; screen is
  * where the phone stands in its row of screens. turned is how far the statue has come round, from looking past the
  * visitor (0) to looking back at him (1). lean is where the pointer stands, -1 at the left edge and 1 at the right one:
- * she turns a little after it. low says that the window is wide and only a few hundred pixels high. */
+ * she turns a little after it. low says that the window is wide and only a few hundred pixels high. out is how far the
+ * phone has left for the closing picture, back how far the eye has drawn back for it. */
 export function at(
 	q: number,
 	aspect: number,
@@ -175,6 +200,8 @@ export function at(
 	turned = 1,
 	lean = 0,
 	low = false,
+	out = 0,
+	back = 0,
 ): Shot {
 	const narrow = aspect < NARROW;
 	const start = first(aspect);
@@ -223,6 +250,24 @@ export function at(
 		look: [0, look - (narrow ? 0 : 0.52 * half), 0],
 		shift: [x, 0],
 	};
+	// The closing picture: the eye draws back from the last station until the statue, every carved band and the base
+	// stand in the window at once. What it sees grows by equal factors, around one point of the column
+	const high = 1.95 / ART.statue[4];
+	const head = STONE.top + 1.87 + PITCH * shot.turn + 0.01 + high;
+	// the base is seen from above: its front edge shows a little below its height
+	const ground = BASE[0] - 0.4;
+	const pulled = ease(0, 1, back);
+	if (back > 0) {
+		const near0 = shot.dist * Math.tan(shot.fov / 2);
+		const all = (head - ground) / 2 / 0.94; // half the height the window shows at the end
+		const seen = near0 * (all / near0) ** pulled;
+		shot.fov = mix(shot.fov, 0.5, pulled);
+		shot.dist = seen / Math.tan(shot.fov / 2);
+		shot.look = [0, mix(shot.look[1], (head + ground) / 2, (seen - near0) / (all - near0)), 0];
+		shot.shift = [mix(shot.shift[0], 0, pulled), 0];
+		shot.yaw = mix(shot.yaw, 0, pulled);
+		shot.pitch = mix(shot.pitch, 0, pulled);
+	}
 	const view = stage(shot, aspect);
 	const things: Thing[] = [];
 	/** A cloud: centred at x, y in the window, so wide, behind the column or in front of it. */
@@ -234,19 +279,25 @@ export function at(
 	if (gone < 2)
 		for (const [name, wideX, narrowX, cy, wide, slim] of ABOVE)
 			cloud(name, narrow ? narrowX : wideX, cy + gone, narrow ? slim : wide, shot.dist + 4);
-	if (q < 1.6) {
-		const w = 1.95;
-		const foot = STONE.top + 1.87 + PITCH * shot.turn;
+	// the sky of the closing picture comes in from the sides, and a bank of clouds under the base
+	if (back > 0)
+		for (const [name, wideX, narrowX, cy, wide, slim] of BEHIND) {
+			const x = narrow ? narrowX : wideX;
+			cloud(name, x + Math.sign(x) * 1.6 * (1 - pulled), cy, narrow ? slim : wide, shot.dist + 4);
+		}
+	if (q < 1.6 || back > 0) {
 		things.push(
-			statue(w, {
-				at: [0, foot + w / ART.statue[4] / 2 + 0.01, 0],
-				ry: yaw + 0.42 - 0.74 * turned + 0.14 * lean,
+			statue(1.95, {
+				at: [0, head - high / 2, 0],
+				ry: shot.yaw + 0.42 - 0.74 * turned + 0.14 * lean,
 			}),
 		);
 	}
 	// The phone comes up from below once, before the first words
 	const rise = narrow ? ease(-0.52, -0.31, q) : ease(-0.6, -0.2, q);
-	if (rise > 0) {
+	// how far the phone is below its place: it leaves for the closing picture, and twice on the way in a narrow window
+	const gap = Math.max(ease(0, 1, out), narrow ? Math.max(dip(q, 1.5), dip(q, 4.5)) : 0);
+	if (rise > 0 && out < 1) {
 		const top = narrow ? cut : 0;
 		// in a narrow window it is as large as it can be with all of it in the window, tab bar and all
 		const whole = 0.967 - top;
@@ -264,8 +315,9 @@ export function at(
 		const y = narrow ? Math.min(-top, 1 - 2 * top - 0.016 - share) : low ? 0.94 - share : 0;
 		// Half way down it leaves the window altogether, in a wide window: the carving stands alone, and the phone comes
 		// back on the other side. In a narrow one it stays where it is, whole, and only its screen changes
-		const out = 2.2 * half;
-		const up = view.over(x, y - 2.2 * (1 - rise) - out, 1.5);
+		const aside = 2.2 * half;
+		// its head ends below the foot of the window
+		const up = view.over(x, y - 2.2 * (1 - rise) - aside - gap * (y + share + 1.08), 1.5);
 		const one = phone(up, ROW, screen);
 		things.push({ ...one, size: view.tall(share, one.h, 1.5) });
 	}

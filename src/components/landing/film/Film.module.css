@@ -440,14 +440,45 @@
 	}
 }
 /* Printed through the line screen as the scroll brings it in, from its upper edge. --seen is how much of its upper
-   part is in the window; the front runs ahead of it and is still travelling until the plate (3 by 2) has climbed
-   most of the way up the window. */
+   part is in the window. The hairlines of the front run at --pace times that, the full ink follows forty lines
+   behind, so the screen is seen turning into the engraving, and a large plate (3 by 2) is finished about when its
+   middle reaches the middle of the window. */
 .print {
 	--line: clamp(5px, 0.38vw, 9px);
 	--from: 50% 0%;
 	--seen: calc(var(--p, 1) * (100svh + var(--h) * var(--u)) - var(--y) * var(--u));
-	--front: round(down, var(--seen) * var(--pace, 2.2), var(--line));
+	--front: calc(round(down, var(--seen) * var(--pace, 1.5), var(--line)) - 40 * var(--line));
 	mask-image: var(--screen);
+}
+/* In a wide window the cut-open house is sized by the window's height, so it is seen whole from roof to roots;
+   its sides are cut where the window is narrow. It comes to rest there for most of a window of scroll. */
+@media (min-aspect-ratio: 4 / 5) and (min-height: 500px) {
+	.walk {
+		--ph: min(94svh, 80vw);
+		width: 100%;
+		height: var(--ph);
+		margin-left: 0;
+	}
+	.walk .art {
+		position: relative;
+		display: block;
+		left: auto;
+		top: 0;
+		width: calc(1.5 * var(--ph));
+		height: var(--ph);
+		margin-left: calc(50% - 0.75 * var(--ph));
+		transform: none;
+	}
+}
+@media (min-aspect-ratio: 4 / 5) and (min-height: 500px) and (prefers-reduced-motion: no-preference) {
+	.walk {
+		height: calc(var(--ph) + 90svh);
+	}
+	.walk .art {
+		position: sticky;
+		top: calc((100svh - var(--ph)) / 2);
+		--seen: calc(var(--p, 1) * (190svh + var(--ph)));
+	}
 }
 /* The second statement: the house follows it, and the button into the app stands under it */
 .statement.after {
@@ -518,13 +549,27 @@
 	.note {
 		font-size: 14px;
 	}
+	/* The move and the house stand close to their words, so the stretch after the column stays dense */
+	.sail .head {
+		padding-block: 28px 0;
+	}
+	.sail .scene {
+		margin-top: -4vw;
+	}
+	.walk {
+		margin-bottom: -12vw;
+	}
+	/* Here the house only walks sideways: sinking as well, it would run into the title below */
+	.walk .art {
+		transform: none;
+	}
 	/* The column starts close under the scene's foot */
 	.table {
 		margin-bottom: calc(8.5 * var(--u));
 	}
 	/* The plate is small in a narrow window, so its front travels more slowly */
 	.print {
-		--pace: 1.6;
+		--pace: 1.1;
 	}
 	/* A narrow window looks at half of the house and walks along it while it passes */
 	.walk {

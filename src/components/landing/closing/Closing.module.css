@@ -271,22 +271,9 @@
 		display: flex;
 		flex-wrap: wrap;
 		column-gap: 20px;
-		row-gap: 4px;
 	}
 	.column {
 		display: contents;
-	}
-	.column a,
-	.languages > * {
-		position: relative;
-		min-height: 32px;
-	}
-	/* a finger's height for every link */
-	.column a::after,
-	.languages > a::after {
-		content: "";
-		position: absolute;
-		inset: -6px -6px;
 	}
 	.base {
 		gap: 0;
@@ -298,7 +285,6 @@
 	}
 	.languages {
 		column-gap: 16px;
-		row-gap: 4px;
 	}
 }
 /* A short phone */
@@ -313,21 +299,15 @@
 		column-gap: 16px;
 		font-size: 13px;
 	}
-	.column a,
-	.languages > * {
-		min-height: 26px;
-		background-position-y: 20px;
-	}
-	.column a::after,
-	.languages > a::after {
-		inset: -9px -6px;
+	.foot {
+		padding-top: 0;
 	}
 	.base {
 		margin-top: 4px;
 		font-size: 13px;
 	}
 	.languages {
-		column-gap: 12px;
+		column-gap: 9px;
 	}
 	/* a smaller title leaves the footer its room */
 	.invite,
@@ -336,11 +316,18 @@
 	.invite:lang(fr) {
 		font-size: min(17vw, var(--fit), 7svh);
 	}
+	.finale {
+		padding-top: 8px;
+	}
+	/* the dot over a capital I stays clear of the meander */
+	.invite:lang(tr) {
+		margin-top: 6px;
+	}
 	.finale :global(.btn--big) {
 		height: 48px;
 	}
 	.go {
-		margin-top: 8px;
+		margin-top: 6px;
 	}
 	.join {
 		min-height: 36px;
@@ -368,13 +355,15 @@
 	.closing .nyx {
 		--u: max(0.72vw, 1.65svh);
 		--crown: 24px;
-		flex: 0 0 46vw;
-		width: 46vw;
+		/* the footer of a long language needs about 430px to stay in four rows */
+		--half: clamp(34vw, 100vw - 428px, 46vw);
+		flex: 0 0 var(--half);
+		width: var(--half);
 		margin: 0;
 		overflow: clip;
 	}
 	.nyx img {
-		margin-left: calc(23vw - 50 * var(--u));
+		margin-left: calc(var(--half) / 2 - 50 * var(--u));
 	}
 	.night {
 		flex: 1;
@@ -389,7 +378,7 @@
 	.invite:lang(tr),
 	.invite:lang(pl),
 	.invite:lang(fr) {
-		font-size: min(13svh, calc(82vw / var(--row)));
+		font-size: min(11svh, calc(82vw / var(--row)));
 	}
 	.narrowBreak {
 		display: none;
@@ -398,27 +387,32 @@
 		display: inline;
 	}
 	.finale {
-		padding-top: 24px;
+		padding-top: 4px;
 	}
 	.go {
-		margin-top: 8px;
+		flex-direction: row;
+		column-gap: var(--sp-28);
+		margin-top: 4px;
 	}
 	.finale :global(.btn--big) {
 		height: 44px;
 	}
 	.foot {
 		display: block;
-		padding: 16px 24px 8px;
+		padding: 2px 12px;
 	}
 	.columns,
-	.column,
 	.languages {
 		display: flex;
 		flex-direction: row;
 		flex-wrap: wrap;
 		justify-content: center;
-		column-gap: 16px;
+		column-gap: 12px;
 		white-space: nowrap;
+	}
+	/* all links run in one wrapping row: a row less, and the title keeps its air */
+	.column {
+		display: contents;
 	}
 	.base {
 		display: flex;
@@ -431,9 +425,23 @@
 	}
 	.column a,
 	.languages > * {
-		min-height: 28px;
-		background-position-y: 22px;
-		font-size: 14px;
+		font-size: 13px;
+	}
+}
+/* On a phone, upright or on its side, every link is a finger high and the rows of a wrapped footer stand one
+   under another, so that no hit area lies over the next. Short words take their width from the gaps beside them. */
+@media (max-aspect-ratio: 4 / 5), (max-width: 760px), (max-height: 480px) {
+	.column a,
+	.languages > * {
+		position: relative;
+		min-height: 44px;
+		background-position-y: 30px;
+	}
+	.column a::after,
+	.languages > a::after {
+		content: "";
+		position: absolute;
+		inset: 0 -8px;
 	}
 }
 /* At rest she stands where the page ends: her cloth never lies over the title */

@@ -42,18 +42,23 @@
 	line-height: 1.35;
 	text-wrap: pretty;
 }
+.sphinx {
+	width: 50vw;
+	/* her head rises into the foot of the part above, and her island ends over the wings of Nyx */
+	margin: calc(-10 * var(--u)) 0 0;
+}
 /* Two questions are short beside her: a window high enough holds them while her column passes */
 @media (min-aspect-ratio: 4 / 5) and (min-width: 761px) and (min-height: 640px) {
 	.text {
 		position: sticky;
 		top: 0;
 		align-self: start;
+		padding-top: 24svh;
 	}
-}
-.sphinx {
-	width: 50vw;
-	/* her head rises into the foot of the part above, and her island ends over the wings of Nyx */
-	margin: calc(-10 * var(--u)) 0 0;
+	/* the section is as tall as she is: raised and let over Nyx, so that her wings come up under the questions */
+	.sphinx {
+		margin: calc(-16 * var(--u)) 0 -6svh;
+	}
 }
 .sphinx img {
 	display: block;
@@ -88,10 +93,10 @@
 		font-size: clamp(36px, 12vw, 60px);
 	}
 	/* The questions first, so that the title stands at once; under them the sphinx, cut by the right edge of the window,
-	   her island going down over the wings of Nyx */
+	   her island ending above the wings of Nyx, so that at the end of the page her crescent stands alone */
 	.sphinx {
 		width: 92vw;
-		margin: 0 calc(-1 * var(--margin) - 7vw) -9svh auto;
+		margin: 0 calc(-1 * var(--margin) - 7vw) 0 auto;
 	}
 	/* printed from the foot of her column upwards and complete before she reaches the middle of the window: a half
 	   print is a column, never rings in the white */
