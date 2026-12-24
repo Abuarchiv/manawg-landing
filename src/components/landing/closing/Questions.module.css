@@ -49,15 +49,19 @@
 }
 /* Two questions are short beside her: a window high enough holds them while her column passes */
 @media (min-aspect-ratio: 4 / 5) and (min-width: 761px) and (min-height: 640px) {
+	/* the questions start under the ways, beside the sandal, and the sphinx follows close under it */
+	.questions {
+		margin-top: -25svh;
+	}
 	.text {
 		position: sticky;
 		top: 0;
 		align-self: start;
-		padding-top: 24svh;
+		padding-top: 16svh;
 	}
 	/* the section is as tall as she is: raised and let over Nyx, so that her wings come up under the questions */
 	.sphinx {
-		margin: calc(-16 * var(--u)) 0 -6svh;
+		margin: calc(-16 * var(--u) + 33svh) 0 -15svh;
 	}
 }
 .sphinx img {
@@ -81,7 +85,17 @@
 	}
 }
 
-@media (max-aspect-ratio: 4 / 5), (max-width: 760px) {
+/* A phone on its side: the questions and the sphinx side by side, both small enough for the low window */
+@media (min-aspect-ratio: 4 / 5) and (max-height: 480px) {
+	.questions {
+		grid-template-columns: minmax(0, 1fr) 44vw;
+	}
+	.sphinx {
+		margin-top: calc(-6 * var(--u));
+	}
+}
+
+@media (max-aspect-ratio: 4 / 5), (max-width: 760px) and (min-height: 481px) {
 	.questions {
 		grid-template-columns: minmax(0, 1fr);
 		padding: calc(2 * var(--u)) var(--margin) 0;
@@ -96,7 +110,7 @@
 	   her island ending above the wings of Nyx, so that at the end of the page her crescent stands alone */
 	.sphinx {
 		width: 92vw;
-		margin: 0 calc(-1 * var(--margin) - 7vw) 0 auto;
+		margin: 12px calc(-1 * var(--margin) - 7vw) 0 auto;
 	}
 	/* printed from the foot of her column upwards and complete before she reaches the middle of the window: a half
 	   print is a column, never rings in the white */

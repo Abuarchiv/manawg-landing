@@ -127,11 +127,8 @@
 	translate: calc(var(--mx, 0) * var(--d) * 1px + var(--out, 0) * var(--go-x))
 		calc(var(--my, 0) * var(--d) * 1px + var(--out, 0) * var(--go-y, 0px));
 }
-/* The whole drawing parts around the title, the near motifs faster than the far ones; the lemon tree in the middle
-   of the foot has no edge to leave by and fades */
-.piece[data-art="opening-7"] {
-	opacity: calc(1 - var(--out, 0) * 1.5);
-}
+/* The whole drawing parts around the title, the near motifs faster than the far ones. The lemon tree in the middle
+   of the foot has no edge to leave by and goes with the page in full ink */
 .piece[data-art="opening-1"] {
 	--go-x: -18vw;
 }
@@ -439,20 +436,9 @@
 		margin-left: calc(22 * var(--u));
 	}
 }
-/* Printed through the line screen as the scroll brings it in, from its upper edge. --seen is how much of its upper
-   part is in the window. The hairlines of the front run at --pace times that, the full ink follows forty lines
-   behind, so the screen is seen turning into the engraving, and a large plate (3 by 2) is finished about when its
-   middle reaches the middle of the window. */
-.print {
-	--line: clamp(5px, 0.38vw, 9px);
-	--from: 50% 0%;
-	--seen: calc(var(--p, 1) * (100svh + var(--h) * var(--u)) - var(--y) * var(--u));
-	--front: calc(round(down, var(--seen) * var(--pace, 1.5), var(--line)) - 40 * var(--line));
-	mask-image: var(--screen);
-}
 /* In a wide window the cut-open house is sized by the window's height, so it is seen whole from roof to roots;
-   its sides are cut where the window is narrow. It comes to rest there for most of a window of scroll. */
-@media (min-aspect-ratio: 4 / 5) and (min-height: 500px) {
+   its sides are cut where the window is narrow. It comes to rest there for a moment. */
+@media (min-aspect-ratio: 4 / 5) {
 	.walk {
 		--ph: min(94svh, 80vw);
 		width: 100%;
@@ -470,14 +456,13 @@
 		transform: none;
 	}
 }
-@media (min-aspect-ratio: 4 / 5) and (min-height: 500px) and (prefers-reduced-motion: no-preference) {
+@media (min-aspect-ratio: 4 / 5) and (prefers-reduced-motion: no-preference) {
 	.walk {
-		height: calc(var(--ph) + 90svh);
+		height: calc(var(--ph) + 45svh);
 	}
 	.walk .art {
 		position: sticky;
 		top: calc((100svh - var(--ph)) / 2);
-		--seen: calc(var(--p, 1) * (190svh + var(--ph)));
 	}
 }
 /* The second statement: the house follows it, and the button into the app stands under it */
@@ -556,25 +541,21 @@
 	.sail .scene {
 		margin-top: -4vw;
 	}
-	.walk {
-		margin-bottom: -12vw;
-	}
-	/* Here the house only walks sideways: sinking as well, it would run into the title below */
-	.walk .art {
-		transform: none;
-	}
 	/* The column starts close under the scene's foot */
 	.table {
 		margin-bottom: calc(8.5 * var(--u));
 	}
-	/* The plate is small in a narrow window, so its front travels more slowly */
-	.print {
-		--pace: 1.1;
-	}
-	/* A narrow window looks at half of the house and walks along it while it passes */
+	/* A narrow window shows the whole house, as wide as the window, and it passes with the page */
 	.walk {
-		--q: clamp(0, (var(--p, 0.5) - 0.25) * 2, 1);
-		transform: translate3d(calc((0.5 - var(--q)) * (var(--narrow) - 1) * 100vw), 0, 0);
+		width: 100%;
+		height: auto;
+		margin-left: 0;
+	}
+	.walk .art {
+		position: static;
+		display: block;
+		width: 100%;
+		transform: none;
 	}
 	/* The opening in a narrow window: title, sentence and button, then the upright plate; its empty sky
 	   lies behind the button */
@@ -681,15 +662,9 @@
 	:global([data-closing]) [data-p] {
 		--p: 0.5 !important;
 	}
-	/* and a narrow window shows the whole house */
-	.walk {
-		--narrow: 1 !important;
-		transform: none;
-	}
 	.beside .art {
 		transform: none;
 	}
-	.print,
 	.down img,
 	.wreath,
 	.crown,

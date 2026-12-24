@@ -18,4 +18,5 @@ export const ART = {
 	statue: [0.67842, 0.00571, 0.30324, 0.65667, 0.62364],
 	wolke: [0.00423, 0.00571, 0.66996, 0.6119, 1.4786],
 	bank: [0.00423, 0.86667, 0.66996, 0.12619, 7.16981],
+	knaeuel: [0.00423, 0.6219, 0.317, 0.2305, 1.8583],
 } as const satisfies Record<string, readonly [number, number, number, number, number]>;

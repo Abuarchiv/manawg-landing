@@ -118,7 +118,7 @@ const WIDE_PACE = [
 	[3.05, 3.5],
 	[3.6, 4.5],
 	[4.05, END],
-	[5.5, END],
+	[5.15, END],
 ] as const;
 /** In a narrow window the pace slows twice, around the places 1.5 and 4.5: the phone leaves and the carving is seen. */
 const TALL_PACE = [
@@ -132,14 +132,18 @@ const TALL_PACE = [
 	[2.59, 4.18],
 	[3.19, 4.82],
 	[3.55, END],
-	[4.8, END],
+	[4.65, END],
 ] as const;
 /** At which scroll of the way the words and the phone begin to leave. They take 0.15 window heights; the eye starts to
- * draw back 0.05 after them and takes 0.7, and what is left of the way it rests. */
+ * draw back 0.05 after them and takes 0.7. Over the last 0.45 of the way the eye goes on easing back and the clouds
+ * part, so that no stretch of the page stands still. */
 const CLOSE = { wide: 4.1, tall: 3.6 };
 /** How far the phone has left a narrow window (0 to 1) as the way passes the place c. */
 const dip = (q: number, c: number) =>
 	ease(c - 0.32, c - 0.13, q) * (1 - ease(c + 0.13, c + 0.32, q));
+/** The same for either of the two places. The words and their paper leave and come back with it (Show.tsx). */
+export const away = (q: number, aspect: number) =>
+	aspect < NARROW ? Math.max(dip(q, 1.5), dip(q, 4.5)) : 0;
 
 // Half way down, a wide window composes anew: the column crosses from the right of it to the left, the words from the
 // left to the right. While it is under way there are no words and no phone: the eye goes up to the carving until it
@@ -161,13 +165,17 @@ const ABOVE: Sky = [
 	['wolke', 0.94, 0.94, -0.3, 0.96, 0.84],
 	['bank', -0.92, -0.8, 0.26, 1.15, 1.12],
 ];
-/** The clouds of the closing picture, in the same terms: the window cuts every one of them. */
+/** The clouds of the closing picture: figure, side of the window in x (wide, narrow), where its lower edge lies, and
+ * width as a share of a wide window and of a narrow one. Each one ends inside the window in its own engraved edge or
+ * leaves it at the sides: the foot of the window never cuts one, so no ruled line comes up with the page below. */
 const BEHIND: Sky = [
-	['wolke', 0.9, 1, 0.36, 0.66, 1.05],
-	['bank', -0.82, -0.9, 0.62, 0.8, 1.2],
-	['wolke', -0.9, -1.02, -0.66, 0.62, 0.95],
-	['bank', 0.72, 0.8, -0.9, 0.85, 1.3],
+	['wolke', 0.93, 1.06, 0.02, 0.6, 0.92],
+	['knaeuel', -0.86, -0.96, 0.36, 0.36, 0.7],
+	['wolke', -0.93, -1.04, -0.92, 0.54, 0.86],
+	['bank', 0.56, 0.5, -0.975, 0.96, 1.5],
 ];
+/** A window wider than this gets no larger clouds: they would close over the column. */
+const BROADEST = 1.6;
 
 /** The place q of the way, how far the statue has turned, how far words and phone have left and how far the eye has
  * drawn back (all 0 to 1), at the scroll s of a way that is long window heights. Until the stage sticks the statue
@@ -184,6 +192,7 @@ export const paced = (s: number, long: number, aspect: number) => {
 		turned: ease(-0.3, 0.45, s),
 		out: clamp((here - close) / 0.15),
 		back: clamp((here - close - 0.05) / 0.7),
+		part: clamp((here - close - 0.6) / ((pace.at(-1)?.[0] ?? long) - close - 0.6)),
 	};
 };
 
@@ -191,7 +200,8 @@ export const paced = (s: number, long: number, aspect: number) => {
  * where the phone stands in its row of screens. turned is how far the statue has come round, from looking past the
  * visitor (0) to looking back at him (1). lean is where the pointer stands, -1 at the left edge and 1 at the right one:
  * she turns a little after it. low says that the window is wide and only a few hundred pixels high. out is how far the
- * phone has left for the closing picture, back how far the eye has drawn back for it. */
+ * phone has left for the closing picture, back how far the eye has drawn back for it, part how far the last stretch
+ * of the way has gone, over which the eye eases on and the clouds part. */
 export function at(
 	q: number,
 	aspect: number,
@@ -202,6 +212,7 @@ export function at(
 	low = false,
 	out = 0,
 	back = 0,
+	part = 0,
 ): Shot {
 	const narrow = aspect < NARROW;
 	const start = first(aspect);
@@ -250,23 +261,32 @@ export function at(
 		look: [0, look - (narrow ? 0 : 0.52 * half), 0],
 		shift: [x, 0],
 	};
-	// The closing picture: the eye draws back from the last station until the statue, every carved band and the base
-	// stand in the window at once. What it sees grows by equal factors, around one point of the column
+	// The closing picture: the eye draws back from the last station until the statue, the carved bands and the base
+	// stand in the window at once, clear of the header. What it sees grows by equal factors, around one point of the
+	// column. So that the column is no thread there, its shaft is shortened: the top is far above the window when the
+	// eye starts, and no frieze is seen twice on what is left of it
+	const drop = back > 0 ? (low ? 8.6 : 7.3) : 0;
 	const high = 1.95 / ART.statue[4];
-	const head = STONE.top + 1.87 + PITCH * shot.turn + 0.01 + high;
+	const head = STONE.top + 1.87 - drop + PITCH * shot.turn + 0.01 + high;
 	// the base is seen from above: its front edge shows a little below its height
 	const ground = BASE[0] - 0.4;
 	const pulled = ease(0, 1, back);
 	if (back > 0) {
+		// where the head and the foot of the column come to stand in the window (-1 to 1)
+		const [above, below] = [narrow ? 0.8 : low ? 0.74 : 0.82, low ? -0.94 : -0.88];
 		const near0 = shot.dist * Math.tan(shot.fov / 2);
-		const all = (head - ground) / 2 / 0.94; // half the height the window shows at the end
-		const seen = near0 * (all / near0) ** pulled;
+		const all = (head - ground) / (above - below); // half the height the window shows at the end
+		const seen = near0 * (all / near0) ** pulled * (1 + 0.05 * part);
 		shot.fov = mix(shot.fov, 0.5, pulled);
 		shot.dist = seen / Math.tan(shot.fov / 2);
-		shot.look = [0, mix(shot.look[1], (head + ground) / 2, (seen - near0) / (all - near0)), 0];
+		const centre = head - above * all;
+		const grown = (seen - near0) / (all - near0);
+		shot.look = [0, mix(shot.look[1], centre, grown), 0];
 		shot.shift = [mix(shot.shift[0], 0, pulled), 0];
 		shot.yaw = mix(shot.yaw, 0, pulled);
 		shot.pitch = mix(shot.pitch, 0, pulled);
+		shot.drop = drop;
+		shot.deep = pulled;
 	}
 	const view = stage(shot, aspect);
 	const things: Thing[] = [];
@@ -281,9 +301,13 @@ export function at(
 			cloud(name, narrow ? narrowX : wideX, cy + gone, narrow ? slim : wide, shot.dist + 4);
 	// the sky of the closing picture comes in from the sides, and a bank of clouds under the base
 	if (back > 0)
-		for (const [name, wideX, narrowX, cy, wide, slim] of BEHIND) {
+		for (const [name, wideX, narrowX, foot, wide, slim] of BEHIND) {
 			const x = narrow ? narrowX : wideX;
-			cloud(name, x + Math.sign(x) * 1.6 * (1 - pulled), cy, narrow ? slim : wide, shot.dist + 4);
+			const share = narrow ? slim : wide * Math.min(1, BROADEST / aspect);
+			// from the middle of a cloud to its lower edge, in the same terms as foot
+			const half = (share * aspect) / ART[name][4];
+			const off = 1.6 * (1 - pulled) + 0.14 * part;
+			cloud(name, x + Math.sign(x) * off, foot + half, share, shot.dist + 4);
 		}
 	if (q < 1.6 || back > 0) {
 		things.push(
@@ -296,7 +320,7 @@ export function at(
 	// The phone comes up from below once, before the first words
 	const rise = narrow ? ease(-0.52, -0.31, q) : ease(-0.6, -0.2, q);
 	// how far the phone is below its place: it leaves for the closing picture, and twice on the way in a narrow window
-	const gap = Math.max(ease(0, 1, out), narrow ? Math.max(dip(q, 1.5), dip(q, 4.5)) : 0);
+	const gap = Math.max(ease(0, 1, out), away(q, aspect));
 	if (rise > 0 && out < 1) {
 		const top = narrow ? cut : 0;
 		// in a narrow window it is as large as it can be with all of it in the window, tab bar and all

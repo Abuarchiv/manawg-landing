@@ -36,7 +36,7 @@ export const plate = (name: Plate, cut = '') => `/film/${name}${cut}.avif?v=${PL
  * One engraving inside a scene. Measures are hundredths of the scene width: w wide, x from the left, y from
  * the top. to and span make it a flyer: it travels to [x, y] within the part [from, length] of the pass. night is a plate
  * on a block of ink, printed the other way round. held is not yet fetched. narrow is how many times larger its scene is
- * set in a narrow window (Film.tsx, scene). print is printed through the line screen as the scroll brings it in.
+ * set in a narrow window (Film.tsx, scene).
  */
 export function Art({
 	name,
@@ -47,7 +47,6 @@ export function Art({
 	span = [0, 1],
 	held,
 	night,
-	print,
 	narrow = 1.75,
 }: {
 	name: Plate;
@@ -58,7 +57,6 @@ export function Art({
 	span?: readonly [number, number];
 	held?: boolean;
 	night?: boolean;
-	print?: boolean;
 	narrow?: number;
 }) {
 	const [pw, ph] = PLATES[name];
@@ -79,23 +77,20 @@ export function Art({
 			decoding="async"
 			draggable={false}
 			data-art={name}
-			className={[s.art, to && s.fly, print && s.print].filter(Boolean).join(' ')}
-			style={{
-				...vars(
-					to
-						? {
-								'--w': w,
-								'--x': x,
-								'--y': y,
-								'--dx': to[0] - x,
-								'--dy': to[1] - y,
-								'--a': span[0],
-								'--d': span[1],
-							}
-						: { '--w': w, '--x': x, '--y': y },
-				),
-				...(print ? screen : undefined),
-			}}
+			className={to ? `${s.art} ${s.fly}` : s.art}
+			style={vars(
+				to
+					? {
+							'--w': w,
+							'--x': x,
+							'--y': y,
+							'--dx': to[0] - x,
+							'--dy': to[1] - y,
+							'--a': span[0],
+							'--d': span[1],
+						}
+					: { '--w': w, '--x': x, '--y': y },
+			)}
 		/>
 	);
 }

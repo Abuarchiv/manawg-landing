@@ -35,10 +35,12 @@
 /* The whole pass, bound to the scroll: it stands when the page stands */
 .plate img {
 	--q: clamp(0, var(--p, 0.5), 1);
+	/* the loose birds over the herald are left off: alone they are specks in the white */
+	clip-path: polygon(0 30%, 13.5% 30%, 13.5% 41%, 55% 41%, 55% 0, 100% 0, 100% 100%, 0 100%);
 	transform: translate3d(calc((0.5 - var(--q)) * 52vw), calc((0.5 - var(--q)) * 14vw), 0);
 }
 
-@media (max-aspect-ratio: 4 / 5), (max-width: 760px) {
+@media (max-aspect-ratio: 4 / 5), (max-width: 760px) and (min-height: 481px) {
 	.install {
 		padding-bottom: calc(3 * var(--u));
 	}
@@ -55,9 +57,9 @@
 	}
 	/* 150vw wide, moved left by 22vw: the herald and the wing tips leave the window */
 	.plate {
-		height: 112vw;
+		height: 96vw;
 		/* the plate is empty above the herald: drawn up, so that the sandal follows the ways closely */
-		margin-top: -8vw;
+		margin-top: -17vw;
 	}
 	.plate img {
 		left: -22vw;
@@ -66,7 +68,8 @@
 }
 /* One column and the plate in the same place: the sandal stands right of the words as long as they are in the
    window */
-@media (min-aspect-ratio: 4 / 5) and (min-width: 761px) {
+@media (min-aspect-ratio: 4 / 5) and (min-width: 761px),
+	(min-aspect-ratio: 4 / 5) and (max-height: 480px) {
 	.install {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -81,20 +84,27 @@
 		position: relative;
 		z-index: 1;
 	}
+	/* drawn up beside the title of the part, so that its first window already holds the sandal */
 	.plate {
-		margin-top: calc(-9 * var(--u));
+		margin-top: calc(-11 * var(--u) - 24svh);
 	}
 	/* a column narrow enough that the sandal never crosses it, and a shorter way across for the same reason */
 	.steps {
 		max-width: min(34ch, 29vw);
 	}
 	.plate img {
-		margin-left: 21vw;
-		transform: translate3d(calc((0.5 - var(--q)) * 26vw), calc((0.5 - var(--q)) * 14vw), 0);
+		margin-left: 31vw;
+		transform: translate3d(calc((0.5 - var(--q)) * 20vw), calc((0.5 - var(--q)) * 30vw), 0);
 	}
 }
 @media (prefers-reduced-motion: reduce) {
 	.plate img {
 		--q: 0.5;
+	}
+}
+/* At rest in a wide window the sandal stands high, clear of the sphinx under it */
+@media (prefers-reduced-motion: reduce) and (min-aspect-ratio: 4 / 5) and (min-width: 761px) {
+	.plate img {
+		--q: 0.62;
 	}
 }

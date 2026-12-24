@@ -1,6 +1,6 @@
 /* The way down the column: a tall stretch of page with one window standing in it. */
 .way {
-	height: 650svh; /* one window more than the pace of the way is long (scene.ts) */
+	height: 615svh; /* one window more than the pace of the way is long (scene.ts) */
 	contain: layout;
 }
 .stage {
@@ -88,7 +88,7 @@
 @media (max-aspect-ratio: 6 / 5) {
 	/* fewer swipes for six short facts, and the statue enters while the ladder above is still in view */
 	.way {
-		height: 580svh;
+		height: 565svh;
 		margin-top: -14svh;
 	}
 	.stage {

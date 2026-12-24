@@ -7,7 +7,7 @@ import { Split } from '../core/Split';
 import { useDict } from '../dict';
 import { renderer } from './gl';
 import s from './Show.module.css';
-import { at, crossing, paced, papered, STONE, spoken } from './scene';
+import { at, away, crossing, paced, papered, STONE, spoken } from './scene';
 import { NARROW } from './stage';
 import { screenAt } from './stations';
 
@@ -140,7 +140,7 @@ export function Show() {
 				const W = frame.clientWidth;
 				const H = frame.clientHeight;
 				if (box.top > loop.vh * 1.1 || box.bottom < -loop.vh * 0.1) return;
-				const { q, turned, out, back } = paced(-box.top / H, box.height / H - 1, W / H);
+				const { q, turned, out, back, part } = paced(-box.top / H, box.height / H - 1, W / H);
 				const dpr = Math.max(
 					1,
 					Math.min(devicePixelRatio, 2, Math.sqrt(MOST_PIXELS / (W * H))) * loop.quality,
@@ -177,7 +177,7 @@ export function Show() {
 					});
 				}
 				const em = frame.style.getPropertyValue('--em'); // the words grow or shrink with it
-				const now = `${q.toFixed(4)} ${turned.toFixed(4)} ${screen.toFixed(3)} ${W} ${H} ${dpr} ${after.toFixed(3)} ${out.toFixed(3)} ${back.toFixed(4)} ${em}`;
+				const now = `${q.toFixed(4)} ${turned.toFixed(4)} ${screen.toFixed(3)} ${W} ${H} ${dpr} ${after.toFixed(3)} ${out.toFixed(3)} ${back.toFixed(4)} ${part.toFixed(4)} ${em}`;
 				if (now === seen || !draw) return;
 				seen = now;
 				const w = Math.round(W * dpr);
@@ -193,9 +193,11 @@ export function Show() {
 					cut = aspect < NARROW ? under / H : 0;
 					frame.style.setProperty('--cut', `${under}px`);
 				}
-				// for the closing picture the words leave upwards, in a narrow window together with their paper
+				// for the closing picture the words leave upwards. In a narrow window they ride on their paper, which leaves
+				// for it too, and whenever the phone does: words and phone are never seen one without the other
 				const narrow = aspect < NARROW;
-				frame.style.setProperty('--paper-in', (papered(q) * (narrow ? 1 - out : 1)).toFixed(4));
+				const paper = papered(q) * (narrow ? (1 - out) * (1 - away(q, aspect)) : 1);
+				frame.style.setProperty('--paper-in', paper.toFixed(4));
 				frame.style.setProperty('--out', out.toFixed(4));
 				// beside the column each text rises with it, from below its place to above it (Show.module.css)
 				words.forEach((el, i) => {
@@ -204,7 +206,7 @@ export function Show() {
 					el.style.setProperty('--ride', Math.min(top, Math.max(-0.5, q - i)).toFixed(4));
 				});
 				const low = aspect >= NARROW && H < LOW;
-				draw.draw(at(q, aspect, cut, screen, turned, after, low, out, back), dpr);
+				draw.draw(at(q, aspect, cut, screen, turned, after, low, out, back, part), dpr);
 			});
 		};
 		// Set up when its turn comes (film/drive.ts), or when it is near because someone jumped there

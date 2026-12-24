@@ -387,7 +387,7 @@
 		display: inline;
 	}
 	.finale {
-		padding-top: 4px;
+		padding-top: 8px;
 	}
 	.go {
 		flex-direction: row;
@@ -426,6 +426,12 @@
 	.column a,
 	.languages > * {
 		font-size: 13px;
+	}
+}
+/* The narrowest phones on their side: a long footer takes four rows, and what room is left stands over the title */
+@media (min-aspect-ratio: 4 / 5) and (max-height: 480px) and (max-width: 740px) {
+	.night {
+		justify-content: flex-end;
 	}
 }
 /* On a phone, upright or on its side, every link is a finger high and the rows of a wrapped footer stand one

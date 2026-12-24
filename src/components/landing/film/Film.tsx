@@ -362,16 +362,7 @@ export function Film() {
 			<section id="bild-1" tabIndex={-1} className={s.act}>
 				<Statement {...film.banquet} art="messenger" held={!opened} />
 				<div className={`${s.scene} ${s.table}`} data-p="" style={scene(75, 50, 1.8)}>
-					<Art
-						held={!opened}
-						print
-						name="banquet"
-						w={112}
-						x={-6}
-						y={-7}
-						to={[-6, 7]}
-						narrow={1.8}
-					/>
+					<Art held={!opened} name="banquet" w={112} x={-6} y={-7} to={[-6, 7]} narrow={1.8} />
 				</div>
 			</section>
 
@@ -387,13 +378,12 @@ export function Film() {
 				    against it. Half way it stands where a narrow window looks */}
 				<div className={s.scene} data-p="" style={scene(80, 50, 1.5)}>
 					<Art name="wave-1" w={132} x={6} y={62} to={[-24, 62]} narrow={1.5} />
-					<Art print name="ship" w={112} x={-44} y={6} to={[30, -1]} narrow={1.5} />
+					<Art name="ship" w={112} x={-44} y={6} to={[30, -1]} narrow={1.5} />
 					<Art name="wave-2" w={132} x={-22} y={65} to={[4, 65]} narrow={1.5} />
 				</div>
 			</section>
 
-			{/* The house, cut open, under what ManaWG costs: the rent is split under the expenses on the column. A
-			    narrow window walks along it */}
+			{/* The house, cut open, under what ManaWG costs: the rent is split under the expenses on the column */}
 			<section id="bild-4" tabIndex={-1} className={s.act}>
 				<Statement {...film.house} art="cornucopia" after>
 					{/* The one way into the app between the opening and the last plate */}
@@ -403,8 +393,8 @@ export function Film() {
 						</a>
 					</div>
 				</Statement>
-				<div className={`${s.scene} ${s.walk}`} data-p="" style={scene(78, 50, 2)}>
-					<Art print name="house" w={118} x={-9} y={-7} to={[-9, 7]} narrow={2} />
+				<div className={`${s.scene} ${s.walk}`} data-p="" style={scene(78)}>
+					<Art name="house" w={118} x={-9} y={-7} to={[-9, 7]} narrow={1} />
 				</div>
 			</section>
 
