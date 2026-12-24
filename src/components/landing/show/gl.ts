@@ -70,9 +70,9 @@ export interface Shot {
 }
 
 /** What a course of the stone carries. The number is what the shader calls it; 0 is the band of figures. */
-const COURSE = { flutes: 1, plain: 2, key: 3, leaves: 4, flowers: 5 } as const;
+const COURSE = { flutes: 1, plain: 2, key: 3, leaves: 4 } as const;
 /** How wide one piece of an ornament is, measured by the height of its course. */
-const PIECE: Record<number, number> = { 3: 6 / 11, 4: 0.6, 5: 1.02 };
+const PIECE: Record<number, number> = { 3: 6 / 11, 4: 0.6 };
 /** A point of the turned profile: height, radius, and the ornament from here down to the next point. */
 type Point = readonly [number, number, (keyof typeof COURSE)?];
 
@@ -126,7 +126,8 @@ void main(){
 }`;
 
 // The band runs down the column, one step for every turn. Along it stand the friezes, one after the other: red is the drawing,
-// green the room its figures fill. It is printed like every plate: ink on paper, with an open hatch behind the figures.
+// green the room its figures fill. It is printed like every plate: ink on bare paper, hatched only where a figure casts
+// its shadow and where the stone turns away.
 const COLUMN_FS = `${HEAD}
 in vec3 vP, vN; in vec2 vL; in vec3 vRun; in float vKind, vWay, vR;
 uniform sampler2DArray uBand;
@@ -138,30 +139,27 @@ float line(float d,float w,float px){ return 1.-smoothstep(w-px,w+px,abs(d)); }
 float inside(float d,float px){ return 1.-smoothstep(-px,px,d); }
 float bar(vec2 p,vec2 a,vec2 b){ vec2 q=abs(p-.5*(a+b))-.5*abs(b-a)-.5; return max(q.x,q.y); } // one stroke wide
 float tongue(vec2 p,float r){ return p.y>r?abs(p.x)-r:length(p-vec2(0.,r))-r; }
+// One turn of a Greek key, six strokes wide and seven high from the foot of p
+float key(vec2 p){
+	float d=bar(p,vec2(-2.,0.),vec2(6.,0.));
+	d=min(d,min(bar(p,vec2(0.),vec2(0.,4.)),bar(p,vec2(0.,4.),vec2(4.,4.))));
+	return min(d,min(bar(p,vec2(4.,4.),vec2(4.,2.)),bar(p,vec2(4.,2.),vec2(2.,2.))));
+}
 // Carved courses: x is what stands out, y the drawing on it
 vec2 carve(){
 	float high=vRun.x+vRun.y, up=vRun.y, a=vL.x*vRun.z, w=TAU*vR/vRun.z, px=max(fwidth(vRun.x),fwidth(vL.x)*TAU*vR)*.75;
 	if(vKind<3.5){ // a Greek key between two rails, eleven strokes high
 		float k=high/11.; vec2 p=vec2(fract(a)*6.-1.,up/k-3.5); px/=k;
-		float d=bar(p,vec2(-2.,0.),vec2(6.,0.));
-		d=min(d,min(bar(p,vec2(0.),vec2(0.,4.)),bar(p,vec2(0.,4.),vec2(4.,4.))));
-		d=min(d,min(bar(p,vec2(4.,4.),vec2(4.,2.)),bar(p,vec2(4.,2.),vec2(2.,2.))));
-		d=min(d,min(abs(p.y+2.5),abs(p.y-6.5))-.55);
+		float d=min(key(p),min(abs(p.y+2.5),abs(p.y-6.5))-.55);
 		return vec2(inside(d,px),1.);
 	}
-	if(vKind<4.5){ // hanging leaves, and the tips of a second row between them
-		float top=high*.93;
-		vec2 p=vec2((fract(a)-.5)*w,up-.13*high), b=vec2((fract(a+.5)-.5)*w,up-.03*high);
-		float d=tongue(p,.38*w), e=tongue(b,.075*w), front=inside(d,px);
-		float ribs=max(line(p.x,.022*w,px)*step(.2*w,p.y),line(d+.11*w,.02*w,px));
-		front*=1.-.5*smoothstep(.1*w,.36*w,abs(p.x)); // a leaf is round
-		return vec2(max(max(front,.8*inside(e,px)),inside(top-up,px)),1.-max(inside(d,px)*ribs,line(up-top,.02*w,px)));
-	}
-	// flowers, eight petals each
-	vec2 p=vec2((fract(a)-.5)*w,up-.5*high);
-	float r=length(p)/high, b=atan(p.y,p.x); px/=high;
-	float petals=r-.40*(.62+.38*sqrt(abs(cos(4.*b)))), rail=min(up,high-up)/high-.05;
-	return vec2(max(inside(petals,px),inside(rail,px)),1.-max(line(r-.13,.022,px),line(sin(8.*b)*r*.12,.006,px)*step(.13,r)*step(r,.27)*step(0.,cos(8.*b))));
+	// hanging leaves, and the tips of a second row between them
+	float top=high*.93;
+	vec2 p=vec2((fract(a)-.5)*w,up-.13*high), b=vec2((fract(a+.5)-.5)*w,up-.03*high);
+	float d=tongue(p,.38*w), e=tongue(b,.075*w), front=inside(d,px);
+	float ribs=max(line(p.x,.022*w,px)*step(.2*w,p.y),line(d+.11*w,.02*w,px));
+	front*=1.-.5*smoothstep(.1*w,.36*w,abs(p.x)); // a leaf is round
+	return vec2(max(max(front,.8*inside(e,px)),inside(top-up,px)),1.-max(inside(d,px)*ribs,line(up-top,.02*w,px)));
 }
 void main(){
 	vec3 n=normalize(vN);
@@ -177,22 +175,19 @@ void main(){
 		vec2 art=vec2(1.,0.);
 		if(vv>0.&&vv<1.) art=textureGrad(uBand,vec3(u,vv,mod(k,uLayers)),gx,gy).rg;
 		art=clamp((art-.5)*max(1.,.8/(length(vec2(gx.x,gy.x))*float(textureSize(uBand,0).x)))+.5,0.,1.); // from close by the edges stay cut, not blurred
-		// paper stone, ink drawing: behind the figures an open hatch, and one contour round each of them
-		tone=mix(.34+.42*lit,.95*lit+.4,art.g);
+		// paper stone, ink drawing: bare ground, and one contour round each figure
+		// the shadow a figure casts on the ground, towards the lower right: the only hatch on the lit side
+		float fall=vv>0.&&vv<1.?textureGrad(uBand,vec3(u-.008,vv-.028,mod(k,uLayers)),gx,gy).g:0.;
+		tone=mix(mix(.86+.2*lit,.42+.3*lit,smoothstep(.3,.7,fall)),.95*lit+.4,art.g);
 		draw=mix(1.,art.r,art.g)*mix(1.,smoothstep(.5,1.6,abs(art.g-.5)/max(fwidth(art.g),.02)),step(.02,art.g)*step(art.g,.98));
-		// the border between two turns: beads and reels between two raised lines. A whole number of them goes round,
-		// so the lower half of a bead, which lies on the next turn of the band, meets its upper half
-		float e=min(yy,uPitch-yy), rule=line(e-.182,.014,py), pb=max(px,py), one=TAU*uRadius/20.;
-		vec2 b=vec2((fract(vL.x*20.)-.5)*one,yy<.5*uPitch?-yy:uPitch-yy);
-		float bead=length(b)-.13, reel=max(abs(abs(b.x)-.5*one+.026)-.014,abs(b.y)-.1);
-		// a bead is paper in a contour of ink, and three cuts that swell towards its shaded side, lower right
-		float shade=length(b-vec2(-.045,.045)), cuts=abs(fract(shade/.034)-.5)*2.;
-		float cut=(1.-smoothstep(-pb/.017,pb/.017,cuts-smoothstep(.1,.2,shade)*.8))*step(.1,shade);
-		float ball=1.-max(cut,line(bead+.009,.009,pb));
-		tone=mix(tone,1.1,clamp(rule+inside(reel,pb),0.,1.));
-		draw=mix(draw,1.,clamp(rule+inside(reel,pb),0.,1.))*(1.-max(line(e-.158,.008,py),line(reel+.008,.007,pb)));
-		tone=mix(tone,1.3,inside(bead,pb));
-		draw=mix(draw,ball,inside(bead,pb));
+		// the border between two turns: a small Greek key between two fillets. A whole number of keys goes round, so
+		// what lies on the next turn of the band meets it
+		float t=yy<.5*uPitch?yy:yy-uPitch, stroke=.26/11., many=floor(TAU*uRadius/(6.*stroke)+.5);
+		vec2 m=vec2(fract(vL.x*many)*6.-1.,(t+.13)/stroke-2.);
+		float cutkey=inside(key(m),max(px/(TAU*uRadius/many/6.),py/stroke)*.75)*step(abs(t),.13);
+		float rails=max(line(abs(t)-.13,.011,py),line(abs(t)-.175,.008,py));
+		tone=mix(tone,1.3,step(abs(t),.18));
+		draw=mix(draw,1.,step(abs(t),.18))*(1.-max(cutkey,rails));
 	} else if(vKind<1.5){
 		float f=fract(vL.x*28.)-.5; // flutes: every one a hollow with a lit and a dark side
 		tone=(.34+.66*smoothstep(.5,-.42,f))*lit*1.1*(1.-.8*smoothstep(.40,.5,abs(f)));

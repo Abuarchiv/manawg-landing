@@ -52,7 +52,8 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	padding-top: clamp(10px, 2.4svh, 32px);
+	/* room for the dots over a capital under the meander */
+	padding-top: clamp(24px, 5svh, 56px);
 	text-align: center;
 }
 .finale:focus {
@@ -63,6 +64,9 @@
 	font-size: min(clamp(56px, min(8.4vw, 14svh), 170px), calc(122vw / var(--row)));
 	line-height: 0.86;
 	white-space: nowrap;
+}
+.invite:lang(de) {
+	line-height: 0.94;
 }
 /* The dot over a capital I and the accents over capitals need room between the rows */
 .invite:lang(tr),

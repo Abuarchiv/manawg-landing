@@ -1,6 +1,7 @@
-/* The three ways in small type across the window, under the title; then the winged sandal
-   flies over the whole window, in at the right edge and out at the upper left, as far as the page is scrolled. On
-   a phone the ways stand one under another and the plate is cut on both sides. */
+/* The three platforms large in the display face, their steps small under each; then the winged sandal flies over the
+   window, in at the right edge and out at the upper left, as far as the page is scrolled. A wide window sets the ways
+   as one column on the left with the sandal beside them, cut by the right edge. On a phone the plate comes under the
+   ways and is cut on both sides. */
 .install {
 	display: flow-root;
 	padding-bottom: calc(2 * var(--u));
@@ -8,19 +9,19 @@
 }
 .ways {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	column-gap: var(--margin);
-	margin: clamp(24px, 7svh, 88px) var(--margin) 0;
+	row-gap: clamp(20px, 3.6svh, 40px);
+	margin: clamp(24px, 6svh, 72px) var(--margin) 0;
 }
 .name {
-	font-size: 15px;
-	font-weight: 600;
-	line-height: 1.35;
+	font-family: var(--font-display);
+	font-size: clamp(34px, 3.6vw, 56px);
+	line-height: 1;
+	letter-spacing: -0.02em;
 }
 .steps {
-	max-width: 20em;
-	margin: 2px 0 0;
-	font-size: 14px;
+	max-width: 34ch;
+	margin: 6px 0 0;
+	font-size: 15px;
 	line-height: 1.35;
 	text-wrap: pretty;
 }
@@ -42,9 +43,11 @@
 		padding-bottom: calc(3 * var(--u));
 	}
 	.ways {
-		grid-template-columns: minmax(0, 1fr);
-		row-gap: 20px;
+		row-gap: 24px;
 		margin-top: 36px;
+	}
+	.steps {
+		font-size: 14px;
 	}
 	/* Nobody reads on a phone for the way onto a computer */
 	.ways > :last-child {
@@ -59,6 +62,35 @@
 	.plate img {
 		left: -22vw;
 		width: 150vw;
+	}
+}
+/* One column and the plate in the same place: the sandal stands right of the words as long as they are in the
+   window */
+@media (min-aspect-ratio: 4 / 5) and (min-width: 761px) {
+	.install {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.ways,
+	.plate {
+		grid-area: 1 / 1;
+	}
+	.ways {
+		align-self: start;
+		justify-self: start;
+		position: relative;
+		z-index: 1;
+	}
+	.plate {
+		margin-top: calc(-9 * var(--u));
+	}
+	/* a column narrow enough that the sandal never crosses it, and a shorter way across for the same reason */
+	.steps {
+		max-width: min(34ch, 29vw);
+	}
+	.plate img {
+		margin-left: 21vw;
+		transform: translate3d(calc((0.5 - var(--q)) * 26vw), calc((0.5 - var(--q)) * 14vw), 0);
 	}
 }
 @media (prefers-reduced-motion: reduce) {

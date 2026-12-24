@@ -15,7 +15,8 @@ interface Mark {
 /**
  * Loads the plates ahead of the window, three at a time and in the order of the page, so that on a slow line the
  * next one is there before the one after it. The way to the column is fetched while the visitor looks at the
- * opening, the column (show/Show.tsx) and what follows it once they start to scroll.
+ * opening, the column (show/Show.tsx) and what follows it in the first quiet moment after that, so that setting it up
+ * does not stall the first scroll. A scroll that comes sooner asks for it at once.
  */
 function loadAhead(root: HTMLElement, signal: AbortSignal) {
 	const load = async (queue: Element[]) => {
@@ -44,7 +45,15 @@ function loadAhead(root: HTMLElement, signal: AbortSignal) {
 		else addEventListener('load', done, { once: true, signal });
 	});
 	const first = Promise.race([opened, scrolled]).then(() => load(all));
-	void Promise.all([first, scrolled]).then(() => load(later));
+	const quiet = first.then(
+		() =>
+			new Promise((done) => {
+				// Safari has no requestIdleCallback
+				if ('requestIdleCallback' in window) requestIdleCallback(done, { timeout: 2000 });
+				else setTimeout(done, 400);
+			}),
+	);
+	void first.then(() => Promise.race([quiet, scrolled])).then(() => load(later));
 }
 
 export function drive(root: HTMLElement): () => void {

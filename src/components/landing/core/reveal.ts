@@ -8,7 +8,8 @@
 //                 rise line by line), "rise" (the element as a whole)
 //   data-scrub    a large statement whose letters follow the scroll itself, one after another, from a fifth of
 //                 their ink: written from the moment its top enters the window and complete when its bottom stands
-//                 at 95 % of it, so that a page at rest shows the sentence whole. In an upright window the reader
+//                 at 95 % of it, so that a page at rest shows the sentence whole, but over no less than 45 % of the
+//                 window's height, so that a short one is still seen being written. In an upright window the reader
 //                 stops sooner: it starts from a little more ink
 //
 // The hidden state only holds under data-reveal-ready, set here: without JavaScript every word simply stands.
@@ -77,7 +78,7 @@ function scrub(els: HTMLElement[]) {
 			// From its top entering the window until its bottom stands at that share of it, or to where a link lands,
 			// if that comes first: a statement that has come up into the window is written
 			const from = item.top - H;
-			const to = Math.max(from + H / 5, Math.min(item.top + item.h - H * 0.95, item.land));
+			const to = Math.max(from + H * 0.45, Math.min(item.top + item.h - H * 0.95, item.land));
 			const target = Math.min(1, Math.max(0, (y - from) / (to - from)));
 			if (item.shown < 0) item.shown = target;
 			item.shown += (target - item.shown) * (1 - Math.exp(-dt / 160));

@@ -19,7 +19,7 @@ export const pt: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Como funciona o ManaWG',
-			text: 'Quem pagou o quê, o que é preciso comprar e quem limpa a casa de banho, está tudo num só sítio para todos.',
+			text: 'Renda, compras e limpezas, tudo num só sítio.',
 		},
 		house: {
 			title: 'Código aberto',

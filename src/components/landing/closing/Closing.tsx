@@ -4,6 +4,7 @@ import { type CSSProperties, Fragment } from 'react';
 import { LanguageLink } from '@/components/LanguageLink';
 import { appUrl } from '@/lib/app-origin';
 import { fullLocale, homePath, LANGUAGES, LOCALES } from '@/lib/locale';
+import { letters, Split } from '../core/Split';
 import { useDict } from '../dict';
 import f from '../film/Film.module.css';
 import { Art } from '../film/parts';
@@ -50,7 +51,12 @@ function Invite({ rows }: { rows: readonly string[] }) {
 		'--row-narrow': narrow.row,
 	} as CSSProperties;
 	return (
-		<h2 className={`display display--caps ${s.invite}`} style={size}>
+		<h2
+			className={`display display--caps ${s.invite}`}
+			style={size}
+			aria-label={words.join(' ')}
+			data-cue="letters"
+		>
 			{words.map((word, i) => (
 				<Fragment key={i}>
 					{i > 0 && ' '}
@@ -59,7 +65,13 @@ function Invite({ rows }: { rows: readonly string[] }) {
 							className={i !== wide ? s.narrowBreak : i === narrow.at ? undefined : s.wideBreak}
 						/>
 					)}
-					{word}
+					<Split
+						text={word}
+						by="letter"
+						from={letters(words.slice(0, i).join(''))}
+						of={letters(words.join(''))}
+						spoken={false}
+					/>
 				</Fragment>
 			))}
 		</h2>
@@ -80,9 +92,9 @@ export function Closing() {
 					<div className={`${f.scene} ${s.band}`} style={scene(22, 50, 2.6)}>
 						<Art name="band" w={130} x={-15} y={0} night narrow={2.6} />
 					</div>
-					<section id="bild-5" tabIndex={-1} className={s.finale}>
+					<section id="bild-5" tabIndex={-1} className={s.finale} data-reveal="92">
 						<Invite rows={finale.title} />
-						<div className={s.go}>
+						<div className={s.go} data-cue="rise" style={{ '--d': '0.25s' } as CSSProperties}>
 							<a href={appUrl(links.create)} data-cta="finale_create" className="btn btn--big">
 								{finale.create}
 							</a>

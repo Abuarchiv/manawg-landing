@@ -20,7 +20,7 @@ export const tr: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'ManaWG nasıl çalışır?',
-			text: 'Kimin ne ödediği, ne alınacağı ve banyoyu kimin temizleyeceği herkes için tek bir yerde.',
+			text: 'Kira, alışveriş ve temizlik, hepsi tek yerde.',
 		},
 		house: {
 			title: 'Açık kaynak',

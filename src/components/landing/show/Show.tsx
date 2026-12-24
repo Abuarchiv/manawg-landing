@@ -19,7 +19,7 @@ import { screenAt } from './stations';
 /** The screens come in the languages the app speaks. */
 const SPOKEN = ['de', 'en', 'es'];
 /** Room under the words for the ornament the paper ends on, in pixels (Show.module.css). */
-const EDGE = 44;
+const EDGE = 38;
 /** How long one screen takes to push the other one out, in milliseconds. */
 const SLIDE = 380;
 
@@ -27,7 +27,7 @@ const SLIDE = 380;
 const MOST_PIXELS = 8e6;
 
 /** One up whenever a sheet or a still picture is made anew: a browser may keep the old one for a week. */
-const EDITION = 6;
+const EDITION = 7;
 
 const load = async (name: string, small: boolean) => {
 	const reply = await fetch(`/show/${name}${small ? '-s' : ''}.avif?v=${EDITION}`, {
@@ -187,7 +187,7 @@ export function Show() {
 					cut = aspect < NARROW ? under / H : 0;
 					frame.style.setProperty('--cut', `${under}px`);
 				}
-				frame.style.setProperty('--paper-in', papered(q, W / H).toFixed(4));
+				frame.style.setProperty('--paper-in', papered(q).toFixed(4));
 				// beside the column each text rises with it, from below its place to above it (Show.module.css)
 				words.forEach((el, i) => {
 					// the last one stays at the middle: it leaves with the stage

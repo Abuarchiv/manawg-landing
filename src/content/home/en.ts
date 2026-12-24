@@ -20,7 +20,7 @@ export const en: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'How ManaWG works',
-			text: 'Who paid for what, what needs buying and who cleans the bathroom, all in one place for everyone.',
+			text: 'Rent, shopping and cleaning, all in one place.',
 		},
 		house: {
 			title: 'Open source',

@@ -9,7 +9,6 @@
 	padding: calc(2 * var(--u)) 0 0 var(--margin);
 	overflow-x: clip;
 }
-/* Two questions are short beside her: they travel with her column and leave with it */
 .text {
 	padding-top: 18svh;
 }
@@ -27,19 +26,29 @@
 	margin-top: clamp(32px, 6svh, 64px);
 }
 .list h3 {
-	max-width: 26em;
+	max-width: 14em;
 	margin: 0;
-	font-size: 15px;
-	font-weight: 600;
-	line-height: 1.35;
+	font-family: var(--font-display);
+	font-size: clamp(34px, 3.6vw, 56px);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.02em;
 	text-wrap: balance;
 }
 .list p {
-	max-width: 26em;
-	margin: 4px 0 0;
+	max-width: 34ch;
+	margin: 10px 0 0;
 	font-size: 15px;
 	line-height: 1.35;
 	text-wrap: pretty;
+}
+/* Two questions are short beside her: a window high enough holds them while her column passes */
+@media (min-aspect-ratio: 4 / 5) and (min-width: 761px) and (min-height: 640px) {
+	.text {
+		position: sticky;
+		top: 0;
+		align-self: start;
+	}
 }
 .sphinx {
 	width: 50vw;
@@ -81,8 +90,8 @@
 	/* The questions first, so that the title stands at once; under them the sphinx, cut on both sides, her island
 	   going down towards the wings of Nyx */
 	.sphinx {
-		width: 150vw;
-		margin: 24px 0 0 calc(-9vw - var(--margin));
+		width: 118vw;
+		margin: 16px 0 0 calc(-2vw - var(--margin));
 	}
 	/* printed from the foot of her column upwards and complete before she reaches the middle of the window: a half
 	   print is a column, never rings in the white */
@@ -98,7 +107,9 @@
 		gap: 24px;
 		margin-top: 32px;
 	}
-	.list h3,
+	.list h3 {
+		font-size: 34px;
+	}
 	.list p {
 		font-size: 14px;
 	}

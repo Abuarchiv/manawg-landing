@@ -1,6 +1,6 @@
 /* The way down the column: a tall stretch of page with one window standing in it. */
 .way {
-	height: 515svh; /* one window more than the pace of the way is long (scene.ts) */
+	height: 437svh; /* one window more than the pace of the way is long (scene.ts) */
 	contain: layout;
 }
 .stage {
@@ -82,7 +82,7 @@
 @media (max-aspect-ratio: 6 / 5) {
 	/* fewer swipes for six short facts, and the statue enters while the ladder above is still in view */
 	.way {
-		height: 470svh;
+		height: 390svh;
 		margin-top: -14svh;
 	}
 	.stage {
@@ -90,7 +90,7 @@
 	}
 	.fact {
 		--w: calc(100vw - 2 * var(--margin) - 4px);
-		top: calc(var(--header-top) + 54px);
+		top: calc(var(--header-top) + 46px);
 		right: var(--margin);
 		width: auto;
 		transform: none;
@@ -101,7 +101,7 @@
 		font-size: min(15vw, 80px, var(--w) / var(--em));
 	}
 	.fact p {
-		margin-top: 10px;
+		margin-top: 8px;
 		font-size: 14px;
 	}
 	/* One text gives way to the next at once: half faded words above the phone read as a fault */
