@@ -1,6 +1,6 @@
 /* The way down the column: a tall stretch of page with one window standing in it. */
 .way {
-	height: 615svh; /* one window more than the pace of the way is long (scene.ts) */
+	height: 565svh; /* one window more than the pace of the way is long (scene.ts) */
 	contain: layout;
 }
 .stage {
@@ -29,7 +29,7 @@
 	left: var(--margin);
 	top: 50%;
 	width: var(--w);
-	transform: translateY(calc(-50% - var(--ride, 0) * 40svh - var(--out, 0) * 110svh));
+	transform: translateY(calc(-50% - var(--ride, 0) * 40svh - var(--out, 0) * 125svh));
 	opacity: 0;
 	transition: opacity 0.16s linear;
 }
@@ -88,7 +88,7 @@
 @media (max-aspect-ratio: 6 / 5) {
 	/* fewer swipes for six short facts, and the statue enters while the ladder above is still in view */
 	.way {
-		height: 565svh;
+		height: 505svh;
 		margin-top: -14svh;
 	}
 	.stage {

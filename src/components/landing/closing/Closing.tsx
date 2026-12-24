@@ -11,7 +11,7 @@ import { Art } from '../film/parts';
 import s from './Closing.module.css';
 import { Questions } from './Questions';
 
-// The end of the page: the questions put to the sphinx (Questions.tsx). Then one last window: Nyx draws the night up,
+// The end of the page: the last questions (Questions.tsx). Then one last window: Nyx draws the night up,
 // a star-strewn cloth in both hands, rising faster than the page does, and under her the night opens with an engraved
 // band and holds the title, the button and the footer.
 

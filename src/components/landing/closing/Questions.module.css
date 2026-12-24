@@ -1,16 +1,10 @@
-/* The questions on the left margin, and beside them the sphinx on her column, so large that her column and its
-   landscape leave the window on the right and their foot goes down towards Nyx. On a phone she follows the
-   questions, cut on both sides. */
+/* The questions fill the white under the winged sandal and over the wings of Nyx: the title, and under it the
+   questions side by side, one under another where the window is narrow. No plate of their own, so that the night
+   follows at once. */
 .questions {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 44vw;
-	column-gap: 4vw;
-	align-items: start;
-	padding: calc(2 * var(--u)) 0 0 var(--margin);
-	overflow-x: clip;
-}
-.text {
-	padding-top: 18svh;
+	position: relative;
+	z-index: 1;
+	padding: clamp(32px, 6svh, 64px) var(--margin) 0;
 }
 .questions:focus {
 	outline: none;
@@ -22,8 +16,9 @@
 }
 .list {
 	display: grid;
-	gap: 28px;
-	margin-top: clamp(32px, 6svh, 64px);
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 21em), 1fr));
+	gap: 28px var(--sp-40);
+	margin-top: clamp(24px, 5svh, 56px);
 }
 .list h3 {
 	max-width: 14em;
@@ -42,89 +37,22 @@
 	line-height: 1.35;
 	text-wrap: pretty;
 }
-.sphinx {
-	width: 50vw;
-	/* her head rises into the foot of the part above, and her island ends over the wings of Nyx */
-	margin: calc(-10 * var(--u)) 0 0;
-}
-/* Two questions are short beside her: a window high enough holds them while her column passes */
-@media (min-aspect-ratio: 4 / 5) and (min-width: 761px) and (min-height: 640px) {
-	/* the questions start under the ways, beside the sandal, and the sphinx follows close under it */
+/* A wide window: the title comes up beside the foot of the sandal, close under the ways */
+@media (min-aspect-ratio: 4 / 5) and (min-width: 761px) and (min-height: 481px) {
 	.questions {
-		margin-top: -25svh;
-	}
-	.text {
-		position: sticky;
-		top: 0;
-		align-self: start;
-		padding-top: 16svh;
-	}
-	/* the section is as tall as she is: raised and let over Nyx, so that her wings come up under the questions */
-	.sphinx {
-		margin: calc(-16 * var(--u) + 33svh) 0 -15svh;
+		margin-top: -14svh;
 	}
 }
-.sphinx img {
-	display: block;
-	width: 100%;
-	height: auto;
-	user-select: none;
-}
-/* The ink spreads from her head in engraved lines, bound to the scroll: it stands when the page stands. The print is
-   whole once a little over a quarter of the plate is in the window. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-	.sphinx img {
-		--from: 60% 20%;
-		--line: clamp(5px, 0.38vw, 9px);
-		--front: calc(
-			round(down, clamp(0, (var(--p, 0.5) - 0.04) / 0.12, 1) * (80vmax + 360px), var(--line)) -
-			40 *
-			var(--line)
-		);
-		mask-image: var(--screen);
-	}
-}
-
-/* A phone on its side: the questions and the sphinx side by side, both small enough for the low window */
-@media (min-aspect-ratio: 4 / 5) and (max-height: 480px) {
-	.questions {
-		grid-template-columns: minmax(0, 1fr) 44vw;
-	}
-	.sphinx {
-		margin-top: calc(-6 * var(--u));
-	}
-}
-
 @media (max-aspect-ratio: 4 / 5), (max-width: 760px) and (min-height: 481px) {
 	.questions {
-		grid-template-columns: minmax(0, 1fr);
-		padding: calc(2 * var(--u)) var(--margin) 0;
-	}
-	.text {
 		padding-top: 0;
 	}
 	.questions .title {
 		font-size: clamp(36px, 12vw, 60px);
 	}
-	/* The questions first, so that the title stands at once; under them the sphinx, cut by the right edge of the window,
-	   her island ending above the wings of Nyx, so that at the end of the page her crescent stands alone */
-	.sphinx {
-		width: 92vw;
-		margin: 12px calc(-1 * var(--margin) - 7vw) 0 auto;
-	}
-	/* printed from the foot of her column upwards and complete before she reaches the middle of the window: a half
-	   print is a column, never rings in the white */
-	.sphinx img {
-		--from: 50% 100%;
-		--front: calc(
-			round(down, clamp(0, (var(--p, 0.5) - 0.02) / 0.12, 1) * (80vmax + 360px), var(--line)) -
-			40 *
-			var(--line)
-		);
-	}
 	.list {
 		gap: 24px;
-		margin-top: 32px;
+		margin-top: 28px;
 	}
 	.list h3 {
 		font-size: 34px;

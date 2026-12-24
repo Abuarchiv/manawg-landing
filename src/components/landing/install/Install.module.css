@@ -59,7 +59,7 @@
 	.plate {
 		height: 96vw;
 		/* the plate is empty above the herald: drawn up, so that the sandal follows the ways closely */
-		margin-top: -17vw;
+		margin-top: -10vw;
 	}
 	.plate img {
 		left: -22vw;
@@ -102,7 +102,7 @@
 		--q: 0.5;
 	}
 }
-/* At rest in a wide window the sandal stands high, clear of the sphinx under it */
+/* At rest in a wide window the sandal stands high, clear of the questions under it */
 @media (prefers-reduced-motion: reduce) and (min-aspect-ratio: 4 / 5) and (min-width: 761px) {
 	.plate img {
 		--q: 0.62;

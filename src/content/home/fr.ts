@@ -20,11 +20,11 @@ export const fr: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Comment fonctionne ManaWG',
-			text: 'Loyer, courses et ménage, tout au même endroit.',
+			text: 'Loyer, courses et ménage, tout au même endroit',
 		},
 		house: {
 			title: 'Code ouvert',
-			text: 'Sans abonnement, sans pub, avec un code ouvert.',
+			text: 'Sans abonnement, sans pub, avec un code ouvert',
 		},
 		ship: {
 			title: 'Quitter Splitwise',

@@ -118,26 +118,32 @@ const WIDE_PACE = [
 	[3.05, 3.5],
 	[3.6, 4.5],
 	[4.05, END],
-	[5.15, END],
+	[4.65, END],
 ] as const;
-/** In a narrow window the pace slows twice, around the places 1.5 and 4.5: the phone leaves and the carving is seen. */
+/** In a narrow window the phone leaves twice, around the places 1.5 and 4.5, and the carving is seen: not for long, the
+ * pace there is as high as anywhere. */
 const TALL_PACE = [
 	[0, -0.62],
 	[0.12, -0.31],
 	[0.45, 0.5],
 	[0.77, 1.18],
-	[1.37, 1.82],
-	[1.75, 2.5],
-	[2.25, 3.5],
-	[2.59, 4.18],
-	[3.19, 4.82],
-	[3.55, END],
-	[4.65, END],
+	[1.07, 1.82],
+	[1.45, 2.5],
+	[1.95, 3.5],
+	[2.29, 4.18],
+	[2.59, 4.82],
+	[2.95, END],
+	[4.05, END],
 ] as const;
-/** At which scroll of the way the words and the phone begin to leave. They take 0.15 window heights; the eye starts to
- * draw back 0.05 after them and takes 0.7. Over the last 0.45 of the way the eye goes on easing back and the clouds
- * part, so that no stretch of the page stands still. */
-const CLOSE = { wide: 4.1, tall: 3.6 };
+/** At which scroll of the way the words and the phone begin to leave, how soon after that the eye starts to draw back
+ * and how long it takes, and after how much of the way behind it the clouds part (to its end, so that no stretch of the
+ * page stands still). The words and the phone take 0.15 window heights to leave. A wide window has a short end. */
+const CLOSE = {
+	wide: { at: 4.1, after: 0.03, over: 0.42, part: 0.35 },
+	tall: { at: 3.0, after: 0.05, over: 0.7, part: 0.6 },
+};
+/** How far the phone rises to leave a wide window, in halves of its height: the words rise as far (Show.module.css). */
+const LIFT = 2.5;
 /** How far the phone has left a narrow window (0 to 1) as the way passes the place c. */
 const dip = (q: number, c: number) =>
 	ease(c - 0.32, c - 0.13, q) * (1 - ease(c + 0.13, c + 0.32, q));
@@ -187,12 +193,13 @@ export const paced = (s: number, long: number, aspect: number) => {
 	const [from, a] = pace[next < 0 ? pace.length - 1 : Math.max(0, next - 1)] ?? [0, END];
 	const [to, b] = pace[next] ?? [from, a];
 	const close = aspect < NARROW ? CLOSE.tall : CLOSE.wide;
+	const last = pace.at(-1)?.[0] ?? long;
 	return {
 		q: mix(a, b, clamp((here - from) / (to - from || 1))),
 		turned: ease(-0.3, 0.45, s),
-		out: clamp((here - close) / 0.15),
-		back: clamp((here - close - 0.05) / 0.7),
-		part: clamp((here - close - 0.6) / ((pace.at(-1)?.[0] ?? long) - close - 0.6)),
+		out: clamp((here - close.at) / 0.15),
+		back: clamp((here - close.at - close.after) / close.over),
+		part: clamp((here - close.at - close.part) / (last - close.at - close.part)),
 	};
 };
 
@@ -265,15 +272,18 @@ export function at(
 	// stand in the window at once, clear of the header. What it sees grows by equal factors, around one point of the
 	// column. So that the column is no thread there, its shaft is shortened: the top is far above the window when the
 	// eye starts, and no frieze is seen twice on what is left of it
-	const drop = back > 0 ? (low ? 8.6 : 7.3) : 0;
+	// (a wide window has room beside it: there it is shorter still, and so larger)
+	const drop = back > 0 ? (low ? 11 : narrow ? 7.3 : 10.2) : 0;
 	const high = 1.95 / ART.statue[4];
 	const head = STONE.top + 1.87 - drop + PITCH * shot.turn + 0.01 + high;
 	// the base is seen from above: its front edge shows a little below its height
 	const ground = BASE[0] - 0.4;
 	const pulled = ease(0, 1, back);
+	// the column steps to the middle and the clouds come in as soon as the phone leaves, ahead of the eye
+	const settled = ease(0, 0.5, back);
 	if (back > 0) {
 		// where the head and the foot of the column come to stand in the window (-1 to 1)
-		const [above, below] = [narrow ? 0.8 : low ? 0.74 : 0.82, low ? -0.94 : -0.88];
+		const [above, below] = [narrow ? 0.8 : low ? 0.74 : 0.86, narrow ? -0.88 : -0.94];
 		const near0 = shot.dist * Math.tan(shot.fov / 2);
 		const all = (head - ground) / (above - below); // half the height the window shows at the end
 		const seen = near0 * (all / near0) ** pulled * (1 + 0.05 * part);
@@ -282,7 +292,7 @@ export function at(
 		const centre = head - above * all;
 		const grown = (seen - near0) / (all - near0);
 		shot.look = [0, mix(shot.look[1], centre, grown), 0];
-		shot.shift = [mix(shot.shift[0], 0, pulled), 0];
+		shot.shift = [mix(shot.shift[0], 0, settled), 0];
 		shot.yaw = mix(shot.yaw, 0, pulled);
 		shot.pitch = mix(shot.pitch, 0, pulled);
 		shot.drop = drop;
@@ -306,7 +316,7 @@ export function at(
 			const share = narrow ? slim : wide * Math.min(1, BROADEST / aspect);
 			// from the middle of a cloud to its lower edge, in the same terms as foot
 			const half = (share * aspect) / ART[name][4];
-			const off = 1.6 * (1 - pulled) + 0.14 * part;
+			const off = 1.6 * (1 - settled) + 0.14 * part;
 			cloud(name, x + Math.sign(x) * off, foot + half, share, shot.dist + 4);
 		}
 	if (q < 1.6 || back > 0) {
@@ -319,8 +329,11 @@ export function at(
 	}
 	// The phone comes up from below once, before the first words
 	const rise = narrow ? ease(-0.52, -0.31, q) : ease(-0.6, -0.2, q);
-	// how far the phone is below its place: it leaves for the closing picture, and twice on the way in a narrow window
-	const gap = Math.max(ease(0, 1, out), away(q, aspect));
+	// For the closing picture the phone leaves: from a wide window upwards, with the words beside it, from a narrow one
+	// downwards, while the words leave upwards with their paper
+	const leaving = ease(0, 1, out);
+	// how far the phone is below its place: in a narrow window it also leaves twice on the way
+	const gap = narrow ? Math.max(leaving, away(q, aspect)) : 0;
 	if (rise > 0 && out < 1) {
 		const top = narrow ? cut : 0;
 		// in a narrow window it is as large as it can be with all of it in the window, tab bar and all
@@ -341,7 +354,8 @@ export function at(
 		// back on the other side. In a narrow one it stays where it is, whole, and only its screen changes
 		const aside = 2.2 * half;
 		// its head ends below the foot of the window
-		const up = view.over(x, y - 2.2 * (1 - rise) - aside - gap * (y + share + 1.08), 1.5);
+		const lifted = narrow ? 0 : LIFT * leaving;
+		const up = view.over(x, y - 2.2 * (1 - rise) - aside + lifted - gap * (y + share + 1.08), 1.5);
 		const one = phone(up, ROW, screen);
 		things.push({ ...one, size: view.tall(share, one.h, 1.5) });
 	}

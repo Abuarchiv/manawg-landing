@@ -8,7 +8,7 @@ import { useDict } from '../dict';
 import { renderer } from './gl';
 import s from './Show.module.css';
 import { at, away, crossing, paced, papered, STONE, spoken } from './scene';
-import { NARROW } from './stage';
+import { ease, NARROW } from './stage';
 import { screenAt } from './stations';
 
 // The app on a column: an engraved column stands in the window, and the scroll walks down along it. In front of it one
@@ -198,7 +198,7 @@ export function Show() {
 				const narrow = aspect < NARROW;
 				const paper = papered(q) * (narrow ? (1 - out) * (1 - away(q, aspect)) : 1);
 				frame.style.setProperty('--paper-in', paper.toFixed(4));
-				frame.style.setProperty('--out', out.toFixed(4));
+				frame.style.setProperty('--out', ease(0, 1, out).toFixed(4)); // the phone's own curve (scene.ts)
 				// beside the column each text rises with it, from below its place to above it (Show.module.css)
 				words.forEach((el, i) => {
 					// the last one stays at the middle: it leaves with the stage

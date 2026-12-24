@@ -117,11 +117,22 @@ const pair = (title: string) => {
 };
 const longest = (rows: string[]) => Math.max(...rows.map((row) => row.length));
 
-/** The title of a picture and what there is to say beside it. two sets it in two rows in a narrow window. */
-function Head({ title, text, two }: { title: string; text: string; two?: boolean }) {
+/** The title of a picture and what there is to say beside it. two sets it in two rows in a narrow window, early
+ *  writes it as soon as it enters the window, without the wait of the others (core/reveal.ts). */
+function Head({
+	title,
+	text,
+	two,
+	early,
+}: {
+	title: string;
+	text: string;
+	two?: boolean;
+	early?: boolean;
+}) {
 	const head = two ? pair(title) : { text: title, style: rows(title) };
 	return (
-		<div className={s.head} data-reveal="">
+		<div className={s.head} data-reveal={early ? '100' : ''}>
 			<h2 className={`display ${s.line}`} data-cue="letters" style={head.style}>
 				<Split text={head.text} by="letter" />
 			</h2>
@@ -373,7 +384,7 @@ export function Film() {
 
 			{/* The move: the ship with the whole household, and in the sky over its bow what comes along */}
 			<section id="bild-3" tabIndex={-1} className={`${s.act} ${s.sail}`}>
-				<Head {...film.ship} two />
+				<Head {...film.ship} two early />
 				{/* It sails the whole pass, in from the left edge and on towards the right one, the water running
 				    against it. Half way it stands where a narrow window looks */}
 				<div className={s.scene} data-p="" style={scene(80, 50, 1.5)}>

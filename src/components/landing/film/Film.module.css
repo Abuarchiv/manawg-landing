@@ -341,9 +341,10 @@
 	}
 }
 
-/* The ladder hangs out of the foot of its scene and ends just above the spear on the column */
+/* The ladder hangs out of the foot of its scene, over the top of the column's window, down to the spear */
 .table {
-	margin-bottom: calc(2.5 * var(--u));
+	z-index: 1;
+	margin-bottom: calc(-1.4 * var(--u));
 }
 
 /* A picture: its title on the left margin, the plate under it */
@@ -409,6 +410,14 @@
 		--rise: calc((0.5 - var(--p, 0.5)) * 18svh);
 	}
 }
+/* The horn of plenty is printed larger, so that the window edge cuts it and it does not float in the white */
+@media (min-aspect-ratio: 1 / 1) and (min-width: 901px) {
+	.after .beside {
+		--u: min(0.66vw, 1.1svh);
+		right: -22vw;
+		bottom: calc(-8 * var(--u));
+	}
+}
 /* The measure leaves the plate its place */
 @media (min-aspect-ratio: 1 / 1) {
 	.statement p {
@@ -422,12 +431,13 @@
 		position: relative;
 		z-index: 1;
 		width: fit-content;
-		padding-block: calc(2.5 * var(--u)) 0;
+		padding-block: 0;
 	}
 	.sail .line {
 		max-width: min(40vw, 6.5em);
 		text-wrap: balance;
 	}
+	/* The mast comes up beside the title, close behind the column */
 	.sail .scene {
 		margin-top: calc(-6 * var(--u));
 	}
@@ -465,6 +475,19 @@
 		top: calc((100svh - var(--ph)) / 2);
 	}
 }
+/* A phone on its side: whole, the house would be a small island; it is wider than the window and passes with the
+   page */
+@media (max-height: 500px) and (min-aspect-ratio: 1 / 1) {
+	.walk.walk {
+		height: auto;
+	}
+	.walk.walk .art {
+		position: static;
+		width: 116%;
+		height: auto;
+		margin-left: -8%;
+	}
+}
 /* The second statement: the house follows it, and the button into the app stands under it */
 .statement.after {
 	padding-top: calc(7 * var(--u));
@@ -496,17 +519,6 @@
 		margin-top: -200px;
 	}
 }
-/* The longest button reaches under the horn's curl: there the plate starts below it */
-@media (max-aspect-ratio: 4 / 5) {
-	.after .beside:lang(pl) {
-		margin-top: 8px;
-	}
-}
-@media (max-width: 360px) {
-	.after .beside:lang(fr) {
-		margin-top: 8px;
-	}
-}
 @media (max-aspect-ratio: 4 / 5) {
 	.statement {
 		padding-block: 56px 32px;
@@ -536,16 +548,23 @@
 	}
 	/* The move and the house stand close to their words, so the stretch after the column stays dense */
 	.sail .head {
-		padding-block: 28px 0;
+		padding-block: 8px 0;
 	}
 	.sail .scene {
 		margin-top: -4vw;
 	}
 	/* The column starts close under the scene's foot */
 	.table {
-		margin-bottom: calc(8.5 * var(--u));
+		margin-bottom: calc(1.5 * var(--u));
 	}
-	/* A narrow window shows the whole house, as wide as the window, and it passes with the page */
+	/* The horn of plenty under the button, wider than the window and cut by its right edge */
+	.after .beside {
+		--u: 1.3vw;
+		margin: 4px 0 calc(-9 * var(--u)) calc(-1 * var(--margin) - 2vw);
+		translate: none;
+	}
+	/* A narrow window has the house larger than itself: both edges cut the garden, the rooms stay whole, and it
+	   passes with the page */
 	.walk {
 		width: 100%;
 		height: auto;
@@ -554,7 +573,8 @@
 	.walk .art {
 		position: static;
 		display: block;
-		width: 100%;
+		width: 124%;
+		margin-left: -12%;
 		transform: none;
 	}
 	/* The opening in a narrow window: title, sentence and button, then the upright plate; its empty sky
