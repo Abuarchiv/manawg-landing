@@ -29,9 +29,23 @@
 	left: var(--margin);
 	top: 50%;
 	width: var(--w);
-	transform: translateY(calc(-50% - var(--ride, 0) * 40svh - var(--out, 0) * 125svh));
+	transform: translateY(
+		calc(-50% - var(--ride, 0) * var(--travel, 40svh) - var(--out, 0) * 125svh)
+	);
 	opacity: 0;
 	transition: opacity 0.16s linear;
+}
+/* Each station sets its words at a height of its own, where the window has the height for it */
+@media (min-aspect-ratio: 6 / 5) and (min-height: 500px) {
+	.fact[data-at] {
+		--travel: 12svh;
+	}
+	.fact[data-at="high"] {
+		top: 30%;
+	}
+	.fact[data-at="low"] {
+		top: 72%;
+	}
 }
 /* A phone held sideways: the app is larger there (scene.ts), and the words keep clear of it */
 @media (min-aspect-ratio: 6 / 5) and (max-height: 499px) {
@@ -64,11 +78,17 @@
 .fact h2 {
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: min(clamp(64px, 7.2vw, 140px), 18svh, var(--w) / var(--em));
+	font-size: min(var(--size, clamp(64px, 7.2vw, 140px)), 18svh, var(--w) / var(--own, var(--em)));
 	font-weight: 400;
 	line-height: 0.9;
 	letter-spacing: -0.035em;
 	text-wrap: balance;
+}
+.fact[data-size="huge"] h2 {
+	--size: clamp(72px, 11vw, 220px);
+}
+.fact[data-size="small"] h2 {
+	--size: clamp(64px, 6.4vw, 124px);
 }
 .fact p {
 	max-width: 26em;
@@ -104,7 +124,7 @@
 		translate: 0 calc((var(--paper-in, 1) - 1) * var(--cut, 0px));
 	}
 	.fact h2 {
-		font-size: min(15vw, 80px, var(--w) / var(--em));
+		font-size: min(15vw, 80px, var(--w) / var(--own, var(--em)));
 	}
 	.fact p {
 		margin-top: 8px;
@@ -172,6 +192,9 @@
 	transform: none;
 	opacity: 1;
 }
+.way[data-still] .fact h2 {
+	font-size: min(clamp(64px, 7.2vw, 140px), 18svh, var(--w) / var(--em));
+}
 .way[data-still] .fact :global([data-shown]) > span {
 	opacity: 1;
 	transform: none;
@@ -182,6 +205,9 @@
 	}
 	.way[data-still] .fact {
 		--w: calc(100vw - 2 * var(--margin) - 4px);
+	}
+	.way[data-still] .fact h2 {
+		font-size: min(15vw, 80px, var(--w) / var(--em));
 	}
 	.way[data-still] img {
 		aspect-ratio: 4 / 5;

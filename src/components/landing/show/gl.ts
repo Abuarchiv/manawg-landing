@@ -70,6 +70,8 @@ export interface Shot {
 	drop?: number;
 	/** 0 to 1: the column is seen from far off, its cuts are deeper and its flanks closer hatched. */
 	deep?: number;
+	/** 0 to 1: the lit flank is hatched like the other one, so that the drum ends softly where the window crosses it. */
+	round?: number;
 	things: Thing[];
 }
 
@@ -142,7 +144,7 @@ const COLUMN_FS = `${HEAD}
 in vec3 vP, vN; in vec2 vL; in vec3 vRun; in float vKind, vWay, vR;
 uniform sampler2DArray uBand;
 uniform sampler2D uPedestal, uMeander;
-uniform float uPitch, uLayers, uPer, uFine, uBase, uDeep;
+uniform float uPitch, uLayers, uPer, uFine, uBase, uDeep, uRound;
 uniform vec3 uEye;
 ${ENGRAVE}
 out vec4 o;
@@ -204,10 +206,10 @@ void main(){
 	// towards its flanks the drum turns away from the eye: there the lines swell until they close
 	float facing=max(dot(normalize(vec2(vP.x,vP.z)),normalize(uEye.xz-vP.xz)),0.);
 	// far off the flanks are hatched further round, so that the drum stays round as a thin shaft
-	float turn_away=smoothstep(.05,.9+.25*uDeep,facing);
+	float turn_away=smoothstep(.05,.9+.25*max(uDeep,uRound),facing);
 	// except on the side of the lamp (the left one), where reflected light opens the lines again and the body reads round
 	vec2 out_=normalize(vP.xz), to=normalize(uEye.xz-vP.xz);
-	float lamp=smoothstep(.1,-.5,out_.x*to.y-out_.y*to.x);
+	float lamp=smoothstep(.1,-.5,out_.x*to.y-out_.y*to.x)*(1.-uRound);
 	tone*=mix(mix(.3,.8,lamp),1.,turn_away); // only the lines say so: no wash of colour over paper or drawing
 	float g, near, lum=min(engraved(vWay,clamp(tone,0.,1.3),g,near),vKind<.5?draw:inked(draw)); // lines across the stone
 	lum*=smoothstep(2.,3.5+1.5*uDeep,facing/max(fwidth(facing),1e-5)); // one contour line closes the silhouette
@@ -645,6 +647,7 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		gl.uniform1f(column.u.uTop as WebGLUniformLocation, stone.top);
 		gl.uniform1f(column.u.uDrop as WebGLUniformLocation, shot.drop ?? 0);
 		gl.uniform1f(column.u.uDeep as WebGLUniformLocation, shot.deep ?? 0);
+		gl.uniform1f(column.u.uRound as WebGLUniformLocation, shot.round ?? 0);
 		gl.uniform1i(column.u.uPedestal as WebGLUniformLocation, 5);
 		gl.uniform1i(column.u.uMeander as WebGLUniformLocation, 6);
 		gl.uniform1f(column.u.uPer as WebGLUniformLocation, stone.per);

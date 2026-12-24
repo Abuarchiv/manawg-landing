@@ -203,6 +203,62 @@ export const paced = (s: number, long: number, aspect: number) => {
 	};
 };
 
+/** Each station is composed for itself, with the one phone and the one column: how far the eye stands from the drum
+ * (less than 1 is closer), how far it looks up the shaft, how large the phone is (its share of the height of a wide
+ * window, a factor on its size in a narrow one), how high its middle stands in a wide window, how far it is turned
+ * towards the words, how much further right the column stands, and how far the phone stands from the words. The last one
+ * is the plain view the end begins with. */
+interface Station {
+	close: number;
+	up: number;
+	wide: number;
+	narrow: number;
+	y: number;
+	turn: number;
+	over: number;
+	push: number;
+}
+const station = (
+	close: number,
+	up: number,
+	wide: number,
+	narrow: number,
+	y: number,
+	turn = 0,
+	over = 0,
+	push = 0,
+): Station => ({ close, up, wide, narrow, y, turn, over, push });
+const STATIONS: readonly Station[] = [
+	// expenses: the phone large, running off the foot of the window
+	station(1, 0, 1.08, 1.08, -0.28, 0, 0, 0.04),
+	// shopping: close on a frieze, the phone small and low
+	station(0.7, 0, 0.62, 0.8, -0.31, 0, 0.1),
+	// chores: the phone turns to the words
+	station(0.92, 0.07, 0.84, 0.95, 0, -0.42),
+	// pinboard: the eye looks up the shaft
+	station(0.86, -0.3, 0.72, 0.86, -0.14),
+	// calendar: the eye steps back, the phone is larger than ever
+	station(1.2, 0.1, 1.06, 1.14, -0.3, 0, 0, 0.05),
+	station(1, 0, 0.8, 0.94, 0, 0.3),
+];
+/** The composition at the place q: it rests around each station and moves over between two of them. */
+function composed(q: number): Station {
+	const i = Math.min(STATIONS.length - 2, Math.max(0, Math.floor(q)));
+	const t = ease(i + 0.18, i + 0.82, q);
+	const [a, b] = [STATIONS[i] as Station, STATIONS[i + 1] as Station];
+	const between = (key: keyof Station) => mix(a[key], b[key], t);
+	return {
+		close: between('close'),
+		up: between('up'),
+		wide: between('wide'),
+		narrow: between('narrow'),
+		y: between('y'),
+		turn: between('turn'),
+		over: between('over'),
+		push: between('push'),
+	};
+}
+
 /** aspect is that of the window. cut is the share of a narrow window that the words above the column take; screen is
  * where the phone stands in its row of screens. turned is how far the statue has come round, from looking past the
  * visitor (0) to looking back at him (1). lean is where the pointer stands, -1 at the left edge and 1 at the right one:
@@ -246,7 +302,17 @@ export function at(
 	const edge = Math.tan(lens / 2) * aspect;
 	const fills = Math.tan(Math.asin(Math.sin(Math.atan(edge)) / 0.97)) / edge;
 	const near = narrow ? far : RADIUS / Math.sin(Math.atan(mix(has, fills, half) * edge));
-	const down = [near, mix(way[1], rest, ease(3.8, END, q)), way[2], way[3], aside, lens];
+	const here = composed(q);
+	// half way down, all of the window is the carving's: the composition of the stations gives way to it
+	const close = mix(here.close, 1, half);
+	const down = [
+		near * close,
+		mix(way[1], rest, ease(3.8, END, q)),
+		way[2],
+		way[3] + here.up * (1 - half),
+		aside + (narrow ? 0 : here.over * side * (1 - half)),
+		lens,
+	];
 	// in a narrow window the eye comes down sooner: the statue has to make room for the paper and the words
 	const t = ease(start, narrow ? -0.4 : -0.05, q);
 	// sideways it is quicker: the column is out of the way before the first words are written
@@ -298,6 +364,8 @@ export function at(
 		shot.drop = drop;
 		shot.deep = pulled;
 	}
+	// beside the words the lit flank is hatched further round too, or it ends the drum in a ruled line
+	shot.round = narrow ? 0 : Math.max(half, 0.8 * (1 - ease(0, 1, back)));
 	const view = stage(shot, aspect);
 	const things: Thing[] = [];
 	/** A cloud: centred at x, y in the window, so wide, behind the column or in front of it. */
@@ -342,14 +410,19 @@ export function at(
 		// to read: the foot of the window cuts it then
 		const wide = (share: number) => (share * aspect * 866) / 412; // the height of a phone that wide
 		const least = aspect < 0.65 ? wide(0.66) : 0; // a tablet has room for all of it
-		const share = narrow ? Math.max(Math.min(whole, wide(0.86)), least) : low ? 1.2 : 0.8;
+		const full = Math.max(Math.min(whole, wide(0.86)), least);
+		const share = narrow ? full * here.narrow : low ? 1.2 : here.wide;
 		// beside the words the phone stands left of the axis, on the left third of the drum, so that the carving stays
 		// open to the right of it (Show.module.css keeps the words clear of it)
 		const column = RADIUS / Math.hypot(stands, RADIUS) / Math.tan(FOV / 2) / aspect;
-		const x = narrow ? 0 : Math.min(0.02, Math.max(-0.14, way[4] - column * 0.8)) * side;
+		const x = narrow
+			? 0
+			: (Math.min(0.02, Math.max(-0.14, way[4] - column * 0.8)) + here.push) * side;
 		// in a narrow window its head stays under the meander: what does not fit on the way is cut by the foot of the window
 		// in a low wide window it is larger than the window, for its text: it hangs from the top and the foot cuts it
-		const y = narrow ? Math.min(-top, 1 - 2 * top - 0.016 - share) : low ? 0.94 - share : 0;
+		// a smaller one there stands lower, on the same foot, and more of the column shows above it
+		const hung = Math.min(-top, 1 - 2 * top - 0.016 - full) + full - share;
+		const y = narrow ? Math.min(hung, 1 - 2 * top - 0.016 - share) : low ? 0.94 - share : here.y;
 		// Half way down it leaves the window altogether, in a wide window: the carving stands alone, and the phone comes
 		// back on the other side. In a narrow one it stays where it is, whole, and only its screen changes
 		const aside = 2.2 * half;
@@ -357,7 +430,13 @@ export function at(
 		const lifted = narrow ? 0 : LIFT * leaving;
 		const up = view.over(x, y - 2.2 * (1 - rise) - aside + lifted - gap * (y + share + 1.08), 1.5);
 		const one = phone(up, ROW, screen);
-		things.push({ ...one, size: view.tall(share, one.h, 1.5) });
+		// the turn is taken back as it leaves, and a narrow window shows it less
+		const ry = here.turn * (narrow ? 0.6 : 1) * (1 - half) * (1 - leaving);
+		things.push({
+			...one,
+			size: view.tall(share, one.h, 1.5),
+			ry,
+		});
 	}
 	return { ...shot, things };
 }

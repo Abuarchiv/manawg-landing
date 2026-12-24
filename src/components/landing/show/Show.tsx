@@ -16,6 +16,10 @@ import { screenAt } from './stations';
 // text at a time. In a narrow window the text stands above, on paper that runs out over the column. Without WebGL, and for
 // whoever asked for less motion, one picture and the six facts stand there instead.
 
+/** Where the words of each station stand in a wide window, and how large its title may be (Show.module.css). */
+const AT = ['high', 'low', 'middle', 'low', 'high', 'middle'];
+const SIZE = ['large', 'huge', 'small', 'large', 'small', 'huge'];
+
 /** The screens come in the languages the app speaks. */
 const SPOKEN = ['de', 'en', 'es'];
 /** Room under the words for the ornament the paper ends on, in pixels (Show.module.css). */
@@ -61,12 +65,20 @@ export function Show() {
 		document.fonts.ready.then(() => {
 			if (off) return;
 			const widths = [...frame.querySelectorAll('h2')].map((title) => {
+				const size = () => title.scrollWidth / Number.parseFloat(getComputedStyle(title).fontSize);
 				title.style.width = 'min-content';
-				const em = title.scrollWidth / Number.parseFloat(getComputedStyle(title).fontSize);
+				const word = size();
+				title.style.width = 'max-content';
+				const whole = size();
 				title.style.width = '';
-				return em;
+				return { word, whole };
 			});
-			frame.style.setProperty('--em', (Math.max(...widths) * 1.03).toFixed(3));
+			frame.style.setProperty('--em', (Math.max(...widths.map((w) => w.word)) * 1.03).toFixed(3));
+			// in motion each title is set for itself: a short word stands larger, but no title takes a third row
+			const facts = frame.querySelectorAll<HTMLElement>('[data-fact]');
+			widths.forEach(({ word, whole }, i) => {
+				facts[i]?.style.setProperty('--own', (Math.max(word, whole * 0.68) * 1.03).toFixed(3));
+			});
 		});
 		return () => {
 			off = true;
@@ -250,7 +262,14 @@ export function Show() {
 				{!still && <div className={s.sheet} aria-hidden="true" />}
 				{show.map(({ name, text }, i) => (
 					// the second half of the stations stands on the other side of the column (scene.ts)
-					<div key={name} data-fact data-side={i > 2 || undefined} className={s.fact}>
+					<div
+						key={name}
+						data-fact
+						data-side={i > 2 || undefined}
+						data-at={AT[i]}
+						data-size={SIZE[i]}
+						className={s.fact}
+					>
 						{/* a title may break between words */}
 						<h2 data-cue="letters">
 							<span>

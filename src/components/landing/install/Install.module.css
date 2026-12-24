@@ -1,26 +1,35 @@
-/* The three platforms large in the display face, their steps small under each; then the winged sandal flies over the
-   window, in at the right edge and out at the upper left, as far as the page is scrolled. A wide window sets the ways
-   as one column on the left with the sandal beside them, cut by the right edge. On a phone the plate comes under the
-   ways and is cut on both sides. */
+/* The three platforms very large in the display face, their steps small beside each on one baseline; then the winged
+   sandal flies over the window, in at the right edge and out at the upper left, as far as the page is scrolled. A wide
+   window sets names and steps on the left with the sandal tight beside them, cut by the right edge. An upright window
+   stands the names alternately right and left, the last one clear of the wing, and the plate comes under them, cut on
+   both sides. */
 .install {
 	display: flow-root;
 	padding-bottom: calc(2 * var(--u));
 	overflow-x: clip;
 }
 .ways {
+	--name: clamp(40px, min(7.6vw, 15svh), 148px);
 	display: grid;
-	row-gap: clamp(20px, 3.6svh, 40px);
-	margin: clamp(24px, 6svh, 72px) var(--margin) 0;
+	grid-template-columns: max-content minmax(0, 1fr);
+	column-gap: clamp(16px, 2.2vw, 40px);
+	margin: clamp(20px, 5svh, 64px) var(--margin) 0;
+}
+.ways > div {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	align-items: baseline;
 }
 .name {
 	font-family: var(--font-display);
-	font-size: clamp(34px, 3.6vw, 56px);
-	line-height: 1;
-	letter-spacing: -0.02em;
+	font-size: var(--name);
+	line-height: 0.96;
+	letter-spacing: -0.03em;
 }
 .steps {
-	max-width: 34ch;
-	margin: 6px 0 0;
+	max-width: 28ch;
+	margin: 0;
 	font-size: 15px;
 	line-height: 1.35;
 	text-wrap: pretty;
@@ -45,11 +54,26 @@
 		padding-bottom: calc(3 * var(--u));
 	}
 	.ways {
-		row-gap: 24px;
-		margin-top: 36px;
+		--name: min(15.5vw, 100px, 9svh);
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 6px;
+		margin-top: 8px;
+	}
+	.ways > div {
+		justify-items: start;
+	}
+	.ways > div:nth-child(odd) {
+		justify-items: end;
+		text-align: right;
 	}
 	.steps {
+		max-width: 30ch;
+		margin-top: 4px;
 		font-size: 14px;
+	}
+	/* the last steps stop short of the wing that rises on the right */
+	.ways > :nth-child(even) .steps {
+		max-width: 26ch;
 	}
 	/* Nobody reads on a phone for the way onto a computer */
 	.ways > :last-child {
@@ -59,7 +83,7 @@
 	.plate {
 		height: 96vw;
 		/* the plate is empty above the herald: drawn up, so that the sandal follows the ways closely */
-		margin-top: -10vw;
+		margin-top: -11vw;
 	}
 	.plate img {
 		left: -22vw;
@@ -90,11 +114,24 @@
 	}
 	/* a column narrow enough that the sandal never crosses it, and a shorter way across for the same reason */
 	.steps {
-		max-width: min(34ch, 29vw);
+		max-width: min(28ch, 21vw);
 	}
 	.plate img {
-		margin-left: 31vw;
-		transform: translate3d(calc((0.5 - var(--q)) * 20vw), calc((0.5 - var(--q)) * 30vw), 0);
+		margin-left: 45vw;
+		transform: translate3d(calc((0.5 - var(--q)) * 9vw), calc((0.5 - var(--q)) * 24vw), 0);
+	}
+	/* the longest names and steps: set a little smaller, and the sandal further right */
+	.ways:lang(pt) {
+		--name: clamp(40px, min(6.4vw, 12svh), 128px);
+	}
+	.plate img:lang(pt) {
+		margin-left: 48vw;
+	}
+}
+/* A phone on its side: the steps need more of the width than a hundredth share gives them */
+@media (min-aspect-ratio: 4 / 5) and (max-height: 480px) {
+	.steps {
+		max-width: min(28ch, 25vw);
 	}
 }
 @media (prefers-reduced-motion: reduce) {

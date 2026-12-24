@@ -24,7 +24,9 @@ export function Questions() {
 			<div className={s.list}>
 				{faq.map(([question, answer]) => (
 					<div key={question} data-reveal="96">
-						<h3 data-cue="rise">{question}</h3>
+						<h3 data-cue="letters">
+							<Split text={question} by="letter" />
+						</h3>
 						<p data-cue="rise" style={{ '--d': '0.08s' } as CSSProperties}>
 							{answer}
 						</p>
