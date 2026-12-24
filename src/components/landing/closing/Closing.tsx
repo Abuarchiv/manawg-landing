@@ -45,10 +45,11 @@ function Invite({ rows }: { rows: readonly string[] }) {
 	const words = rows.join(' ').split(' ');
 	const wide = (rows[0] ?? '').split(' ').length;
 	const narrow = balanced(words);
-	// The size follows the longest row, on every window
+	// The size follows the longest row, or the whole title where it takes one line
 	const size = {
 		'--row': Math.max(...rows.map((row) => row.length)),
 		'--row-narrow': narrow.row,
+		'--all': words.join(' ').length,
 	} as CSSProperties;
 	return (
 		<h2

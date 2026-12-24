@@ -1,6 +1,6 @@
 /* The way down the column: a tall stretch of page with one window standing in it. */
 .way {
-	height: 437svh; /* one window more than the pace of the way is long (scene.ts) */
+	height: 488svh; /* one window more than the pace of the way is long (scene.ts) */
 	contain: layout;
 }
 .stage {
@@ -32,6 +32,12 @@
 	transform: translateY(calc(-50% - var(--ride, 0) * 40svh));
 	opacity: 0;
 	transition: opacity 0.16s linear;
+}
+/* A phone held sideways: the app is larger there (scene.ts), and the words keep clear of it */
+@media (min-aspect-ratio: 6 / 5) and (max-height: 499px) {
+	.fact {
+		--w: min(31vw, calc(46.5vw - 29svh - var(--margin) - 24px));
+	}
 }
 /* Past half way the column has crossed over, and the words stand on the right */
 @media not all and (max-aspect-ratio: 6 / 5) {
@@ -82,7 +88,7 @@
 @media (max-aspect-ratio: 6 / 5) {
 	/* fewer swipes for six short facts, and the statue enters while the ladder above is still in view */
 	.way {
-		height: 390svh;
+		height: 369svh;
 		margin-top: -14svh;
 	}
 	.stage {

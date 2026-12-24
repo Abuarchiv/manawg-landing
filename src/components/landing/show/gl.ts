@@ -126,12 +126,12 @@ void main(){
 }`;
 
 // The band runs down the column, one step for every turn. Along it stand the friezes, one after the other: red is the drawing,
-// green the room its figures fill. It is printed like every plate: ink on bare paper, hatched only where a figure casts
-// its shadow and where the stone turns away.
+// green the room its figures fill. It is printed like every plate: ink on bare paper, one contour round each figure,
+// hatched only where the stone turns away.
 const COLUMN_FS = `${HEAD}
 in vec3 vP, vN; in vec2 vL; in vec3 vRun; in float vKind, vWay, vR;
 uniform sampler2DArray uBand;
-uniform float uPitch, uRadius, uLayers, uPer;
+uniform float uPitch, uRadius, uLayers, uPer, uFine;
 uniform vec3 uEye;
 ${ENGRAVE}
 out vec4 o;
@@ -175,11 +175,16 @@ void main(){
 		vec2 art=vec2(1.,0.);
 		if(vv>0.&&vv<1.) art=textureGrad(uBand,vec3(u,vv,mod(k,uLayers)),gx,gy).rg;
 		art=clamp((art-.5)*max(1.,.8/(length(vec2(gx.x,gy.x))*float(textureSize(uBand,0).x)))+.5,0.,1.); // from close by the edges stay cut, not blurred
-		// paper stone, ink drawing: bare ground, and one contour round each figure
-		// the shadow a figure casts on the ground, towards the lower right: the only hatch on the lit side
-		float fall=vv>0.&&vv<1.?textureGrad(uBand,vec3(u-.008,vv-.028,mod(k,uLayers)),gx,gy).g:0.;
-		tone=mix(mix(.86+.2*lit,.42+.3*lit,smoothstep(.3,.7,fall)),.95*lit+.4,art.g);
-		draw=mix(1.,art.r,art.g)*mix(1.,smoothstep(.5,1.6,abs(art.g-.5)/max(fwidth(art.g),.02)),step(.02,art.g)*step(art.g,.98));
+		// paper stone, ink drawing: bare ground, and one contour round each figure. It runs where the room of the figures
+		// changes within uFine pixels, so it is as wide at every distance and has no steps
+		float low=art.g, high=art.g;
+		if(vv>0.&&vv<1.) for(int i=0;i<8;i++){
+			float turns=float(i)*.7853982;
+			float room=textureGrad(uBand,vec3(vec2(u,vv)+(gx*cos(turns)+gy*sin(turns))*uFine,mod(k,uLayers)),gx,gy).g;
+			low=min(low,room); high=max(high,room);
+		}
+		tone=mix(1.3,.95*lit+.4,art.g);
+		draw=mix(1.,art.r,art.g)*(1.-smoothstep(.15,.7,high-low));
 		// the border between two turns: a small Greek key between two fillets. A whole number of keys goes round, so
 		// what lies on the next turn of the band meets it
 		float t=yy<.5*uPitch?yy:yy-uPitch, stroke=.26/11., many=floor(TAU*uRadius/(6.*stroke)+.5);
@@ -189,8 +194,12 @@ void main(){
 		tone=mix(tone,1.3,step(abs(t),.18));
 		draw=mix(draw,1.,step(abs(t),.18))*(1.-max(cutkey,rails));
 	} else if(vKind<1.5){
-		float f=fract(vL.x*28.)-.5; // flutes: every one a hollow with a lit and a dark side
-		tone=(.34+.66*smoothstep(.5,-.42,f))*lit*1.1*(1.-.8*smoothstep(.40,.5,abs(f)));
+		// flutes: every one a hollow with round ends, drawn in outline, and three strokes on its shaded side
+		float w=TAU*vR/44., x=(fract(vL.x*44.)-.5)*w, r=.39*w, end=min(vRun.x,vRun.y)-.025;
+		float px=max(fwidth(vL.x)*TAU*vR,fwidth(vRun.x))*.75, d=end>r?abs(x)-r:length(vec2(x,r-end))-r;
+		float shade=max(line(x+.7*r,.11*r,px),max(line(x+.36*r,.065*r,px),line(x+.04*r,.035*r,px)));
+		tone=.95*lit+.4;
+		draw=1.-max(line(d,.011,px),shade*inside(d+.1*r,px));
 	} else if(vKind<2.5) tone=1.3*lit;
 	else {
 		vec2 art=carve();
@@ -200,7 +209,7 @@ void main(){
 			draw=art.y*smoothstep(.4,1.4,abs(art.x-.5)/max(fwidth(art.x),.02));
 		}
 	}
-	if(vKind>1.5){ // every course ends in a line of ink
+	if(vKind>.5){ // every course ends in a line of ink
 		float edge=min(vRun.x,vRun.y);
 		draw*=1.-line(edge,.012,fwidth(edge));
 	}
@@ -210,10 +219,8 @@ void main(){
 	// except on the side of the lamp (the left one), where reflected light opens the lines again and the body reads round
 	vec2 out_=normalize(vP.xz), to=normalize(uEye.xz-vP.xz);
 	float lamp=smoothstep(.1,-.5,out_.x*to.y-out_.y*to.x);
-	tone*=mix(mix(.04,.8,lamp),1.,turn_away);
-	draw*=mix(mix(.1,.85,lamp),1.,turn_away);
+	tone*=mix(mix(.3,.8,lamp),1.,turn_away); // only the lines say so: no wash of colour over paper or drawing
 	float g, near, lum=min(engraved(vWay,clamp(tone,0.,1.3),g,near),draw); // lines across the stone
-	lum*=mix(mix(.08,.85,lamp),1.,smoothstep(.04,.6,facing)); // at the very edge the field is all but solid
 	lum*=smoothstep(2.,3.5,facing/max(fwidth(facing),1e-5)); // one contour line closes the silhouette
 	o=vec4(mix(INK,PAPER,lum),1.);
 }`;
@@ -340,8 +347,16 @@ export interface Sheets {
 	lines: Int16Array;
 }
 
-/** The next frame: shaders and textures are set up one at a time, so that the page keeps scrolling meanwhile. */
-const pause = () => new Promise(requestAnimationFrame);
+/** The next frame: shaders and textures are set up one at a time, so that the page keeps scrolling meanwhile. A tab in
+ * the background asks for none until it is seen again. */
+const pause = () =>
+	new Promise<void>((done) => {
+		const next = () => {
+			if (!document.hidden) return requestAnimationFrame(() => done());
+			document.addEventListener('visibilitychange', next, { once: true });
+		};
+		next();
+	});
 
 export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: Sheets) {
 	const context = canvas.getContext('webgl2', {
@@ -627,6 +642,7 @@ export async function renderer(canvas: HTMLCanvasElement, stone: Stone, sheets: 
 		gl.uniform1f(column.u.uPer as WebGLUniformLocation, stone.per);
 		gl.uniform1f(column.u.uLayers as WebGLUniformLocation, sheets.bands.length);
 		gl.uniform1i(column.u.uBand as WebGLUniformLocation, 2);
+		gl.uniform1f(column.u.uFine as WebGLUniformLocation, 0.55 * density); // half the width of a contour
 		const line = Math.max(4.6, height / 330); // pixels to one engraved line, the same on the column and the statue
 		gl.uniform1f(column.u.uLine as WebGLUniformLocation, line);
 		gl.bindVertexArray(stoneMesh.vao);

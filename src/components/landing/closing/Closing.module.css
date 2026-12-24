@@ -346,6 +346,19 @@
 		min-height: 36px;
 	}
 }
+/* A wide window: the title takes one line, so the night stands lower and more of Nyx comes out above its meander */
+@media (min-aspect-ratio: 4 / 3) and (min-height: 600px) {
+	.invite,
+	.invite:lang(tr),
+	.invite:lang(pl),
+	.invite:lang(fr) {
+		font-size: min(96px, 11svh, calc(142vw / var(--all)));
+		line-height: 1;
+	}
+	.invite br {
+		display: none;
+	}
+}
 /* A phone on its side: the last window in two halves, Nyx in the left one, the night with title and footer in the
    right one */
 @media (min-aspect-ratio: 4 / 5) and (max-height: 480px) {

@@ -368,8 +368,8 @@ export function Film() {
 						name="banquet"
 						w={112}
 						x={-6}
-						y={-3}
-						to={[-6, 3]}
+						y={-7}
+						to={[-6, 7]}
 						narrow={1.8}
 					/>
 				</div>
@@ -404,7 +404,7 @@ export function Film() {
 					</div>
 				</Statement>
 				<div className={`${s.scene} ${s.walk}`} data-p="" style={scene(78, 50, 2)}>
-					<Art print name="house" w={118} x={-9} y={-3} to={[-9, 3]} narrow={2} />
+					<Art print name="house" w={118} x={-9} y={-7} to={[-9, 7]} narrow={2} />
 				</div>
 			</section>
 

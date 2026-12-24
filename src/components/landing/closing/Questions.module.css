@@ -87,11 +87,11 @@
 	.questions .title {
 		font-size: clamp(36px, 12vw, 60px);
 	}
-	/* The questions first, so that the title stands at once; under them the sphinx, cut on both sides, her island
-	   going down towards the wings of Nyx */
+	/* The questions first, so that the title stands at once; under them the sphinx, cut by the right edge of the window,
+	   her island going down over the wings of Nyx */
 	.sphinx {
-		width: 118vw;
-		margin: 16px 0 0 calc(-2vw - var(--margin));
+		width: 92vw;
+		margin: 0 calc(-1 * var(--margin) - 7vw) -9svh auto;
 	}
 	/* printed from the foot of her column upwards and complete before she reaches the middle of the window: a half
 	   print is a column, never rings in the white */

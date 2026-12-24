@@ -23,11 +23,14 @@ const EDGE = 38;
 /** How long one screen takes to push the other one out, in milliseconds. */
 const SLIDE = 380;
 
+/** A wide window lower than this is a phone held sideways (Show.module.css has the same number). */
+const LOW = 500;
+
 /** Largest area the canvas draws in pixels: a 5K window gets a smaller density. */
 const MOST_PIXELS = 8e6;
 
 /** One up whenever a sheet or a still picture is made anew: a browser may keep the old one for a week. */
-const EDITION = 7;
+const EDITION = 8;
 
 const load = async (name: string, small: boolean) => {
 	const reply = await fetch(`/show/${name}${small ? '-s' : ''}.avif?v=${EDITION}`, {
@@ -194,7 +197,8 @@ export function Show() {
 					const top = i < words.length - 1 ? 0.5 : 0;
 					el.style.setProperty('--ride', Math.min(top, Math.max(-0.5, q - i)).toFixed(4));
 				});
-				draw.draw(at(q, aspect, cut, screen, turned, after), dpr);
+				const low = aspect >= NARROW && H < LOW;
+				draw.draw(at(q, aspect, cut, screen, turned, after, low), dpr);
 			});
 		};
 		// Set up when its turn comes (film/drive.ts), or when it is near because someone jumped there

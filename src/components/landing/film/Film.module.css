@@ -404,7 +404,13 @@
 }
 .beside .art {
 	--in: clamp(0, (var(--p, 0.5) - 0.05) / 0.45, 1);
-	transform: translate3d(calc((1 - var(--in)) * 24vw), 0, 0);
+	transform: translate3d(calc((1 - var(--in)) * 24vw), var(--rise, 0px), 0);
+}
+/* Beside the statement it also climbs faster than the words, so the two pass each other */
+@media (min-aspect-ratio: 1 / 1) and (min-width: 901px) {
+	.beside .art {
+		--rise: calc((0.5 - var(--p, 0.5)) * 18svh);
+	}
 }
 /* The measure leaves the plate its place */
 @media (min-aspect-ratio: 1 / 1) {
@@ -462,8 +468,27 @@
 		position: relative;
 		right: auto;
 		bottom: auto;
-		margin: 16px 0 calc(-5 * var(--u)) auto;
+		/* It begins level with the button, right of it, and ends close over the roof */
+		margin: calc(-8 * var(--u)) 0 calc(-10 * var(--u)) auto;
 		translate: calc(var(--margin) + 22 * var(--u)) 0;
+	}
+}
+/* A phone on its side has room beside the words: the plate stands there and not a window further down */
+@media (max-height: 500px) and (min-aspect-ratio: 1 / 1) {
+	.after .beside {
+		--u: 0.62vw;
+		margin-top: -200px;
+	}
+}
+/* The longest button reaches under the horn's curl: there the plate starts below it */
+@media (max-aspect-ratio: 4 / 5) {
+	.after .beside:lang(pl) {
+		margin-top: 8px;
+	}
+}
+@media (max-width: 360px) {
+	.after .beside:lang(fr) {
+		margin-top: 8px;
 	}
 }
 @media (max-aspect-ratio: 4 / 5) {
@@ -471,7 +496,7 @@
 		padding-block: 56px 32px;
 	}
 	.statement.after {
-		padding-top: 64px;
+		padding-top: 32px;
 	}
 	.statement p {
 		font-size: clamp(36px, 11vw, 52px);
