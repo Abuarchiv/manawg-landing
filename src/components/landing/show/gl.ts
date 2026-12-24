@@ -126,7 +126,7 @@ void main(){
 }`;
 
 // The band runs down the column, one step for every turn. Along it stand the friezes, one after the other: red is the drawing,
-// green the room its figures fill. Behind the figures the stone is dark, as on a painted vase.
+// green the room its figures fill. It is printed like every plate: ink on paper, with an open hatch behind the figures.
 const COLUMN_FS = `${HEAD}
 in vec3 vP, vN; in vec2 vL; in vec3 vRun; in float vKind, vWay, vR;
 uniform sampler2DArray uBand;
@@ -138,7 +138,7 @@ float line(float d,float w,float px){ return 1.-smoothstep(w-px,w+px,abs(d)); }
 float inside(float d,float px){ return 1.-smoothstep(-px,px,d); }
 float bar(vec2 p,vec2 a,vec2 b){ vec2 q=abs(p-.5*(a+b))-.5*abs(b-a)-.5; return max(q.x,q.y); } // one stroke wide
 float tongue(vec2 p,float r){ return p.y>r?abs(p.x)-r:length(p-vec2(0.,r))-r; }
-// Carved courses, white on ink like the friezes: x is what stands out, y the drawing on it
+// Carved courses: x is what stands out, y the drawing on it
 vec2 carve(){
 	float high=vRun.x+vRun.y, up=vRun.y, a=vL.x*vRun.z, w=TAU*vR/vRun.z, px=max(fwidth(vRun.x),fwidth(vL.x)*TAU*vR)*.75;
 	if(vKind<3.5){ // a Greek key between two rails, eleven strokes high
@@ -177,24 +177,33 @@ void main(){
 		vec2 art=vec2(1.,0.);
 		if(vv>0.&&vv<1.) art=textureGrad(uBand,vec3(u,vv,mod(k,uLayers)),gx,gy).rg;
 		art=clamp((art-.5)*max(1.,.8/(length(vec2(gx.x,gy.x))*float(textureSize(uBand,0).x)))+.5,0.,1.); // from close by the edges stay cut, not blurred
-		tone=mix(.13+.17*lit,.82*lit+.36,art.g);
-		draw=mix(1.,art.r,art.g);
+		// paper stone, ink drawing: behind the figures an open hatch, and one contour round each of them
+		tone=mix(.34+.42*lit,.95*lit+.4,art.g);
+		draw=mix(1.,art.r,art.g)*mix(1.,smoothstep(.5,1.6,abs(art.g-.5)/max(fwidth(art.g),.02)),step(.02,art.g)*step(art.g,.98));
 		// the border between two turns: beads and reels between two raised lines. A whole number of them goes round,
 		// so the lower half of a bead, which lies on the next turn of the band, meets its upper half
 		float e=min(yy,uPitch-yy), rule=line(e-.182,.014,py), pb=max(px,py), one=TAU*uRadius/20.;
 		vec2 b=vec2((fract(vL.x*20.)-.5)*one,yy<.5*uPitch?-yy:uPitch-yy);
 		float bead=length(b)-.13, reel=max(abs(abs(b.x)-.5*one+.026)-.014,abs(b.y)-.1);
-		float ball=clamp(.62+(b.y*3.2-b.x*2.6)*1.1,.12,1.1)*lit; // lit from the upper left, like everything
-		tone=mix(tone,1.1*lit,clamp(rule+inside(reel,pb),0.,1.));
-		tone=mix(tone,ball,inside(bead,pb));
+		// a bead is paper in a contour of ink, and three cuts that swell towards its shaded side, lower right
+		float shade=length(b-vec2(-.045,.045)), cuts=abs(fract(shade/.034)-.5)*2.;
+		float cut=(1.-smoothstep(-pb/.017,pb/.017,cuts-smoothstep(.1,.2,shade)*.8))*step(.1,shade);
+		float ball=1.-max(cut,line(bead+.009,.009,pb));
+		tone=mix(tone,1.1,clamp(rule+inside(reel,pb),0.,1.));
+		draw=mix(draw,1.,clamp(rule+inside(reel,pb),0.,1.))*(1.-max(line(e-.158,.008,py),line(reel+.008,.007,pb)));
+		tone=mix(tone,1.3,inside(bead,pb));
+		draw=mix(draw,ball,inside(bead,pb));
 	} else if(vKind<1.5){
 		float f=fract(vL.x*28.)-.5; // flutes: every one a hollow with a lit and a dark side
 		tone=(.34+.66*smoothstep(.5,-.42,f))*lit*1.1*(1.-.8*smoothstep(.40,.5,abs(f)));
 	} else if(vKind<2.5) tone=1.3*lit;
 	else {
 		vec2 art=carve();
-		tone=mix(.13+.17*lit,.82*lit+.36,art.x);
-		draw=art.y;
+		if(vKind<3.5){ tone=.95*lit+.4; draw=1.-art.x; } // the key itself is the cut
+		else{
+			tone=mix(.34+.42*lit,.95*lit+.4,art.x);
+			draw=art.y*smoothstep(.4,1.4,abs(art.x-.5)/max(fwidth(art.x),.02));
+		}
 	}
 	if(vKind>1.5){ // every course ends in a line of ink
 		float edge=min(vRun.x,vRun.y);

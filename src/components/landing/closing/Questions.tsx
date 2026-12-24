@@ -43,7 +43,7 @@ export function Questions() {
 					style={screen}
 					src={plate('sphinx')}
 					srcSet={`${plate('sphinx', '-s')} ${WIDTH / 2}w, ${plate('sphinx')} ${WIDTH}w`}
-					sizes="(max-aspect-ratio: 4/5) 150vw, 62vw"
+					sizes="(max-aspect-ratio: 4/5) 150vw, 50vw"
 					width={WIDTH}
 					height={HEIGHT}
 					alt=""

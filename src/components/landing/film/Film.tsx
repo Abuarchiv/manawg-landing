@@ -361,7 +361,7 @@ export function Film() {
 			{/* The kitchen of the gods: the table on the clouds, and a rope ladder down from it */}
 			<section id="bild-1" tabIndex={-1} className={s.act}>
 				<Statement {...film.banquet} art="messenger" held={!opened} />
-				<div className={`${s.scene} ${s.table}`} data-p="" style={scene(75, 50, 1.3)}>
+				<div className={`${s.scene} ${s.table}`} data-p="" style={scene(75, 50, 1.8)}>
 					<Art
 						held={!opened}
 						print
@@ -370,7 +370,7 @@ export function Film() {
 						x={-6}
 						y={-3}
 						to={[-6, 3]}
-						narrow={1.3}
+						narrow={1.8}
 					/>
 				</div>
 			</section>

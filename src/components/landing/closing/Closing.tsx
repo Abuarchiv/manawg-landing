@@ -10,9 +10,9 @@ import { Art } from '../film/parts';
 import s from './Closing.module.css';
 import { Questions } from './Questions';
 
-// The end of the page: the questions put to the sphinx (Questions.tsx). Then Nyx draws the night up over the page, a
-// star-strewn cloth in both hands, rising faster than the page does. In it the title and the button, and in the same block of ink the footer. The page ends
-// on an engraved band.
+// The end of the page: the questions put to the sphinx (Questions.tsx). Then one last window: Nyx draws the night up,
+// a star-strewn cloth in both hands, rising faster than the page does, and under her the night opens with an engraved
+// band and holds the title, the button and the footer.
 
 const scene = (h: number, focus: number, narrow: number) =>
 	({ '--h': h, '--focus': focus, '--narrow': narrow }) as CSSProperties;
@@ -74,9 +74,12 @@ export function Closing() {
 
 			<div className={s.end}>
 				<div className={`${f.scene} ${s.nyx}`} data-p="" style={scene(64, 50, 1.4)}>
-					<Art name="nyx" w={100} x={0} y={13} to={[0, 3]} span={[0.05, 0.7]} narrow={1.4} />
+					<Art name="nyx" w={100} x={0} y={10} to={[0, 0]} span={[0.05, 0.42]} narrow={1.65} />
 				</div>
 				<div className={`night ${s.night}`}>
+					<div className={`${f.scene} ${s.band}`} style={scene(22, 50, 2.6)}>
+						<Art name="band" w={130} x={-15} y={0} night narrow={2.6} />
+					</div>
 					<section id="bild-5" tabIndex={-1} className={s.finale}>
 						<Invite rows={finale.title} />
 						<div className={s.go}>
@@ -126,9 +129,6 @@ export function Closing() {
 							</nav>
 						</div>
 					</footer>
-					<div className={`${f.scene} ${s.band}`} style={scene(22, 50, 2.6)}>
-						<Art name="band" w={130} x={-15} y={0} night narrow={2.6} />
-					</div>
 				</div>
 			</div>
 		</div>

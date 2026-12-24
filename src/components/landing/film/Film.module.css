@@ -344,9 +344,9 @@
 	}
 }
 
-/* The ladder hangs out of the foot of its scene; the white under it keeps it clear of the spear on the column */
+/* The ladder hangs out of the foot of its scene and ends just above the spear on the column */
 .table {
-	margin-bottom: calc(6 * var(--u));
+	margin-bottom: calc(2.5 * var(--u));
 }
 
 /* A picture: its title on the left margin, the plate under it */
@@ -379,14 +379,14 @@
 	padding: calc(17 * min(1vw, 1.5 * max(1svh, 5.6px)) + 48px) var(--margin) calc(5 * var(--u));
 }
 .statement p {
-	max-width: 22em;
+	max-width: 14em;
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: clamp(32px, min(4vw, 7.2svh), 80px);
+	font-size: clamp(36px, min(5.4vw, 9.6svh), 104px);
 	font-weight: 400;
-	line-height: 1.04;
-	letter-spacing: -0.022em;
-	text-wrap: pretty;
+	line-height: 0.98;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
 }
 /* The plate beside the statement of a wide window: it comes in from the right edge as the statement rises */
 .statement {
@@ -396,7 +396,7 @@
 .beside {
 	--u: min(0.6vw, 1svh);
 	position: absolute;
-	right: -14vw;
+	right: -18vw;
 	bottom: calc(-4 * var(--u));
 	width: calc(100 * var(--u));
 	height: calc(100 * var(--ratio) * var(--u));
@@ -409,7 +409,7 @@
 /* The measure leaves the plate its place */
 @media (min-aspect-ratio: 1 / 1) {
 	.statement p {
-		max-width: 12.6em;
+		max-width: 10em;
 	}
 }
 /* In a wide window the move's title breaks into two rows and the ship rises into the white beside it, so words
@@ -434,12 +434,13 @@
 	}
 }
 /* Printed through the line screen as the scroll brings it in, from its upper edge. --seen is how much of its upper
-   part is in the window; the front runs ahead of it, so the plate (3 by 2) is whole once a quarter of it shows. */
+   part is in the window; the front runs ahead of it and is still travelling until the plate (3 by 2) has climbed
+   most of the way up the window. */
 .print {
 	--line: clamp(5px, 0.38vw, 9px);
 	--from: 50% 0%;
 	--seen: calc(var(--p, 1) * (100svh + var(--h) * var(--u)) - var(--y) * var(--u));
-	--front: round(down, var(--seen) * 5, var(--line));
+	--front: round(down, var(--seen) * var(--pace, 2.2), var(--line));
 	mask-image: var(--screen);
 }
 /* The second statement: the house follows it, and the button into the app stands under it */
@@ -473,7 +474,7 @@
 		padding-top: 64px;
 	}
 	.statement p {
-		font-size: clamp(32px, 9.2vw, 42px);
+		font-size: clamp(36px, 11vw, 52px);
 	}
 	/* The arrow stood alone between the button and the plate; without it the house comes into the first screen */
 	.down {
@@ -494,7 +495,11 @@
 	}
 	/* The column starts close under the scene's foot */
 	.table {
-		margin-bottom: calc(12 * var(--u));
+		margin-bottom: calc(8.5 * var(--u));
+	}
+	/* The plate is small in a narrow window, so its front travels more slowly */
+	.print {
+		--pace: 1.6;
 	}
 	/* A narrow window looks at half of the house and walks along it while it passes */
 	.walk {
