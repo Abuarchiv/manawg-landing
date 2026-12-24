@@ -20,11 +20,11 @@ export const pl: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Jak działa ManaWG',
-			text: 'Kto za co zapłacił, co trzeba kupić i kto sprząta łazienkę, wszystko w jednym miejscu dla wszystkich. Jedna osoba tworzy mieszkanie i wysyła pozostałym link.',
+			text: 'Kto za co zapłacił, co trzeba kupić i kto sprząta łazienkę, wszystko w jednym miejscu dla wszystkich.',
 		},
 		house: {
-			title: 'Za darmo i otwarte',
-			text: 'ManaWG nic nie kosztuje, bez abonamentu i bez reklam. Kod jest publiczny, a aplikację możecie też uruchomić na własnym serwerze.',
+			title: 'Otwarty kod',
+			text: 'Bez abonamentu, bez reklam, z otwartym kodem.',
 		},
 		ship: {
 			title: 'Przesiadka ze Splitwise',
@@ -53,7 +53,7 @@ export const pl: HomeCopy = {
 			text: 'Terminy i sprzątanie, na życzenie także w kalendarzu telefonu.',
 		},
 		{
-			name: 'Rozliczenie',
+			name: 'Bilans',
 			text: 'Na początku miesiąca wszystkie wydatki z poprzedniego miesiąca, także e-mailem.',
 		},
 	],

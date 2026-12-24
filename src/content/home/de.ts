@@ -12,7 +12,7 @@ export const de: HomeCopy = {
 	skip: 'Zum Inhalt springen',
 	header: { cta: 'WG erstellen' },
 	hero: {
-		title: ['Die kostenlose ', 'WG-App'],
+		title: ['Kostenlose ', 'WG-App'],
 		sub: 'Ausgaben, Einkauf und Putzplan gemeinsam verwalten. Ohne Werbung, direkt im Browser.',
 		create: 'WG erstellen',
 		next: 'Zum nächsten Abschnitt',
@@ -20,11 +20,11 @@ export const de: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'So funktioniert ManaWG',
-			text: 'Wer was bezahlt hat, was eingekauft werden muss und wer das Bad putzt, steht für alle an einem Ort. Eine Person erstellt die WG und schickt den anderen einen Link.',
+			text: 'Wer was bezahlt hat, was eingekauft werden muss und wer das Bad putzt, steht für alle an einem Ort.',
 		},
 		house: {
-			title: 'Kostenlos und offen',
-			text: 'ManaWG kostet nichts, ohne Abo und ohne Werbung. Der Quellcode ist öffentlich, ihr könnt die App auch auf einem eigenen Server betreiben.',
+			title: 'Offener Quellcode',
+			text: 'Ohne Abo, ohne Werbung, mit offenem Quellcode.',
 		},
 		ship: {
 			title: 'Von Splitwise wechseln',
@@ -37,7 +37,7 @@ export const de: HomeCopy = {
 			text: 'Ihr tragt ein, wer bezahlt hat, auch bei der Miete, teilt gleich, nach Anteilen oder festen Beträgen, und ManaWG rechnet aus, wer wem wie viel schuldet.',
 		},
 		{
-			name: 'Einkaufsliste',
+			name: 'Einkauf',
 			text: 'Alle tragen ein und haken ab, knappe Vorräte kommen von selbst auf die Liste.',
 		},
 		{
@@ -53,7 +53,7 @@ export const de: HomeCopy = {
 			text: 'Termine und Putzaufgaben, auf Wunsch im Handykalender.',
 		},
 		{
-			name: 'Abrechnung',
+			name: 'Bilanz',
 			text: 'Am Monatsanfang alle Ausgaben des Vormonats, auch per E-Mail.',
 		},
 	],

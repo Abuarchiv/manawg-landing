@@ -55,6 +55,8 @@
 .display--caps {
 	line-height: 0.88;
 	letter-spacing: -0.035em;
+	/* or two words ending and starting on A read as one in capitals ("PARA A CASA") */
+	word-spacing: 0.05em;
 	text-transform: uppercase;
 }
 /* screen readers only */
@@ -71,22 +73,22 @@
 }
 
 /* How the words come in (core/reveal.ts, core/Split.tsx), measured on the engraved references: letters gain their
-   ink one after another every 0.04 s, lines and single elements rise 40 px while they darken, 0.5 s each. Nothing moves sideways, blurs or swaps a character. The hidden
+   ink one after another, at most 0.022 s apart, lines and single elements rise 40 px while they darken, 0.35 s each. Nothing moves sideways, blurs or swaps a character. The hidden
    state holds only once the script runs (data-reveal-ready); a block is written with data-in, a station of the
    column with data-on. --d delays a part within its block. */
-/* 0.04 s from letter to letter, but a long title is written within 0.7 s */
+/* 0.022 s from letter to letter, but a long title is written within 0.6 s: a page at rest has no half-grey words */
 [data-shown] > span {
-	--d0: calc(var(--d, 0s) + var(--i, 0) * min(0.04s, 0.7s / var(--n, 1)));
+	--d0: calc(var(--d, 0s) + var(--i, 0) * min(0.022s, 0.25s / var(--n, 1)));
 }
 [data-cue="lines"] [data-shown] > span {
 	display: inline-block;
-	--d0: calc(var(--d, 0s) + var(--l, 0) * 0.04s);
+	--d0: calc(var(--d, 0s) + var(--l, 0) * 0.03s);
 }
 [data-reveal-ready] [data-cue] [data-shown] > span,
 [data-reveal-ready] [data-cue="rise"] {
 	transition:
-		opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--d0),
-		transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--d0);
+		opacity 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--d0),
+		transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--d0);
 }
 [data-reveal-ready] [data-cue="rise"] {
 	--d0: var(--d, 0s);
@@ -133,6 +135,65 @@
 		opacity: 1;
 		transform: none;
 		transition: none;
+	}
+}
+
+/* The offer of the page in the visitor's language (components/LanguageHint.tsx) on the home page: two lines of
+   text, no filled button that competes with the one of the opening. On a phone it is one bar of paper across the
+   foot of the first screen, not two boxes laid on the plate; it leaves with that screen. */
+body:has(#final) > aside[lang] {
+	gap: 0 24px;
+	font-size: 13px;
+}
+body:has(#final) > aside[lang] > :is(a, button) {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	height: auto;
+	padding: 0;
+	color: var(--text);
+	font-size: 13px;
+	font-weight: 400;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+body:has(#final) > aside[lang] > a::before,
+body:has(#final) > aside[lang] > a::after {
+	display: none;
+}
+body:has(#final) > aside[lang] > a:hover,
+body:has(#final) > aside[lang] > button:hover {
+	text-decoration: none;
+}
+@media (max-width: 760px), (max-height: 480px) {
+	body:has(#final) > aside[lang] {
+		left: 0;
+		right: 0;
+		bottom: 0;
+		translate: none;
+		width: auto;
+		max-width: none;
+		justify-content: space-between;
+		padding: 4px max(var(--margin), env(safe-area-inset-right))
+			max(4px, env(safe-area-inset-bottom)) max(var(--margin), env(safe-area-inset-left));
+		border-top: 1px solid var(--ink);
+		background: var(--paper);
+		--off: 0;
+	}
+	body:has(#final) > aside[lang]::before,
+	body:has(#final) > aside[lang]::after {
+		display: none;
+	}
+}
+
+/* A low window (a phone on its side) has the button of the opening at its foot: the bar lies at the head */
+@media (max-height: 480px) {
+	body:has(#final) > aside[lang] {
+		top: 0;
+		bottom: auto;
+		padding-block: max(4px, env(safe-area-inset-top)) 4px;
+		border-top: 0;
+		border-bottom: 1px solid var(--ink);
 	}
 }
 

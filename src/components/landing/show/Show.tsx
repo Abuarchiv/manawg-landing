@@ -7,7 +7,7 @@ import { Split } from '../core/Split';
 import { useDict } from '../dict';
 import { renderer } from './gl';
 import s from './Show.module.css';
-import { at, paced, papered, STONE, spoken } from './scene';
+import { at, crossing, paced, papered, STONE, spoken } from './scene';
 import { NARROW } from './stage';
 import { screenAt } from './stations';
 
@@ -92,14 +92,15 @@ export function Show() {
 
 		const start = async () => {
 			const small = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) < 2000;
+			// half way down a wide window comes close to the carving: its friezes are loaded in full
+			const smallBands = small && innerWidth < innerHeight * NARROW;
 			const [lines, depth, art, sheet, ...bands] = await Promise.all([
 				fetch('/show/athena-lines.bin', { priority: 'low' })
 					.then((reply) => reply.arrayBuffer())
 					.then((bytes) => new Int16Array(bytes)),
 				load('athena-depth', false), // one size for every window: it is small
-				...['figures', `screens-${app}`, ...Array.from({ length: 6 }, (_, i) => `band-${i}`)].map(
-					(n) => load(n, small),
-				),
+				...['figures', `screens-${app}`].map((n) => load(n, small)),
+				...Array.from({ length: 6 }, (_, i) => load(`band-${i}`, smallBands)),
 			]);
 			if (off || !lines || !depth || !art || !sheet) return;
 			// the screens lie three by three on their sheet
@@ -133,7 +134,7 @@ export function Show() {
 				const W = frame.clientWidth;
 				const H = frame.clientHeight;
 				if (box.top > loop.vh * 1.1 || box.bottom < -loop.vh * 0.1) return;
-				const { q, turned } = paced(-box.top / H, box.height / H - 1);
+				const { q, turned } = paced(-box.top / H, box.height / H - 1, W / H);
 				const dpr = Math.max(
 					1,
 					Math.min(devicePixelRatio, 2, Math.sqrt(MOST_PIXELS / (W * H))) * loop.quality,
@@ -150,14 +151,19 @@ export function Show() {
 				frame.toggleAttribute('data-jump', jumped);
 				// A screen pushes in whole, however slowly the page is scrolled: it never rests halfway
 				const want = screenAt(q);
-				if (screen < 0 || jumped) screen = want;
+				// A narrow window changes the screen at once, with the words: half of one screen beside half of the next, on a
+				// small phone, looks like two phones
+				if (screen < 0 || jumped || W / H < NARROW) screen = want;
 				screen = Math.min(want + 1, Math.max(want - 1, screen));
 				screen =
 					want > screen
 						? Math.min(want, screen + since / SLIDE)
 						: Math.max(want, screen - since / SLIDE);
 				// one text at a time: none beside the statue, the last one stays
-				const word = q < spoken(W / H) ? -1 : Math.min(words.length - 1, Math.floor(q + 0.5));
+				const word =
+					q < spoken(W / H) || crossing(q, W / H)
+						? -1
+						: Math.min(words.length - 1, Math.floor(q + 0.5));
 				if (word !== on) {
 					on = word;
 					words.forEach((el, i) => {
@@ -181,7 +187,13 @@ export function Show() {
 					cut = aspect < NARROW ? under / H : 0;
 					frame.style.setProperty('--cut', `${under}px`);
 				}
-				frame.style.setProperty('--paper-in', papered(q).toFixed(4));
+				frame.style.setProperty('--paper-in', papered(q, W / H).toFixed(4));
+				// beside the column each text rises with it, from below its place to above it (Show.module.css)
+				words.forEach((el, i) => {
+					// the last one stays at the middle: it leaves with the stage
+					const top = i < words.length - 1 ? 0.5 : 0;
+					el.style.setProperty('--ride', Math.min(top, Math.max(-0.5, q - i)).toFixed(4));
+				});
 				draw.draw(at(q, aspect, cut, screen, turned, after), dpr);
 			});
 		};
@@ -224,8 +236,9 @@ export function Show() {
 				style={{ '--em': (longest * 0.45).toFixed(3) } as CSSProperties}
 			>
 				{!still && <div className={s.sheet} aria-hidden="true" />}
-				{show.map(({ name, text }) => (
-					<div key={name} data-fact className={s.fact}>
+				{show.map(({ name, text }, i) => (
+					// the second half of the stations stands on the other side of the column (scene.ts)
+					<div key={name} data-fact data-side={i > 2 || undefined} className={s.fact}>
 						{/* a title may break between words */}
 						<h2 data-cue="letters">
 							<span>

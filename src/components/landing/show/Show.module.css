@@ -1,6 +1,6 @@
 /* The way down the column: a tall stretch of page with one window standing in it. */
 .way {
-	height: 540svh;
+	height: 437svh; /* one window more than the pace of the way is long (scene.ts) */
 	contain: layout;
 }
 .stage {
@@ -29,9 +29,16 @@
 	left: var(--margin);
 	top: 50%;
 	width: var(--w);
-	transform: translateY(-50%);
+	transform: translateY(calc(-50% - var(--ride, 0) * 40svh));
 	opacity: 0;
 	transition: opacity 0.16s linear;
+}
+/* Past half way the column has crossed over, and the words stand on the right */
+@media not all and (max-aspect-ratio: 6 / 5) {
+	.fact[data-side] {
+		right: var(--margin);
+		left: auto;
+	}
 }
 .fact[data-on] {
 	opacity: 1;
@@ -73,12 +80,22 @@
 }
 
 @media (max-aspect-ratio: 6 / 5) {
+	/* fewer swipes for six short facts, and the statue enters while the ladder above is still in view */
+	.way {
+		height: 426svh;
+		margin-top: -14svh;
+	}
+	.stage {
+		background: transparent;
+	}
 	.fact {
 		--w: calc(100vw - 2 * var(--margin) - 4px);
 		top: calc(var(--header-top) + 54px);
 		right: var(--margin);
 		width: auto;
 		transform: none;
+		/* they ride on the paper */
+		translate: 0 calc((var(--paper-in, 1) - 1) * var(--cut, 0px));
 	}
 	.fact h2 {
 		font-size: min(15vw, 80px, var(--w) / var(--em));
@@ -87,9 +104,11 @@
 		margin-top: 10px;
 		font-size: 14px;
 	}
-	/* Between the words and the plate there is no room for a line to rise far */
-	.fact {
-		--rise: 8px;
+	/* One text gives way to the next at once: half faded words above the phone read as a fault */
+	.fact,
+	.fact[data-on],
+	.stage .fact[data-fact] :global([data-shown]) > span {
+		transition: none;
 	}
 	/* The words stand on paper that comes down over the column. It ends on one row of the meander between two rules,
 	   drawn on the paper itself, and then on a clean edge: the column starts below it */
@@ -117,6 +136,7 @@
 /* Without motion: one picture of the column, and the words under it in two columns */
 .way[data-still] {
 	height: auto;
+	margin-top: 0;
 }
 .way[data-still] .stage {
 	position: static;

@@ -203,10 +203,14 @@ void main(){
 	// towards its flanks the drum turns away from the eye: there the lines swell until they close
 	float facing=max(dot(normalize(vec2(vP.x,vP.z)),normalize(uEye.xz-vP.xz)),0.);
 	float turn_away=smoothstep(.05,.9,facing);
-	tone*=mix(.04,1.,turn_away);
-	draw*=mix(.1,1.,turn_away);
+	// except on the side of the lamp (the left one), where reflected light opens the lines again and the body reads round
+	vec2 out_=normalize(vP.xz), to=normalize(uEye.xz-vP.xz);
+	float lamp=smoothstep(.1,-.5,out_.x*to.y-out_.y*to.x);
+	tone*=mix(mix(.04,.8,lamp),1.,turn_away);
+	draw*=mix(mix(.1,.85,lamp),1.,turn_away);
 	float g, near, lum=min(engraved(vWay,clamp(tone,0.,1.3),g,near),draw); // lines across the stone
-	lum*=mix(.08,1.,smoothstep(.04,.6,facing)); // at the very edge the field is all but solid
+	lum*=mix(mix(.08,.85,lamp),1.,smoothstep(.04,.6,facing)); // at the very edge the field is all but solid
+	lum*=smoothstep(2.,3.5,facing/max(fwidth(facing),1e-5)); // one contour line closes the silhouette
 	o=vec4(mix(INK,PAPER,lum),1.);
 }`;
 

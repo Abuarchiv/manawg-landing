@@ -12,7 +12,7 @@ export const fr: HomeCopy = {
 	skip: 'Aller au contenu',
 	header: { cta: 'Créer une coloc' },
 	hero: {
-		title: ['L’appli gratuite ', 'pour la coloc'],
+		title: ['Appli gratuite ', 'pour la coloc'],
 		sub: 'Gérez ensemble les dépenses, les courses et le ménage. Sans pub, directement dans le navigateur.',
 		create: 'Créer une coloc',
 		next: 'Aller à la section suivante',
@@ -20,11 +20,11 @@ export const fr: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Comment fonctionne ManaWG',
-			text: 'Qui a payé quoi, ce qu’il faut acheter et qui nettoie la salle de bain, tout est au même endroit pour tout le monde. Une personne crée la coloc et envoie un lien aux autres.',
+			text: 'Qui a payé quoi, ce qu’il faut acheter et qui nettoie la salle de bain, tout est au même endroit pour tout le monde.',
 		},
 		house: {
-			title: 'Gratuit et ouvert',
-			text: 'ManaWG est gratuit, sans abonnement ni pub. Le code est public et vous pouvez aussi héberger l’appli sur votre propre serveur.',
+			title: 'Code ouvert',
+			text: 'Sans abonnement, sans pub, avec un code ouvert.',
 		},
 		ship: {
 			title: 'Quitter Splitwise',
@@ -45,7 +45,7 @@ export const fr: HomeCopy = {
 			text: 'La tâche suivante revient à la personne qui en a fait le moins jusqu’ici.',
 		},
 		{
-			name: 'Tableau d’affichage',
+			name: 'Annonces',
 			text: 'Questions, demandes et annonces à toute la coloc, avec un chat en plus.',
 		},
 		{

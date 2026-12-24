@@ -87,6 +87,107 @@ a {
 a:hover {
 	text-decoration: none;
 }
+/* From one page of the site to another the old sheet fades and the new one comes up from a little below, once per
+   click. Browsers without cross-document view transitions simply load the page. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+	::view-transition-old(root) {
+		animation: 0.2s ease both page-leave;
+	}
+	::view-transition-new(root) {
+		animation: 0.45s 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both page-come;
+	}
+}
+@keyframes page-leave {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes page-come {
+	from {
+		opacity: 0;
+		translate: 0 24px;
+	}
+}
+/* The plate at the head of a text page and the labyrinth of the 404 page are printed once as the page loads, through
+   the same kind of line screen as the plates of the home page: the ink spreads from the side of the words in engraved
+   lines that swell to full weight, then the mask is gone and nothing moves. --print-r runs on the block around the
+   picture, because Safari does not work out a mask again for the element whose own property is animated. */
+@property --print-r {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+@keyframes plate-print {
+	to {
+		--print-r: var(--print-end);
+	}
+}
+@keyframes plate-printed {
+	to {
+		mask-image: none;
+	}
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+	.topic-page [data-hint],
+	main.night {
+		--print-end: calc(120vw + 160px);
+		animation: plate-print 1.2s cubic-bezier(0.42, 0.1, 0.4, 1) both;
+	}
+	main.night > img,
+	.topic-page [data-hint] > img {
+		--line: clamp(6px, 0.5vw, 10px);
+		--front: calc(round(down, var(--print-r), var(--line)) - 16 * var(--line));
+		mask-image: radial-gradient(
+			circle at var(--print-from, 50% 0%),
+			#000 var(--front),
+			#000 calc(var(--front) + 0 * var(--line)) calc(var(--front) + 1 * var(--line)),
+			#0000 calc(var(--front) + 1 * var(--line)) calc(var(--front) + 1 * var(--line)),
+			#000 calc(var(--front) + 1 * var(--line)) calc(var(--front) + 1.914 * var(--line)),
+			#0000 calc(var(--front) + 1.914 * var(--line)) calc(var(--front) + 2 * var(--line)),
+			#000 calc(var(--front) + 2 * var(--line)) calc(var(--front) + 2.829 * var(--line)),
+			#0000 calc(var(--front) + 2.829 * var(--line)) calc(var(--front) + 3 * var(--line)),
+			#000 calc(var(--front) + 3 * var(--line)) calc(var(--front) + 3.748 * var(--line)),
+			#0000 calc(var(--front) + 3.748 * var(--line)) calc(var(--front) + 4 * var(--line)),
+			#000 calc(var(--front) + 4 * var(--line)) calc(var(--front) + 4.668 * var(--line)),
+			#0000 calc(var(--front) + 4.668 * var(--line)) calc(var(--front) + 5 * var(--line)),
+			#000 calc(var(--front) + 5 * var(--line)) calc(var(--front) + 5.592 * var(--line)),
+			#0000 calc(var(--front) + 5.592 * var(--line)) calc(var(--front) + 6 * var(--line)),
+			#000 calc(var(--front) + 6 * var(--line)) calc(var(--front) + 6.518 * var(--line)),
+			#0000 calc(var(--front) + 6.518 * var(--line)) calc(var(--front) + 7 * var(--line)),
+			#000 calc(var(--front) + 7 * var(--line)) calc(var(--front) + 7.447 * var(--line)),
+			#0000 calc(var(--front) + 7.447 * var(--line)) calc(var(--front) + 8 * var(--line)),
+			#000 calc(var(--front) + 8 * var(--line)) calc(var(--front) + 8.379 * var(--line)),
+			#0000 calc(var(--front) + 8.379 * var(--line)) calc(var(--front) + 9 * var(--line)),
+			#000 calc(var(--front) + 9 * var(--line)) calc(var(--front) + 9.314 * var(--line)),
+			#0000 calc(var(--front) + 9.314 * var(--line)) calc(var(--front) + 10 * var(--line)),
+			#000 calc(var(--front) + 10 * var(--line)) calc(var(--front) + 10.253 * var(--line)),
+			#0000 calc(var(--front) + 10.253 * var(--line)) calc(var(--front) + 11 * var(--line)),
+			#000 calc(var(--front) + 11 * var(--line)) calc(var(--front) + 11.196 * var(--line)),
+			#0000 calc(var(--front) + 11.196 * var(--line)) calc(var(--front) + 12 * var(--line)),
+			#000 calc(var(--front) + 12 * var(--line)) calc(var(--front) + 12.144 * var(--line)),
+			#0000 calc(var(--front) + 12.144 * var(--line)) calc(var(--front) + 13 * var(--line)),
+			#000 calc(var(--front) + 13 * var(--line)) calc(var(--front) + 13.096 * var(--line)),
+			#0000 calc(var(--front) + 13.096 * var(--line)) calc(var(--front) + 14 * var(--line)),
+			#000 calc(var(--front) + 14 * var(--line)) calc(var(--front) + 14.054 * var(--line)),
+			#0000 calc(var(--front) + 14.054 * var(--line)) calc(var(--front) + 15 * var(--line)),
+			#000 calc(var(--front) + 15 * var(--line)) calc(var(--front) + 15.021 * var(--line)),
+			#0000 calc(var(--front) + 15.021 * var(--line)) calc(var(--front) + 16 * var(--line))
+		);
+		animation: plate-printed 0s 1.25s forwards;
+	}
+	/* From a tablet on the title stands to the left of the plate */
+	@media (min-width: 768px) {
+		.topic-page [data-hint] {
+			--print-end: calc(60vw + 160px);
+		}
+		.topic-page [data-hint] > img {
+			--print-from: 0% 0%;
+		}
+	}
+}
 /* One sheet for the whole site: black text on white paper, and one green ink for the plates, the blocks,
    the buttons and whatever the pointer is on. */
 :root {
@@ -132,7 +233,7 @@ a:hover {
 	background: none;
 	color: var(--paper);
 	font-family: inherit;
-	font-size: 16px;
+	font-size: 15px;
 	font-weight: 600;
 	letter-spacing: -0.008em;
 	text-decoration: none;
@@ -174,13 +275,19 @@ a:hover {
 	--scoop: 11px;
 	height: 60px;
 	padding: 0 34px;
-	font-size: 17px;
+	font-size: 15px;
 }
 .btn--small {
 	--scoop: 7px;
 	height: 38px;
 	padding: 0 18px;
 	font-size: 14px;
+}
+/* Under a finger the small button is still a whole target */
+@media (pointer: coarse) {
+	.btn--small {
+		height: 44px;
+	}
 }
 /* The inner line: a pixel of paper, four pixels inside the edge, its corners scooped around those of the block.
    Two masks of which only the difference is kept leave the ring. */

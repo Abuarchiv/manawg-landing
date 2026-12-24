@@ -1,43 +1,54 @@
-/* Title, three ways and sandal make one screen: the ways stand side by side under the title, and the plate is
-   lifted beside them, leaving the window on the right. On a phone it follows the ways, cut on both sides. */
+/* The three ways in small type across the window, under the title; then the winged sandal
+   flies over the whole window, in at the right edge and out at the upper left, as far as the page is scrolled. On
+   a phone the ways stand one under another and the plate is cut on both sides. */
 .install {
-	position: relative;
 	display: flow-root;
-	padding-bottom: calc(4 * var(--u));
+	padding-bottom: calc(2 * var(--u));
 	overflow-x: clip;
 }
-.plate {
-	--u: 1vw;
-	/* up beside the title, which stands above this block */
-	margin: calc(-15 * var(--u)) 0 0;
-}
 .ways {
-	position: absolute;
-	top: 0;
-	left: var(--margin);
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: var(--sp-28);
-	width: min(40em, 39vw);
-	margin: 0;
-	font-size: 14px;
+	column-gap: var(--margin);
+	margin: clamp(24px, 7svh, 88px) var(--margin) 0;
 }
 .name {
+	font-size: 15px;
 	font-weight: 600;
 	line-height: 1.35;
 }
 .steps {
+	max-width: 20em;
 	margin: 2px 0 0;
+	font-size: 14px;
 	line-height: 1.35;
 	text-wrap: pretty;
 }
+.plate {
+	--u: 1vw;
+	/* the plate is empty above the birds: drawn up towards the ways */
+	margin: calc(-7 * var(--u)) 0 0;
+	/* never over a word of the ways above */
+	pointer-events: none;
+}
+/* The whole pass, bound to the scroll: it stands when the page stands */
+.plate img {
+	--q: clamp(0, var(--p, 0.5), 1);
+	transform: translate3d(calc((0.5 - var(--q)) * 52vw), calc((0.5 - var(--q)) * 14vw), 0);
+}
 
 @media (max-aspect-ratio: 4 / 5), (max-width: 760px) {
-	/* Title, lead, the three ways, then the sandal, which leads the eye down to the questions */
 	.install {
-		display: flex;
-		flex-direction: column;
-		padding-bottom: calc(8 * var(--u));
+		padding-bottom: calc(3 * var(--u));
+	}
+	.ways {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 20px;
+		margin-top: 36px;
+	}
+	/* Nobody reads on a phone for the way onto a computer */
+	.ways > :last-child {
+		display: none;
 	}
 	/* 150vw wide, moved left by 22vw: the herald and the wing tips leave the window */
 	.plate {
@@ -45,23 +56,13 @@
 		/* the plate is empty above the herald: drawn up, so that the sandal follows the ways closely */
 		margin-top: -8vw;
 	}
-	/* the same diagonal as on a wide window, over a shorter way */
 	.plate img {
-		--q: clamp(0, var(--p, 0.5) / 0.5, 1);
 		left: -22vw;
 		width: 150vw;
-		transform: translate3d(calc((1 - var(--q)) * 20vw), calc((1 - var(--q)) * 8vw), 0);
 	}
-	.ways {
-		position: static;
-		order: -1;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 20px;
-		width: auto;
-		margin: 0 var(--margin);
-	}
-	/* Nobody reads on a phone for the way onto a computer */
-	.ways > :last-child {
-		display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.plate img {
+		--q: 0.5;
 	}
 }

@@ -12,7 +12,7 @@ export const it: HomeCopy = {
 	skip: 'Vai al contenuto',
 	header: { cta: 'Crea una casa' },
 	hero: {
-		title: ['L’app gratuita ', 'per coinquilini'],
+		title: ['App gratuita ', 'per coinquilini'],
 		sub: 'Gestite insieme spese, lista della spesa e pulizie. Senza pubblicità, direttamente nel browser.',
 		create: 'Crea una casa',
 		next: 'Vai alla sezione successiva',
@@ -20,11 +20,11 @@ export const it: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Come funziona ManaWG',
-			text: 'Chi ha pagato cosa, cosa c’è da comprare e chi pulisce il bagno, tutto in un unico posto per tutti. Una persona crea la casa e manda un link agli altri.',
+			text: 'Chi ha pagato cosa, cosa c’è da comprare e chi pulisce il bagno, tutto in un unico posto per tutti.',
 		},
 		house: {
-			title: 'Gratuita e aperta',
-			text: 'ManaWG è gratis, senza abbonamento e senza pubblicità. Il codice è pubblico e potete usare l’app anche su un vostro server.',
+			title: 'Codice aperto',
+			text: 'Senza abbonamento, senza pubblicità, con codice aperto.',
 		},
 		ship: {
 			title: 'Lasciare Splitwise',
@@ -53,7 +53,7 @@ export const it: HomeCopy = {
 			text: 'Appuntamenti e pulizie, se volete anche nel calendario del telefono.',
 		},
 		{
-			name: 'Rendiconto',
+			name: 'Riepilogo',
 			text: 'A inizio mese, tutte le spese del mese precedente, anche per e-mail.',
 		},
 	],

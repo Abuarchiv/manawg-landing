@@ -12,7 +12,7 @@ export const en: HomeCopy = {
 	skip: 'Skip to content',
 	header: { cta: 'Create a flat' },
 	hero: {
-		title: ['The free app ', 'for shared flats'],
+		title: ['Free app ', 'for shared flats'],
 		sub: 'Manage bills, shopping and chores together. No ads, right in the browser.',
 		create: 'Create a flat',
 		next: 'To the next section',
@@ -20,11 +20,11 @@ export const en: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'How ManaWG works',
-			text: 'Who paid for what, what needs buying and who cleans the bathroom, all in one place for everyone. One person creates the flat and sends the others a link.',
+			text: 'Who paid for what, what needs buying and who cleans the bathroom, all in one place for everyone.',
 		},
 		house: {
-			title: 'Free and open',
-			text: 'ManaWG costs nothing, with no subscription and no ads. The source code is public, and you can run the app on your own server.',
+			title: 'Open source',
+			text: 'No subscription, no ads, open source code.',
 		},
 		ship: {
 			title: 'Switch from Splitwise',
@@ -45,7 +45,7 @@ export const en: HomeCopy = {
 			text: 'The next chore goes to whoever has done the least so far.',
 		},
 		{
-			name: 'Noticeboard',
+			name: 'Pinboard',
 			text: 'Questions, requests and notices to the whole flat, plus a chat.',
 		},
 		{

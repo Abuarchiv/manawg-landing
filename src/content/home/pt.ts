@@ -11,7 +11,7 @@ export const pt: HomeCopy = {
 	skip: 'Ir para o conteúdo',
 	header: { cta: 'Criar uma casa' },
 	hero: {
-		title: ['A app gratuita ', 'para a casa'],
+		title: ['App gratuita ', 'para a casa'],
 		sub: 'Despesas, compras e limpezas geridas em conjunto. Sem anúncios, diretamente no browser.',
 		create: 'Criar uma casa',
 		next: 'Ir para a secção seguinte',
@@ -19,11 +19,11 @@ export const pt: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Como funciona o ManaWG',
-			text: 'Quem pagou o quê, o que é preciso comprar e quem limpa a casa de banho, está tudo num só sítio para todos. Uma pessoa cria a casa e envia um link aos outros.',
+			text: 'Quem pagou o quê, o que é preciso comprar e quem limpa a casa de banho, está tudo num só sítio para todos.',
 		},
 		house: {
-			title: 'Grátis e aberto',
-			text: 'O ManaWG não custa nada, sem mensalidade e sem anúncios. O código é público e também podem usar a app num servidor próprio.',
+			title: 'Código aberto',
+			text: 'Sem mensalidade, sem anúncios e com código aberto.',
 		},
 		ship: {
 			title: 'Mudar do Splitwise',

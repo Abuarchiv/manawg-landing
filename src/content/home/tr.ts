@@ -20,11 +20,11 @@ export const tr: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'ManaWG nasıl çalışır?',
-			text: 'Kimin ne ödediği, ne alınacağı ve banyoyu kimin temizleyeceği herkes için tek bir yerde. Bir kişi ortak evi kurar ve diğerlerine bir bağlantı gönderir.',
+			text: 'Kimin ne ödediği, ne alınacağı ve banyoyu kimin temizleyeceği herkes için tek bir yerde.',
 		},
 		house: {
-			title: 'Ücretsiz ve açık',
-			text: 'ManaWG ücretsiz, abonelik ve reklam yok. Kaynak kodu açık, uygulamayı kendi sunucunuzda da çalıştırabilirsiniz.',
+			title: 'Açık kaynak',
+			text: 'Abonelik yok, reklam yok, kaynak kodu açık.',
 		},
 		ship: {
 			title: 'Splitwise’tan geçiş',

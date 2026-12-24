@@ -12,7 +12,7 @@ export const nl: HomeCopy = {
 	skip: 'Naar de inhoud',
 	header: { cta: 'Huis aanmaken' },
 	hero: {
-		title: ['De gratis app ', 'voor jullie huis'],
+		title: ['Gratis app ', 'voor jullie huis'],
 		sub: 'Beheer samen uitgaven, boodschappen en schoonmaak. Zonder reclame, direct in de browser.',
 		create: 'Huis aanmaken',
 		next: 'Naar het volgende onderdeel',
@@ -20,11 +20,11 @@ export const nl: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Zo werkt ManaWG',
-			text: 'Wie wat heeft betaald, wat er gekocht moet worden en wie de badkamer schoonmaakt, staat voor iedereen op één plek. Eén persoon maakt het huis aan en stuurt de anderen een link.',
+			text: 'Wie wat heeft betaald, wat er gekocht moet worden en wie de badkamer schoonmaakt, staat voor iedereen op één plek.',
 		},
 		house: {
-			title: 'Gratis en open',
-			text: 'ManaWG kost niets, zonder abonnement en zonder reclame. De broncode is openbaar en jullie kunnen de app ook op een eigen server draaien.',
+			title: 'Open broncode',
+			text: 'Geen abonnement, geen reclame, open broncode.',
 		},
 		ship: {
 			title: 'Overstappen van Splitwise',
@@ -37,11 +37,11 @@ export const nl: HomeCopy = {
 			text: 'Jullie voeren in wie heeft betaald, ook de huur, verdelen gelijk, naar aandeel of met vaste bedragen, en ManaWG berekent wie wie hoeveel schuldig is.',
 		},
 		{
-			name: 'Boodschappen',
+			name: 'Inkopen',
 			text: 'Iedereen voegt toe en vinkt af, en wat bijna op is, komt vanzelf op de lijst.',
 		},
 		{
-			name: 'Poetsrooster',
+			name: 'Poetsen',
 			text: 'De volgende taak is voor wie tot nu toe het minst heeft gedaan.',
 		},
 		{
@@ -53,7 +53,7 @@ export const nl: HomeCopy = {
 			text: 'Afspraken en schoonmaaktaken, als jullie willen ook in de agenda van de telefoon.',
 		},
 		{
-			name: 'Afrekening',
+			name: 'Overzicht',
 			text: 'Aan het begin van de maand alle uitgaven van de vorige maand, ook per e-mail.',
 		},
 	],

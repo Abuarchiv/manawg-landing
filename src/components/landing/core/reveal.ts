@@ -7,7 +7,9 @@
 //   data-cue      what moves inside it: "letters" (opacity per letter), "lines" (words numbered by their line
 //                 rise line by line), "rise" (the element as a whole)
 //   data-scrub    a large statement whose letters follow the scroll itself, one after another, from a fifth of
-//                 their ink: written once its top enters the window and complete when its bottom stands at three quarters of the window
+//                 their ink: written from the moment its top enters the window and complete when its bottom stands
+//                 at 95 % of it, so that a page at rest shows the sentence whole. In an upright window the reader
+//                 stops sooner: it starts from a little more ink
 //
 // The hidden state only holds under data-reveal-ready, set here: without JavaScript every word simply stands.
 
@@ -66,14 +68,16 @@ function scrub(els: HTMLElement[]) {
 	const stop = onFrame((now) => {
 		const H = innerHeight;
 		const y = scrollY;
+		const upright = innerWidth < H;
+		const faint = upright ? 0.28 : 0.24;
 		// Like a scrub of half a second: the ink catches up with the scroll instead of jumping
 		const dt = then ? Math.min(100, now - then) : 100;
 		then = now;
 		for (const item of items) {
-			// From its top entering the window until its bottom stands at three quarters of it, or to where a link lands,
+			// From its top entering the window until its bottom stands at that share of it, or to where a link lands,
 			// if that comes first: a statement that has come up into the window is written
 			const from = item.top - H;
-			const to = Math.max(from + H / 4, Math.min(item.top + item.h - H * 0.75, item.land));
+			const to = Math.max(from + H / 5, Math.min(item.top + item.h - H * 0.95, item.land));
 			const target = Math.min(1, Math.max(0, (y - from) / (to - from)));
 			if (item.shown < 0) item.shown = target;
 			item.shown += (target - item.shown) * (1 - Math.exp(-dt / 160));
@@ -83,7 +87,7 @@ function scrub(els: HTMLElement[]) {
 			const step = n > 1 ? (1 - fade) / (n - 1) : 0;
 			item.letters.forEach((letter, i) => {
 				const t = Math.min(1, Math.max(0, (item.shown - i * step) / fade));
-				const ink = Math.round((0.2 + 0.8 * (1 - (1 - t) ** 2)) * 100) / 100;
+				const ink = Math.round((faint + (1 - faint) * (1 - (1 - t) ** 2)) * 100) / 100;
 				if (item.last[i] === ink) return;
 				item.last[i] = ink;
 				letter.style.opacity = String(ink);
