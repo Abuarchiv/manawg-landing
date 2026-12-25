@@ -10,7 +10,7 @@ import s from './DemoPage.module.css';
 const TEXT = {
 	de: {
 		home: '/',
-		frame: '/app-demo/index.html',
+		frame: '/app-demo/de/index.html',
 		heading: 'WG-App-Demo ohne Anmeldung',
 		start: 'Erstellt eure WG in der App und ladet die anderen per Link ein.',
 		cta: 'WG erstellen',
@@ -18,7 +18,7 @@ const TEXT = {
 	},
 	en: {
 		home: '/en',
-		frame: '/app-demo-en/index.html',
+		frame: '/app-demo/en/index.html',
 		heading: 'Try ManaWG without an account',
 		start: 'Create your own flat in the app, then invite a flatmate with a link.',
 		cta: 'Create your flat',
@@ -26,7 +26,7 @@ const TEXT = {
 	},
 } as const;
 
-/** The app on sample data, without an account: the recorded app in public/app-demo, in a phone beside the house. */
+/** The app on sample data, without an account: the real app in public/app-demo (scripts/build-app-demo.mjs), in a phone beside the house. */
 export function DemoPage({ locale }: { locale: FullLocale }) {
 	const t = TEXT[locale];
 	const [w, h] = PLATES.house;

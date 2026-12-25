@@ -53,20 +53,28 @@ const nextConfig: NextConfig = {
 		// The last rule with the same key wins: only the app's demo document may be embedded, by /demo.
 		return [
 			{ source: '/:path*', headers: securityHeaders },
-			...['/app-demo/:path*', '/app-demo-en/:path*'].map((source) => ({
-				source,
+			{
+				source: '/app-demo/:path*',
 				headers: [
 					{ key: 'X-Frame-Options', value: 'SAMEORIGIN' },
 					{ key: 'X-Robots-Tag', value: 'noindex' },
-					// No hash in the names: always revalidate so index.html, demo.js and app.css match.
+					// No hash in the names: always revalidate so the pages, demo.js and the chunks match.
 					{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
 				],
+			},
+			{
+				source: '/app-demo/_next/:path*',
+				headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+			},
+			...['/app-demo/things/:path*', '/app-demo/entry/:path*'].map((source) => ({
+				source,
+				headers: [{ key: 'Cache-Control', value: publicCache }],
 			})),
 			// The demo document sits outside the proxy (dot in the path), so it gets its own CSP here.
-			...['/app-demo/index.html', '/app-demo-en/index.html'].map((source) => ({
-				source,
+			{
+				source: '/app-demo/:lang/index.html',
 				headers: [{ key: 'Content-Security-Policy', value: demoCsp }],
-			})),
+			},
 			// Files from public without a hash in the name: fresh for one day, then revalidated in the background.
 			...[
 				'/icon-512.png',
@@ -101,6 +109,8 @@ const nextConfig: NextConfig = {
 	async redirects() {
 		return [
 			{ source: `/home/:locale(${HOME_ONLY.join('|')})`, destination: '/:locale', permanent: true },
+			// A frame reloaded inside the demo starts over; the address in it belongs to the app's router.
+			{ source: '/app-demo/wg/:path*', destination: '/app-demo/de/index.html', permanent: false },
 			{ source: '/wg', destination: `${APP_ORIGIN}/login`, permanent: true },
 			{ source: '/wg/:path*', destination: `${APP_ORIGIN}/wg/:path*`, permanent: true },
 			{ source: '/neu', destination: `${APP_ORIGIN}/login`, permanent: true },

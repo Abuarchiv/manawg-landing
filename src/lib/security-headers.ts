@@ -43,6 +43,8 @@ export function contentSecurityPolicy(): string {
 		].join(' '),
 		"media-src 'self'",
 		"worker-src 'self'",
+		// blob: for the file export in the demo's frame, which Safari counts as a frame load.
+		"frame-src 'self' blob:",
 		"frame-ancestors 'none'",
 		"base-uri 'self'",
 		"form-action 'self'",
