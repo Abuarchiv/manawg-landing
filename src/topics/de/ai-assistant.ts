@@ -22,7 +22,7 @@ export const AI_ASSISTANT_DE: Record<string, Topic> = {
 			['ManaWG-App-Repository (GitHub)', 'https://github.com/Abuarchiv/manawg'],
 			[
 				'MCP-Spezifikation: Autorisierung',
-				'https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization',
+				'https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization',
 			],
 		],
 		sections: [
@@ -32,7 +32,7 @@ export const AI_ASSISTANT_DE: Record<string, Topic> = {
 			],
 			[
 				'Was er nicht kann',
-				'Eine WG löschen, euer Konto oder die Anmeldung ändern oder Geld bewegen kann der Assistent nicht. ManaWG bewegt nie Geld, Ausgleiche halten nur fest, was ihr einander gezahlt habt.\nDer gehostete Server lässt alle 22 zerstörerischen Werkzeuge weg: Ausgaben, Beiträge oder Einträge löschen, WG- und Mitgliedseinstellungen ändern, Erinnerungen senden, Importe bestätigen oder zurücknehmen, Einladungen per E-Mail senden oder widerrufen und den Kalender-Feed erneuern oder widerrufen. Lesende Werkzeuge sind als schreibgeschützt markiert, sodass Clients vor jedem anderen Aufruf nachfragen können.',
+				'Eine WG löschen, euer Konto oder die Anmeldung ändern oder Geld bewegen kann der Assistent nicht. ManaWG bewegt nie Geld, Ausgleiche halten nur fest, was ihr einander gezahlt habt.\nVor 21 Aktionen fragt der Server euch im Assistenten um Bestätigung: Einträge löschen oder zurücknehmen, Zugänge widerrufen, jemanden ausziehen lassen und alles, was Erinnerungen, Einladungen oder Push-Nachrichten an andere schickt. Kann euer Client nicht nachfragen, bleiben diese Aktionen der App vorbehalten. Stellt ihr den Client so ein, dass er alles selbst genehmigt, gilt das auch hier. Lesende Werkzeuge sind als schreibgeschützt markiert, sodass Clients vor jedem anderen Aufruf nachfragen können.',
 			],
 			[
 				'So verbindet ihr den Assistenten',
@@ -40,7 +40,7 @@ export const AI_ASSISTANT_DE: Record<string, Topic> = {
 			],
 			[
 				'Anmeldung und Zustimmung',
-				'Der Server nutzt OAuth 2.1, wie es die MCP-Spezifikation für Autorisierung beschreibt. Der Client registriert sich und startet die Anmeldung, die App zeigt eine Zustimmungsseite, und erst wenn ihr erlaubt, bekommt der Client ein Zugriffstoken. Die Anmeldung läuft über Supabase Auth, das auch die Anmeldung der App erledigt.\nDer MCP-Server speichert nichts. Er prüft jedes Token und reicht die Anfrage an die App weiter, die dieselben Mitgliedschaftsprüfungen anwendet wie für euer Handy. Geldbeträge laufen in ganzen Cent, jede Schreibanfrage trägt einen Schlüssel gegen doppeltes Buchen, und Fehler kommen als feste Fehlercodes zurück.',
+				'Der Server nutzt OAuth 2.1, wie es die MCP-Spezifikation für Autorisierung beschreibt. Der Client registriert sich und startet die Anmeldung, die App zeigt eine Zustimmungsseite, und erst wenn ihr erlaubt, bekommt der Client ein Zugriffstoken. Die Anmeldung läuft über Supabase Auth, das auch die Anmeldung der App erledigt.\nDer MCP-Server speichert nichts. Er prüft jedes Token und reicht die Anfrage an die App weiter, die dieselben Mitgliedschaftsprüfungen anwendet wie für euer Handy. Geldbeträge laufen in ganzen Cent, wiederholt wird eine Schreibanfrage nur, wenn die App sie wiedererkennt und nichts doppelt bucht, und Fehler kommen als feste Fehlercodes zurück.',
 			],
 			[
 				'Kontrolle behalten',
@@ -48,7 +48,7 @@ export const AI_ASSISTANT_DE: Record<string, Topic> = {
 			],
 			[
 				'Selbst hosten und Quellcode',
-				'Der MCP-Server ist Open Source unter Apache-2.0, im Repository Abuarchiv/manawg-mcp auf GitHub. Wer ManaWG selbst betreibt, lässt ihn lokal über stdio laufen, hinter einem API-Schlüssel über HTTP oder als eigenen OAuth-Server vor der eigenen Instanz, auch per Docker (ghcr.io/abuarchiv/manawg-mcp). Die App dazu beschreibt die Seite [Open-Source-WG-App](/open-source-wg-app). Insgesamt gibt es 87 Werkzeuge, 13 Ressourcen und 4 Prompts (Tagesüberblick, Einkaufsrunde, Zahlungserinnerung und Ausgleichsplan), die vollständige Liste steht in den Quellen.',
+				'Der MCP-Server ist Open Source unter Apache-2.0, im Repository Abuarchiv/manawg-mcp auf GitHub. Wer ManaWG selbst betreibt, lässt ihn lokal über stdio laufen, hinter einem API-Schlüssel über HTTP oder als eigenen OAuth-Server vor der eigenen Instanz, auch per Docker (ghcr.io/abuarchiv/manawg-mcp). Die App dazu beschreibt die Seite [Open-Source-WG-App](/open-source-wg-app). Insgesamt gibt es 90 Werkzeuge, 3 Ressourcen und 4 Prompts (Tagesüberblick, Einkaufsrunde, Zahlungserinnerung und Ausgleichsplan), die vollständige Liste steht in den Quellen.',
 			],
 		],
 		tables: [
@@ -85,7 +85,7 @@ export const AI_ASSISTANT_DE: Record<string, Topic> = {
 			],
 			[
 				'Kann der Assistent etwas löschen oder Geld überweisen?',
-				'Nein. Der gehostete Server lässt alle zerstörerischen Werkzeuge weg, und ManaWG bewegt nie Geld. Der Assistent kann eine WG nicht löschen und euer Konto nicht ändern.',
+				'Einzelne Einträge kann er löschen, aber erst nach eurer Bestätigung. Geld überweisen kann er nicht, ManaWG bewegt nie Geld. Der Assistent kann eine WG nicht löschen und euer Konto nicht ändern.',
 			],
 			[
 				'Wie trenne ich einen Assistenten wieder?',

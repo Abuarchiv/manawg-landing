@@ -22,7 +22,7 @@ export const AI_ASSISTANT_EN: Record<string, Topic> = {
 			['ManaWG app repository (GitHub)', 'https://github.com/Abuarchiv/manawg'],
 			[
 				'MCP specification: authorization',
-				'https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization',
+				'https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization',
 			],
 		],
 		sections: [
@@ -32,7 +32,7 @@ export const AI_ASSISTANT_EN: Record<string, Topic> = {
 			],
 			[
 				'What it cannot do',
-				'The assistant cannot delete a flat, change your account or sign-in, or move money. ManaWG never moves money, and settling up only records what you paid each other.\nThe hosted server leaves out all 22 destructive tools: deleting expenses, posts or items, changing flat or member settings, sending reminders, committing or undoing imports, emailing or revoking invites and rotating or revoking the calendar feed. Read tools are marked read-only, so clients can ask before every other call.',
+				'The assistant cannot delete a flat, change your account or sign-in, or move money. ManaWG never moves money, and settling up only records what you paid each other.\nBefore 21 actions the server asks you to confirm in your assistant: deleting or undoing entries, revoking access, moving someone out, and anything that sends reminders, invites or push notifications to others. If your client cannot ask, these actions are left to the app. A client set to approve every call on its own also approves these. Read tools are marked read-only, so clients can ask before every other call.',
 			],
 			[
 				'How to connect an assistant',
@@ -40,7 +40,7 @@ export const AI_ASSISTANT_EN: Record<string, Topic> = {
 			],
 			[
 				'Sign-in and consent',
-				'The server uses OAuth 2.1, as the MCP authorization specification describes it. The client registers and starts the sign-in, the app shows a consent page, and only when you allow does the client receive an access token. Sign-in runs through Supabase Auth, which also handles the app’s own sign-in.\nThe MCP server stores nothing. It checks each token and forwards the request to the app, which applies the same membership checks as for your phone. Money is in integer cents, every write carries a key so a retried request is never booked twice, and errors come back as a code from a fixed list.',
+				'The server uses OAuth 2.1, as the MCP authorization specification describes it. The client registers and starts the sign-in, the app shows a consent page, and only when you allow does the client receive an access token. Sign-in runs through Supabase Auth, which also handles the app’s own sign-in.\nThe MCP server stores nothing. It checks each token and forwards the request to the app, which applies the same membership checks as for your phone. Money is in integer cents, a write is retried only where the app recognises the repeat, so nothing is booked twice, and errors come back as a code from a fixed list.',
 			],
 			[
 				'Staying in control',
@@ -48,7 +48,7 @@ export const AI_ASSISTANT_EN: Record<string, Topic> = {
 			],
 			[
 				'Self-hosting and source code',
-				'The MCP server is open source under Apache-2.0, in the Abuarchiv/manawg-mcp repository on GitHub. If you run ManaWG yourself, you can run it locally over stdio, behind an API key over HTTP, or as your own OAuth server in front of your instance, also with Docker (ghcr.io/abuarchiv/manawg-mcp). The app itself is covered on [Open-source flat-share app](/open-source-flat-share-app). There are 87 tools, 13 resources and 4 prompts (daily brief, shopping run, payment reminder and settlement plan); the full list is in the sources.',
+				'The MCP server is open source under Apache-2.0, in the Abuarchiv/manawg-mcp repository on GitHub. If you run ManaWG yourself, you can run it locally over stdio, behind an API key over HTTP, or as your own OAuth server in front of your instance, also with Docker (ghcr.io/abuarchiv/manawg-mcp). The app itself is covered on [Open-source flat-share app](/open-source-flat-share-app). There are 90 tools, 3 resources and 4 prompts (daily brief, shopping run, payment reminder and settlement plan); the full list is in the sources.',
 			],
 		],
 		tables: [
@@ -85,7 +85,7 @@ export const AI_ASSISTANT_EN: Record<string, Topic> = {
 			],
 			[
 				'Can the assistant delete something or transfer money?',
-				'No. The hosted server leaves out all destructive tools, and ManaWG never moves money. The assistant cannot delete a flat or change your account.',
+				'It can delete single entries, but only after you confirm. It cannot transfer money, because ManaWG never moves money. The assistant cannot delete a flat or change your account.',
 			],
 			[
 				'How do I disconnect an assistant?',
