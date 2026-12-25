@@ -20,15 +20,9 @@ test('German topics name only mail kinds, labels and pages the app has', () => {
 	}
 });
 
-test('German fixed-cost intervals use the app labels', () => {
-	const money = source(de, 'guides-money.ts');
-	assert.ok(money.includes('„Quartal“'));
-	assert.ok(money.includes('„Jahr“'));
-});
-
-test('English fixed-cost intervals use the app labels', () => {
-	const money = source(en, 'guides-money.ts');
-	assert.ok(!/interval “(Quarter|Year)”/.test(money));
-	assert.ok(money.includes('“3 months”'));
-	assert.ok(money.includes('“12 months”'));
+test('Fixed-cost rhythms use the app labels', () => {
+	const german = source(de, 'guides-money.ts');
+	assert.ok(german.includes('„Alle 3 Monate“') && german.includes('„Jedes Jahr“'));
+	const english = source(en, 'guides-money.ts');
+	assert.ok(english.includes('“Every 3 months”') && english.includes('“Every year”'));
 });

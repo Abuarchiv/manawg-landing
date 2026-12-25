@@ -206,7 +206,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Entering time away',
-				'Holiday, internship, a visit home: members enter their dates with a reason. Anyone who is away is skipped at the next assignment, and the app says how many people were left out for that reason. Tasks that are already assigned are not redistributed. The app marks them as away, and someone else can take them with “I’ll take it”. As soon as the period ends, the person counts as present again.',
+				'Holiday, internship, a visit home: members enter their dates with a reason. Anyone who is away is skipped at the next assignment, and the app says how many people were left out for that reason. Tasks that are already assigned are not redistributed. The app marks them as away, and someone else can take them with “I’ll do it”. As soon as the period ends, the person counts as present again.',
 			],
 			[
 				'Reminders on your phone',

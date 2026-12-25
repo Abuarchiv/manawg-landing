@@ -57,7 +57,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Daten und Abrechnung mitnehmen',
-				'Jedes Mitglied kann die Daten der WG in den Einstellungen unter Daten herunterladen: komplett als JSON oder einzelne Bereiche als CSV, zum Beispiel Ausgaben, Fixkosten, Einkauf, Putzplan, Vorräte, Termine, Pinnwand oder Chat. Die Monatsabrechnung blättert ihr Monat für Monat durch und druckt sie über „Als PDF“ oder speichert sie als PDF.',
+				'Jedes Mitglied kann die Daten der WG in den Einstellungen unter Daten herunterladen: komplett als JSON oder einzelne Bereiche als CSV, zum Beispiel Ausgaben, Fixkosten, Einkauf, Putzplan, Vorräte, Termine, Pinnwand oder Chat. Die Monatsabrechnung blättert ihr Monat für Monat durch und druckt sie über „Als PDF sichern“ oder speichert sie als PDF.',
 			],
 		],
 		tables: [
@@ -128,7 +128,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Kann ich unsere WG-Daten exportieren?',
-				'Ja. Jedes Mitglied lädt die Daten der WG in den Einstellungen unter Daten herunter, komplett als JSON oder einzelne Bereiche als CSV, etwa Ausgaben, Fixkosten, Einkauf oder Putzplan. Die Monatsabrechnung lässt sich über „Als PDF“ drucken oder als PDF speichern.',
+				'Ja. Jedes Mitglied lädt die Daten der WG in den Einstellungen unter Daten herunter, komplett als JSON oder einzelne Bereiche als CSV, etwa Ausgaben, Fixkosten, Einkauf oder Putzplan. Die Monatsabrechnung lässt sich über „Als PDF sichern“ drucken oder als PDF speichern.',
 			],
 			[
 				'Ist ManaWG eine App für die Zimmersuche?',
@@ -161,7 +161,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Abwesenheit eintragen',
-				'Urlaub, Praktikum, Heimatbesuch: Mitglieder tragen Zeiträume mit Grund ein. Wer abwesend ist, wird bei der nächsten Zuweisung übergangen, und die App nennt, wie viele Personen deshalb ausgelassen werden. Schon zugewiesene Aufgaben verteilt die App nicht um. Sie markiert sie als abwesend, und jemand anderes kann sie mit „Ich übernehme“ übernehmen. Sobald der Zeitraum endet, gilt die Person nicht mehr als abwesend.',
+				'Urlaub, Praktikum, Heimatbesuch: Mitglieder tragen Zeiträume mit Grund ein. Wer abwesend ist, wird bei der nächsten Zuweisung übergangen, und die App nennt, wie viele Personen deshalb ausgelassen werden. Schon zugewiesene Aufgaben verteilt die App nicht um. Sie markiert sie als abwesend, und jemand anderes kann sie mit „Übernehmen“ übernehmen. Sobald der Zeitraum endet, gilt die Person nicht mehr als abwesend.',
 			],
 			[
 				'Erinnerung aufs Handy',
@@ -1009,7 +1009,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Kann ich unsere WG-Daten exportieren?',
-				'Ja. Jedes Mitglied lädt die Daten der WG in den Einstellungen unter Daten herunter, komplett als JSON oder einzelne Bereiche als CSV, etwa Ausgaben, Fixkosten, Einkauf oder Putzplan. Die Monatsabrechnung lässt sich über „Als PDF“ drucken oder als PDF speichern.',
+				'Ja. Jedes Mitglied lädt die Daten der WG in den Einstellungen unter Daten herunter, komplett als JSON oder einzelne Bereiche als CSV, etwa Ausgaben, Fixkosten, Einkauf oder Putzplan. Die Monatsabrechnung lässt sich über „Als PDF sichern“ drucken oder als PDF speichern.',
 			],
 			[
 				'Wie erinnere ich Mitbewohner ans Bezahlen?',

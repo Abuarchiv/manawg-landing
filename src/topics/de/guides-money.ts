@@ -118,7 +118,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Ergebnis in ManaWG übernehmen',
-				'Legt die Miete in der [WG-Kasse](/wg-kasse) als Fixkosten an: Betrag eintragen, Intervall ein Monat, bei „Bezahlt von“ die Person, die an den Vermieter überweist. Unter „Beteiligte & Aufteilung“ wählt ihr „Manuell“ und tragt für jede Person den Betrag aus dem Rechner ein. ManaWG zeigt an, ob die Anteile zusammen die Miete ergeben. Eine Aufteilung in Prozent gibt es nicht, ihr tragt Eurobeträge ein. Danach bucht die App die Miete jeden Monat automatisch als Ausgabe.',
+				'Legt die Miete in der [WG-Kasse](/wg-kasse) als Fixkosten an: Betrag eintragen, Rhythmus „Jeden Monat“, bei „Bezahlt von“ die Person, die an den Vermieter überweist. Unter „Aufteilung“ wählt ihr „Manuell“ und tragt für jede Person den Betrag aus dem Rechner ein. ManaWG zeigt an, ob die Anteile zusammen die Miete ergeben. Eine Aufteilung in Prozent gibt es nicht, ihr tragt Eurobeträge ein. Danach bucht die App die Miete jeden Monat automatisch als Ausgabe.',
 			],
 		],
 		tables: [
@@ -274,7 +274,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'In ManaWG als Fixkosten',
-				`Legt den Beitrag in der [WG-Kasse](/wg-kasse) als Fixkosten an: Betrag ${euro(LICENCE_FEE_QUARTER_CENT)}, Intervall „Quartal“, bei „Bezahlt von“ die zahlende Person und die Aufteilung „Gleichmäßig“ auf alle, die sich beteiligen. Als erste Fälligkeit nehmt ihr den nächsten Abbuchungstermin. ManaWG bucht den Beitrag dann alle drei Monate automatisch als Ausgabe, und die Anteile fließen in den Saldo ein. Zahlt ihr jährlich, wählt ihr als Intervall „Jahr“ und tragt den Jahresbetrag ein.`,
+				`Legt den Beitrag in der [WG-Kasse](/wg-kasse) als Fixkosten an: Betrag ${euro(LICENCE_FEE_QUARTER_CENT)}, Rhythmus „Alle 3 Monate“, bei „Bezahlt von“ die zahlende Person und die Aufteilung „Gleichmäßig“ auf alle, die sich beteiligen. Als erste Fälligkeit nehmt ihr den nächsten Abbuchungstermin. ManaWG bucht den Beitrag dann alle drei Monate automatisch als Ausgabe, und die Anteile fließen in den Saldo ein. Zahlt ihr jährlich, wählt ihr als Rhythmus „Jedes Jahr“ und tragt den Jahresbetrag ein.`,
 			],
 		],
 		tables: [
@@ -581,7 +581,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Ergebnis in ManaWG eintragen',
-				'ManaWG teilt Kosten nicht nach Tagen. Legt die Ausgabe in der [WG-Kasse](/wg-kasse) an, wählt unter „Beteiligte & Aufteilung“ „Manuell“ und tragt für jede Person den Betrag aus dem Rechner ein. ManaWG zeigt an, ob die Anteile zusammen die Ausgabe ergeben. ManaWG überweist nichts selbst: Ihr zahlt per Bank, bar oder wie ihr wollt und markiert den Ausgleich als bezahlt.',
+				'ManaWG teilt Kosten nicht nach Tagen. Legt die Ausgabe in der [WG-Kasse](/wg-kasse) an, wählt unter „Aufteilung“ „Manuell“ und tragt für jede Person den Betrag aus dem Rechner ein. ManaWG zeigt an, ob die Anteile zusammen die Ausgabe ergeben. ManaWG überweist nichts selbst: Ihr zahlt per Bank, bar oder wie ihr wollt und markiert den Ausgleich als bezahlt.',
 			],
 			[
 				'Open Source',

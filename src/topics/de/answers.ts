@@ -171,7 +171,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 			],
 			[
 				'Urlaub, Erinnerung und Grenzen',
-				'Wer abwesend ist, wird bei der nächsten Zuweisung übergangen. Aufgaben, die schon bei dieser Person liegen, bleiben dort und sind als abwesend markiert; jemand anderes kann sie mit „Ich übernehme“ übernehmen. Erinnerungen kommen per Push, jedes Mitglied schaltet den Bereich Putzplan einzeln ab. Eine WG fasst bis zu 20 aktive Mitglieder, Termine folgen der Berliner Zeit. Wie ihr Urlaube in der WG insgesamt regelt, steht unter [Abwesenheit und Urlaub](/wg-abwesenheit-urlaub).',
+				'Wer abwesend ist, wird bei der nächsten Zuweisung übergangen. Aufgaben, die schon bei dieser Person liegen, bleiben dort und sind als abwesend markiert; jemand anderes kann sie mit „Übernehmen“ übernehmen. Erinnerungen kommen per Push, jedes Mitglied schaltet den Bereich Putzplan einzeln ab. Eine WG fasst bis zu 20 aktive Mitglieder, Termine folgen der Berliner Zeit. Wie ihr Urlaube in der WG insgesamt regelt, steht unter [Abwesenheit und Urlaub](/wg-abwesenheit-urlaub).',
 			],
 			[
 				'Wann eine Vorlage reicht',
@@ -189,7 +189,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 			],
 			[
 				'Was passiert, wenn jemand im Urlaub ist?',
-				'Die Person trägt den Zeitraum als Abwesenheit ein und wird bei der nächsten Zuweisung übersprungen. Schon zugewiesene Aufgaben bleiben bei ihr, andere können sie mit „Ich übernehme“ übernehmen.',
+				'Die Person trägt den Zeitraum als Abwesenheit ein und wird bei der nächsten Zuweisung übersprungen. Schon zugewiesene Aufgaben bleiben bei ihr, andere können sie mit „Übernehmen“ übernehmen.',
 			],
 			[
 				'Müssen alle Mitbewohner eine App installieren?',
