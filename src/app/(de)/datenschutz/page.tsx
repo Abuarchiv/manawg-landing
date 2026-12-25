@@ -15,7 +15,7 @@ export default function PrivacyPage() {
 			locale="de"
 			page="privacy"
 			title="Datenschutzerklärung"
-			intro={<p className="text-sm text-(--text) mb-8">Stand: 21. Dezember 2026</p>}
+			intro={<p className="text-sm text-(--text) mb-8">Stand: 25. Dezember 2026</p>}
 		>
 			{/* 1. Controller */}
 			<section>
@@ -289,27 +289,27 @@ export default function PrivacyPage() {
 						<strong>Empfänger und Auftragsverarbeiter:</strong> PostHog Inc. verarbeitet die Daten
 						über PostHog Cloud EU in Frankfurt (eu.i.posthog.com). Die App sendet nur Seitenaufrufe
 						und die Ereignisse wg_created, wg_joined, signup_submitted, signup_confirmed,
-						login_completed, invite_opened, invite_join_failed, first_expense_created,
-						invite_card_shown, invite_card_shared, solo_invite_shared, invite_card_dismissed,
-						invite_step_shown, invite_step_shared, invite_step_skipped, signup_started,
-						first_chore_completed und first_shopping_item_added, die Website nur Seitenaufrufe und
-						die Ereignisse app_link_clicked und demo_link_clicked. Diese Ereignisse beschreiben
-						einen Schritt (etwa eine Registrierung, eine Anmeldung, das Öffnen eines Einladungslinks
-						oder die erste in der App sichtbare Ausgabe einer WG) und tragen keine Angaben zur
-						Person. Zusätzliche Eigenschaften sind bei invite_join_failed der Fehlercode der API
-						(etwa invite_expired), der aus Kleinbuchstaben, Ziffern und Unterstrichen besteht; sonst
-						wird other gesendet; bei invite_card_shared und solo_invite_shared die Eigenschaft
-						method mit share oder copy und bei invite_step_shared die Eigenschaft method mit share,
-						copy oder whatsapp. Andere Ereignisse und zusätzliche Angaben, die App-Funktionen
-						übergeben, werden vor dem Senden entfernt. Mitgesendet werden außerdem eine
-						Ereigniskennung (UUID), der Zeitpunkt, die Projektkennung, eine technische
-						Zuordnungskennung, der Hostname, der Seitenpfad und die Browserkennung. In der App
-						ersetzen Platzhalter die WG-Codes und Einladungstokens im Seitenpfad. Die Website sendet
-						zusätzlich die Domain der verweisenden Seite (etwa www.google.com), nie deren
-						vollständige Adresse, und bei app_link_clicked und demo_link_clicked die feste Kennung
-						des Knopfs (etwa hero_create). Enthält die aufgerufene Adresse die Angaben utm_source,
-						utm_medium oder ref (etwa aus einem Verzeichniseintrag oder einem geteilten Link),
-						sendet die Website deren Wert mit, aber nur, wenn er aus höchstens 40 Buchstaben,
+						login_completed, invite_opened, invite_join_clicked, invite_join_failed,
+						first_expense_created, invite_card_shown, invite_card_shared, solo_invite_shared,
+						invite_card_dismissed, invite_step_shown, invite_step_shared, invite_step_skipped,
+						signup_started, first_chore_completed und first_shopping_item_added, die Website nur
+						Seitenaufrufe und die Ereignisse app_link_clicked und demo_link_clicked. Diese
+						Ereignisse beschreiben einen Schritt (etwa eine Registrierung, eine Anmeldung, das
+						Öffnen eines Einladungslinks oder die erste in der App sichtbare Ausgabe einer WG) und
+						tragen keine Angaben zur Person. Zusätzliche Eigenschaften sind bei invite_join_failed
+						der Fehlercode der API (etwa invite_expired), der aus Kleinbuchstaben, Ziffern und
+						Unterstrichen besteht; sonst wird other gesendet; bei solo_invite_shared die Eigenschaft
+						method mit share oder copy und bei invite_card_shared und invite_step_shared die
+						Eigenschaft method mit share, copy oder whatsapp. Andere Ereignisse und zusätzliche
+						Angaben, die App-Funktionen übergeben, werden vor dem Senden entfernt. Mitgesendet
+						werden außerdem eine Ereigniskennung (UUID), der Zeitpunkt, die Projektkennung, eine
+						technische Zuordnungskennung, der Hostname, der Seitenpfad und die Browserkennung. In
+						der App ersetzen Platzhalter die WG-Codes und Einladungstokens im Seitenpfad. Die
+						Website sendet zusätzlich die Domain der verweisenden Seite (etwa www.google.com), nie
+						deren vollständige Adresse, und bei app_link_clicked und demo_link_clicked die feste
+						Kennung des Knopfs (etwa hero_create). Enthält die aufgerufene Adresse die Angaben
+						utm_source, utm_medium oder ref (etwa aus einem Verzeichniseintrag oder einem geteilten
+						Link), sendet die Website deren Wert mit, aber nur, wenn er aus höchstens 40 Buchstaben,
 						Ziffern, Punkten, Bindestrichen oder Unterstrichen besteht; andere Werte werden
 						verworfen. Gemeint sind nur von ManaWG selbst vergebene Kampagnenkennungen (etwa der
 						Name eines Verzeichnisses), keine persönlichen Angaben. Im Browser werden diese Angaben
@@ -430,10 +430,11 @@ export default function PrivacyPage() {
 					<li>
 						<strong>Resend, Inc.</strong> (USA): versendet im Produktivbetrieb die von Supabase Auth
 						ausgelösten Bestätigungs-E-Mails, Anmeldecodes und E-Mails zum Zurücksetzen des
-						Passworts sowie die eigenen E-Mails der App (Einladungen, Zahlungserinnerungen,
-						Monatsabrechnung). Absender ist noreply@manawg.com (siehe Abschnitt 4a). Die
-						Übermittlung stützt sich auf EU-Standardvertragsklauseln oder das EU-US Data Privacy
-						Framework.
+						Passworts sowie die eigenen E-Mails der App (Einladungen, Willkommens- und
+						Einrichtungshinweise, die Nachricht über neue Mitbewohner, Zahlungserinnerungen,
+						Monatsabrechnung, Nachrichten zu Auszug und Kontolöschung). Absender ist
+						noreply@manawg.com (siehe Abschnitt 4a). Die Übermittlung stützt sich auf
+						EU-Standardvertragsklauseln oder das EU-US Data Privacy Framework.
 					</li>
 					<li>
 						<strong>Oracle (Oracle Corporation, Oracle Deutschland)</strong>: hostet seit November

@@ -10,14 +10,15 @@ const pages = {
 const text = (file: string) => readFileSync(file, 'utf8').replace(/\s+/g, ' ');
 
 test('both privacy texts show the same last-updated date', () => {
-	assert.match(text(pages['de/datenschutz']), /Stand: 21\. Dezember 2026/);
-	assert.match(text(pages['en/privacy']), /Last updated: 21 December 2026/);
+	assert.match(text(pages['de/datenschutz']), /Stand: 25\. Dezember 2026/);
+	assert.match(text(pages['en/privacy']), /Last updated: 25 December 2026/);
 });
 
 test('both privacy texts list invite analytics and share methods', () => {
 	for (const [name, file] of Object.entries(pages)) {
 		const body = text(file).match(/4f\..*?<\/section>/)?.[0] ?? '';
 		for (const event of [
+			'invite_join_clicked',
 			'invite_card_shown',
 			'invite_card_shared',
 			'solo_invite_shared',
@@ -30,7 +31,11 @@ test('both privacy texts list invite analytics and share methods', () => {
 			'first_shopping_item_added',
 		])
 			assert.ok(body.includes(event), `${name}: ${event}`);
-		assert.match(body, /invite_card_shared.{0,100}method.{0,100}share.{0,20}copy/, name);
+		assert.match(
+			body,
+			/invite_card_shared.{0,100}method.{0,100}share.{0,20}copy.{0,20}whatsapp/,
+			name,
+		);
 		assert.match(body, /solo_invite_shared.{0,100}method.{0,100}share.{0,20}copy/, name);
 		assert.match(
 			body,

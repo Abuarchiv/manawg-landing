@@ -17,7 +17,7 @@ export default function PrivacyPage() {
 			page="privacy"
 			title="Privacy policy"
 			intro=<p className="text-sm text-(--text) mb-8">
-				Last updated: 21 December 2026. This is a convenience translation. Only the{' '}
+				Last updated: 25 December 2026. This is a convenience translation. Only the{' '}
 				<a href="/datenschutz" hrefLang="de" lang="de" className={TEXT_LINK}>
 					German version
 				</a>{' '}
@@ -281,16 +281,16 @@ export default function PrivacyPage() {
 						<strong>Recipients and processors:</strong> PostHog Inc. processes the data via PostHog
 						Cloud EU in Frankfurt (eu.i.posthog.com). The app sends only page views and the events
 						wg_created, wg_joined, signup_submitted, signup_confirmed, login_completed,
-						invite_opened, invite_join_failed, first_expense_created, invite_card_shown,
-						invite_card_shared, solo_invite_shared, invite_card_dismissed, invite_step_shown,
-						invite_step_shared, invite_step_skipped, signup_started, first_chore_completed and
-						first_shopping_item_added; the website sends only page views and the events
-						app_link_clicked and demo_link_clicked. These events describe a step (for example a
-						sign-up, a sign-in, opening an invitation link or the first expense of a flat that the
-						app shows) and carry no details about the person. Additional properties are, for
-						invite_join_failed, the API error code (for example invite_expired), which consists of
-						lowercase letters, digits and underscores; otherwise other is sent; for
-						invite_card_shared and solo_invite_shared, method is share or copy; and for
+						invite_opened, invite_join_clicked, invite_join_failed, first_expense_created,
+						invite_card_shown, invite_card_shared, solo_invite_shared, invite_card_dismissed,
+						invite_step_shown, invite_step_shared, invite_step_skipped, signup_started,
+						first_chore_completed and first_shopping_item_added; the website sends only page views
+						and the events app_link_clicked and demo_link_clicked. These events describe a step (for
+						example a sign-up, a sign-in, opening an invitation link or the first expense of a flat
+						that the app shows) and carry no details about the person. Additional properties are,
+						for invite_join_failed, the API error code (for example invite_expired), which consists
+						of lowercase letters, digits and underscores; otherwise other is sent; for
+						solo_invite_shared, method is share or copy; and for invite_card_shared and
 						invite_step_shared, method is share, copy or whatsapp. Other events, and extra details
 						passed on by app features, are removed before sending. Also sent are an event identifier
 						(UUID), the time, the project identifier, a technical assignment identifier, the
@@ -418,9 +418,10 @@ export default function PrivacyPage() {
 					<li>
 						<strong>Resend, Inc.</strong> (USA): in production, sends the confirmation, sign-in code
 						and password-reset emails triggered by Supabase Auth and the app’s own emails
-						(invitations, payment reminders, the monthly statement). The sender is
-						noreply@manawg.com (see section 4a). The transfer relies on EU standard contractual
-						clauses or the EU-US Data Privacy Framework.
+						(invitations, welcome and set-up notes, the message about a new flatmate, payment
+						reminders, the monthly statement, messages about moving out and deleting an account).
+						The sender is noreply@manawg.com (see section 4a). The transfer relies on EU standard
+						contractual clauses or the EU-US Data Privacy Framework.
 					</li>
 					<li>
 						<strong>Oracle (Oracle Corporation, Oracle Deutschland)</strong>: has hosted the
