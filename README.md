@@ -23,7 +23,7 @@
   <a href="https://manawg.com/en"><img src=".github/readme/home.jpg" alt="Home page: the title The free app for shared flats and the button Create a flat, between green line engravings of a house, a winged horse, a ship and a procession on white"></a>
 </p>
 <p align="center">
-  <img src=".github/readme/column.jpg" alt="The noticeboard of the app: a note comes off the screen of a phone in front of the engraved column of the home page">
+  <img src=".github/readme/column.jpg" alt="The cleaning rota of the app on a phone in front of the engraved column of the home page">
 </p>
 
 The home page sets plain words beside green line engravings. It says how ManaWG works, shows six parts
