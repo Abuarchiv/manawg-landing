@@ -39,7 +39,7 @@ export const UI_EN: TopicUi = {
 		compare: ['Best flat-share app', '/en/best-flat-share-app'],
 		features: ['Flat-share app', '/en/flat-share-app'],
 	},
-	ogSubtitle: 'Free flat-share app, manawg.com',
+	screenAlt: 'The ManaWG app on a phone, with sample data',
 	ogFallback: 'The app for everyday flat life',
 	guideIndex: {
 		title: 'Shared flat guides for Germany: money, rota, moving | ManaWG',

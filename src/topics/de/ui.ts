@@ -37,7 +37,7 @@ export const UI_DE: TopicUi = {
 		compare: ['Beste WG-App', '/beste-wg-app'],
 		features: ['WG-App', '/wg-app'],
 	},
-	ogSubtitle: 'Kostenlose WG-App, manawg.com',
+	screenAlt: 'Die App ManaWG auf einem Handy, mit Beispieldaten',
 	ogFallback: 'Die App für den WG-Alltag',
 	guideIndex: {
 		title: 'WG-Ratgeber: Geld, Putzplan, Regeln, Einzug, Auszug | ManaWG',

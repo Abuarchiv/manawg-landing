@@ -39,11 +39,19 @@ const SECOND: Partial<Record<Plate, Plate>> = {
 	ship: 'house',
 	messenger: 'pegasus',
 };
-export function Interlude({ after }: { after: Plate }) {
-	const name = SECOND[after] ?? 'banquet';
+/** The screen of the app a page is about (German slug); it stands in front of that plate. */
+const SCREENS: Record<string, string> = {
+	'wg-app': 'home',
+	putzplan: 'chores',
+	'wg-kasse': 'expenses',
+	einkaufsliste: 'shopping',
+};
+export function Interlude({ slug, locale }: { slug: string; locale: FullLocale }) {
+	const name = SECOND[artOf(slug)] ?? 'banquet';
 	const [w, h] = PLATES[name];
+	const screen = SCREENS[slug];
 	return (
-		<div className="no-print pointer-events-none overflow-x-clip my-4 md:my-8 max-md:-mx-5">
+		<div className="no-print pointer-events-none overflow-x-clip my-4 md:my-8 max-md:-mx-5 grid *:col-start-1 *:row-start-1 items-end">
 			<img
 				src={plate(name, '-s')}
 				srcSet={plateSrcSet(name)}
@@ -54,6 +62,16 @@ export function Interlude({ after }: { after: Plate }) {
 				loading="lazy"
 				className="block h-auto max-w-none w-[116vw] -ml-[8vw] md:w-[min(76vw,1120px)] md:mx-auto"
 			/>
+			{screen && (
+				<img
+					src={`/show/topic-${screen}-${locale}.avif`}
+					alt={ui(locale).screenAlt}
+					width={640}
+					height={1385}
+					loading="lazy"
+					className="relative mx-auto mb-[7%] block h-auto w-[min(62vw,300px)] rounded-[44px] border-[9px] border-solid border-[#0b0c0c]"
+				/>
+			)}
 		</div>
 	);
 }
@@ -127,10 +145,10 @@ function TopicHeader({ locale }: { locale: FullLocale }) {
 				href={localiseHref(locale, '/')}
 				prefetch={false}
 				aria-label={t.homeLabel}
-				className="inline-flex items-center gap-3 min-h-[44px] no-underline"
+				className="inline-flex items-center gap-2.5 min-h-[44px] no-underline"
 			>
 				<span className="mark h-5" />
-				<span className="text-[16px] font-semibold tracking-[-0.02em] text-(--ink)">ManaWG</span>
+				<span className="wordmark text-[17px] text-(--ink)">ManaWG</span>
 			</Link>
 			<a href={appUrl('/')} data-cta="topic_header_open" className="btn btn--small">
 				{t.openApp}
