@@ -1,6 +1,8 @@
 export interface Topic {
 	/** Short link text for cross references. */
 	link: string;
+	/** Optional page-specific label for the tracked create-flat CTA. */
+	createCtaLabel?: string;
 	title: string;
 	description: string;
 	h1: string;
