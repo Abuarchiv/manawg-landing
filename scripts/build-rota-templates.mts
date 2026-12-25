@@ -5,16 +5,18 @@
  *
  * Run: pnpm templates   (the generated files are committed; run it again after changing the rotation)
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import fontkit from '@pdf-lib/fontkit';
 import { zipSync } from 'fflate';
-import { PDFDocument, type PDFFont, type PDFPage, rgb, StandardFonts } from 'pdf-lib';
+import { PDFDocument, type PDFFont, type PDFPage, rgb } from 'pdf-lib';
 import { cleaningRota } from '../src/topics/cleaning-rota.ts';
 import { ROTA_TEMPLATES as ROTA_DE } from '../src/topics/de/guides-home.ts';
 import { ROTA_TEMPLATES as ROTA_EN } from '../src/topics/en/guides-home.ts';
 
-const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'vorlagen');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = join(ROOT, 'public', 'vorlagen');
 const PEOPLE = [2, 3, 4, 5] as const;
 // Fixed dates keep the files byte-identical between runs, so a rebuild shows up as a real diff.
 const FIXED_DATE = new Date('2026-11-08T12:00:00Z');
@@ -27,7 +29,7 @@ const COPY = {
 		weekLabel: 'Woche',
 		dateLabel: 'ab (Datum)',
 		sheet: 'Putzplan',
-		title: (n: number) => `WG-Putzplan für ${n} Personen`,
+		title: (n: number) => `WG-Putzplan für ${n}\u00a0Personen`,
 		lead: (cycle: number) =>
 			`Jede Woche rückt jede Person eine Aufgabe weiter. Nach ${cycle} Wochen beginnt der Plan von vorn.`,
 		who: 'Wer ist wer?',
@@ -35,7 +37,7 @@ const COPY = {
 		swap: 'Wer in einer Woche nicht kann, tauscht Aufgabe gegen Aufgabe mit einer Person und sagt es vorher in der WG. Das Kästchen in jedem Feld ist zum Abhaken.',
 		footer: 'Vorlage von ManaWG · manawg.com/putzplan-vorlage · kostenlos, ohne Konto',
 		xlsxHelp: [
-			'Tragt in die gelben Felder eure Namen ein, der Plan übernimmt sie.',
+			'Tragt in die grünen Felder eure Namen ein, der Plan übernimmt sie.',
 			(letters: string) =>
 				`Ohne Namen zeigt er die Buchstaben ${letters}. Das Datum jeder Woche tragt ihr selbst ein.`,
 		],
@@ -57,7 +59,7 @@ const COPY = {
 		weekLabel: 'Week',
 		dateLabel: 'from (date)',
 		sheet: 'Cleaning rota',
-		title: (n: number) => `Flat cleaning rota for ${n} people`,
+		title: (n: number) => `Flat cleaning rota for ${n}\u00a0people`,
 		lead: (cycle: number) =>
 			`Every week each person moves on by one task. After ${cycle} weeks the plan starts again from the top.`,
 		who: 'Who is who?',
@@ -65,7 +67,7 @@ const COPY = {
 		swap: 'Whoever cannot do their task in a given week swaps task for task with another person and says so in the flat beforehand. The box in each cell is for ticking it off.',
 		footer: 'Template by ManaWG · manawg.com/en/cleaning-rota-template · free, no account',
 		xlsxHelp: [
-			'Enter your names in the yellow cells and the plan picks them up.',
+			'Enter your names in the green cells and the plan picks them up.',
 			(letters: string) =>
 				`Without names it shows the letters ${letters}. You fill in the date of each week yourself.`,
 		],
@@ -110,11 +112,17 @@ function planFor(lang: Lang, people: (typeof PEOPLE)[number]): Plan {
 
 const A4: [number, number] = [595.28, 841.89];
 const MARGIN = 42;
-const INK = rgb(0.07, 0.07, 0.07);
-const MUTED = rgb(0.36, 0.36, 0.36);
+const TEXT = rgb(0.04, 0.04, 0.04);
 const RULE = rgb(0.7, 0.7, 0.7);
-const SHADE = rgb(0.94, 0.94, 0.94);
+/** #0a6938, the ink of the site */
+const INK = rgb(10 / 255, 105 / 255, 56 / 255);
+const PAPER = rgb(1, 1, 1);
+const PLATE = { width: 204, height: 136 };
 
+// The plate and the mark lie ready in scripts/rota: encoding them here would give other bytes on another machine.
+const asset = (path: string) => readFileSync(join(ROOT, path));
+const mona = (weight: 400 | 600) =>
+	asset(`node_modules/@fontsource/mona-sans/files/mona-sans-latin-${weight}-normal.woff`);
 /** Greedy word wrap to a width in points. */
 function wrap(text: string, font: PDFFont, size: number, width: number): string[] {
 	const lines: string[] = [];
@@ -135,12 +143,12 @@ function paragraph(
 	text: string,
 	x: number,
 	top: number,
-	opts: { font: PDFFont; size: number; width: number; lead: number; color?: typeof INK },
+	opts: { font: PDFFont; size: number; width: number; lead: number; color?: typeof TEXT },
 ): number {
 	let y = top;
 	for (const line of wrap(text, opts.font, opts.size, opts.width)) {
 		y -= opts.lead;
-		page.drawText(line, { x, y, size: opts.size, font: opts.font, color: opts.color ?? INK });
+		page.drawText(line, { x, y, size: opts.size, font: opts.font, color: opts.color ?? TEXT });
 	}
 	return y;
 }
@@ -148,8 +156,10 @@ function paragraph(
 async function buildPdf(lang: Lang, plan: Plan): Promise<Uint8Array> {
 	const t = COPY[lang];
 	const doc = await PDFDocument.create();
-	const regular = await doc.embedFont(StandardFonts.Helvetica);
-	const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+	doc.registerFontkit(fontkit);
+	const regular = await doc.embedFont(mona(400), { subset: true });
+	const bold = await doc.embedFont(mona(600), { subset: true });
+	const serif = await doc.embedFont(asset('src/topics/newsreader.woff'), { subset: true });
 	doc.setTitle(t.title(plan.people));
 	doc.setAuthor(t.creator);
 	doc.setCreator('ManaWG');
@@ -162,27 +172,43 @@ async function buildPdf(lang: Lang, plan: Plan): Promise<Uint8Array> {
 	const [pageW, pageH] = A4;
 	const inner = pageW - 2 * MARGIN;
 
-	// Heading and lead.
-	let y = pageH - MARGIN;
-	y -= 24;
-	page.drawText(t.title(plan.people), { x: MARGIN, y, size: 24, font: bold, color: INK });
-	y = paragraph(page, t.lead(plan.people), MARGIN, y - 4, {
+	// Head like the one of the page on the site: mark, title and lead on the left, the plate on the right.
+	page.drawImage(await doc.embedJpg(asset('scripts/rota/plate.jpg')), {
+		x: pageW - MARGIN - PLATE.width + 14,
+		y: pageH - 28 - PLATE.height,
+		...PLATE,
+	});
+	let y = pageH - MARGIN - 14;
+	page.drawImage(await doc.embedPng(asset('scripts/rota/mark.png')), {
+		x: MARGIN,
+		y,
+		width: 19.2,
+		height: 16,
+	});
+	page.drawText('ManaWG', { x: MARGIN + 25, y: y + 3, size: 14, font: bold, color: INK });
+	const words = inner - PLATE.width - 4;
+	y = paragraph(page, t.title(plan.people), MARGIN, y - 16, {
+		font: serif,
+		size: 27,
+		width: words,
+		lead: 29,
+	});
+	y = paragraph(page, t.lead(plan.people), MARGIN, y - 6, {
 		font: regular,
-		size: 10.5,
-		width: inner,
-		lead: 15,
-		color: MUTED,
+		size: 10,
+		width: words,
+		lead: 14.5,
 	});
 
 	// Who is who: one write-in line per letter.
-	y -= 22;
-	page.drawText(t.who, { x: MARGIN, y, size: 10.5, font: bold, color: INK });
+	y = Math.min(y, pageH - 28 - PLATE.height) - 22;
+	page.drawText(t.who, { x: MARGIN, y, size: 10.5, font: bold, color: TEXT });
 	y -= 8;
 	const slot = inner / plan.people;
 	plan.letters.forEach((letter, i) => {
 		const x = MARGIN + i * slot;
 		const base = y - 16;
-		page.drawText(letter, { x, y: base + 2, size: 13, font: bold, color: INK });
+		page.drawText(letter, { x, y: base + 2, size: 13, font: bold, color: TEXT });
 		page.drawLine({
 			start: { x: x + 16, y: base },
 			end: { x: x + slot - 12, y: base },
@@ -210,7 +236,7 @@ async function buildPdf(lang: Lang, plan: Plan): Promise<Uint8Array> {
 		y: tableTop - headH,
 		width: inner,
 		height: headH,
-		color: SHADE,
+		color: INK,
 	});
 	const headY = (lines: number) => tableTop - headH / 2 + (lines * 11) / 2 - 8;
 	for (const [i, label] of [t.weekLabel, t.dateLabel].entries()) {
@@ -219,7 +245,7 @@ async function buildPdf(lang: Lang, plan: Plan): Promise<Uint8Array> {
 			y: headY(1),
 			size: headSize,
 			font: bold,
-			color: INK,
+			color: PAPER,
 		});
 	}
 	headLines.forEach((lines, i) => {
@@ -230,7 +256,7 @@ async function buildPdf(lang: Lang, plan: Plan): Promise<Uint8Array> {
 				y: headY(lines.length) - j * 11,
 				size: headSize,
 				font: bold,
-				color: INK,
+				color: PAPER,
 			});
 		});
 	});
@@ -250,7 +276,7 @@ async function buildPdf(lang: Lang, plan: Plan): Promise<Uint8Array> {
 			y: top - rowH / 2 - 3.5,
 			size: 10,
 			font: regular,
-			color: INK,
+			color: TEXT,
 		});
 		row.slice(1).forEach((letter, i) => {
 			const x = colX[i + 2] ?? 0;
@@ -260,61 +286,48 @@ async function buildPdf(lang: Lang, plan: Plan): Promise<Uint8Array> {
 				y: top - rowH / 2 - 5.5,
 				size: 16,
 				font: bold,
-				color: INK,
+				color: TEXT,
 			});
 			page.drawRectangle({
 				x: x + taskW - 14,
 				y: top - 14,
 				width: 7,
 				height: 7,
-				borderColor: MUTED,
+				borderColor: TEXT,
 				borderWidth: 0.7,
 			});
 		});
 	});
 	const tableBottom = bodyTop - plan.rows.length * rowH;
-	// Column rules and outer frame.
+	// Column rules.
 	for (const x of colX) {
 		page.drawLine({
-			start: { x, y: tableTop },
+			start: { x, y: bodyTop },
 			end: { x, y: tableBottom },
 			thickness: 0.5,
 			color: RULE,
 		});
 	}
-	page.drawLine({
-		start: { x: MARGIN, y: tableTop },
-		end: { x: MARGIN + inner, y: tableTop },
-		thickness: 0.5,
-		color: RULE,
-	});
-	page.drawLine({
-		start: { x: MARGIN, y: bodyTop },
-		end: { x: MARGIN + inner, y: bodyTop },
-		thickness: 0.8,
-		color: INK,
-	});
 
 	// What the tasks include.
 	y = tableBottom - 22;
-	page.drawText(t.tasks, { x: MARGIN, y, size: 10.5, font: bold, color: INK });
+	page.drawText(t.tasks, { x: MARGIN, y, size: 10.5, font: bold, color: TEXT });
 	for (const task of plan.tasks) {
 		const detail = t.describe[task];
 		if (!detail) throw new Error(`No description for task "${task}"`);
 		y -= 14;
-		page.drawText(task, { x: MARGIN, y, size: 9.5, font: bold, color: INK });
-		page.drawText(detail, { x: MARGIN + 132, y, size: 9.5, font: regular, color: MUTED });
+		page.drawText(task, { x: MARGIN, y, size: 9.5, font: bold, color: TEXT });
+		page.drawText(detail, { x: MARGIN + 132, y, size: 9.5, font: regular, color: TEXT });
 	}
 	y = paragraph(page, t.swap, MARGIN, y - 6, {
 		font: regular,
 		size: 9.5,
 		width: inner,
 		lead: 13,
-		color: MUTED,
 	});
 
 	// Footer.
-	page.drawText(t.footer, { x: MARGIN, y: MARGIN - 8, size: 8.5, font: regular, color: MUTED });
+	page.drawText(t.footer, { x: MARGIN, y: MARGIN - 8, size: 8.5, font: regular, color: TEXT });
 	if (y < MARGIN + 4) throw new Error(`PDF content overflows the page (${lang}, ${plan.people})`);
 	return doc.save();
 }
@@ -330,17 +343,18 @@ const S = { title: 1, head: 2, input: 3, cell: 4, date: 5, note: 6, bold: 7, wee
 
 const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-<fonts count="4">
+<fonts count="5">
 <font><sz val="11"/><name val="Calibri"/></font>
 <font><b/><sz val="11"/><name val="Calibri"/></font>
-<font><b/><sz val="16"/><name val="Calibri"/></font>
-<font><sz val="10"/><color rgb="FF595959"/><name val="Calibri"/></font>
+<font><sz val="20"/><name val="Georgia"/></font>
+<font><sz val="10"/><name val="Calibri"/></font>
+<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
 </fonts>
 <fills count="4">
 <fill><patternFill patternType="none"/></fill>
 <fill><patternFill patternType="gray125"/></fill>
-<fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/><bgColor indexed="64"/></patternFill></fill>
-<fill><patternFill patternType="solid"><fgColor rgb="FFF0F0F0"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFE2EFE7"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FF0A6938"/><bgColor indexed="64"/></patternFill></fill>
 </fills>
 <borders count="2">
 <border><left/><right/><top/><bottom/><diagonal/></border>
@@ -350,7 +364,7 @@ const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cellXfs count="9">
 <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
 <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
-<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
 <xf numFmtId="0" fontId="0" fillId="2" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
 <xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
 <xf numFmtId="14" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
@@ -384,7 +398,7 @@ function buildXlsx(lang: Lang, plan: Plan): Uint8Array {
 	put(2, 0, { style: S.note, text: t.xlsxHelp[0] });
 	put(3, 0, { style: S.note, text: t.xlsxHelp[1](plan.letters.join(', ')) });
 
-	// Names block: placeholder letters in A, the yellow input cells in B.
+	// Names block: placeholder letters in A, the green input cells in B.
 	const namesTop = 5;
 	put(namesTop, 0, { style: S.head, text: t.xlsxPlaceholder });
 	put(namesTop, 1, { style: S.head, text: t.xlsxNames });

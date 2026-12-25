@@ -289,7 +289,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'How the PDF and the Excel file are laid out',
-				'The PDF is an A4 sheet to put on the wall: you write the names in by hand, the rotation runs for at least eight weeks, each week has a column for the date and each cell has a box to tick off. In the Excel file you enter your names in the yellow cells and the table picks them up. You rename the tasks in the column headings and fill in the date of each week yourself. Both files use the same rotation as the tables further down.',
+				'The PDF is an A4 sheet to put on the wall: you write the names in by hand, the rotation runs for at least eight weeks, each week has a column for the date and each cell has a box to tick off. In the Excel file you enter your names in the green cells and the table picks them up. You rename the tasks in the column headings and fill in the date of each week yourself. Both files use the same rotation as the tables further down.',
 			],
 			[
 				'Template for four people',
@@ -398,7 +398,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 			],
 			[
 				'Is the cleaning rota template available as an Excel file?',
-				'Yes. For two, three, four and five people there is one Excel file (xlsx) each to download, see above. You enter your names in yellow cells, the rotation picks them up, and you fill in the date of each week yourself. There is also a CSV file that opens in Excel, Numbers and Google Sheets and holds the rotation with your names from the generator. You add extra columns such as “Done” yourself.',
+				'Yes. For two, three, four and five people there is one Excel file (xlsx) each to download, see above. You enter your names in green cells, the rotation picks them up, and you fill in the date of each week yourself. There is also a CSV file that opens in Excel, Numbers and Google Sheets and holds the rotation with your names from the generator. You add extra columns such as “Done” yourself.',
 			],
 		],
 	},
