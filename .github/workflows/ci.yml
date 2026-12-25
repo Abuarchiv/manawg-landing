@@ -17,7 +17,29 @@ jobs:
     name: Lint, typecheck, test, build and smoke test
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Reads the pull request's commits; everything else stays read-only.
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
+      # Commit authors, commit messages, the branch name and the pull request text must not match
+      # the COMMIT_POLICY_PATTERN repository variable. Dependabot pull requests are skipped.
+      - name: Commit policy
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]' && vars.COMMIT_POLICY_PATTERN != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PATTERN: ${{ vars.COMMIT_POLICY_PATTERN }}
+          PR: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.head_ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          commits=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/commits" \
+            --jq '.[].commit | "\(.author.name) <\(.author.email)>\n\(.committer.name) <\(.committer.email)>\n\(.message)"')
+          if printf 'branch: %s\n%s\n%s\n%s\n' "$BRANCH" "$TITLE" "$BODY" "$commits" | grep -Ei -- "$PATTERN"; then
+            echo '::error::Commit authors, commit messages, the branch name or the pull request text match the commit policy.'
+            exit 1
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

@@ -141,8 +141,10 @@ Machine-readable files: `/llms.txt` and `/en/llms.txt` (`public/`), `/llms-full.
   It needs Chromium once: `pnpm exec playwright install chromium`. To check a build beside a running
   dev server, set `NEXT_DIST_DIR=.next-check` for both `pnpm build` and `pnpm test:e2e`, and delete
   the folder afterwards.
-- [CI](.github/workflows/ci.yml) runs on every pull request and on `main`: audit, a check that the
-  rota templates are up to date, lint, typecheck, unit tests, build and the smoke test.
+- [CI](.github/workflows/ci.yml) runs on every pull request and on `main`: on pull requests a commit
+  policy check (commit authors, messages, branch name and pull request text against the
+  `COMMIT_POLICY_PATTERN` repository variable), then audit, a check that the rota templates are up
+  to date, lint, typecheck, unit tests, build and the smoke test.
 
 Before opening a pull request, run
 `pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e`.
