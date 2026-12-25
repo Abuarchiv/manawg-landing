@@ -144,12 +144,18 @@ function TopicHeader({ locale }: { locale: FullLocale }) {
  * phones: create a flat (app sign-up) and look at the demo first. One component for every topic, guide, calculator and comparison page. The ids in data-cta
  * are what the click telemetry sends.
  */
-export function TopicCta({ locale }: { locale: FullLocale }) {
+export function TopicCta({
+	locale,
+	createLabel,
+}: {
+	locale: FullLocale;
+	createLabel?: string | undefined;
+}) {
 	const t = ui(locale);
 	return (
 		<div className="no-print mt-8 md:mt-12 md:ml-[calc((100%+2rem)*5/12)] flex flex-wrap items-center gap-x-6 gap-y-1">
 			<a href={appUrl(SIGNUP_PATH)} data-cta="topic_create" className="btn">
-				{t.ctaTopCreate}
+				{createLabel ?? t.ctaTopCreate}
 			</a>
 			<Link
 				href={locale === 'de' ? '/demo' : '/en/demo'}

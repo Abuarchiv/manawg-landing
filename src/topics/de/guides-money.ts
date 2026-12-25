@@ -493,8 +493,9 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'wer-schuldet-wem-rechner': {
 		link: 'Wer-schuldet-wem-Rechner',
+		createCtaLabel: 'WG anlegen, alle einladen',
 		widget: { after: 'Rechner', kind: 'settle-up' },
-		updated: '2026-12-22',
+		updated: '2026-12-25',
 		published: '2026-11-06',
 		title: 'Wer schuldet wem? Rechner für WG und Freunde | ManaWG',
 		description:

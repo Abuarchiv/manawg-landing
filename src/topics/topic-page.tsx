@@ -416,7 +416,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 			{faqSchema && <JsonLd data={faqSchema} />}
 
 			<div className={`${gutter} flex-1`}>
-				<TopicCta locale={locale} />
+				<TopicCta locale={locale} createLabel={t.createCtaLabel} />
 				{t.guest && (
 					<p className={`${mono} mt-10 md:mt-16 mb-0 md:ml-[calc((100%+2rem)*5/12)] max-w-[60ch]`}>
 						Gastbeitrag von {t.guest.name} im Rahmen einer Kooperation.
@@ -534,7 +534,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					</p>
 					<div className="mt-8 lg:mt-0 lg:col-start-6 lg:col-span-6">
 						<a href={appUrl(SIGNUP_PATH)} data-cta="topic_bottom_create" className="btn btn--big">
-							{txt.ctaTopCreate}
+							{t.createCtaLabel ?? txt.ctaTopCreate}
 						</a>
 						<p className={`${mono} mt-4 mb-0`}>{txt.ctaNote}</p>
 					</div>
