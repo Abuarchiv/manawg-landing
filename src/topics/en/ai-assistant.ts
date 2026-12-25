@@ -12,7 +12,7 @@ export const AI_ASSISTANT_EN: Record<string, Topic> = {
 			'Connect ManaWG to Claude, ChatGPT or Cursor: ask what is due, book an expense, add shopping items. Through MCP and OAuth, no key to copy, disconnect any time.',
 		h1: 'Use ManaWG with an AI assistant',
 		intro:
-			'The ManaWG MCP server connects an AI assistant such as Claude, ChatGPT or Cursor to your flat. The assistant then works the way you do in the app: it reads what is due, books what you just paid, puts milk on the shopping list and says who owes whom. It is optional and stays off until you connect something. The hosted server is at https://mcp.manawg.com/mcp, you sign in with your ManaWG account, and there is no key to copy and nothing to install.',
+			'The ManaWG MCP server connects an AI assistant such as Claude, ChatGPT or Cursor to your flat. The assistant then works the way you do in the app: it reads what is due, books what you just paid, puts milk on the shopping list and tells you what you owe and who still owes you. It is optional and stays off until you connect something. The hosted server is at https://mcp.manawg.com/mcp, you sign in with your ManaWG account, and there is no key to copy and nothing to install.',
 		sources: [
 			['ManaWG MCP (GitHub)', 'https://github.com/Abuarchiv/manawg-mcp'],
 			[
@@ -28,11 +28,11 @@ export const AI_ASSISTANT_EN: Record<string, Topic> = {
 		sections: [
 			[
 				'What the assistant can do',
-				'The assistant acts as your account, in all your flats and with the same rights you have in the app. It can read everything you can see, and create and edit expenses, fixed costs, shopping items, supplies, chores, noticeboard posts, chat messages, events and absences. It also settles debts the way the app does.\nTypical requests: “What is due in the flat this week?”, “I paid €42.80 for groceries, split it between everyone except Jonas.”, “Who owes whom, and what is the smallest number of payments to settle up?”, “Put oat milk and dish soap on the shopping list.”, “I’m away from the 12th to the 19th, take me off the cleaning rota.”, “Write a friendly reminder for the open balances, but don’t send it.”',
+				'The assistant acts as your account, in all your flats and with the same rights you have in the app. It can read everything you can see, and create and edit expenses, fixed costs, shopping items, supplies, chores, noticeboard posts, chat messages, events and absences. It also settles debts the way the app does.\nTypical requests: “What is due in the flat this week?”, “I paid €42.80 for groceries, split it between everyone except Jonas.”, “What do I owe, and who still owes me?”, “Put oat milk and dish soap on the shopping list.”, “I’m away from the 12th to the 19th, take me off the cleaning rota.”, “Write a friendly reminder for the open balances, but don’t send it.”',
 			],
 			[
 				'What it cannot do',
-				'The assistant cannot delete a flat, change your account or sign-in, or move money. ManaWG never moves money, and settling up only records what you paid each other.\nBefore 21 actions the server asks you to confirm in your assistant: deleting or undoing entries, revoking access, moving someone out, and anything that sends reminders, invites or push notifications to others. If your client cannot ask, these actions are left to the app. A client set to approve every call on its own also approves these. Read tools are marked read-only, so clients can ask before every other call.',
+				'The assistant cannot delete a flat, change your account or sign-in, or move money. ManaWG never moves money, and settling up only records what you paid each other.\nBefore 21 actions the server asks you to confirm in your assistant: deleting or undoing entries, revoking access, moving someone out, emailing an invite, sending a payment or chore reminder, and announcing a shopping trip. Ordinary entries such as chat messages, expenses or shopping items notify the others as they do in the app, without asking. If your client cannot ask, these actions are left to the app. A client set to approve every call on its own also approves these. Read tools are marked read-only, so clients can ask before every other call.',
 			],
 			[
 				'How to connect an assistant',
