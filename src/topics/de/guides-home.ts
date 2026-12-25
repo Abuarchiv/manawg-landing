@@ -623,7 +623,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 		sections: [
 			[
 				'Putzplan bei Abwesenheit',
-				'Wer nicht da ist, kann nicht putzen. In den [Putzplan](/putzplan-erstellen) gehört deshalb eine Regel dafür. Üblich ist, dass Abwesende übersprungen werden und danach nicht alles nachholen müssen. Manche WGs vereinbaren, dass vor einer längeren Reise die eigene Aufgabe noch erledigt wird, damit niemand ein ungeputztes Bad übernimmt. In der [Putzplan-App von ManaWG](/putzplan) tragt ihr eine Abwesenheit mit Zeitraum ein. Beim Erledigen einer Aufgabe wird die Person dann bei der nächsten Zuweisung übergangen. Schon zugewiesene Aufgaben bleiben bei ihr, die App markiert sie als abwesend, und jemand anderes kann sie übernehmen.',
+				'Wer nicht da ist, kann nicht putzen. In den [Putzplan](/putzplan-erstellen) gehört deshalb eine Regel dafür. Üblich ist, dass Abwesende übersprungen werden und danach nicht alles nachholen müssen. Manche WGs vereinbaren, dass vor einer längeren Reise die eigene Aufgabe noch erledigt wird, damit niemand ein ungeputztes Bad übernimmt. In der [Putzplan-App von ManaWG](/putzplan) tragt ihr eine Abwesenheit mit Zeitraum ein. Beim Erledigen einer Aufgabe wird die Person dann bei der nächsten Zuweisung übergangen. Eigene Aufgaben aus dieser Zeit könnt ihr beim Eintragen gleich an Mitbewohner abgeben. Behaltet ihr sie, markiert die App euch dort als abwesend, und jemand anderes kann sie übernehmen.',
 			],
 			[
 				'Miete und Fixkosten',

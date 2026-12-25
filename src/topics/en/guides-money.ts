@@ -939,7 +939,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Before the move',
-				'Send the new person the most important [house rules](/house-rules) in writing and arrange the key handover and the Wohnungsgeberbestätigung for the Anmeldung. If your flat uses [ManaWG as its flat-share app](/flat-share-app), send an invite link. After joining, the new person sees the cleaning rota, shopping list, calendar and noticeboard, and new expenses are shared with them from then on.',
+				'Send the new person the most important [house rules](/house-rules) in writing and arrange the key handover and the Wohnungsgeberbestätigung for the Anmeldung. If your flat uses [ManaWG as its flat-share app](/flat-share-app), send an invite link. After joining, the new person sees the cleaning rota, shopping list, calendar and noticeboard, and new expenses are shared with them from then on. If they are missing from existing fixed costs, the app points it out, and once added they count from the next booking on.',
 			],
 			[
 				'Watch out for dodgy enquiries',

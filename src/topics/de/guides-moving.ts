@@ -467,7 +467,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Geld von Anfang an klären',
-				'Fragt, wer Strom, Internet und Rundfunkbeitrag führt und wie ihr euren Anteil zahlt. Der [Rundfunkbeitrag in der WG](/rundfunkbeitrag-wg) wird pro Wohnung nur einmal fällig, also nicht von jedem einzeln. Klärt, ob es eine gemeinsame [Haushaltskasse](/wg-haushaltskasse) gibt und ob bereits vorhandene Dinge wie Waschmaschine oder Küchengeräte abgelöst werden sollen. In ManaWG seht ihr nach dem Beitritt Fixkosten, Ausgaben und Salden der WG, neue Ausgaben werden ab dann mit euch geteilt. Zieht ihr mitten im Abrechnungszeitraum ein, rechnet der [Tagesgenau-Rechner](/nebenkosten-tagesgenau-rechner) euren Anteil an der laufenden Rechnung nach Tagen aus.',
+				'Fragt, wer Strom, Internet und Rundfunkbeitrag führt und wie ihr euren Anteil zahlt. Der [Rundfunkbeitrag in der WG](/rundfunkbeitrag-wg) wird pro Wohnung nur einmal fällig, also nicht von jedem einzeln. Klärt, ob es eine gemeinsame [Haushaltskasse](/wg-haushaltskasse) gibt und ob bereits vorhandene Dinge wie Waschmaschine oder Küchengeräte abgelöst werden sollen. In ManaWG seht ihr nach dem Beitritt Fixkosten, Ausgaben und Salden der WG, neue Ausgaben werden ab dann mit euch geteilt. Fehlt ihr noch bei bestehenden Fixkosten, weist die App darauf hin, und ihr zählt nach dem Dazunehmen ab der nächsten Buchung mit. Zieht ihr mitten im Abrechnungszeitraum ein, rechnet der [Tagesgenau-Rechner](/nebenkosten-tagesgenau-rechner) euren Anteil an der laufenden Rechnung nach Tagen aus.',
 			],
 			[
 				'Gewohnheiten abgleichen',

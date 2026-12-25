@@ -206,11 +206,11 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Entering time away',
-				'Holiday, internship, a visit home: members enter their dates with a reason. Anyone who is away is skipped at the next assignment. Tasks that are already assigned are not redistributed. The app marks them as away, and someone else can take them with “I’ll do it”. As soon as the period ends, the person counts as present again.',
+				'Holiday, internship, a visit home: members enter their dates with a reason. Anyone who is away is skipped at the next assignment. If tasks of your own are due in that time, the app shows after saving who would take them, and “Hand over” passes them on. Without that step they stay marked as away, and someone else can take them with “I’ll do it”. As soon as the period ends, the person counts as present again.',
 			],
 			[
 				'Reminders on your phone',
-				'Every day ManaWG sends a push notification for assigned tasks on the due day and the day after, and the day before if you choose. It arrives at most every 18 hours for each task. After that the task stays visible in the plan without further push. Each member can switch off cleaning rota notifications. The app asks for permission before sending push. Tasks without an assigned person are announced to the whole flat, also on the due day and the day after.',
+				'Every day ManaWG sends a push notification for assigned tasks on the due day and the day after, and the day before if you choose. It arrives at most every 18 hours for each task. After that the task stays visible in the plan, and flatmates can send one push a day with “Remind”. Each member can switch off cleaning rota notifications. The app asks for permission before sending push. Tasks without an assigned person are announced to the whole flat, also on the due day and the day after.',
 			],
 			[
 				'Template or app',
@@ -232,7 +232,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'What happens when someone is on holiday?',
-				'The person enters the dates as time away. At the next assignment after a task is completed, they are skipped. Tasks that were already assigned stay with them and are marked as away.',
+				'The person enters the dates as time away. At the next assignment after a task is completed, they are skipped. They can hand their own tasks due in that time to flatmates as they do so. Otherwise those stay with them and are marked as away.',
 			],
 			[
 				'Is this a chore chart app for roommates?',
@@ -356,7 +356,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 		sections: [
 			[
 				'Everyone adds to it',
-				'Anyone in the flat adds what is missing, with a quantity such as “2 packs” or “1 kg” if they like. Whoever goes shopping ticks items off, and everyone else sees the current state. ManaWG remembers who ticked an item and spots duplicates before the same item appears twice. Which purchases you plan together and which stay private is worked out with the guide [Organise flat shopping](/organise-flat-shopping).',
+				'Anyone in the flat adds what is missing, with a quantity such as “2 packs” or “1 kg” if they like. Whoever goes shopping can tell the others by push with “I am going shopping” and ticks items off in the shop. Everyone else sees the current state. ManaWG remembers who ticked an item and spots duplicates before the same item appears twice. Which purchases you plan together and which stay private is worked out with the guide [Organise flat shopping](/organise-flat-shopping).',
 			],
 			[
 				'Suggestions and tidying up',
@@ -886,7 +886,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 		sections: [
 			[
 				'Distribution by workload',
-				'When someone completes a task, ManaWG looks at who has the lowest workload at the moment and assigns it to that person. Assigned tasks count by effort and frequency, and overdue ones count more. In the app, “Next up” shows who is next. Anyone who is away enters their dates and is skipped at the next assignment. Tasks that are already assigned stay with the person. There are no points or rewards. The feature in detail is on [Cleaning rota app](/cleaning-rota).',
+				'When someone completes a task, ManaWG looks at who has the lowest workload at the moment and assigns it to that person. Assigned tasks count by effort and frequency, and overdue ones count more. In the app, “Next up” shows who is next. Anyone who is away enters their dates and is skipped at the next assignment. They can hand over their own tasks from that time as they do so. There are no points or rewards. The feature in detail is on [Cleaning rota app](/cleaning-rota).',
 			],
 			[
 				'A cleaning rota with a fixed rhythm',

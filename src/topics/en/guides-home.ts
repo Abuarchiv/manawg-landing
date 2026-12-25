@@ -635,7 +635,7 @@ export const GUIDES_EN_HOME: Record<string, Topic> = {
 		sections: [
 			[
 				'Cleaning rota while someone is away',
-				'Someone who is not there cannot clean. When you are [making a cleaning rota](/make-a-cleaning-rota), a rule for this belongs in it. The usual approach is that people who are away are skipped and do not have to catch up on everything afterwards. Some flats agree that before a long trip the person does their own task first, so nobody takes over an uncleaned bathroom. In the [ManaWG cleaning rota](/cleaning-rota) you enter time away with a date range. When a task is marked done, that person is passed over at the next assignment. Tasks already assigned stay with them, the app marks them as away, and someone else can take them over.',
+				'Someone who is not there cannot clean. When you are [making a cleaning rota](/make-a-cleaning-rota), a rule for this belongs in it. The usual approach is that people who are away are skipped and do not have to catch up on everything afterwards. Some flats agree that before a long trip the person does their own task first, so nobody takes over an uncleaned bathroom. In the [ManaWG cleaning rota](/cleaning-rota) you enter time away with a date range. When a task is marked done, that person is passed over at the next assignment. You can hand your own tasks from that time to flatmates as you enter the dates. If you keep them, the app marks you as away there, and someone else can take them over.',
 			],
 			[
 				'Rent and fixed costs',

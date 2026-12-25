@@ -161,11 +161,11 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Abwesenheit eintragen',
-				'Urlaub, Praktikum, Heimatbesuch: Mitglieder tragen Zeiträume mit Grund ein. Wer abwesend ist, wird bei der nächsten Zuweisung übergangen. Schon zugewiesene Aufgaben verteilt die App nicht um. Sie markiert sie als abwesend, und jemand anderes kann sie mit „Übernehmen“ übernehmen. Sobald der Zeitraum endet, gilt die Person nicht mehr als abwesend.',
+				'Urlaub, Praktikum, Heimatbesuch: Mitglieder tragen Zeiträume mit Grund ein. Wer abwesend ist, wird bei der nächsten Zuweisung übergangen. Werden in dieser Zeit eigene Aufgaben fällig, zeigt die App nach dem Speichern, wer sie nehmen würde, und mit „Abgeben“ gehen sie an diese Personen. Ohne diesen Schritt bleiben sie als abwesend markiert, und jemand anderes kann sie mit „Übernehmen“ übernehmen. Sobald der Zeitraum endet, gilt die Person nicht mehr als abwesend.',
 			],
 			[
 				'Erinnerung aufs Handy',
-				'Täglich schickt ManaWG eine Push-Nachricht für zugewiesene Aufgaben am Fälligkeitstag und am Tag danach, auf Wunsch auch am Tag davor. Pro Aufgabe kommt sie höchstens alle 18 Stunden. Danach bleibt die Aufgabe ohne weitere Push im Plan sichtbar. Den Kanal Putzplan schaltet jedes Mitglied einzeln ab, wenn es keine Hinweise möchte. Die App fragt vorher um Erlaubnis für Push. Aufgaben ohne zugewiesene Person kündigt ManaWG der ganzen WG an, ebenfalls am Fälligkeitstag und am Tag danach.',
+				'Täglich schickt ManaWG eine Push-Nachricht für zugewiesene Aufgaben am Fälligkeitstag und am Tag danach, auf Wunsch auch am Tag davor. Pro Aufgabe kommt sie höchstens alle 18 Stunden. Danach bleibt die Aufgabe im Plan sichtbar, und Mitbewohner können mit „Erinnern“ einmal am Tag eine Push-Nachricht schicken. Den Kanal Putzplan schaltet jedes Mitglied einzeln ab, wenn es keine Hinweise möchte. Die App fragt vorher um Erlaubnis für Push. Aufgaben ohne zugewiesene Person kündigt ManaWG der ganzen WG an, ebenfalls am Fälligkeitstag und am Tag danach.',
 			],
 			[
 				'Vorlage oder App',
@@ -187,7 +187,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Was passiert, wenn jemand im Urlaub ist?',
-				'Die Person trägt den Zeitraum als Abwesenheit ein. Bei der nächsten Zuweisung nach dem Erledigen einer Aufgabe wird sie übergangen. Schon zugewiesene Aufgaben bleiben bei ihr und sind als abwesend markiert.',
+				'Die Person trägt den Zeitraum als Abwesenheit ein. Bei der nächsten Zuweisung nach dem Erledigen einer Aufgabe wird sie übergangen. Eigene Aufgaben, die in dieser Zeit fällig werden, kann sie dabei an Mitbewohner abgeben. Sonst bleiben sie bei ihr und sind als abwesend markiert.',
 			],
 			[
 				'Kostet die WG-Putzplan-App etwas?',
@@ -330,7 +330,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 		sections: [
 			[
 				'Alle schreiben mit',
-				'Jede Person in der WG trägt ein, was fehlt, auf Wunsch mit Menge wie „2 Packungen“ oder „1 kg“. Wer einkaufen geht, hakt Artikel ab, und alle anderen sehen den Stand. ManaWG merkt sich, wer abgehakt hat, und erkennt Duplikate, bevor derselbe Artikel zweimal auf der Liste steht. Welche Einkäufe ihr gemeinsam plant und was privat bleibt, klärt ihr mit der Anleitung [WG-Einkauf organisieren](/wg-einkauf-organisieren).',
+				'Jede Person in der WG trägt ein, was fehlt, auf Wunsch mit Menge wie „2 Packungen“ oder „1 kg“. Wer einkaufen geht, kann das den anderen mit „Ich gehe einkaufen“ per Push sagen und hakt im Laden ab. Alle anderen sehen den Stand. ManaWG merkt sich, wer abgehakt hat, und erkennt Duplikate, bevor derselbe Artikel zweimal auf der Liste steht. Welche Einkäufe ihr gemeinsam plant und was privat bleibt, klärt ihr mit der Anleitung [WG-Einkauf organisieren](/wg-einkauf-organisieren).',
 			],
 			[
 				'Vorschläge und Aufräumen',
@@ -881,7 +881,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 		sections: [
 			[
 				'Verteilung nach Auslastung',
-				'Wenn jemand eine Aufgabe erledigt, schaut ManaWG, wer gerade am wenigsten ausgelastet ist, und weist diese Person zu. Gezählt werden die zugewiesenen Aufgaben nach Aufwand und Häufigkeit, überfällige zählen stärker. In der App steht unter „Danach“, wer dran ist. Wer verreist ist, trägt eine Abwesenheit ein und wird bei der nächsten Zuweisung übergangen. Schon zugewiesene Aufgaben bleiben bei der Person. Punkte oder Belohnungen gibt es nicht. Die Funktion im Detail steht auf der Seite [WG-Putzplan-App](/putzplan).',
+				'Wenn jemand eine Aufgabe erledigt, schaut ManaWG, wer gerade am wenigsten ausgelastet ist, und weist diese Person zu. Gezählt werden die zugewiesenen Aufgaben nach Aufwand und Häufigkeit, überfällige zählen stärker. In der App steht unter „Danach“, wer dran ist. Wer verreist ist, trägt eine Abwesenheit ein und wird bei der nächsten Zuweisung übergangen. Eigene Aufgaben aus dieser Zeit kann die Person dabei abgeben. Punkte oder Belohnungen gibt es nicht. Die Funktion im Detail steht auf der Seite [WG-Putzplan-App](/putzplan).',
 			],
 			[
 				'Putzplan mit festem Rhythmus',

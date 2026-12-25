@@ -158,7 +158,7 @@ export const ANSWERS_EN: Record<string, Topic> = {
 			],
 			[
 				'Time away, reminders and limits',
-				'Anyone who is away is passed over at the next assignment. Chores already assigned to that person stay with them and are marked as away; someone else can take them over. The assigned person gets a push notification on the due day and the day after, and the day before if they choose. Each member can switch off the cleaning rota area on their own. A flat holds up to 20 active members, and dates follow Berlin time. How to handle time away in the flat as a whole is on [Holidays and time away](/holidays-and-time-away).',
+				'Anyone who is away is passed over at the next assignment. When you enter your time away, you can hand your own chores from that time to flatmates right then. Any you keep are marked as away, and someone else can take them over. The assigned person gets a push notification on the due day and the day after, and the day before if they choose. Each member can switch off the cleaning rota area on their own. A flat holds up to 20 active members, and dates follow Berlin time. How to handle time away in the flat as a whole is on [Holidays and time away](/holidays-and-time-away).',
 			],
 			[
 				'When a template is enough',
@@ -176,7 +176,7 @@ export const ANSWERS_EN: Record<string, Topic> = {
 			],
 			[
 				'What happens when someone is on holiday?',
-				'They enter the dates as an absence and are skipped at the next assignment. Chores already assigned stay with them, and others can take them over.',
+				'They enter the dates as an absence and are skipped at the next assignment. Their own chores due in that time can be passed on with “Hand over” as they enter the dates. Others can take over any they keep.',
 			],
 			[
 				'Does every flatmate have to install an app?',
