@@ -16,11 +16,11 @@ test('topic body text wraps long tokens', () => {
 test('settle-up calculator CTA tells visitors to invite the flatmates in both languages', () => {
 	assert.equal(
 		GUIDES_EN_MONEY['who-owes-whom-calculator']?.createCtaLabel,
-		'Create your flat and invite your flatmates',
+		'Start a flat, invite flatmates',
 	);
 	assert.equal(
 		GUIDES_DE_MONEY['wer-schuldet-wem-rechner']?.createCtaLabel,
-		'WG erstellen und Mitbewohner einladen',
+		'WG anlegen, alle einladen',
 	);
 	assert.equal(GUIDES_EN_MONEY['who-owes-whom-calculator']?.updated, '2026-12-25');
 	assert.equal(GUIDES_DE_MONEY['wer-schuldet-wem-rechner']?.updated, '2026-12-25');

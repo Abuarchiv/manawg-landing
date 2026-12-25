@@ -493,7 +493,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'wer-schuldet-wem-rechner': {
 		link: 'Wer-schuldet-wem-Rechner',
-		createCtaLabel: 'WG erstellen und Mitbewohner einladen',
+		createCtaLabel: 'WG anlegen, alle einladen',
 		widget: { after: 'Rechner', kind: 'settle-up' },
 		updated: '2026-12-25',
 		published: '2026-11-06',

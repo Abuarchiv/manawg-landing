@@ -520,7 +520,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 	},
 	'who-owes-whom-calculator': {
 		link: 'Who owes whom calculator',
-		createCtaLabel: 'Create your flat and invite your flatmates',
+		createCtaLabel: 'Start a flat, invite flatmates',
 		widget: { after: 'Calculator', kind: 'settle-up' },
 		updated: '2026-12-25',
 		published: '2026-11-06',
