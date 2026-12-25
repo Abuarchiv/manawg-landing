@@ -108,10 +108,10 @@ const WIDE_PACE = [
 	[0.75, 0.5],
 	[1.3, 1.5],
 	[1.85, 2.22],
-	[1.99, 2.78],
-	[2.54, 3.5],
-	[3.09, 4.5],
-	[3.37, END],
+	[2.3, 2.78],
+	[2.85, 3.5],
+	[3.4, 4.5],
+	[3.68, END],
 ] as const;
 const TALL_PACE = [
 	[0, -0.62],
@@ -261,18 +261,18 @@ export function at(
 		// in a narrow window it is as large as it can be and still be told apart from the window: its text is read
 		// at the last station it is whole, down to the foot of the base: it leaves with the column, nothing slices it
 		const whole = mix(1.08, 0.967, ease(4.5, 4.9, q)) - top;
-		const share = narrow ? Math.min(whole, (0.86 * aspect * 866) / 412) : 0.8;
-		// beside the words the phone stands left of the axis, on the left third of the drum, so that the carving stays
-		// open to the right of it (Show.module.css keeps the words clear of it)
-		const column = RADIUS / Math.hypot(far, RADIUS) / Math.tan(FOV / 2) / aspect;
-		const x = narrow ? 0 : Math.min(0.02, Math.max(-0.14, way[4] - column * 0.8)) * side;
+		const share = narrow ? Math.min(whole, (0.72 * aspect * 866) / 412) : 0.8;
+		// beside the words the phone is an inlay: its centre lies 0.3 half-windows inside the drum's centre, so carving
+		// shows on both sides of it and no edge runs parallel to the drum's (Show.module.css keeps the words clear)
+		const x = narrow ? 0 : (way[4] + 0.11 * ease(3.6, 4.8, q) - 0.3) * side * (1 - half);
 		// in a narrow window its head stays under the meander: what does not fit on the way is cut by the foot of the window
 		const y = narrow ? Math.min(-top, 1 - 2 * top - 0.016 - share) : 0;
 		// In a narrow window it covers most of the drum. Between two stations it goes down and grows smaller, the frieze
 		// stands free, and it comes back with the next screen. Half way down it leaves the window altogether, in a wide
 		// window too: the carving stands alone, and the phone comes back on the other side. In a narrow window it
 		// leaves once more before the last station
-		const dip = narrow ? dipped(q) : 0;
+		// never fully risen: it rests partly sunk, cut by the foot like the frames in between
+		const dip = narrow ? Math.max(dipped(q), 0.3) : 0;
 		const out = narrow ? 1.6 * breath(q) : 2.2 * half;
 		const up = view.over(x, y - 2.2 * (1 - rise) - 0.55 * dip - out, 1.5);
 		const one = phone(up, ROW, screen);

@@ -10,7 +10,7 @@
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	column-gap: var(--margin);
-	margin: clamp(24px, 7svh, 88px) var(--margin) 0;
+	margin: clamp(16px, 3svh, 40px) var(--margin) 0;
 }
 .name {
 	font-size: 15px;
@@ -27,14 +27,14 @@
 .plate {
 	--u: 1vw;
 	/* the plate is empty above the birds: drawn up towards the ways */
-	margin: calc(-7 * var(--u)) 0 0;
+	margin: calc(-12 * var(--u)) 0 0;
 	/* never over a word of the ways above */
 	pointer-events: none;
 }
 /* The whole pass, bound to the scroll: it stands when the page stands */
 .plate img {
 	--q: clamp(0, var(--p, 0.5), 1);
-	transform: translate3d(calc((0.5 - var(--q)) * 52vw), calc((0.5 - var(--q)) * 14vw), 0);
+	transform: translate3d(calc((0.5 - var(--q)) * 52vw), calc((0.5 - var(--q)) * 7vw), 0);
 }
 
 @media (max-aspect-ratio: 4 / 5), (max-width: 760px) {

@@ -1,6 +1,6 @@
 /* The way down the column: a tall stretch of page with one window standing in it. */
 .way {
-	height: 437svh; /* one window more than the pace of the way is long (scene.ts) */
+	height: 468svh; /* one window more than the pace of the way is long (scene.ts) */
 	contain: layout;
 }
 .stage {

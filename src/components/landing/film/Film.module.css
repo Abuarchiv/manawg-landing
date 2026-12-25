@@ -419,18 +419,18 @@
 		position: relative;
 		z-index: 1;
 		width: fit-content;
-		padding-block: calc(2.5 * var(--u)) 0;
+		padding-block: calc(5 * var(--u)) 0;
 	}
 	.sail .line {
 		max-width: min(40vw, 6.5em);
 		text-wrap: balance;
 	}
 	.sail .scene {
-		margin-top: calc(-6 * var(--u));
+		margin-top: calc(-8.5 * var(--u));
 	}
 	/* The mast stands right of the words while they are read */
 	.sail .art[data-art="ship"] {
-		margin-left: calc(22 * var(--u));
+		margin-left: calc(34 * var(--u));
 	}
 }
 /* Printed through the line screen as the scroll brings it in, from its upper edge. --seen is how much of its upper
