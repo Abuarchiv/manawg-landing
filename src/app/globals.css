@@ -1,6 +1,6 @@
 /* Tailwind: theme variables and utilities, no preflight. The utilities stay outside a cascade
    layer, so they keep their weight against landing.css as in Tailwind 3. Classes are only
-   collected from src/ (public/ holds the recorded app with its own CSS). */
+   collected from src/ (public/ holds the app of the demo with its own CSS). */
 @import "tailwindcss/theme" layer(theme);
 @import "tailwindcss/utilities" source("..");
 

@@ -80,7 +80,7 @@ The CSP allows only the configured endpoints.
 | `src/content/`            | Copy of the home page per language (`home/<locale>.ts`) and the texts of errors and offers (`system.ts`)                                                  |
 | `src/topics/`             | Topic pages and guides: German data in `de/`, English data in `en/`, shared renderers, calculators, and the feeds and `llms-full.txt` built from the data |
 | `src/lib/`                | The language register and detection, slug map, app and site URLs, page metadata, security headers, telemetry                                              |
-| `public/`                 | Engraved plates (`film/`), textures of the column (`show/`), fonts, recorded app demos, printable templates, `llms.txt` files                             |
+| `public/`                 | Engraved plates (`film/`), textures of the column (`show/`), fonts, the app for the demo, printable templates, `llms.txt` files                           |
 | `e2e/`                    | Smoke test                                                                                                                                                |
 
 ### The home page

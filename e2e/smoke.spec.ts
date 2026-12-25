@@ -597,14 +597,40 @@ for (const [path, locale] of [
 	});
 }
 
-// The app in the demo page keeps its own wheel and swipe scrolling instead of handing it to the page around it.
-test('the demo app scrolls', async ({ page }) => {
-	await page.goto('/demo');
-	const app = page.frameLocator('iframe').locator('html[data-ready]');
-	await expect(app).toBeAttached();
+// The demo is the real app on sample data: it scrolls by itself, and what a visitor does changes the flat.
+test('the demo app works', async ({ page }) => {
+	const errors: string[] = [];
+	page.on('pageerror', (error) => errors.push(error.message));
+	await page.goto('/en/demo');
+	const app = page.frameLocator('iframe');
+	await expect(app.getByText('You get back from Lea and Mika')).toBeVisible();
 	await page.locator('iframe').hover();
 	await page.mouse.wheel(0, 300);
-	await expect.poll(() => app.evaluate((html) => html.scrollTop)).toBeGreaterThan(50);
+	await expect
+		.poll(() => app.locator('html').evaluate((html) => html.scrollTop))
+		.toBeGreaterThan(50);
+
+	await app.getByRole('link', { name: 'Shopping', exact: true }).click();
+	const item = app.getByRole('textbox', { name: 'Item name' });
+	await item.fill('Tomatoes');
+	await item.press('Enter');
+	await expect(app.getByRole('checkbox', { name: /Tomatoes/ })).toBeVisible();
+
+	// The legal pages are those of this site, in a tab of their own.
+	await page.context().route('https://manawg.com/**', (route) => route.fulfill({ body: '' }));
+	await app.getByRole('link', { name: 'Home', exact: true }).click();
+	await app.locator('a[href$="/settings"]').first().click();
+	await app.locator('a[href="#data"]').click();
+	const popup = page.waitForEvent('popup');
+	await app.getByRole('link', { name: 'Legal notice' }).click();
+	await expect(await popup).toHaveURL('https://manawg.com/en/legal-notice');
+
+	// A reload starts over, in the language of the page.
+	await app.locator('html').evaluate(() => setTimeout(() => location.reload()));
+	await expect(app.getByText('You get back from Lea and Mika')).toBeVisible();
+	// Nothing of it stays on the device or leaves it.
+	expect(await page.evaluate(() => [document.cookie, localStorage.length])).toEqual(['', 0]);
+	expect(errors).toEqual([]);
 });
 
 // Areas count in tenths of a square metre: a room below that has no share, instead of "NaN €".

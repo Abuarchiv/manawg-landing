@@ -1,631 +1,1239 @@
-// ManaWG demo: a framework-free state machine over the recorded states of the real app.
-// All states (pages and overlays) and the graph (click chains, worlds) are data in screens.json next to the page.
-// Every element comes from a recording of the real app; this file is maintained by hand.
-// Nothing here invents content: demo.js swaps recordings and animates
-// the transitions with the durations and curves of the app through the app's own CSS (data-open, data-ending-style).
-(async () => {
-	'use strict';
-	const { model: M, screens: SCREENS } = await (await fetch('screens.json')).json();
-	const Q = new URLSearchParams(location.search);
-	const REF = Q.get('ref') === '1';
-	const root = document.documentElement;
-	const app = document.getElementById('app');
-	const layer = document.getElementById('layer');
-	// Light like the page around it; dark with ?theme=dark
-	const light = Q.get('theme') !== 'dark';
-	root.classList.toggle('dark', !light);
-	root.style.colorScheme = light ? 'light' : 'dark';
-	// Transition between pages: a short cross-fade with the curve of the app
-	document.head.insertAdjacentHTML('beforeend', '<style>::view-transition-old(root),::view-transition-new(root){animation-duration:200ms;animation-timing-function:cubic-bezier(.2,0,0,1)}</style>');
+// The demo on /demo is the real ManaWG app (scripts/build-app-demo.mjs). This file is the server it talks to:
+// a sample flat in memory that answers the API, forgets everything on reload and never sends a request.
+(() => {
+	const BASE = '/app-demo';
+	const CODE = 'MTE8PZAT';
+	const HOME = `${BASE}/wg/${CODE}`;
+	const APP = 'https://app.manawg.com';
+	const LANGS = ['de', 'en', 'es'];
+	const lang = LANGS.find((l) => location.pathname.startsWith(`${BASE}/${l}/`)) ?? 'de';
+	let leaving = false;
+	const restart = (l = lang) => {
+		leaving = true;
+		location.replace(`${BASE}/${l}/index.html`);
+		return new Promise(() => {});
+	};
 
-	// ---------------------------------------------------------------- Clock and dates
-	// The recordings are from Tue 06 Oct 2026 17:43 Europe/Berlin. The clock of the preview stands on the Tuesday next to
-	// today at the same hour, so the dates are this week's and every recorded weekday still fits (and "Pizza tonight?" is
-	// never written at 00:14). After the 3rd, when the fixed costs of the month are booked, as in the recordings.
-	const RECORDED = Date.parse('2026-10-06T15:43:00Z');
-	const TZ = 'Europe/Berlin';
-	const REF_NOW = (() => {
-		if (REF) return RECORDED;
-		const part = (ms, o) => +new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hourCycle: 'h23', ...o }).format(ms);
-		const week = 7 * 86400000;
-		let ms = RECORDED + Math.round((Date.now() - RECORDED) / week) * week;
-		if (part(ms, { day: 'numeric' }) < 4) ms += week;
-		return ms + (17 - part(ms, { hour: 'numeric' })) * 3600000; // summer and winter time
-	})();
-	const clock = () => REF_NOW;
-	const T0 = clock();
-	// One player for both languages: index.html of app-demo (de) and app-demo-en (en-GB) load this file
-	const EN = root.lang.startsWith('en');
-	const dtf = (o) => new Intl.DateTimeFormat(EN ? 'en-GB' : 'de-DE', { timeZone: 'UTC', ...o });
-	const L = EN
-		? { real: 'This opens in the real app.', typing: 'Typing works in the real app.', skip: /^(Skip to main|Scroll to the end)/,
-			step: /^(Increase|Decrease) .* by one$/, up: 'Increase', reaction: /^(Add|Remove) reaction /, add: 'Add', remove: 'Remove' }
-		: { real: 'Das öffnet sich in der echten App.', typing: 'Eingeben geht in der echten App.', skip: /^Zum (Hauptinhalt|Ende)/,
-			step: /um eins (erhöhen|verringern)$/, up: 'erhöhen', reaction: /-Reaktion (setzen|entfernen): /, add: 'setzen', remove: 'entfernen' };
-	const noDot = (f) => ({ format: (u) => f.format(u).replace(/\.$/, '') });
-	const FMT = {
-		kurz: dtf({ weekday: 'short', day: 'numeric', month: 'short' }), // Do., 8. Okt. | Thu 8 Oct
-		wd0: noDot(dtf({ weekday: 'short' })), // Mi | Wed
-		d: dtf({ day: 'numeric' }), // 7
-		mon0: noDot(dtf({ month: 'short' })), // Okt | Oct
-		wdlm: dtf({ weekday: 'long', day: 'numeric', month: 'long' }), // Donnerstag, 8. Oktober
-		tm: dtf(EN ? { day: 'numeric', month: 'short' } : { day: '2-digit', month: '2-digit' }), // 13.10. | 13 Oct
-		dmy: dtf({ day: 'numeric', month: 'numeric', year: 'numeric' }), // 6.10.2026
-		lang: dtf({ weekday: 'long', day: '2-digit', month: 'long' }), // Dienstag, 06. Oktober
-		voll: dtf({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), // Mittwoch, 7. Oktober 2026
-		mon: dtf({ month: 'long' }), // Oktober
-		my: dtf({ month: 'long', year: 'numeric' }), // Oktober 2026
-		dm: dtf({ day: '2-digit', month: '2-digit', year: 'numeric' }), // 06.10.2026
-	};
-	const berlin = (ms) => {
-		const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(ms).map((x) => [x.type, x.value]));
-		return { y: +p.year, m: +p.month, d: +p.day, hh: p.hour, mm: p.minute };
-	};
-	/** Calendar day in Berlin + k days as UTC noon (only used for formatting). */
-	const day = (k, ms = clock()) => {
-		const b = berlin(ms);
-		return Date.UTC(b.y, b.m - 1, b.d + k, 12);
-	};
-	const dow = (u) => new Date(u).getUTCDay();
-	const nextFriday = () => ((5 - dow(day(0)) + 7) % 7) || 7;
-	const hhmm = (ms) => {
-		const b = berlin(ms);
-		return `${b.hh}:${b.mm}`;
-	};
-	/** Format of the app (formatRelativeTime, core/utils/time.ts, English catalogue common.time) for "n min ago". */
-	const ago = (min) => {
-		const diff = min * 60000;
-		const n = (unit) => Math.floor(diff / unit);
-		if (diff < 60000) return EN ? 'just now' : 'gerade eben';
-		if (diff < 3600000) return EN ? `${n(60000)} min ago` : `vor ${n(60000)} Min`;
-		if (diff < 86400000) return EN ? `${n(3600000)} h ago` : `vor ${n(3600000)} Std`;
-		const d = n(86400000);
-		if (d === 1) return EN ? 'yesterday' : 'gestern';
-		return EN ? `${d} days ago` : `vor ${d} Tagen`;
-	};
-	/** Title of a <time> element: "06.10.2026, 15:51" | "6 Oct 2026, 15:51" (Berlin time). */
-	const stamp = (b) => {
-		const date = EN
-			? dtf({ day: 'numeric', month: 'short', year: 'numeric' }).format(Date.UTC(b.y, b.m - 1, b.d, 12))
-			: `${String(b.d).padStart(2, '0')}.${String(b.m).padStart(2, '0')}.${b.y}`;
-		return `${date}, ${b.hh}:${b.mm}`;
-	};
-	const nextMonth3 = (n) => {
-		// n-th booking "on the 3rd" of the following month: value for {{M:n|tm}} (fixed costs run on the 3rd of every month)
-		const b = berlin(clock());
-		return Date.UTC(b.y, b.m - 1 + n, 3, 12);
-	};
-	const S = { sent: null }; // time the chat reply was sent
-	// Tokens: {{D:k:fmt}} day + k, {{F:fmt}} next Friday, {{M:n:fmt}} the 3rd of the n-th following month, {{A:min}} "n ago",
-	// {{CT:n}} chat time n (minutes before T0 from CHAT_AGO in history order, n = length: the reply), {{CD:n}} datetime/title
-	const CHAT_AGO = [1560, 1540, 1530, 95, 62, 41, 30, 14]; // minutes before T0, oldest first
-	const TOK = (s) =>
-		s.replace(/\{\{([^}]+)\}\}/g, (_, t) => {
-			const a = t.split(':');
-			switch (a[0]) {
-				case 'D':
-					return FMT[a[2]].format(day(+a[1]));
-				case 'F':
-					return FMT[a[1]].format(day(nextFriday()));
-				case 'TF':
-					return stamp(berlin(T0 - +a[1] * 60000));
-				case 'MO':
-					return FMT.my.format(Date.UTC(berlin(clock()).y, berlin(clock()).m - 1 + +a[1], 1, 12));
-				case 'M':
-					return FMT[a[2]].format(nextMonth3(+a[1]));
-				case 'A':
-					return ago(+a[1] + (clock() - T0) / 60000);
-				case 'CT': {
-					const ms = +a[1] >= CHAT_AGO.length ? (S.sent ?? clock()) : T0 - CHAT_AGO[+a[1]] * 60000;
-					return hhmm(ms);
-				}
-				case 'CD': {
-					const ms = +a[1] >= CHAT_AGO.length ? (S.sent ?? clock()) : T0 - CHAT_AGO[+a[1]] * 60000;
-					return stamp(berlin(ms));
-				}
-				default:
-					return '';
-			}
+	// A reload inside the demo is redirected to the German page: go back to the language of the site.
+	const site = frameElement?.src.split('/').at(-2);
+	if (site !== lang && LANGS.includes(site) && performance.getEntriesByType('navigation')[0]?.redirectCount) restart(site);
+
+	// ---------------------------------------------------------------- Browser
+	// Nothing of the demo stays on the device: storage and cookies live as long as the page.
+	const memory = (start = {}) => {
+		const map = new Map(Object.entries(start));
+		const api = {
+			getItem: (k) => map.get(String(k)) ?? null,
+			setItem: (k, v) => void map.set(String(k), String(v)),
+			removeItem: (k) => void map.delete(String(k)),
+			clear: () => map.clear(),
+			key: (i) => [...map.keys()][i] ?? null,
+		};
+		return new Proxy(api, {
+			get: (o, k) => (k === 'length' ? map.size : (o[k] ?? map.get(k))),
+			set: (_, k, v) => !!map.set(k, String(v)),
+			deleteProperty: (_, k) => map.delete(k) || true,
+			ownKeys: () => [...map.keys()],
+			getOwnPropertyDescriptor: (_, k) =>
+				map.has(k) ? { value: map.get(k), enumerable: true, configurable: true } : undefined,
 		});
-
-	// ---------------------------------------------------------------- Templates
-	const tpl = (id) => {
-		const t = SCREENS[id];
-		if (!t) return '';
-		return TOK(t.replace(/<x-s i="(\d+)"><\/x-s>/g, (_, i) => M.s[i]).replace(/ class="~(\d+)"/g, (_, i) => ` class="${M.c[i]}"`));
 	};
+	const now = Date.now();
+	const MIN = 60_000;
+	const H = 60 * MIN;
+	const D = 24 * H;
+	const WG_ID = '989ac820-58b7-431f-9c65-28721264f333';
+	const ME = '7d898f9e-5ad7-4f5d-abed-8c3e99a76973';
+	const define = (target, key, descriptor) =>
+		Object.defineProperty(target, key, { configurable: true, ...descriptor });
+	const local = memory({
+		'manawg-theme': 'light',
+		'manawg-install-dismissed-at': String(now),
+		[`manawg:start-last-seen:${WG_ID}:${ME}`]: new Date(now - 3 * D).toISOString(),
+	});
+	const session = memory();
+	define(window, 'localStorage', { get: () => local });
+	define(window, 'sessionStorage', { get: () => session });
+	define(document, 'cookie', {
+		get: () => `manawg_locale=${lang}`,
+		// The language switch in the settings: each language is a page of its own here.
+		set: (value) => {
+			const choice = /^manawg_locale=([^;]*)/.exec(value);
+			if (!choice) return;
+			const next = choice[1] || navigator.language.slice(0, 2);
+			if (next !== lang) restart(LANGS.includes(next) ? next : 'en');
+		},
+	});
+	if (navigator.serviceWorker) navigator.serviceWorker.register = () => new Promise(() => {});
+	// The frame has round corners, at the foot only as a phone beside the page: the app keeps clear of them.
+	document.documentElement.style.setProperty('--sai-top', '14px');
+	if (parent.innerWidth >= 760) document.documentElement.style.setProperty('--sai-bottom', '18px');
+	history.replaceState(null, '', HOME);
 
-	// ---------------------------------------------------------------- State
-	const st = { w: '-', id: null, busy: false, timer: 0, over: null /* element of the overlay */, overKey: null };
-	const node = (w, id) => {
-		let n = M.nodes[w]?.[id];
-		const base = M.nodes['-'][id];
-		if (!n && !base) return null;
-		if (!n) {
-			// World without its own recording of this state: page of the world, overlay and edges of the base world
-			const rt = id.split('|')[0];
-			const rel = M.rel[rt] || '';
-			const set = w === '-' ? [] : w.split('+');
-			const sub = M.flags.filter((f) => rel.includes(f) && set.includes(f)).join('+') || '-';
-			n = { ...base, p: base.v ? base.p : (M.pg[`${rt}|${sub}`] ?? base.p) };
-		}
-		// End state of a recording (depth reached, no edges of its own): behaves like the state of the last step, otherwise like the route
-		if (n.v && !n.x && !n.o && !Object.keys(n.e).length) {
-			const rt = id.split('|')[0];
-			const alt = `${rt}|${id.split('>').pop()}`;
-			const x = alt !== id && M.nodes['-'][alt] ? alt : `${rt}|`;
-			if (x !== id) n = { ...n, x };
-		}
-		if (n.x) n = { ...n, e: { ...(node(w, n.x)?.e ?? {}), ...n.e } }; // state right after a change: controls like the route
-		return n;
+	// Everything outside the sample flat (sign-in, a second flat) belongs to the real app.
+	const outside = (path) => window.open(APP + path.replace(BASE, ''), '_blank', 'noopener');
+	addEventListener(
+		'click',
+		(event) => {
+			const link = event.target.closest?.('a[href^="/"], a[href^="http"]');
+			if (!link || link.download || link.pathname.startsWith(HOME)) return;
+			event.preventDefault();
+			event.stopPropagation();
+			if (link.pathname.startsWith(BASE)) outside(link.pathname + link.search);
+			// The legal pages and the FAQ of this site. A visit from here is none from the app, so its tags go.
+			else window.open(link.href.replace(/\?utm_.*/, ''), '_blank', 'noopener');
+		},
+		true,
+	);
+
+	// ---------------------------------------------------------------- Sample flat
+	const say = (...words) => words[LANGS.indexOf(lang)];
+	let count = 0;
+	const uid = () => `00000000-0000-4000-8000-${String(++count).padStart(12, '0')}`;
+	const iso = (ms = Date.now()) => new Date(ms).toISOString();
+	const at = (days, hour, minute = 0) => {
+		const d = new Date(now);
+		d.setDate(d.getDate() + days);
+		d.setHours(hour, minute, 0, 0);
+		return d.toISOString();
 	};
-	const cur = () => node(st.w, st.id);
-	const hasOver = (n) => !!(n && n.o);
-
-	// Focus: the state remembers the focused element (data-k), the input fields are read-only
-	// (tapping types the recorded text, there is no on-screen keyboard on the phone).
-	const prep = (rootEl) => {
-		for (const i of rootEl.querySelectorAll('input,textarea')) {
-			i.readOnly = true;
-			i.setAttribute('inputmode', 'none');
-			i.removeAttribute('autofocus');
-		}
-		for (const a of rootEl.querySelectorAll('a[href]')) a.setAttribute('href', '#');
+	const weekday = (day) => (day - new Date(now).getDay() + 7) % 7 || 7;
+	// The roster the pages were recorded with, see scripts/build-app-demo.mjs.
+	const members = [
+		[ME, 'Jona', '#6d5efc'],
+		['0ab8c8f2-5d03-4a84-aadc-4c5d7e8abf55', 'Mika', '#0f766e'],
+		['3b1f0a52-7c4e-4f0b-9a7e-2d6c1e5b8a10', 'Lina', '#c2410c'],
+		['9e4d2c71-1a3b-4c5d-8e6f-7a8b9c0d1e2f', 'Lea', '#0369a1'],
+	].map(([id, name, color], i) => ({
+		id,
+		name,
+		color,
+		active: true,
+		isAdmin: i === 0,
+		hasAccount: true,
+	}));
+	const [jona, mika, lina, lea] = members;
+	const member = (id) => members.find((m) => m.id === id);
+	const row = (ago, fields) => ({
+		id: uid(),
+		wgId: WG_ID,
+		createdAt: iso(now - ago),
+		updatedAt: iso(now - ago),
+		...fields,
+	});
+	const share = (cents, n, i) => Math.floor(cents / n) + (i < cents % n ? 1 : 0);
+	const expense = (description, payer, amountCents, category, ago, settled = false) => {
+		const time = iso(now - ago);
+		return row(ago, {
+			description,
+			category,
+			amountCents,
+			currency: 'EUR',
+			paidByMemberId: payer.id,
+			imageUrl: null,
+			occurredAt: time,
+			splits: members.map((m, i) => ({
+				id: uid(),
+				debtorMemberId: m.id,
+				amountCents: share(amountCents, 4, i),
+				settledAt: settled || m === payer ? time : null,
+			})),
+		});
 	};
+	const word = {
+		power: say('Strom', 'Electricity', 'Electricidad'),
+		shop: say('Wocheneinkauf', 'Weekly shop', 'Compra semanal'),
+		pizza: say('Pizzaabend', 'Pizza night', 'Noche de pizza'),
+		radio: say('Rundfunkbeitrag', 'Broadcasting fee', 'Cuota de radiodifusión'),
+		paper: say('Toilettenpapier', 'Toilet paper', 'Papel higiénico'),
+		soap: say('Spülmittel', 'Washing-up liquid', 'Lavavajillas'),
+	};
+	const lastMonth = (day) => {
+		const d = new Date(now);
+		return now - new Date(d.getFullYear(), d.getMonth() - 1, day, 12).getTime();
+	};
+	const nextDay = (day) => {
+		const d = new Date(now);
+		return new Date(d.getFullYear(), d.getMonth() + (d.getDate() >= day ? 1 : 0), day, 12);
+	};
+	const packs = say('2 Packungen', '2 packs', '2 paquetes');
+	const payments = [];
+	const db = {
+		expenses: [
+			expense(
+				say('Blumen für den Balkon', 'Flowers for the balcony', 'Flores para el balcón'),
+				lea,
+				1890,
+				'household',
+				3 * H,
+			),
+			expense(word.pizza, mika, 2840, 'groceries', 26 * H),
+			expense(word.shop, lina, 4685, 'groceries', 2 * D),
+			expense('Internet', jona, 2999, 'housing', 3 * D),
+			expense(
+				say(
+					'Putzmittel & Schwämme',
+					'Cleaning supplies & sponges',
+					'Productos de limpieza y esponjas',
+				),
+				jona,
+				1236,
+				'household',
+				4 * D,
+			),
+			expense(word.power, mika, 8400, 'housing', 5 * D, true),
+			expense(word.shop, lina, 3920, 'groceries', 9 * D, true),
+			expense(word.radio, lina, 1836, 'housing', 11 * D, true),
+			// Last month, all of it settled: what the monthly statement shows.
+			expense('Internet', jona, 2999, 'housing', lastMonth(3), true),
+			expense(word.power, mika, 8400, 'housing', lastMonth(3), true),
+			expense(word.radio, lina, 1836, 'housing', lastMonth(3), true),
+			expense('Spotify Family', lea, 1799, 'leisure', lastMonth(3), true),
+			expense(word.shop, lea, 5264, 'groceries', lastMonth(8), true),
+			expense(word.pizza, mika, 3150, 'groceries', lastMonth(18), true),
+		],
+		'recurring-expenses': [
+			['Internet', jona, 2999, 'housing'],
+			[word.power, mika, 8400, 'housing'],
+			[word.radio, lina, 1836, 'housing'],
+			['Spotify Family', lea, 1799, 'leisure'],
+		].map(([description, payer, amountCents, category]) =>
+			row(90 * D, {
+				description,
+				category,
+				amountCents,
+				currency: 'EUR',
+				paidByMemberId: payer.id,
+				intervalMonths: 1,
+				nextDueAt: nextDay(3).toISOString(),
+				anchorAt: nextDay(3).toISOString(),
+				lastCreatedAt: iso(now - 20 * D),
+				pausedAt: null,
+				splits: members.map((m, i) => ({
+					debtorMemberId: m.id,
+					amountCents: share(amountCents, 4, i),
+				})),
+			}),
+		),
+		inventory: [
+			[word.paper, 2, 'pack', 1, 'bathroom'],
+			[say('Duschgel', 'Shower gel', 'Gel de ducha'), 1, 'piece', 1, 'bathroom'],
+			[say('Zahnpasta', 'Toothpaste', 'Pasta de dientes'), 2, 'piece', 1, 'bathroom'],
+			[say('Müllbeutel', 'Bin bags', 'Bolsas de basura'), 3, 'roll', 1, 'kitchen'],
+			[say('Kaffee', 'Coffee', 'Café'), 1, 'pack', 1, 'kitchen'],
+			[say('Olivenöl', 'Olive oil', 'Aceite de oliva'), 1, 'piece', 1, 'kitchen'],
+			[say('Reis', 'Rice', 'Arroz'), 2, 'pack', 1, 'kitchen'],
+			[word.soap, 2, 'piece', 1, 'cleaning'],
+			[
+				say('Spülmaschinentabs', 'Dishwasher tablets', 'Pastillas para el lavaplatos'),
+				24,
+				'piece',
+				10,
+				'cleaning',
+			],
+		].map(([name, quantity, unit, threshold, category]) =>
+			row(2 * D, {
+				name,
+				quantity,
+				unit,
+				threshold,
+				category,
+				lastDecrementedAt: iso(now - 2 * D),
+				decrementCount30d: 3,
+			}),
+		),
+		chores: [
+			[say('Bad putzen', 'Clean the bathroom', 'Limpiar el baño'), lea, 0, 7, 4, jona],
+			[say('Küche wischen', 'Mop the kitchen', 'Fregar la cocina'), mika, 1, 7, 6, lina],
+			[say('Müll runterbringen', 'Take out the bins', 'Sacar la basura'), lina, 2, 3, 1, mika],
+			[say('Flur saugen', 'Hoover the hallway', 'Aspirar el pasillo'), jona, 4, 7, 5, lina],
+			[say('Pflanzen gießen', 'Water the plants', 'Regar las plantas'), lea, 3, 4, 2, lea],
+			[
+				say('Altglas wegbringen', 'Take the glass to the bottle bank', 'Llevar el vidrio'),
+				mika,
+				6,
+				14,
+				8,
+				lina,
+			],
+		].map(([title, who, due, intervalDays, doneAgo, doneBy]) =>
+			row(3 * D, {
+				title,
+				intervalDays,
+				recurrenceType: 'days',
+				scheduleMode: 'floating',
+				notes: null,
+				effort: 1,
+				assignedMemberId: who.id,
+				nextDueAt: at(due, 20),
+				anchorAt: at(due, 20),
+				lastCompletedAt: iso(now - doneAgo * D),
+				lastCompletedByName: doneBy.name,
+				openGapCountForAssignee: 0,
+			}),
+		),
+		shopping: [
+			[say('Hafermilch', 'Oat milk', 'Leche de avena'), packs, mika, 30 * H],
+			[say('Bananen', 'Bananas', 'Plátanos'), say('6 Stück', '6', '6'), lea, 28 * H],
+			[word.paper, packs, lina, 24 * H],
+			[
+				say('Basilikum', 'Basil', 'Albahaca'),
+				say('1 Topf', '1 pot', '1 maceta'),
+				lea,
+				6 * H,
+			],
+			[say('Kaffeebohnen', 'Coffee beans', 'Café en grano'), '500 g', jona, 4 * H],
+			[say('Parmesan', 'Parmesan', 'Parmesano'), null, mika, 2 * H],
+			[word.soap, say('1 Flasche', '1 bottle', '1 botella'), jona, 26 * H, 3 * H],
+		].map(([name, quantity, by, ago, bought]) =>
+			row(ago, {
+				name,
+				quantity,
+				addedByMemberId: by.id,
+				boughtAt: bought ? iso(now - bought) : null,
+				boughtByMemberId: bought ? jona.id : null,
+			}),
+		),
+		events: [
+			[
+				say('Heizungsableser', 'Meter reading for the heating', 'Lectura de la calefacción'),
+				at(2, 10),
+				jona,
+			],
+			[
+				say('Putzplan-Check', 'Chores check', 'Repaso del plan de limpieza'),
+				at(weekday(5), 18),
+				mika,
+			],
+			[
+				say('Pasta & Filmabend', 'Pasta & film night', 'Noche de pasta y cine'),
+				at(weekday(6), 19, 30),
+				lina,
+			],
+			[
+				say('Flohmarkt Mauerpark', 'Mauerpark flea market', 'Mercadillo de Mauerpark'),
+				at(weekday(0), 11),
+				lea,
+			],
+		].map(([title, startsAt, by]) =>
+			row(5 * D, {
+				title,
+				description: null,
+				startsAt,
+				endsAt: null,
+				allDay: false,
+				location: null,
+				recurrence: null,
+				createdByMemberId: by.id,
+			}),
+		),
+		announcements: [],
+		absences: [],
+	};
+	const post = (author, kind, content, ago = 0, reactionCounts = {}, takers = []) =>
+		row(ago, {
+			authorMemberId: author.id,
+			authorName: author.name,
+			authorColor: author.color,
+			content,
+			imageUrl: null,
+			kind,
+			status: 'open',
+			source: 'manual',
+			sourcePath: null,
+			pinnedAt: null,
+			resolvedAt: null,
+			resolvedByMemberId: null,
+			reactionCounts,
+			myReactions: [],
+			myAcknowledgedAt: null,
+			takers,
+			comments: [],
+		});
+	const comment = (on, author, content, ago = 0) => {
+		const entry = {
+			id: uid(),
+			announcementId: on.id,
+			memberId: author.id,
+			authorName: author.name,
+			authorColor: author.color,
+			content,
+			createdAt: iso(Date.now() - ago),
+		};
+		on.comments.push(entry);
+		return entry;
+	};
+	const nextMonth = new Intl.DateTimeFormat(lang, { month: 'long' }).format(
+		new Date(new Date(now).getFullYear(), new Date(now).getMonth() + 1, 1),
+	);
+	db.announcements.push(
+		post(
+			jona,
+			'info',
+			say(
+				'Übergabe am Freitag\nSchlüssel liegen im Flur bereit.',
+				'Handover on Friday\nThe keys are ready in the hallway.',
+				'Entrega el viernes\nLas llaves están en el pasillo.',
+			),
+			5 * H,
+			{ seen: 2 },
+		),
+		post(
+			mika,
+			'problem',
+			say(
+				'Die Spülmaschine piept wieder.\nKann sich das jemand ansehen?',
+				'The dishwasher is beeping again.\nCan someone take a look?',
+				'El lavavajillas vuelve a pitar.\n¿Puede mirarlo alguien?',
+			),
+			20 * H,
+			{ take: 1 },
+			[{ memberId: lina.id, name: lina.name, color: lina.color }],
+		),
+		post(
+			lina,
+			'question',
+			say(
+				'Wer kommt Sonntag mit zum Flohmarkt im Mauerpark?',
+				'Who is coming to the Mauerpark flea market on Sunday?',
+				'¿Quién viene el domingo al mercadillo de Mauerpark?',
+			),
+			30 * H,
+			{ seen: 3 },
+		),
+		post(
+			lea,
+			'decision',
+			say(
+				`Ab ${nextMonth} kommt Biomüll in den grünen Eimer unter der Spüle.`,
+				`From ${nextMonth}, food waste goes in the green bin under the sink.`,
+				`Desde ${nextMonth}, los restos orgánicos van al cubo verde bajo el fregadero.`,
+			),
+			72 * H,
+			{ ok: 3 },
+		),
+	);
+	const [, beeping, market] = db.announcements;
+	const answers = [
+		[
+			beeping,
+			lina,
+			say('Ich schau heute Abend rein.', 'I will look at it this evening.', 'Lo miro esta tarde.'),
+			18,
+		],
+		[
+			market,
+			lea,
+			say(
+				'Ich! Ich brauche noch einen Spiegel.',
+				'Me! I still need a mirror.',
+				'¡Yo! Todavía necesito un espejo.',
+			),
+			28,
+		],
+		[
+			market,
+			mika,
+			say(
+				'Bin dabei, wenn wir um elf los.',
+				'Count me in if we leave at eleven.',
+				'Me apunto si salimos a las once.',
+			),
+			26,
+		],
+	];
+	for (const [on, author, content, ago] of answers) comment(on, author, content, ago * H);
 
-	/** Recalculate the month grid to the current month (numbers, labels, today, chosen day, event dots). */
-	const gridFix = (rootEl) => {
-		for (const tb of rootEl.querySelectorAll('table[role=grid]')) {
-			let g;
-			try {
-				g = JSON.parse(tb.getAttribute('data-g') || '');
-			} catch {
-				continue;
+	const message = (sender, body, ago = 0, replyToMessageId = null) => ({
+		id: uid(),
+		wgId: WG_ID,
+		senderMemberId: sender.id,
+		kind: 'text',
+		body,
+		imageUrl: null,
+		replyToMessageId,
+		systemKind: null,
+		systemPayload: null,
+		createdAt: iso(Date.now() - ago),
+		editedAt: null,
+		deletedAt: null,
+	});
+	const messages = [
+		[
+			lina,
+			say(
+				'Hat jemand meinen Schirm gesehen?',
+				'Has anyone seen my umbrella?',
+				'¿Alguien ha visto mi paraguas?',
+			),
+			1560,
+		],
+		[
+			mika,
+			say('Hängt an der Garderobe.', 'It is on the coat rack.', 'Está en el perchero.'),
+			1540,
+		],
+		[lina, say('Danke dir!', 'Thank you!', '¡Gracias!'), 1530],
+		[
+			lea,
+			say(
+				'Hab Basilikum auf die Liste gesetzt.',
+				'I put basil on the list.',
+				'He puesto albahaca en la lista.',
+			),
+			95,
+		],
+		[mika, say('Pizza heute Abend?', 'Pizza tonight?', '¿Pizza esta noche?'), 62],
+		[jona, say('Bin dabei.', 'I am in.', 'Me apunto.'), 41],
+		[lina, say('Ich bring Salat mit.', 'I will bring a salad.', 'Yo llevo ensalada.'), 30],
+		[lea, say('Bin um acht wieder da.', 'Back by eight.', 'Vuelvo a las ocho.'), 14],
+	].map(([who, body, ago]) => message(who, body, ago * MIN));
+	const [pizza, inFor, salad] = messages.slice(4);
+	inFor.replyToMessageId = pizza.id;
+	const lastReadAt = messages.at(-1).createdAt;
+	const reactions = [
+		[pizza, lina, '🍕'],
+		[pizza, lea, '🍕'],
+		[pizza, jona, '👍'],
+		[salad, mika, '❤️'],
+	].map(([on, by, emoji]) => ({ messageId: on.id, memberId: by.id, emoji }));
+	const reminders = [];
+	const [bath, , bins, hall, plants] = db.chores;
+	const done = [
+		[bins, mika, 1],
+		[plants, lea, 2],
+		[bath, jona, 4],
+		[hall, lina, 5],
+	].map(([chore, who, ago]) => ({ chore, title: chore.title, who, at: iso(now - ago * D) }));
+	const settings = {
+		pushOptIn: false,
+		notifyAnnouncements: true,
+		notifyChores: true,
+		notifyExpenses: true,
+		notifyShopping: true,
+		notifyInventory: true,
+		notifyReminders: true,
+		notifyChat: true,
+		notifyChatLevel: 'all',
+		notifyEvents: true,
+		notifyStatementEmail: true,
+		choreReminderLeadDays: 0,
+		quietStartHour: null,
+		quietEndHour: null,
+		pushConfigured: false,
+	};
+	const wg = {
+		id: WG_ID,
+		shareCode: CODE,
+		name: say('WG Lindenstraße', 'Linden Street Flat', 'Piso Calle Tilo'),
+		createdAt: iso(now - 200 * D),
+	};
+	const versions = { data: 0, members: 0, chat: 0 };
+
+	// ---------------------------------------------------------------- Who owes whom (same rules as the app)
+	const open = () =>
+		db.expenses.flatMap((e) =>
+			e.splits
+				.filter((s) => !s.settledAt && s.amountCents > 0 && s.debtorMemberId !== e.paidByMemberId)
+				.map((s) => ({ split: s, expense: e, from: s.debtorMemberId, to: e.paidByMemberId })),
+		);
+	const net = () => {
+		const cents = new Map(members.map((m) => [m.id, 0]));
+		const move = (from, to, amount) => {
+			cents.set(from, cents.get(from) - amount);
+			cents.set(to, cents.get(to) + amount);
+		};
+		for (const o of open()) move(o.from, o.to, o.split.amountCents);
+		for (const p of payments) move(p.toMemberId, p.fromMemberId, p.amountCents);
+		return cents;
+	};
+	const sum = (rows) => rows.reduce((total, o) => total + o.split.amountCents, 0);
+	/** Largest debts against largest credits. Among four people that needs the fewest payments, as the app's own rule. */
+	const debts = () => {
+		const side = (sign) =>
+			[...net()]
+				.map(([id, cents]) => ({ id, cents: cents * sign }))
+				.filter((x) => x.cents > 0)
+				.sort((a, b) => b.cents - a.cents || (a.id < b.id ? -1 : 1));
+		const [owing, owed] = [side(-1), side(1)];
+		const list = [];
+		while (owing[0] && owed[0]) {
+			const cents = Math.min(owing[0].cents, owed[0].cents);
+			list.push({ from: owing[0].id, to: owed[0].id, cents });
+			for (const rest of [owing, owed]) {
+				rest[0].cents -= cents;
+				if (rest[0].cents === 0) rest.shift();
 			}
-			const P = M.grid;
-			const b0 = berlin(clock());
-			const first = Date.UTC(b0.y, b0.m - 1 + g.m, 1, 12);
-			const month = new Date(first).getUTCMonth();
-			const lead = (new Date(first).getUTCDay() + 6) % 7;
-			const today = day(0);
-			// What was recorded for a day follows that day (counted from today), not its place in the month
-			const shift = g.m === 0 ? lead + b0.d - 1 - g.t : 0;
-			const buttons = () => [...tb.querySelectorAll('td button[data-day-cell]')];
-			const old = buttons().map((btn) => {
-				const num = btn.querySelector('span');
-				const chosen = btn.closest('td').getAttribute('aria-selected') === 'true';
+		}
+		return list;
+	};
+	const scope = (from, to) => {
+		const netCents = debts().find((d) => d.from === from && d.to === to)?.cents ?? 0;
+		const splits = [];
+		let rest = netCents;
+		for (const o of open().sort((a, b) => a.expense.occurredAt.localeCompare(b.expense.occurredAt)))
+			if (o.from === from && o.to === to && o.split.amountCents <= rest) {
+				splits.push({
+					id: o.split.id,
+					expenseId: o.expense.id,
+					amountCents: o.split.amountCents,
+				});
+				rest -= o.split.amountCents;
+			}
+		return {
+			currency: 'EUR',
+			netCents,
+			settleableCents: netCents - rest,
+			remainingCents: rest,
+			splits,
+			...(splits.length === 0 && { reason: 'no_direct_splits' }),
+		};
+	};
+
+	// ---------------------------------------------------------------- Reads
+	const newest = (key) => (a, b) => b[key].localeCompare(a[key]);
+	const oldest = (key) => (a, b) => a[key].localeCompare(b[key]);
+	const news = () => {
+		const entry = (id, kind, change, timestamp, memberId, subject, href, more) => ({
+			id,
+			kind,
+			change,
+			timestamp,
+			memberId,
+			memberName: member(memberId)?.name ?? '',
+			text: subject,
+			subject,
+			href,
+			...more,
+		});
+		return [
+			...db.expenses.map((e) =>
+				entry(
+					e.id,
+					'expense',
+					'paid',
+					e.createdAt,
+					e.paidByMemberId,
+					e.description,
+					`/expenses?highlight=${e.id}`,
+					{ amountCents: e.amountCents, currency: e.currency },
+				),
+			),
+			...db.shopping
+				.filter((s) => s.boughtAt)
+				.map((s) =>
+					entry(
+						s.id,
+						'shopping',
+						'bought',
+						s.boughtAt,
+						s.boughtByMemberId,
+						s.name,
+						`/shopping?highlight=${s.id}`,
+					),
+				),
+			...db.announcements.map((a) => {
+				const last = a.comments.at(-1);
+				return entry(
+					a.id,
+					'announcement',
+					'posted',
+					a.createdAt,
+					a.authorMemberId,
+					a.content,
+					`/pinboard#announcement-${a.id}`,
+					{
+						postKind: a.kind,
+						comments: a.comments.length,
+						...(last && {
+							answer: {
+								memberName: last.authorName,
+								text: last.content,
+								timestamp: last.createdAt,
+							},
+						}),
+					},
+				);
+			}),
+			...done.map((c) =>
+				entry(
+					`done-${c.at}`,
+					'chore',
+					'done',
+					c.at,
+					c.who.id,
+					c.title,
+					`/chores?highlight=${c.chore.id}`,
+				),
+			),
+		]
+			.sort(newest('timestamp'))
+			.slice(0, 24);
+	};
+	const openItems = () => db.shopping.filter((s) => !s.boughtAt).sort(oldest('createdAt'));
+	const count30 = () =>
+		Object.fromEntries(
+			members.map((m) => [m.id, done.filter((c) => c.who === m).length]),
+		);
+	const reads = {
+		'': () => ({
+			wg,
+			members,
+			currentMember: { memberId: ME, name: jona.name, authUserId: 'demo' },
+		}),
+		members: () => ({ members }),
+		changes: () =>
+			Object.fromEntries(Object.entries(versions).map(([key, value]) => [key, String(value)])),
+		dashboard: () => {
+			const cents = net();
+			const owed = (who) => sum(open().filter(who));
+			const spent = (since) => ({
+				EUR: db.expenses
+					.filter((e) => Date.parse(e.occurredAt) >= since)
+					.reduce((total, e) => total + e.amountCents, 0),
+			});
+			const today = new Date();
+			return {
+				generatedAt: iso(),
+				balances: members.map((m) => ({
+					memberId: m.id,
+					memberName: m.name,
+					color: m.color,
+					currency: 'EUR',
+					paidCents: owed((o) => o.to === m.id),
+					owedCents: owed((o) => o.from === m.id),
+					balanceCents: cents.get(m.id),
+				})),
+				spendByDay: [],
+				totalSpendByCurrency: spent(0),
+				weekSpendByCurrency: spent(Date.now() - 7 * D),
+				monthSpendByCurrency: spent(new Date(today.getFullYear(), today.getMonth(), 1).getTime()),
+				openShoppingCount: openItems().length,
+				openShoppingTop: openItems()
+					.slice(0, 3)
+					.map((s) => s.name),
+				dueChores: db.chores.map((c) => ({
+					id: c.id,
+					title: c.title,
+					nextDueAt: c.nextDueAt,
+					overdue: Date.parse(c.nextDueAt) < today.setHours(0, 0, 0, 0),
+					assignedMemberId: c.assignedMemberId,
+					assignedMemberName: member(c.assignedMemberId)?.name ?? null,
+					assignedColor: member(c.assignedMemberId)?.color ?? null,
+				})),
+				activity: news().map((entry) => ({ ...entry, href: `/wg/${CODE}${entry.href}` })),
+				myOpenAnnouncements: [],
+				dueRecurringExpenses: [],
+				absentMembers: [],
+				setup: {
+					choreCount: db.chores.length,
+					hasExpense: true,
+					hasShoppingItem: true,
+					hasAnnouncement: true,
+					notificationsEnabled: true,
+				},
+			};
+		},
+		activity: () => ({ items: news(), reminders: [] }),
+		expenses: () => ({ expenses: [...db.expenses].sort(newest('occurredAt')), payments }),
+		'expenses/settle-batch': (query) => scope(query.get('fromMemberId'), query.get('toMemberId')),
+		'recurring-expenses': () => ({ recurringExpenses: db['recurring-expenses'] }),
+		chores: () => ({
+			chores: [...db.chores].sort(oldest('nextDueAt')),
+			monthCompletions: count30(),
+		}),
+		absences: () => ({ absences: db.absences }),
+		shopping: () => ({
+			items: [...openItems(), ...db.shopping.filter((s) => s.boughtAt).sort(newest('boughtAt'))],
+		}),
+		inventory: () => ({
+			items: db.inventory,
+			grouped: Object.fromEntries(
+				['kitchen', 'bathroom', 'cleaning', 'other'].map((category) => [
+					category,
+					db.inventory.filter((i) => i.category === category),
+				]),
+			),
+		}),
+		announcements: () => ({
+			announcements: [...db.announcements].sort(
+				(a, b) => !!b.pinnedAt - !!a.pinnedAt || newest('createdAt')(a, b),
+			),
+		}),
+		events: () => ({ events: [...db.events].sort(oldest('startsAt')) }),
+		'calendar-subscription': () => ({ subscription: null }),
+		'chat/messages': (query) => ({
+			messages: query.has('beforeId') ? [] : messages,
+			refreshedMessages: [],
+			reads: members.slice(1).map((m) => ({ memberId: m.id, lastReadAt })),
+			readMarker: { messageId: messages.at(-1).id, createdAt: messages.at(-1).createdAt },
+			reactions,
+			mentions: [],
+		}),
+		'chat/unread-count': () => ({ count: 0, exactCount: 0, overflow: false }),
+		reminders: () => ({ reminders }),
+		'reminders/balances': () => ({
+			balances: debts()
+				.filter((d) => d.to === ME)
+				.map((d) => ({
+					debtor_id: d.from,
+					debtor_name: member(d.from).name,
+					amount_cents: d.cents,
+					currency: 'EUR',
+					oldest_age_days: 4,
+				})),
+		}),
+		notifications: () => settings,
+		invites: () => ({ mailConfigured: false, invites: [] }),
+		imports: () => ({ imports: [] }),
+		export: (query) => {
+			const sections = {
+				members,
+				expenses: db.expenses,
+				expensePayments: payments,
+				recurringExpenses: db['recurring-expenses'],
+				shoppingItems: db.shopping,
+				chores: db.chores,
+				choreCompletions: done.map((c) => ({
+					title: c.title,
+					name: c.who.name,
+					completedAt: c.at,
+				})),
+				inventory: db.inventory,
+				absences: db.absences,
+				announcements: db.announcements,
+				announcementComments: db.announcements.flatMap((a) => a.comments),
+				events: db.events,
+				chatMessages: messages,
+			};
+			if (query.has('summary'))
 				return {
-					suf: btn.getAttribute('aria-label')?.match(/\d{4}(, .+)$/)?.[1], // ", 1 Termin, Putzplan"
-					look: chosen ? [btn.className, num?.className] : null,
+					counts: Object.fromEntries(Object.entries(sections).map(([k, v]) => [k, v.length])),
 				};
-			});
-			// Some months run over six weeks
-			const weeks = Math.ceil((lead + new Date(Date.UTC(b0.y, b0.m + g.m, 0)).getUTCDate()) / 7);
-			const rows = [...tb.querySelectorAll('tr')].filter((tr) => tr.querySelector('button[data-day-cell]'));
-			for (let n = rows.length; n < weeks; n++) rows.at(-1).after(rows.at(-1).cloneNode(true));
-			for (const tr of rows.slice(weeks)) tr.remove();
-			buttons().forEach((btn, i) => {
-				const u = first + (i - lead) * 86400000;
-				const { suf, look } = old[i - shift] ?? {};
-				const kind = u === today ? 'today' : suf ? 'ev' : new Date(u).getUTCMonth() === month ? 'in' : 'out';
-				const num = btn.querySelector('span');
-				const plain = P?.[kind] ?? btn.className;
-				btn.className = look?.[0] ?? plain;
-				if (num) num.className = look?.[1] ?? P?.sp?.[kind] ?? num.className;
-				btn.closest('td').setAttribute('aria-selected', String(!!look));
-				if (kind === 'today') btn.setAttribute('aria-current', 'date');
-				else btn.removeAttribute('aria-current');
-				btn.setAttribute('tabindex', kind === 'today' ? '0' : '-1');
-				btn.setAttribute('aria-label', FMT.voll.format(u) + (suf ?? ''));
-				btn.setAttribute('data-day-date', new Date(u - 14 * 3600000).toISOString());
-				if (num) num.textContent = String(new Date(u).getUTCDate());
-				btn.querySelector('span[aria-hidden]')?.remove();
-				if (suf && P) {
-					const dot = document.createElement('span');
-					dot.className = P.dot;
-					dot.setAttribute('aria-hidden', 'true');
-					btn.append(dot);
-				}
-				if (g.keys[i - shift]) btn.setAttribute('data-k', g.keys[i - shift]);
-				else btn.removeAttribute('data-k');
-			});
-		}
+			if (!query.has('section')) return { wg, exportedAt: iso(), sections };
+			const rows = sections[query.get('section')] ?? [];
+			const cells = (list) =>
+				list
+					.map(
+						(v) =>
+							`"${String(typeof v === 'object' ? JSON.stringify(v) : v).replaceAll('"', '""')}"`,
+					)
+					.join(',');
+			return new Response(
+				[Object.keys(rows[0] ?? {}), ...rows.map(Object.values)].map(cells).join('\r\n'),
+			);
+		},
 	};
 
-	const masse = new Map(); // measured heights (tab bar per window size, chat per window size and page)
-	// Like the app: the tab bar measures itself (with a bottom inset of 84 px instead of the recorded 57 px) so that the content
-	// and the chat input end above it instead of behind it. Measured only once per window size (and page):
-	// every measurement right after the swap forced a layout of its own, a stutter while the landing scrolls.
-	// The chat measures its height in the app by script (down to the tab bar); the recording has it hard-coded
-	// without insets, otherwise the input line would sit behind the tab bar.
-	const messe = (el, p, vp) => {
-		const nav = el.querySelector('nav[data-app-chrome]');
-		const shell = el.querySelector('[style*="--app-nav-height"]');
-		if (nav && shell) {
-			if (!masse.has(vp)) masse.set(vp, nav.offsetHeight);
-			shell.style.setProperty('--app-nav-height', `${masse.get(vp)}px`);
-		}
-		const chat = el.querySelector('[data-chat-frame]');
-		const ck = `${vp}|${p}`;
-		if (chat && nav) {
-			if (!masse.has(ck)) masse.set(ck, nav.getBoundingClientRect().top - chat.getBoundingClientRect().top);
-			chat.style.height = `${masse.get(ck)}px`;
-		}
+	// ---------------------------------------------------------------- Writes
+	const fail = (error, status = 400) => ({ error, status });
+	const ONE = {
+		shopping: 'item',
+		inventory: 'item',
+		chores: 'chore',
+		events: 'event',
+		'recurring-expenses': 'recurringExpense',
+		absences: 'absence',
+		announcements: 'announcement',
 	};
-	const setPage = (n, morph) => {
-		// Tab bar and SubNav stay in place in the app, only the active entry changes (120 ms and 150 ms background).
-		// When the page is swapped the new entries start in the old state and glide into the new one.
-		const old = morph ? [...app.querySelectorAll('nav')].map((nv) => [...nv.querySelectorAll('a')].map((a) => [a.className, a.getAttribute('aria-current')])) : [];
-		// Read the window size before the swap while the layout is still valid
-		const vp = `${innerWidth}x${innerHeight}`;
-		app.innerHTML = tpl(`p-${n.p}`);
-		prep(app);
-		gridFix(app);
-		messe(app, n.p, vp);
-		document.body.setAttribute('style', n.b || '');
-		const next = [];
-		[...app.querySelectorAll('nav')].forEach((nv, i) => {
-			const links = [...nv.querySelectorAll('a')];
-			const o = old.find((x, j) => x.length === links.length && !next.includes(j) && next.push(j));
-			if (!o) return;
-			links.forEach((a, k) => {
-				const to = [a.className, a.getAttribute('aria-current')];
-				if (to[0] === o[k][0]) return;
-				a.className = o[k][0];
-				requestAnimationFrame(() => requestAnimationFrame(() => { a.className = to[0]; }));
-			});
+	const values = (body) =>
+		Object.fromEntries(Object.entries(body).filter(([key]) => !key.startsWith('expected')));
+	const create = {
+		shopping: (b) => ({
+			quantity: null,
+			addedByMemberId: ME,
+			boughtAt: null,
+			boughtByMemberId: null,
+			...b,
+		}),
+		inventory: (b) => ({
+			unit: 'piece',
+			threshold: 1,
+			category: 'other',
+			quantity: 1,
+			lastDecrementedAt: null,
+			decrementCount30d: 0,
+			...b,
+		}),
+		chores: (b) => ({
+			intervalDays: 7,
+			recurrenceType: 'days',
+			scheduleMode: 'floating',
+			notes: null,
+			effort: 1,
+			assignedMemberId: null,
+			nextDueAt: at(1, 18),
+			anchorAt: b.nextDueAt ?? at(1, 18),
+			lastCompletedAt: null,
+			lastCompletedByName: null,
+			openGapCountForAssignee: 0,
+			...b,
+		}),
+		events: (b) => ({
+			description: null,
+			endsAt: null,
+			allDay: false,
+			location: null,
+			recurrence: null,
+			createdByMemberId: ME,
+			...b,
+		}),
+		'recurring-expenses': (b) => ({
+			currency: 'EUR',
+			intervalMonths: 1,
+			anchorAt: b.nextDueAt,
+			lastCreatedAt: null,
+			pausedAt: null,
+			...b,
+		}),
+		absences: (b) => ({ reason: null, memberName: member(b.memberId)?.name, ...b }),
+		announcements: (b) => ({ ...post(jona, b.kind ?? 'info', b.content), ...b }),
+	};
+	const book = (body, before) => {
+		const time = iso();
+		const payer = body.paidByMemberId ?? ME;
+		return row(now - Date.now(), {
+			category: 'other',
+			currency: 'EUR',
+			imageUrl: null,
+			occurredAt: time,
+			...before,
+			...values(body),
+			paidByMemberId: payer,
+			splits: (body.splits ?? before?.splits ?? []).map((s) => ({
+				settledAt: s.debtorMemberId === payer ? time : null,
+				...s,
+				id: s.id ?? uid(),
+			})),
 		});
 	};
-
-	/** Insert an overlay and animate it with the CSS of the app (start via data-starting-style). */
-	const showOver = (n, still) => {
-		const el = document.createElement('div');
-		el.className = still ? 'demo-over demo-still' : 'demo-over';
-		el.innerHTML = tpl(`o-${n.o}`);
-		prep(el);
-		layer.appendChild(el);
-		if (!still) st.opener = document.activeElement;
-		st.over = el;
-		st.overKey = n.o;
-		const sty = el.querySelectorAll('[data-slot=drawer-overlay],[data-slot=drawer-popup]');
-		for (const s of sty) s.setAttribute('data-starting-style', '');
-		if (sty.length) {
-			void el.offsetWidth;
-			requestAnimationFrame(() => requestAnimationFrame(() => { for (const s of sty) s.removeAttribute('data-starting-style'); }));
-		}
+	const advance = (template) => {
+		const next = new Date(template.nextDueAt);
+		next.setMonth(next.getMonth() + template.intervalMonths);
+		Object.assign(template, { nextDueAt: next.toISOString(), lastCreatedAt: iso() });
 	};
-	/** Close an overlay: sheets via data-ending-style (400 ms), dialogs via data-closed (animate-out, 220 ms). */
-	const hideOver = (instant) => {
-		const el = st.over;
-		if (!el) return;
-		st.over = null;
-		st.overKey = null;
-		if (instant) return el.remove();
-		// The keyboard goes on where the overlay was opened
-		if (st.opener?.isConnected) st.opener.focus({ preventScroll: true });
-		const sty = el.querySelectorAll('[data-slot=drawer-overlay],[data-slot=drawer-popup]');
-		let ms = 220;
-		if (sty.length) {
-			for (const s of sty) {
-				s.removeAttribute('data-open');
-				s.setAttribute('data-ending-style', '');
+	/** The flatmate with the fewest open chores takes the next turn, as in the app. */
+	const turn = (chore) => {
+		const load = (m) => db.chores.filter((c) => c.assignedMemberId === m.id).length;
+		const from = members.findIndex((m) => m.id === chore.assignedMemberId);
+		const order = members.map((_, i) => members[(from + 1 + i) % 4]).slice(0, 3);
+		const next = order.sort((a, b) => load(a) - load(b))[0];
+		const due = new Date(Math.max(Date.parse(chore.nextDueAt), Date.now() - D));
+		due.setDate(due.getDate() + chore.intervalDays);
+		Object.assign(chore, {
+			assignedMemberId: next.id,
+			nextDueAt: due.toISOString(),
+			anchorAt: due.toISOString(),
+			updatedAt: iso(),
+		});
+	};
+	const restock = (item) => {
+		const listed = openItems().some((s) => s.name === item.name);
+		if (item.quantity > item.threshold || listed) return null;
+		const entry = row(now - Date.now(), create.shopping({ name: item.name }));
+		db.shopping.push(entry);
+		return entry.id;
+	};
+	const change = (kind, entry, body) => {
+		const next = values(body);
+		if (kind === 'shopping' && 'bought' in next) {
+			next.boughtAt = next.bought ? iso() : null;
+			next.boughtByMemberId = next.bought ? ME : null;
+			delete next.bought;
+		}
+		if (kind === 'inventory' && 'quantityDelta' in next) {
+			next.quantity = Math.max(0, entry.quantity + next.quantityDelta);
+			delete next.quantityDelta;
+		}
+		if (kind === 'recurring-expenses' && 'paused' in next) {
+			next.pausedAt = next.paused ? iso() : null;
+			delete next.paused;
+		}
+		if (kind === 'announcements') {
+			if ('pinned' in next) next.pinnedAt = next.pinned ? iso() : null;
+			if ('status' in next) next.resolvedAt = next.status === 'resolved' ? iso() : null;
+			delete next.pinned;
+		}
+		Object.assign(entry, next, { updatedAt: iso() });
+	};
+
+	const write = (method, path, body, query) => {
+		const [kind, id, action, sub] = path.split('/');
+		const list = db[kind];
+		const entry = list?.find((x) => x.id === id);
+		if (path === '') {
+			if (method === 'DELETE') return restart();
+			Object.assign(wg, body);
+			versions.members++;
+			return { wg };
+		}
+		if (kind === 'chat') {
+			if (id === 'read') return { ok: true, applied: false };
+			versions.chat++;
+			const target = messages.find((m) => m.id === action);
+			if (!action) {
+				const sent = message(jona, body.body, 0, body.replyToMessageId);
+				messages.push(sent);
+				return { message: sent, mentions: body.mentionMemberIds ?? [], warning: null };
 			}
-			ms = 420;
-		} else {
-			for (const s of el.querySelectorAll('[data-open]')) {
-				s.removeAttribute('data-open');
-				s.setAttribute('data-closed', '');
+			if (!target) return fail('message_not_found', 404);
+			if (sub === 'reactions') {
+				const emoji = body?.emoji ?? query.get('emoji');
+				const mine = reactions.findIndex(
+					(r) => r.messageId === action && r.memberId === ME && r.emoji === emoji,
+				);
+				if (method === 'DELETE' && mine >= 0) reactions.splice(mine, 1);
+				if (method === 'POST' && mine < 0)
+					reactions.push({ messageId: action, memberId: ME, emoji });
+				return { ok: true };
 			}
-			for (const s of el.querySelectorAll('[role=menu],[data-slot*=popup]')) s.setAttribute('data-closed', '');
-		}
-		el.style.pointerEvents = 'none';
-		setTimeout(() => el.remove(), ms);
-	};
-
-	const focusKey = (n) => {
-		if (!n.f) return;
-		const el = document.querySelector(`[data-k="${CSS.escape(n.f)}"]`);
-		if (el) el.focus({ preventScroll: true });
-	};
-
-	const enter = (w, id, opts = {}) => {
-		const n = node(w, id);
-		if (!n) return false;
-		const prev = st.id ? cur() : null;
-		clearTimeout(st.timer);
-		st.w = w;
-		st.id = id;
-		const pageChanged = !prev || prev.p !== n.p || opts.force;
-		const morph = !!prev && !opts.instant && !opts.force;
-		// Page changes cross-fade softly (View Transition, 200 ms like a tab change in the app) instead of jumping hard.
-		// The browser keeps a picture of the old page meanwhile, the new one is built in the same go. Only for taps of its own:
-		// while the landing scrolls it switches without a cross-fade (vt: false), the still picture would cost a frame otherwise.
-		if (pageChanged && morph && opts.vt !== false && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			document.startViewTransition(() => wechsel(n, prev, w, opts, pageChanged, morph));
-			return true;
-		}
-		return wechsel(n, prev, w, opts, pageChanged, morph);
-	};
-
-	const wechsel = (n, prev, w, opts, pageChanged, morph) => {
-		const y0 = scrollY; // read before the swap: reading afterwards forces a layout
-		if (pageChanged) setPage(n, morph);
-		else document.body.setAttribute('style', n.b || '');
-		const wasOver = !!st.over;
-		if (prev && prev.o && prev.o !== n.o && !n.o) hideOver(opts.instant);
-		else if (!n.o) hideOver(true);
-		if (n.o && st.overKey !== n.o) {
-			hideOver(true);
-			// Overlay -> overlay (e.g. after typing in the form): swap without fading in again
-			showOver(n, wasOver || opts.instant);
-		}
-		if (n.t) root.style.setProperty('--thumb-action-space', '52px');
-		else root.style.removeProperty('--thumb-action-space');
-		focusKey(n);
-		if (n.a) st.timer = setTimeout(() => enter(w, n.a[1]), n.a[0]);
-		if (pageChanged && y0) window.scrollTo(0, 0);
-		// Like in the app the chat sits at the end of the history (the recording stores no scroll position). It is set
-		// after the next layout, before painting (ResizeObserver): setting it at once forced a layout of its own.
-		const vp = app.querySelector('[data-slot="message-scroller-viewport"]');
-		if (vp) {
-			const ro = new ResizeObserver(() => {
-				ro.disconnect();
-				vp.scrollTop = vp.scrollHeight;
-			});
-			ro.observe(vp);
-		}
-		document.dispatchEvent(new CustomEvent('demo:state', { detail: { w, id: st.id } }));
-		return true;
-	};
-
-	// ---------------------------------------------------------------- Input
-	const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-	const typeInto = async (el, text, per) => {
-		el.focus({ preventScroll: true });
-		el.value = '';
-		for (const c of text) {
-			el.value += c;
-			await sleep(per);
-		}
-	};
-
-	/** Path over input/click edges to an edge with key k (for fields tapped before their row). */
-	const pathTo = (w, id, k) => {
-		const seen = new Set([id]);
-		const q = [[id, []]];
-		while (q.length) {
-			const [cid, path] = q.shift();
-			const n = node(w, cid);
-			for (const [key, e] of Object.entries(n?.e ?? {})) {
-				if (e.k !== 'y' && e.k !== 'p') continue;
-				if (key === k) return [...path, [cid, key, e]];
-				if (!seen.has(e.t) && e.k === 'y') {
-					seen.add(e.t);
-					q.push([e.t, [...path, [cid, key, e]]]);
-				}
+			if (method === 'DELETE') {
+				Object.assign(target, { deletedAt: iso(), body: null });
+				return { deleted: true };
 			}
+			Object.assign(target, { body: body.body, editedAt: iso() });
+			return { message: target };
+		}
+		if (kind === 'notifications') {
+			if (method === 'PATCH') Object.assign(settings, body);
+			return { ok: true };
+		}
+		if (kind === 'members' && method === 'PATCH') {
+			Object.assign(member(id), body);
+			versions.members++;
+			return { member: member(id) };
+		}
+		if (kind === 'invites' && method === 'POST')
+			return {
+				id: uid(),
+				url: `${APP}/signup?action=create`,
+				expiresAt: iso(Date.now() + 7 * D),
+			};
+		if (kind === 'payments') {
+			if (method === 'DELETE') {
+				payments.splice(
+					payments.findIndex((p) => p.id === action),
+					1,
+				);
+				return { deleted: true };
+			}
+			const { netCents } = scope(body.fromMemberId, body.toMemberId);
+			const payment = {
+				id: uid(),
+				fromMemberId: body.fromMemberId,
+				toMemberId: body.toMemberId,
+				amountCents: netCents,
+				currency: 'EUR',
+				completedAt: iso(),
+			};
+			payments.push(payment);
+			return {
+				paymentId: payment.id,
+				amountCents: netCents,
+				currency: 'EUR',
+				debtor: body.fromMemberId,
+				creditor: body.toMemberId,
+			};
+		}
+		if (kind === 'reminders') {
+			const reminder = row(now - Date.now(), { ...body, sentAt: iso(), oldestDebtAgeDays: 4 });
+			reminders.push(reminder);
+			return { reminder, warning: null };
+		}
+		if (path === 'expenses/settle-batch') {
+			const plan = scope(body.fromMemberId, body.toMemberId);
+			const ids = new Set(plan.splits.map((s) => s.id));
+			for (const o of open()) if (ids.has(o.split.id)) o.split.settledAt = iso();
+			return {
+				settled: ids.size,
+				settledCents: plan.settleableCents,
+				remainingCents: plan.remainingCents,
+				...(plan.reason && { reason: plan.reason }),
+			};
+		}
+		if (kind === 'expenses') {
+			if (!id) {
+				const created = book(body);
+				list.push(created);
+				const template = db['recurring-expenses'].find((r) => r.id === body.recurringExpenseId);
+				if (template) advance(template);
+				return {
+					expense: created,
+					...(template && { recurringExpense: template }),
+					warning: null,
+				};
+			}
+			if (!entry) return fail('expense_not_found', 404);
+			if (action === 'splits') {
+				const split = entry.splits.find((s) => s.id === sub);
+				split.settledAt = body.settled ? iso() : null;
+				return { split };
+			}
+			if (method === 'DELETE') {
+				list.splice(list.indexOf(entry), 1);
+				return { deleted: true };
+			}
+			Object.assign(entry, { ...book(body, entry), id: entry.id, createdAt: entry.createdAt });
+			return entry;
+		}
+		if (!list) return null;
+		const one = ONE[kind];
+		if (!id) {
+			if (method === 'POST') {
+				const created = row(now - Date.now(), create[kind](values(body)));
+				if (created.bought) Object.assign(created, { boughtAt: iso(), boughtByMemberId: ME });
+				list.push(created);
+				return { [one]: created, warning: null };
+			}
+			// The two list routes that name their entry in the body, and "clear all bought items".
+			const named = list.find((x) => x.id === body?.id);
+			if (kind === 'shopping') {
+				const kept = list.filter((s) => !s.boughtAt);
+				const deleted = list.length - kept.length;
+				db.shopping = kept;
+				return { deleted };
+			}
+			if (!named) return fail('not_found', 404);
+			if (method === 'DELETE') {
+				list.splice(list.indexOf(named), 1);
+				return { deleted: true };
+			}
+			const { id: _, ...rest } = values(body);
+			if (Object.keys(rest).length === 0) advance(named);
+			else change(kind, named, rest);
+			return { [one]: named };
+		}
+		if (!entry) return fail('not_found', 404);
+		if (action === 'complete' && sub === 'undo') {
+			Object.assign(entry, body.previous);
+			done.splice(
+				done.findIndex((c) => c.chore === entry),
+				1,
+			);
+			return { chore: entry };
+		}
+		if (action === 'complete' || action === 'skip') {
+			const { nextDueAt, assignedMemberId, anchorAt } = entry;
+			turn(entry);
+			if (action === 'skip') return { chore: entry };
+			const time = iso();
+			Object.assign(entry, { lastCompletedAt: time, lastCompletedByName: jona.name });
+			done.unshift({ chore: entry, title: entry.title, who: jona, at: time });
+			return {
+				chore: entry,
+				completion: { id: uid(), previous: { nextDueAt, assignedMemberId, anchorAt } },
+			};
+		}
+		if (action === 'consume') {
+			const quantity = Math.max(0, entry.quantity - Math.abs(body.delta));
+			change(kind, entry, { quantity, lastDecrementedAt: iso() });
+			return {
+				item: entry,
+				clamped: false,
+				autoPushedShoppingItemId: restock(entry),
+				warning: null,
+			};
+		}
+		if (action === 'reactions') {
+			const { reaction, active } = body;
+			const mine = new Set(entry.myReactions);
+			mine[active ? 'add' : 'delete'](reaction);
+			entry.myReactions = [...mine];
+			entry.reactionCounts = {
+				...entry.reactionCounts,
+				[reaction]: Math.max(0, (entry.reactionCounts[reaction] ?? 0) + (active ? 1 : -1)),
+			};
+			if (reaction === 'take')
+				entry.takers = active ? [{ memberId: ME, name: jona.name, color: jona.color }] : [];
+			return { reaction, active, warning: null };
+		}
+		if (action === 'comments') {
+			if (method === 'POST') return { comment: comment(entry, jona, body.content), warning: null };
+			const own = entry.comments.find((c) => c.id === sub);
+			if (method === 'PATCH') return { comment: Object.assign(own, body) };
+			entry.comments.splice(entry.comments.indexOf(own), 1);
+			return { deleted: true };
+		}
+		if (action === 'occurrence') {
+			const { action: what, occurrenceStartsAt: _, ...rest } = values(body);
+			if (what !== 'detach') return fail('occurrence_changed', 409);
+			const created = row(now - Date.now(), create.events(rest));
+			list.push(created);
+			return { event: entry, created };
+		}
+		if (method === 'DELETE') {
+			list.splice(list.indexOf(entry), 1);
+			return { deleted: true };
+		}
+		change(kind, entry, body);
+		return { [one]: entry, warning: null };
+	};
+
+	const answer = (method, url, body) => {
+		const path = url.pathname;
+		if (path === '/api/auth/sign-out') return restart();
+		if (path === '/api/account')
+			return method === 'DELETE' ? restart() : { locale: body?.locale ?? lang };
+		if (path === '/api/auth/agent-grants') return { agents: [] };
+		if (path === '/api/auth/identities') return { identities: [], email: null };
+		if (path === '/api/wg/mine')
+			return { wgs: [{ id: WG_ID, code: CODE, name: wg.name, memberId: ME }] };
+		const prefix = `/api/wg/${CODE}`;
+		if (!path.startsWith(prefix)) return null;
+		const rest = path.slice(prefix.length + 1);
+		if (method !== 'GET') {
+			versions.data++;
+			return write(method, rest, body, url.searchParams);
+		}
+		if (Object.hasOwn(reads, rest)) return reads[rest](url.searchParams);
+		const [kind, id, sub] = rest.split('/');
+		const entry = db[kind]?.find((x) => x.id === id);
+		if (entry) return sub === 'comments' ? { comments: entry.comments } : { [ONE[kind]]: entry };
+		if (kind === 'members' && member(id)) {
+			const { name, active } = member(id);
+			const cents = net().get(id);
+			return {
+				member: { id, name, active },
+				openBalances: cents ? [{ currency: 'EUR', balanceCents: cents }] : [],
+				finalMail: false,
+			};
 		}
 		return null;
 	};
 
-	const runEdge = async (cid, key, e, per) => {
-		st.busy = true;
-		try {
-			if (e.k === 'y') {
-				const el = document.querySelector(`[data-k="${CSS.escape(key)}"]`);
-				if (el) await typeInto(el, e.x, per);
-				await sleep(120);
+	// ---------------------------------------------------------------- Network
+	const send = window.fetch.bind(window);
+	window.fetch = async (input, init = {}) => {
+		const request = input instanceof Request ? input : null;
+		const url = new URL(request?.url ?? String(input), location.origin);
+		const method = (init.method ?? request?.method ?? 'GET').toUpperCase();
+		if (url.origin !== location.origin) return Response.error();
+		// The app must not reload its own address while the frame moves on.
+		if (leaving) return new Promise(() => {});
+		if (url.pathname.startsWith('/api/')) {
+			const text = init.body ?? (request && method !== 'GET' ? await request.text() : null);
+			const body = typeof text === 'string' && text ? JSON.parse(text) : null;
+			const result = await answer(method, url, body);
+			if (result instanceof Response) return result;
+			if (!result) return Response.json({ error: 'server_error' }, { status: 503 });
+			return Response.json(result, { status: result.error ? result.status : 200 });
+		}
+		// The pages of the app: recorded once per language.
+		const headers = new Headers(init.headers ?? request?.headers);
+		if (headers.has('rsc')) {
+			if (headers.has('next-router-prefetch')) return new Response(null, { status: 404 });
+			if (url.pathname !== HOME && !url.pathname.startsWith(`${HOME}/`)) {
+				outside(url.pathname + url.search.replace(/[?&]_rsc=[^&]*/, ''));
+				return new Promise(() => {});
 			}
-			apply(e);
-		} finally {
-			st.busy = false;
+			const page = url.pathname.slice(HOME.length + 1) || 'home';
+			const response = await send(`${BASE}/${lang}/${page}.txt`);
+			const flight = new Response(response.body, {
+				status: response.status,
+				headers: { 'content-type': 'text/x-component' },
+			});
+			return define(flight, 'url', { value: url.href });
 		}
+		return send(input, init);
 	};
-
-	/** Apply an edge: switch world (data change), enter the target state. */
-	const apply = (e) => {
-		let w = st.w;
-		if (e.add) {
-			const set = new Set(w === '-' ? [] : w.split('+'));
-			set.add(e.add);
-			w = M.flags.filter((f) => set.has(f)).join('+') || '-';
-		}
-		if (e.msg === 'C') S.sent = clock();
-		// Target without a recorded state (a page of its own in the app): a short notice instead of a dead button
-		if (!enter(w, e.t, { force: !!e.add })) toast(L.real);
-	};
-
-	const click = async (target) => {
-		if (st.busy) return;
-		const n = cur();
-		if (!n) return;
-		const el = target.closest('[data-k]');
-		// A click outside the sheet/dialog closes it (dialogs that require an answer excepted)
-		if (!el) {
-			if (n.o && target.closest('[data-slot=drawer-viewport],[data-slot=dialog-viewport],[data-slot=drawer-overlay],[data-slot=dialog-overlay]') && !target.closest('[data-slot=drawer-popup],[data-slot=dialog-content]')) {
-				const p = M.parent[st.id];
-				if (p) enter(st.w, p);
-			}
-			return;
-		}
-		const k = el.getAttribute('data-k');
-		const e = n.e?.[k];
-		if (e && e.k !== 'm' && e.k !== 'x') {
-			if (e.k === 'y') return runEdge(st.id, k, e, 60);
-			return apply(e);
-		}
-		if (e?.k === 'm' && e.t) return apply(e);
-		// Input field tapped before its row: type the missing fields in order
-		if (/^(input|textarea)\|/.test(k)) {
-			const path = pathTo(st.w, st.id, k);
-			// Field without recorded input: a short notice instead of a dead field (the demo only types what was recorded)
-			if (!path) toast(L.typing);
-			if (path) {
-				st.busy = true;
-				try {
-					for (const [cid, key, ed] of path) {
-						if (ed.k === 'y') {
-							const f = document.querySelector(`[data-k="${CSS.escape(key)}"]`);
-							if (f) await typeInto(f, ed.x, path.length > 1 ? 14 : 60);
-							await sleep(60);
-						}
-						apply(ed);
-						await sleep(30);
-					}
-				} finally {
-					st.busy = false;
-				}
-			}
-		}
-		if (!/^(input|textarea)\|/.test(k)) micro(el);
-	};
-
-	// ---------------------------------------------------------------- Controls without a recorded state
-	// Not everything in the app was recorded as a state. So that nothing feels dead: switches, counters and
-	// collapsibles behave like in the app (in the picture only, nothing is saved); targets that open a page of their own
-	// in the app (reminders, import, calendar feed) show a short notice.
-	let toastEl = null;
-	let toastT = 0;
-	const toast = (text) => {
-		if (!toastEl) {
-			toastEl = document.createElement('div');
-			toastEl.setAttribute('role', 'status');
-			toastEl.style.cssText = 'position:fixed;left:50%;bottom:calc(var(--sai-bottom,34px) + 92px);transform:translate(-50%,8px);max-width:calc(100% - 48px);padding:10px 14px;border-radius:12px;background:#0a0a0a;color:#fafafa;font:500 13px/1.3 Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;z-index:80;text-align:center;transition:opacity .18s ease,transform .18s ease';
-			document.body.appendChild(toastEl);
-		}
-		toastEl.textContent = text;
-		void toastEl.offsetWidth;
-		toastEl.style.opacity = '1';
-		toastEl.style.transform = 'translate(-50%,0)';
-		clearTimeout(toastT);
-		toastT = setTimeout(() => {
-			toastEl.style.opacity = '0';
-			toastEl.style.transform = 'translate(-50%,8px)';
-		}, 2200);
-	};
-	const micro = (el) => {
-		const lab = el.getAttribute('aria-label') || el.textContent.trim();
-		if (el.disabled || el.hasAttribute('data-disabled') || el.getAttribute('aria-disabled') === 'true') return true;
-		if (L.skip.test(lab)) return true;
-		// Tick off (shopping list)
-		if (el.getAttribute('role') === 'checkbox' && el.hasAttribute('aria-checked')) {
-			const on = el.getAttribute('aria-checked') !== 'true';
-			el.setAttribute('aria-checked', String(on));
-			el.toggleAttribute('data-checked', on);
-			el.toggleAttribute('data-unchecked', !on);
-			const row = el.closest('[data-slot=item]');
-			const title = row?.querySelector('[data-slot=item-title]');
-			if (title) title.style.textDecoration = on ? 'line-through' : '';
-			if (row) row.style.opacity = on ? '0.6' : '';
-			return true;
-		}
-		// Increase or decrease a supply
-		const v = L.step.exec(lab);
-		if (v) {
-			const d = el.closest('[data-slot=item]')?.querySelector('[data-slot=item-description]');
-			const m = d && /^(\d+)/.exec(d.textContent);
-			if (m) {
-				const n = Math.max(0, +m[1] + (v[1] === L.up ? 1 : -1));
-				d.textContent = d.textContent.replace(/^\d+/, String(n));
-			}
-			return true;
-		}
-		// Set or remove a reaction. English pinboard buttons ("Reaction “Seen”: …") only toggle aria-pressed.
-		const r = L.reaction.exec(lab) ?? (EN ? /^Reaction “/.exec(lab) : null);
-		if (r && el.hasAttribute('aria-pressed')) {
-			const on = el.getAttribute('aria-pressed') !== 'true';
-			el.setAttribute('aria-pressed', String(on));
-			if (r[1]) el.setAttribute('aria-label', lab.replace(L.reaction, (m, w) => m.replace(w, on ? L.remove : L.add)));
-			el.style.background = on ? 'var(--secondary)' : '';
-			let c = el.querySelector('span.tabular-nums');
-			if (on && !c) {
-				c = document.createElement('span');
-				c.className = 'tabular-nums';
-				c.textContent = '0';
-				el.appendChild(c);
-			}
-			if (c) {
-				const n = Math.max(0, (+c.textContent || 0) + (on ? 1 : -1));
-				c.textContent = String(n);
-				c.hidden = n === 0;
-			}
-			return true;
-		}
-		// Expand and collapse replies
-		const pid = el.getAttribute('aria-controls');
-		const panel = pid && document.getElementById(pid);
-		if (panel && el.hasAttribute('aria-expanded')) {
-			const open = el.getAttribute('aria-expanded') !== 'true';
-			el.setAttribute('aria-expanded', String(open));
-			panel.toggleAttribute('data-open', open);
-			panel.toggleAttribute('data-closed', !open);
-			panel.toggleAttribute('inert', !open);
-			panel.style.setProperty('--collapsible-panel-height', open ? `${panel.scrollHeight}px` : '0px');
-			return true;
-		}
-		// current tab, heading or selection: nothing to do
-		if (el.getAttribute('aria-current') || el.getAttribute('aria-selected') === 'true' || el.getAttribute('aria-pressed') === 'true') return true;
-		toast(L.real);
-		return true;
-	};
-
-	document.addEventListener('click', (ev) => {
-		const a = ev.target.closest('a');
-		if (a) ev.preventDefault();
-		if (ev.target.closest('form')) ev.preventDefault();
-		click(ev.target);
-	});
-	document.addEventListener('submit', (ev) => ev.preventDefault());
-	document.addEventListener('keydown', (ev) => {
-		if (ev.key === 'Escape' && cur()?.o && M.parent[st.id]) {
-			ev.preventDefault();
-			enter(st.w, M.parent[st.id]);
-		}
-		if ((ev.key === 'Enter' || ev.key === ' ') && ev.target instanceof Element && ev.target.matches('[role=checkbox],[role=menuitem],summary,[data-k]:not(button,a,input,textarea,select)')) {
-			ev.preventDefault();
-			click(ev.target);
-		}
-	});
-
-	/**
-	 * Build pages invisibly (one per idle pause): the first build of a page costs the style and layout caches
-	 * of the browser, while the landing scrolled that was the stutter on the first tab change. Afterwards it is discarded.
-	 */
-	const prewarm = (ids) => {
-		const liste = ids.map((id) => node('-', id)?.p).filter((p, i, a) => p && a.indexOf(p) === i && p !== cur()?.p);
-		const schritt = () => {
-			const p = liste.shift();
-			if (!p) return;
-			// almost transparent instead of invisible: that way the browser paints the page once (font, emoji, gradients)
-			const box = document.createElement('div');
-			box.setAttribute('aria-hidden', 'true');
-			box.inert = true;
-			box.style.cssText = `position:fixed;left:0;top:0;width:${app.clientWidth}px;height:${app.clientHeight}px;overflow:hidden;opacity:.001;pointer-events:none;z-index:-1`;
-			box.innerHTML = tpl(`p-${p}`);
-			document.body.appendChild(box);
-			messe(box, p, `${innerWidth}x${innerHeight}`);
-			requestAnimationFrame(() => requestAnimationFrame(() => {
-				box.remove();
-				later(schritt);
-			}));
-		};
-		later(schritt);
-	};
-	const later = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 200));
-
-	// ---------------------------------------------------------------- Start
-	const start = () => {
-		// The phone on the page has round corners and no status bar
-		root.style.setProperty('--sai-top', REF ? '0px' : '22px');
-		root.style.setProperty('--sai-bottom', REF ? '0px' : '34px');
-		const ns = Q.get('state');
-		let w = '-';
-		let id = M.start;
-		if (ns && M.ref[ns]) [w, id] = M.ref[ns];
-		enter(w, id, { force: true, instant: true });
-		window.__demo = { state: () => ({ w: st.w, id: st.id }), enter, node, prewarm, model: M, ref: M.ref, now: clock };
-		document.documentElement.setAttribute('data-ready', '1');
-	};
-	if (document.fonts?.ready) document.fonts.ready.then(start);
-	else start();
 })();
