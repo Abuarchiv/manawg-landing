@@ -1,23 +1,7 @@
-// Run with: pnpm test (node test runner, no framework)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { TOPICS_EN } from '../en/index.ts';
-import { relatedSlugs } from '../groups.ts';
 import { TOPICS_DE } from './index.ts';
-
-const slugs = Object.keys(TOPICS_DE);
-
-test('further reading: three distinct, existing pages excluding the page itself', () => {
-	for (const slug of slugs) {
-		const v = relatedSlugs(slug);
-		assert.equal(v.length, 3, slug);
-		assert.equal(new Set(v).size, 3, slug);
-		for (const target of v) {
-			assert.ok(target in TOPICS_DE, `${slug} -> ${target}`);
-			assert.notEqual(target, slug);
-		}
-	}
-});
 
 test('tables attach to the intro or to an existing section heading', () => {
 	for (const [slug, t] of Object.entries(TOPICS_DE))

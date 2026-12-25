@@ -1,27 +1,31 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { APP_LOCALES } from '@/lib/locale';
 import { loop, onFrame } from '../core/loop';
+import { Split } from '../core/Split';
 import { useDict } from '../dict';
-import { fit } from '../film/parts';
 import { renderer } from './gl';
 import s from './Show.module.css';
-import { at, paced, STONE } from './scene';
-import { SCREENS } from './sheets';
-import type { Lang } from './stage';
-import { SIDES } from './stations';
+import { at, crossing, paced, papered, STONE, spoken } from './scene';
+import { NARROW } from './stage';
+import { screenAt } from './stations';
 
-// The app on a column: an engraved column stands in the window, and the scroll walks down along it. Round it come
-// real pieces of the app, one station after the other (scene.ts says where everything is, gl.ts draws it). The words
-// stand behind the canvas, so that what passes in front of them does pass in front of them. Without WebGL, and for
+// The app on a column: an engraved column stands in the window, and the scroll walks down along it. In front of it one
+// phone shows the app, a screen for every station (scene.ts says where everything is, gl.ts draws it), and beside it one
+// text at a time. In a narrow window the text stands above, on paper that runs out over the column. Without WebGL, and for
 // whoever asked for less motion, one picture and the six facts stand there instead.
+
+/** Room under the words for the ornament the paper ends on, in pixels (Show.module.css). */
+const EDGE = 44;
+/** How long one screen takes to push the other one out, in milliseconds. */
+const SLIDE = 380;
 
 /** Largest area the canvas draws in pixels: a 5K window gets a smaller density. */
 const MOST_PIXELS = 8e6;
 
-/** One up whenever a sheet is laid out anew: a browser may keep the old one for a week, and sheets.ts would cut it wrong. */
-const EDITION = 2;
+/** One up whenever a sheet or a still picture is made anew: a browser may keep the old one for a week. */
+const EDITION = 5;
 
 const load = async (name: string, small: boolean) => {
 	const reply = await fetch(`/show/${name}${small ? '-s' : ''}.avif?v=${EDITION}`, {
@@ -35,11 +39,34 @@ const load = async (name: string, small: boolean) => {
 
 export function Show() {
 	const { show, locale } = useDict();
-	const app = (APP_LOCALES.includes(locale) ? locale : 'en') as Lang; // the cards show the app in a language it speaks
+	const app = APP_LOCALES.includes(locale) ? locale : 'en';
 	const way = useRef<HTMLDivElement>(null);
 	const stage = useRef<HTMLDivElement>(null);
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const [still, setStill] = useState(false);
+	// All station titles have one size, set so that the longest word of any of them fits. --em is the width of that word
+	// in ems: guessed from its letters for the first paint, then measured in the font.
+	const longest = Math.max(...show.flatMap(({ name }) => name.split(' ').map((w) => w.length)));
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: the titles are measured anew when the words change
+	useEffect(() => {
+		const frame = stage.current;
+		if (!frame) return;
+		let off = false;
+		document.fonts.ready.then(() => {
+			if (off) return;
+			const widths = [...frame.querySelectorAll('h2')].map((title) => {
+				title.style.width = 'min-content';
+				const em = title.scrollWidth / Number.parseFloat(getComputedStyle(title).fontSize);
+				title.style.width = '';
+				return em;
+			});
+			frame.style.setProperty('--em', (Math.max(...widths) * 1.03).toFixed(3));
+		});
+		return () => {
+			off = true;
+		};
+	}, [show]);
 
 	useEffect(() => {
 		const root = way.current;
@@ -63,33 +90,29 @@ export function Show() {
 
 		const start = async () => {
 			const small = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) < 2000;
-			const [lines, depth, ui, art, sheet, back, ...bands] = await Promise.all([
+			// half way down a wide window comes close to the carving: its friezes are loaded in full
+			const smallBands = small && innerWidth < innerHeight * NARROW;
+			const [lines, depth, art, sheet, ...bands] = await Promise.all([
 				fetch('/show/athena-lines.bin', { priority: 'low' })
 					.then((reply) => reply.arrayBuffer())
 					.then((bytes) => new Int16Array(bytes)),
 				load('athena-depth', false), // one size for every window: it is small
-				...[
-					`app-${app}`,
-					'figures',
-					`screens-${app}`,
-					'back',
-					...Array.from({ length: 6 }, (_, i) => `band-${i}`),
-				].map((n) => load(n, small)),
+				...['figures', `screens-${app}`].map((n) => load(n, small)),
+				...Array.from({ length: 6 }, (_, i) => load(`band-${i}`, smallBands)),
 			]);
-			if (off || !lines || !depth || !ui || !art || !sheet || !back) return;
-			// the screens lie three by three on their sheet, all as large as the back of the phone
-			const { width, height } = back;
+			if (off || !lines || !depth || !art || !sheet) return;
+			// the screens lie three by three on their sheet
+			const [width, height] = [sheet.width / 3, sheet.height / 3];
 			const screens = await Promise.all(
-				SCREENS.slice(0, -1).map((_, i) =>
+				Array.from({ length: 9 }, (_, i) =>
 					createImageBitmap(sheet, (i % 3) * width, Math.floor(i / 3) * height, width, height, {
 						premultiplyAlpha: 'none',
 						colorSpaceConversion: 'none',
 					}),
 				),
 			);
-			screens.push(back);
-			draw = await renderer(cv, STONE, { ui, art, bands, screens, depth, lines });
-			for (const picture of [depth, ui, art, sheet, ...screens, ...bands]) picture.close();
+			draw = await renderer(cv, STONE, { art, bands, screens, depth, lines });
+			for (const picture of [depth, art, sheet, ...screens, ...bands]) picture.close();
 			if (off) return draw?.dispose();
 			if (!draw) {
 				setStill(true);
@@ -97,27 +120,56 @@ export function Show() {
 			}
 			let seen = '';
 			let size = '';
-			let head = 0;
-			let last = { q: 0, time: 0 };
+			let cut = 0; // share of a narrow window that the words take
+			let screen = -1;
 			let lean = 0;
 			let tick = 0;
+			let on = -2;
+			let was = -2; // the place of the frame before
 			stop();
 			stop = onFrame((frameTime) => {
 				const box = root.getBoundingClientRect();
 				const W = frame.clientWidth;
 				const H = frame.clientHeight;
 				if (box.top > loop.vh * 1.1 || box.bottom < -loop.vh * 0.1) return;
-				const { q, turned } = paced(-box.top / H, box.height / H - 1);
+				const { q, turned } = paced(-box.top / H, box.height / H - 1, W / H);
 				const dpr = Math.max(
 					1,
 					Math.min(devicePixelRatio, 2, Math.sqrt(MOST_PIXELS / (W * H))) * loop.quality,
 				);
-				// The statue comes after the pointer, softly, and only while she is in the picture
-				lean += (aim - lean) * (1 - Math.exp((tick - frameTime) / 220));
+				const since = Math.min(64, frameTime - tick);
 				tick = frameTime;
+				// The statue comes after the pointer, softly, and only while she is in the picture
+				lean += (aim - lean) * (1 - Math.exp(-since / 220));
 				if (Math.abs(aim - lean) < 0.004) lean = aim;
 				const after = q < 0.6 ? lean : 0;
-				const now = `${q.toFixed(4)} ${turned.toFixed(4)} ${W} ${H} ${dpr} ${after.toFixed(3)}`;
+				// A jump (an anchor, a flick) sets screen and words at once: nothing old lingers over the statue
+				const jumped = Math.abs(q - was) > 1;
+				was = q;
+				frame.toggleAttribute('data-jump', jumped);
+				// A screen pushes in whole, however slowly the page is scrolled: it never rests halfway
+				const want = screenAt(q);
+				// A narrow window changes the screen at once, with the words: half of one screen beside half of the next, on a
+				// small phone, looks like two phones
+				if (screen < 0 || jumped || W / H < NARROW) screen = want;
+				screen = Math.min(want + 1, Math.max(want - 1, screen));
+				screen =
+					want > screen
+						? Math.min(want, screen + since / SLIDE)
+						: Math.max(want, screen - since / SLIDE);
+				// one text at a time: none beside the statue, the last one stays
+				const word =
+					q < spoken(W / H) || crossing(q, W / H)
+						? -1
+						: Math.min(words.length - 1, Math.floor(q + 0.5));
+				if (word !== on) {
+					on = word;
+					words.forEach((el, i) => {
+						el.toggleAttribute('data-on', i === word);
+					});
+				}
+				const em = frame.style.getPropertyValue('--em'); // the words grow or shrink with it
+				const now = `${q.toFixed(4)} ${turned.toFixed(4)} ${screen.toFixed(3)} ${W} ${H} ${dpr} ${after.toFixed(3)} ${em}`;
 				if (now === seen || !draw) return;
 				seen = now;
 				const w = Math.round(W * dpr);
@@ -126,32 +178,21 @@ export function Show() {
 					cv.width = w;
 					cv.height = h;
 				}
-				if (size !== `${W} ${H}`) {
-					size = `${W} ${H}`;
-					head = Math.max(...words.map((word) => word.offsetTop + word.offsetHeight)) / H;
+				const aspect = W / H;
+				if (size !== `${W} ${H} ${em}`) {
+					size = `${W} ${H} ${em}`;
+					const under = Math.max(...words.map((el) => el.offsetTop + el.offsetHeight)) + EDGE;
+					cut = aspect < NARROW ? under / H : 0;
+					frame.style.setProperty('--cut', `${under}px`);
 				}
-				const shot = at(q, W / H, app, head, turned, after);
-				// The faster the scroll, the faster the words roll: they are gone before the column stands in their place
-				const time = performance.now();
-				const speed = (Math.abs(q - last.q) / Math.max(1, time - last.time)) * 1000;
-				last = { q, time };
-				const pace = `${Math.min(0.7, Math.max(0.12, 0.14 / speed)).toFixed(2)}s`;
-				words.forEach((word, i) => {
-					// a word rolls up into its place, stands, and rolls on: in one go, so it never rests cut in half.
-					// The last one stays
-					const end = i === words.length - 1;
-					const t = q - i;
-					const roll = t < -0.42 ? '1' : t > 0.42 && !end ? '-1' : '0';
-					if (roll === word.style.getPropertyValue('--roll')) return;
-					// A word that was scrolled past in one leap changes sides without crossing the others
-					word.toggleAttribute(
-						'data-leap',
-						roll !== '0' && word.style.getPropertyValue('--roll') !== '0',
-					);
-					word.style.setProperty('--pace', pace);
-					word.style.setProperty('--roll', roll);
+				frame.style.setProperty('--paper-in', papered(q, W / H).toFixed(4));
+				// beside the column each text rises with it, from below its place to above it (Show.module.css)
+				words.forEach((el, i) => {
+					// the last one stays at the middle: it leaves with the stage
+					const top = i < words.length - 1 ? 0.5 : 0;
+					el.style.setProperty('--ride', Math.min(top, Math.max(-0.5, q - i)).toFixed(4));
 				});
-				draw.draw(shot, dpr);
+				draw.draw(at(q, aspect, cut, screen, turned, after), dpr);
 			});
 		};
 		// Set up when its turn comes (film/drive.ts), or when it is near because someone jumped there
@@ -187,22 +228,38 @@ export function Show() {
 
 	return (
 		<div ref={way} className={s.way} data-still={still || undefined}>
-			<div ref={stage} className={s.stage}>
+			<div
+				ref={stage}
+				className={s.stage}
+				style={{ '--em': (longest * 0.45).toFixed(3) } as CSSProperties}
+			>
+				{!still && <div className={s.sheet} aria-hidden="true" />}
 				{show.map(({ name, text }, i) => (
-					<div key={name} data-fact={SIDES[i] === 1 ? 'left' : 'right'} className={s.fact}>
-						{/* The foot of the column leaves room for a longer name */}
-						<h2 style={fit(i === show.length - 1 ? 16 : 14, name)}>
-							<span>{name}</span>
+					// the second half of the stations stands on the other side of the column (scene.ts)
+					<div key={name} data-fact data-side={i > 2 || undefined} className={s.fact}>
+						{/* a title may break between words */}
+						<h2 data-cue="letters">
+							<span>
+								<Split text={name} by="letter" />
+							</span>
 						</h2>
-						<p>
-							<span>{text}</span>
+						<p data-cue="lines">
+							<Split text={text} by="word" />
 						</p>
 					</div>
 				))}
 				{still ? (
 					<picture>
-						<source media="(max-aspect-ratio: 6/5)" srcSet={`/show/still-${app}-s.avif`} />
-						<img src={`/show/still-${app}.avif`} alt="" loading="lazy" draggable={false} />
+						<source
+							media="(max-aspect-ratio: 6/5)"
+							srcSet={`/show/still-${app}-s.avif?v=${EDITION}`}
+						/>
+						<img
+							src={`/show/still-${app}.avif?v=${EDITION}`}
+							alt=""
+							loading="lazy"
+							draggable={false}
+						/>
 					</picture>
 				) : (
 					<canvas ref={canvas} aria-hidden="true" />

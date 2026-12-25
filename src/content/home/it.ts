@@ -12,7 +12,7 @@ export const it: HomeCopy = {
 	skip: 'Vai al contenuto',
 	header: { cta: 'Crea una casa' },
 	hero: {
-		title: ['L’app gratuita ', 'per coinquilini'],
+		title: ['App gratuita ', 'per coinquilini'],
 		sub: 'Gestite insieme spese, lista della spesa e pulizie. Senza pubblicità, direttamente nel browser.',
 		create: 'Crea una casa',
 		next: 'Vai alla sezione successiva',
@@ -20,83 +20,75 @@ export const it: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Come funziona ManaWG',
-			text: 'Una persona crea la casa e invia un link d’invito. Poi tutti vedono e modificano le stesse spese, la stessa lista della spesa e gli stessi compiti.',
+			text: 'Chi ha pagato cosa, cosa c’è da comprare e chi pulisce il bagno, tutto in un unico posto per tutti.',
 		},
 		house: {
-			title: 'Dividere affitto e spese',
-			text: 'In parti uguali, per quote o con importi fissi. Per esempio, la stanza più grande può pagare un affitto più alto.',
+			title: 'Codice aperto',
+			text: 'Senza abbonamento, senza pubblicità, con codice aperto.',
 		},
 		ship: {
-			title: 'Importare spese da altre app',
-			text: 'Esportate i vostri dati da Splitwise, Splid o Settle Up come file CSV e caricatelo in ManaWG.',
+			title: 'Lasciare Splitwise',
+			text: 'Caricate le spese da Splitwise, Splid o Settle Up come file CSV.',
 		},
 	},
 	show: [
 		{
 			name: 'Spese',
-			text: 'Inserite chi ha pagato cosa. ManaWG calcola chi deve quanto a chi. Le spese fisse, come l’affitto, vengono aggiunte ogni mese.',
+			text: 'Inserite chi ha pagato, affitto compreso, dividete in parti uguali, per quote o con importi fissi, e ManaWG calcola chi deve quanto a chi.',
 		},
 		{
 			name: 'Lista della spesa',
-			text: 'Tutti possono aggiungere prodotti e spuntarli. Quando una scorta sta per finire, ManaWG la mette automaticamente in lista.',
+			text: 'Tutti aggiungono e spuntano, e le scorte quasi finite entrano in lista da sole.',
 		},
 		{
 			name: 'Piano pulizie',
-			text: 'Ogni compito va automaticamente alla persona con meno lavoro. Chi è assente viene saltato.',
+			text: 'Il prossimo compito va a chi finora ha fatto di meno.',
 		},
 		{
 			name: 'Bacheca',
-			text: 'Per domande, richieste e avvisi a tutta la casa. Per le conversazioni c’è la chat.',
+			text: 'Domande, richieste e avvisi a tutta la casa, e in più una chat.',
 		},
 		{
 			name: 'Calendario',
-			text: 'Mostra appuntamenti e pulizie. L’app vi ricorda gli appuntamenti il giorno prima, e potete abbonarvi dal telefono tramite iCal.',
+			text: 'Appuntamenti e pulizie, se volete anche nel calendario del telefono.',
 		},
 		{
-			name: 'Rendiconto mensile',
-			text: 'A inizio mese ricevete un riepilogo di tutte le spese del mese precedente, anche per e-mail. I pagamenti li inserite nell’app.',
+			name: 'Riepilogo',
+			text: 'A inizio mese, tutte le spese del mese precedente, anche per e-mail.',
 		},
 	],
 	install: {
-		title: 'Installare ManaWG',
-		lead: 'ManaWG funziona nel browser. Potete anche aggiungere l’app alla schermata Home, senza passare da uno store.',
+		title: 'Senza App Store',
+		lead: 'ManaWG funziona nel browser e si aggiunge alla schermata Home. L’app è solo in inglese, tedesco e spagnolo.',
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'Aprite app.manawg.com in Safari. Toccate «Menu della pagina», poi «Condividi» e «Aggiungi alla schermata Home». Attivate «Apri come app web» e toccate «Aggiungi».',
+				steps: 'Safari: «Menu della pagina», «Condividi», «Aggiungi alla schermata Home».',
 			},
 			{
 				name: 'Android',
-				steps:
-					'Aprite app.manawg.com in Chrome. Toccate «Altro», poi «Installa e crea scorciatoia» e confermate con «Installa».',
+				steps: 'Chrome: «Altro», «Installa e crea scorciatoia», «Installa».',
 			},
 			{
 				name: 'Computer',
 				steps:
-					'In Chrome e Edge cliccate su «Installa» nella barra degli indirizzi. In Safari scegliete «File» e «Aggiungi al Dock».',
+					'Chrome e Edge: «Installa» nella barra degli indirizzi. Safari: «File», «Aggiungi al Dock».',
 			},
 		],
-		open: 'Apri ManaWG',
-		scan: 'Oppure inquadrate il codice con il telefono',
-		codeAlt: 'Codice QR: app.manawg.com',
 	},
 	faq: [
-		[
-			'Come si accede?',
-			'Con Google o con un codice ricevuto per e-mail. Chi ha un invito apre il link e accede da lì.',
-		],
-		[
-			'Quanto costa ManaWG?',
-			'ManaWG è gratis, senza abbonamento e senza pubblicità. Il codice sorgente è pubblico e potete installare l’app anche su un vostro server. L’app è solo in inglese, tedesco e spagnolo.',
-		],
+		['Come si accede?', 'Con Google o con un codice per e-mail. Chi è invitato accede dal link.'],
 		[
 			'Come ci si rimborsa?',
-			'In contanti o con bonifico, fuori dall’app. ManaWG propone chi paga quanto a chi, in euro, con il minor numero di pagamenti. Poi inserite il pagamento nell’app.',
+			'In contanti o con bonifico. ManaWG propone chi paga quanto a chi, poi inserite il pagamento.',
 		],
 	],
 	faqTitle: 'Domande frequenti',
-	finale: { title: ['Iniziate', 'ora'], create: 'Crea una casa', invite: 'Entra in una casa' },
+	finale: {
+		title: ['Gratis per', 'la casa'],
+		create: 'Crea una casa',
+		invite: 'Entra in una casa',
+	},
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Lingua',

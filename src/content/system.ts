@@ -1,7 +1,7 @@
 import type { Locale } from '@/lib/locale';
 
 /** What the site says about itself in every language: a missing page, a failed page, and the offer to switch language. */
-export interface SystemCopy {
+interface SystemCopy {
 	notFound: { title: string; text: string; home: string };
 	error: { title: string; text: string; retry: string };
 	/** The offer, in the visitor's language: a sentence, the link to the page in that language, and its close button. */

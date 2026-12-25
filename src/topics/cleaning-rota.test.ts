@@ -1,4 +1,3 @@
-// Run with: pnpm test (node test runner, no framework)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cleaningRota, tableToCsv } from './cleaning-rota.ts';

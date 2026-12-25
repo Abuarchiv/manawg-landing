@@ -1,6 +1,7 @@
 // ManaWG demo: a framework-free state machine over the recorded states of the real app.
-// All states (pages and overlays) and the graph (click chains, worlds) are data in screens.json next to the page. Every element comes from a recording of the app (landing-konzept/werkzeuge/app-demo). Built by
-// landing-konzept/werkzeuge/app-demo/build-demo.mjs. Nothing here invents content: demo.js swaps recordings and animates
+// All states (pages and overlays) and the graph (click chains, worlds) are data in screens.json next to the page.
+// Every element comes from a recording of the real app; this file is maintained by hand.
+// Nothing here invents content: demo.js swaps recordings and animates
 // the transitions with the durations and curves of the app through the app's own CSS (data-open, data-ending-style).
 (async () => {
 	'use strict';
@@ -97,7 +98,7 @@
 	const S = { sent: null }; // time the chat reply was sent
 	// Tokens: {{D:k:fmt}} day + k, {{F:fmt}} next Friday, {{M:n:fmt}} the 3rd of the n-th following month, {{A:min}} "n ago",
 	// {{CT:n}} chat time n (minutes before T0 from CHAT_AGO in history order, n = length: the reply), {{CD:n}} datetime/title
-	const CHAT_AGO = [1560, 1540, 1530, 95, 62, 41, 30, 14]; // Seed in landing-konzept/werkzeuge/app-demo/demo-server.mjs
+	const CHAT_AGO = [1560, 1540, 1530, 95, 62, 41, 30, 14]; // minutes before T0, oldest first
 	const TOK = (s) =>
 		s.replace(/\{\{([^}]+)\}\}/g, (_, t) => {
 			const a = t.split(':');

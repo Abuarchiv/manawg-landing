@@ -14,11 +14,29 @@
 	width: max-content;
 	max-width: calc(100vw - 32px);
 	padding: 12px 20px;
-	background: var(--paper);
-	border: 1px solid var(--ink);
+	isolation: isolate;
 	font-size: 15px;
 	line-height: 1.4;
 	animation: rise 0.6s 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* The shape of the quiet button (globals.css): a line of ink around paper, the corners scooped */
+.hint::before,
+.hint::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+}
+.hint::before {
+	inset: 0;
+	background: var(--ink);
+	mask: radial-gradient(11px at 11px 11px, #0000 97%, #000) -11px -11px;
+}
+.hint::after {
+	inset: 1px;
+	background: var(--paper);
+	mask:
+		radial-gradient(12px at 12px 12px, #0000 97%, #000) -13px -13px / calc(100% + 2px)
+		calc(100% + 2px);
 }
 .hint p {
 	margin: 0;
@@ -37,11 +55,13 @@
 	outline: 2px solid var(--ink);
 	outline-offset: 3px;
 }
-/* On the plate of the head, never on the title beside it (topics/frame.tsx) */
+/* In a wide window at the right, clear of the opening motif and, on a text page, of the title beside the plate
+   (topics/frame.tsx). The margin is that of the home page (landing.css). */
 @media (min-width: 768px) {
-	[data-hint] > .hint {
+	.hint {
 		left: auto;
-		right: clamp(20px, 3.2vw, 48px);
+		right: var(--margin, clamp(20px, min(3.125vw, 5svh), 48px));
+		bottom: var(--margin, clamp(20px, min(3.125vw, 5svh), 48px));
 		translate: 0 0;
 		--off: 0;
 	}
@@ -72,6 +92,16 @@
 @media (prefers-reduced-motion: reduce) {
 	.hint {
 		animation: none;
+	}
+}
+@media (forced-colors: active) {
+	.hint {
+		border: 1px solid CanvasText;
+		background: Canvas;
+	}
+	.hint::before,
+	.hint::after {
+		display: none;
 	}
 }
 @media print {

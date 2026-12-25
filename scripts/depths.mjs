@@ -9,8 +9,9 @@
 
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { clamp } from '../src/components/landing/core/math.ts';
 import { STATUE, shieldConic } from '../src/components/landing/show/carved.ts';
-import { bench, clamp, root, write } from './carve.mjs';
+import { bench, root, write } from './carve.mjs';
 import { hatch } from './hatch.mjs';
 
 const smooth = (t) => t * t * (3 - 2 * t);

@@ -3,13 +3,13 @@
 
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { clamp } from '../src/components/landing/core/math.ts';
 import { ART } from '../src/components/landing/show/sheets.ts';
 
 const require = createRequire(import.meta.url);
-export const sharp = createRequire(require.resolve('next/package.json'))('sharp');
+const sharp = createRequire(require.resolve('next/package.json'))('sharp');
 export const root = path.join(import.meta.dirname, '..');
 
-export const clamp = (v) => Math.min(1, Math.max(0, v));
 /** A half circle from the edge of a shape (0) to its full height, reached `reach` pixels in. */
 const round = (d, reach) => Math.sqrt(1 - (1 - clamp(d / reach)) ** 2);
 

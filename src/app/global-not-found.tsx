@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PLATES } from '@/components/landing/film/plates';
+import { PLATES, plate, plateSrcSet } from '@/components/landing/film/plates';
 import { SYSTEM } from '@/content/system';
 import { homePath, LANGUAGES, LOCALES } from '@/lib/locale';
 import './globals.css';
@@ -18,7 +18,7 @@ const SHOW_ONE = LOCALES.map(
 ).join(',');
 
 export default function NotFound() {
-	const [w, h, v] = PLATES.labyrinth;
+	const [w, h] = PLATES.labyrinth;
 	return (
 		<html lang="de" suppressHydrationWarning>
 			<head>
@@ -52,8 +52,8 @@ export default function NotFound() {
 						</div>
 					))}
 					<img
-						src={`/film/labyrinth-n-s.avif?v=${v}`}
-						srcSet={`/film/labyrinth-n-s.avif?v=${v} ${w / 2}w, /film/labyrinth-n.avif?v=${v} ${w}w`}
+						src={plate('labyrinth', '-n-s')}
+						srcSet={plateSrcSet('labyrinth', '-n')}
 						sizes="(max-aspect-ratio: 4/5) 130vw, min(84vw, 110vh)"
 						alt=""
 						width={w}

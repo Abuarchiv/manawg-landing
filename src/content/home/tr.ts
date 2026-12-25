@@ -20,83 +20,77 @@ export const tr: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'ManaWG nasıl çalışır?',
-			text: 'Bir kişi ortak evi kurar ve davet bağlantısını gönderir. Ardından herkes aynı giderleri, alışveriş listesini ve görevleri görür ve düzenler.',
+			text: 'Kimin ne ödediği, ne alınacağı ve banyoyu kimin temizleyeceği herkes için tek bir yerde.',
 		},
 		house: {
-			title: 'Kirayı ve giderleri bölüşün',
-			text: 'Eşit olarak, paya göre ya da sabit tutarlarla. Örneğin büyük odada kalan daha fazla kira ödeyebilir.',
+			title: 'Açık kaynak',
+			text: 'Abonelik yok, reklam yok, kaynak kodu açık.',
 		},
 		ship: {
-			title: 'Diğer uygulamalardan gider aktarın',
-			text: 'Verilerinizi Splitwise, Splid veya Settle Up’tan CSV dosyası olarak dışa aktarın ve ManaWG’ye yükleyin.',
+			title: 'Splitwise’tan geçiş',
+			text: 'Splitwise, Splid veya Settle Up giderlerinizi CSV dosyası olarak yükleyin.',
 		},
 	},
 	show: [
 		{
 			name: 'Giderler',
-			text: 'Kimin ne ödediğini girin. ManaWG kimin kime ne kadar borcu olduğunu hesaplar. Kira gibi sabit giderler her ay otomatik eklenir.',
+			text: 'Kira dahil kimin ödediğini girin, eşit, paya göre ya da sabit tutarlarla bölüşün, ManaWG kimin kime ne kadar borcu olduğunu hesaplasın.',
 		},
 		{
 			name: 'Alışveriş listesi',
-			text: 'Herkes ürün ekleyebilir ve alınanları işaretleyebilir. Azalan ürünleri ManaWG listeye otomatik ekler.',
+			text: 'Herkes ekler ve işaretler, azalan ürünler listeye kendiliğinden eklenir.',
 		},
 		{
 			name: 'Temizlik çizelgesi',
-			text: 'Her görev otomatik olarak iş yükü en az olan kişiye geçer. Evde olmayanlar atlanır.',
+			text: 'Sıradaki görev, o ana kadar en az iş yapana gider.',
 		},
 		{
 			name: 'Pano',
-			text: 'Tüm eve yönelik sorular, istekler ve duyurular için. Yazışmalar için sohbet var.',
+			text: 'Tüm eve sorular, istekler ve duyurular, bir de sohbet.',
 		},
 		{
 			name: 'Takvim',
-			text: 'Etkinlikleri ve temizlik görevlerini gösterir. Uygulama etkinlikleri bir gün önce hatırlatır; iCal ile telefonunuzun takvimine ekleyebilirsiniz.',
+			text: 'Etkinlikler ve temizlik görevleri, isterseniz telefonunuzun takviminde de.',
 		},
 		{
-			name: 'Aylık hesap özeti',
-			text: 'Ay başında önceki ayın tüm giderlerinin özetini alırsınız, e-postayla da. Ödemeleri uygulamaya siz girersiniz.',
+			name: 'Hesap özeti',
+			text: 'Ay başında önceki ayın tüm giderleri, e-postayla da.',
 		},
 	],
 	install: {
-		title: 'ManaWG’yi yükleyin',
-		lead: 'ManaWG tarayıcıda çalışır. Uygulamayı mağazaya gerek kalmadan ana ekrana da ekleyebilirsiniz.',
+		title: 'Mağazasız',
+		lead: 'ManaWG tarayıcıda çalışır ve ana ekrana eklenebilir. Uygulama şimdilik yalnızca İngilizce, Almanca ve İspanyolca.',
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'app.manawg.com adresini Safari’de açın. Sayfa menüsünde “Paylaş”a dokunun, listede aşağı kaydırıp “Ana Ekrana Ekle”ye, ardından “Ekle”ye dokunun.',
+				steps: 'Safari: sayfa menüsü, “Paylaş”, “Ana Ekrana Ekle”, “Ekle”.',
 			},
 			{
 				name: 'Android',
-				steps:
-					'app.manawg.com adresini Chrome’da açın. “Diğer” menüsünde “Yükle ve kısayol oluştur”a, ardından “Yükle”ye dokunun.',
+				steps: 'Chrome: “Diğer”, “Yükle ve kısayol oluştur”, “Yükle”.',
 			},
 			{
 				name: 'Bilgisayar',
-				steps:
-					'Chrome’da ve Edge’de adres çubuğundaki “Yükle” düğmesine tıklayın. Safari’de “Dosya” menüsünden “Dock’a Ekle”yi seçin.',
+				steps: 'Chrome ve Edge: adres çubuğunda “Yükle”. Safari: “Dosya”, “Dock’a Ekle”.',
 			},
 		],
-		open: 'ManaWG’yi açın',
-		scan: 'Ya da telefonla tarayın',
-		codeAlt: 'QR kod: app.manawg.com',
 	},
 	faq: [
 		[
 			'Nasıl giriş yaparız?',
-			'Google hesabıyla ya da e-postayla gelen kodla. Davet edilenler davet bağlantısını açar ve oradan giriş yapar.',
-		],
-		[
-			'ManaWG’nin fiyatı ne?',
-			'ManaWG ücretsizdir, abonelik ve reklam yoktur. Kaynak kodu herkese açıktır, uygulamayı kendi sunucunuzda da çalıştırabilirsiniz. Uygulamanın dilleri şimdilik İngilizce, Almanca ve İspanyolca.',
+			'Google hesabıyla ya da e-postayla gelen kodla. Davetliler davet bağlantısından girer.',
 		],
 		[
 			'Borçlarımızı nasıl öderiz?',
-			'Nakit ya da havaleyle, uygulamanın dışında. ManaWG, en az sayıda ödemeyle kimin kime kaç euro ödeyeceğini önerir. Ödemeyi sonra uygulamaya girersiniz.',
+			'Nakit ya da havaleyle. ManaWG kimin kime ne kadar ödeyeceğini önerir, sonra ödemeyi girersiniz.',
 		],
 	],
 	faqTitle: 'Sık sorulan sorular',
-	finale: { title: ['Hemen', 'başlayın'], create: 'Ortak ev kurun', invite: 'Ortak eve katılın' },
+	finale: {
+		title: ['Eviniz için', 'ücretsiz'],
+		create: 'Ortak ev kurun',
+		invite: 'Ortak eve katılın',
+	},
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Dil',

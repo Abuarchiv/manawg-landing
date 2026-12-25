@@ -271,20 +271,8 @@ test.describe('reduced motion', () => {
 			.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
 			.toBeGreaterThan(0);
 		await scrollThrough(page);
-		await expect(page.locator('[data-live] canvas')).toHaveCount(0);
 		expect(problems).toEqual([]);
 	});
-});
-
-test('the plates come to life in the window and let go of it again', async ({ page }) => {
-	await page.goto('/en?qa=1');
-	await homeReady(page);
-	const plate = page.locator('#bild-1 [data-live]');
-	await plate.scrollIntoViewIfNeeded();
-	await expect(plate.locator('canvas')).toHaveCount(1);
-	await page.locator('#fusszeile').scrollIntoViewIfNeeded();
-	await expect(plate.locator('canvas')).toHaveCount(0);
-	await expect(plate.locator('img').last()).toHaveCSS('visibility', 'visible');
 });
 
 test('Nyx spans the window and her cloth runs into the night without a seam', async ({ page }) => {
@@ -609,7 +597,7 @@ for (const [path, locale] of [
 	});
 }
 
-// The app in the demo page scrolls by itself: it used to hand every wheel and swipe to the page around it.
+// The app in the demo page keeps its own wheel and swipe scrolling instead of handing it to the page around it.
 test('the demo app scrolls', async ({ page }) => {
 	await page.goto('/demo');
 	const app = page.frameLocator('iframe').locator('html[data-ready]');

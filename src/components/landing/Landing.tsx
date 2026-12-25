@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import './landing.css';
 import { Closing } from './closing/Closing';
 import { start } from './core/loop';
+import { reveal } from './core/reveal';
 import { initScroll } from './core/scroll';
 import { DictContext, type Home, useDict } from './dict';
 import { Film } from './film/Film';
@@ -16,11 +17,14 @@ import { Header } from './shell/Header';
 function LandingInner() {
 	const dict = useDict();
 	useEffect(() => {
-		const stopScroll = initScroll(document.getElementById('final') as HTMLElement);
+		const root = document.getElementById('final') as HTMLElement;
+		const stopScroll = initScroll(root);
 		const stop = start();
+		const stopReveal = reveal(root);
 		return () => {
 			stopScroll();
 			stop();
+			stopReveal();
 		};
 	}, []);
 

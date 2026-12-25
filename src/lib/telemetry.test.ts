@@ -1,13 +1,15 @@
-// Run with: pnpm test (node test runner, no framework)
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { campaignParams, ctaId, pageReferrer, referringDomain, safePath } from './telemetry.ts';
-
-const sentrySanitizers = (await import('./telemetry.ts')) as typeof import('./telemetry.ts') & {
-	sanitizeSentryEvent: <T>(event: T) => T;
-	sanitizeSentryBreadcrumb: (breadcrumb: unknown) => unknown | null;
-};
+import {
+	campaignParams,
+	ctaId,
+	pageReferrer,
+	referringDomain,
+	safePath,
+	sanitizeSentryBreadcrumb,
+	sanitizeSentryEvent,
+} from './telemetry.ts';
 
 test('page paths are sent as they are, odd paths collapse to one value', () => {
 	assert.equal(safePath('/'), '/');
@@ -77,7 +79,7 @@ test('Sentry keeps stack traces but removes personal error and request data', ()
 		breadcrumbs: [{ category: 'http', data: { url: 'https://manawg.com/?token=secret-value' } }],
 	};
 
-	const sanitized = sentrySanitizers.sanitizeSentryEvent(event) as typeof event;
+	const sanitized = sanitizeSentryEvent(event) as typeof event;
 	assert.equal(sanitized.user, undefined);
 	assert.equal(sanitized.message, undefined);
 	assert.equal(sanitized.logentry, undefined);
@@ -101,7 +103,7 @@ test('Sentry keeps stack traces but removes personal error and request data', ()
 
 test('Sentry breadcrumbs are discarded before they can carry request data', () => {
 	assert.equal(
-		sentrySanitizers.sanitizeSentryBreadcrumb({
+		sanitizeSentryBreadcrumb({
 			category: 'http',
 			data: { url: 'https://manawg.com/?token=secret' },
 		}),

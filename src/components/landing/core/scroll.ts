@@ -66,7 +66,7 @@ export function initScroll(root: HTMLElement): () => void {
 		// steadily per frame and independently of the frame rate. Clicks on section links keep their own curve (onClick below).
 		lenis = new Lenis({
 			autoRaf: false,
-			lerp: 0.1,
+			lerp: 0.08,
 			smoothWheel: true,
 			syncTouch: false,
 		});

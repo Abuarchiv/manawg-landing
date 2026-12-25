@@ -2,7 +2,7 @@
 // the language; only the copy changes.
 
 /** The rows of a title, set one under the other. */
-export type Lines = readonly string[];
+type Lines = readonly string[];
 
 export interface HomeCopy {
 	/** What search engines and shared links show. title: at most 62 characters, description: at most 165. imageAlt
@@ -22,6 +22,7 @@ export interface HomeCopy {
 	/** The large plates: a title and what stands beside it. */
 	film: {
 		banquet: { title: string; text: string };
+		/** At the house: what it costs and that the source is open. The title is only read aloud. */
 		house: { title: string; text: string };
 		ship: { title: string; text: string };
 	};
@@ -29,15 +30,12 @@ export interface HomeCopy {
 	show: readonly { name: string; text: string }[];
 	/**
 	 * On the phone: the title, what it takes, the way onto a home screen on each kind of device in the words of its
-	 * own menus, the button that opens the app, and the caption and alternative text of the code.
+	 * own menus.
 	 */
 	install: {
 		title: string;
 		lead: string;
 		ways: readonly { name: string; steps: string }[];
-		open: string;
-		scan: string;
-		codeAlt: string;
 	};
 	/** Question and answer pairs; also the source of the FAQPage schema. */
 	faq: readonly (readonly [question: string, answer: string])[];

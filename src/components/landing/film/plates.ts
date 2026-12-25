@@ -10,12 +10,8 @@ export const PLATES = {
 	cornucopia: [2200, 1467, 'f4069c70'],
 	'opening-1': [719, 2401, 'f1e3b20b'],
 	'opening-10': [1296, 1107, '28cfd193'],
-	'opening-11': [1096, 712, '803ef84f'],
 	'opening-12': [1112, 984, '26bf62c6'],
 	'opening-2': [1536, 939, '0d135f42'],
-	'opening-3': [696, 768, 'dd2c8e33'],
-	'opening-4': [568, 424, '011b478a'],
-	'opening-5': [1072, 816, '657ce4ef'],
 	'opening-6': [1376, 640, 'ab7ea435'],
 	'opening-7': [1320, 995, '4df03f6a'],
 	'opening-8': [832, 256, 'eef4adba'],
@@ -39,3 +35,10 @@ export const PLATES = {
 } as const;
 
 export type Plate = keyof typeof PLATES;
+
+/** The address of a picture: its file, and the hash of that file, so that a reprint is fetched again. */
+export const plate = (name: Plate, cut = '') => `/film/${name}${cut}.avif?v=${PLATES[name][2]}`;
+
+/** A srcset of a plate: the half size (name-s) and the full size. */
+export const plateSrcSet = (name: Plate, cut = '') =>
+	`${plate(name, `${cut}-s`)} ${Math.round(PLATES[name][0] / 2)}w, ${plate(name, cut)} ${PLATES[name][0]}w`;

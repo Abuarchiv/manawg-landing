@@ -20,84 +20,71 @@ export const pl: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Jak działa ManaWG',
-			text: 'Jedna osoba tworzy mieszkanie i wysyła link z zaproszeniem. Potem wszyscy widzą i edytują te same wydatki, zakupy i obowiązki.',
+			text: 'Kto za co zapłacił, co trzeba kupić i kto sprząta łazienkę, wszystko w jednym miejscu dla wszystkich.',
 		},
 		house: {
-			title: 'Podział czynszu i kosztów',
-			text: 'Po równo, według udziałów albo ustalonych kwot. Na przykład za większy pokój można płacić wyższy czynsz.',
+			title: 'Otwarty kod',
+			text: 'Bez abonamentu, bez reklam, z otwartym kodem.',
 		},
 		ship: {
-			title: 'Import wydatków z innych aplikacji',
-			text: 'Wyeksportujcie dane ze Splitwise, Splid albo Settle Up jako plik CSV i wgrajcie go do ManaWG.',
+			title: 'Przesiadka ze Splitwise',
+			text: 'Wgrajcie wydatki ze Splitwise, Splid albo Settle Up jako plik CSV.',
 		},
 	},
 	show: [
 		{
 			name: 'Wydatki',
-			text: 'Wpisujecie, kto za co zapłacił. ManaWG oblicza, kto komu ile jest winien. Stałe koszty, na przykład czynsz, dodaje co miesiąc.',
+			text: 'Wpisujecie, kto zapłacił, także za czynsz, dzielicie po równo, według udziałów albo ustalonych kwot, a ManaWG oblicza, kto komu ile jest winien.',
 		},
 		{
 			name: 'Lista zakupów',
-			text: 'Każdy może dodawać produkty i je odhaczać. Gdy zapas się kończy, ManaWG automatycznie dopisuje go do listy.',
+			text: 'Wszyscy dopisują i odhaczają, a kończące się zapasy same trafiają na listę.',
 		},
 		{
 			name: 'Grafik sprzątania',
-			text: 'Każde zadanie automatycznie trafia do osoby, która ma najmniej pracy. Nieobecni są pomijani.',
+			text: 'Następne zadanie dostaje osoba, która dotąd zrobiła najmniej.',
 		},
 		{
 			name: 'Tablica ogłoszeń',
-			text: 'Na pytania, prośby i ogłoszenia dla całego mieszkania. Do rozmów służy czat.',
+			text: 'Pytania, prośby i ogłoszenia dla całego mieszkania, a do tego czat.',
 		},
 		{
 			name: 'Kalendarz',
-			text: 'Pokazuje terminy i sprzątanie. Aplikacja przypomina o terminach dzień wcześniej, a na telefonie możecie je subskrybować przez iCal.',
+			text: 'Terminy i sprzątanie, na życzenie także w kalendarzu telefonu.',
 		},
 		{
-			name: 'Rozliczenie',
-			text: 'Na początku miesiąca dostajecie zestawienie wszystkich wydatków z poprzedniego miesiąca, także e-mailem. Płatności wpisujecie w aplikacji.',
+			name: 'Bilans',
+			text: 'Na początku miesiąca wszystkie wydatki z poprzedniego miesiąca, także e-mailem.',
 		},
 	],
 	install: {
-		title: 'Instalacja ManaWG',
-		lead: 'ManaWG działa w przeglądarce. Możecie też dodać aplikację do ekranu głównego, bez sklepu z aplikacjami.',
+		title: 'Bez sklepu z aplikacjami',
+		lead: 'ManaWG działa w przeglądarce i można go dodać do ekranu głównego. Aplikacja jest na razie tylko po angielsku, niemiecku i hiszpańsku.',
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'Otwórzcie app.manawg.com w Safari. W menu strony stuknijcie „Udostępnij”, przewińcie listę do „Dodaj do ekranu początkowego” i stuknijcie „Dodaj”.',
+				steps: 'Safari: menu strony, „Udostępnij”, „Dodaj do ekranu początkowego”, „Dodaj”.',
 			},
 			{
 				name: 'Android',
-				steps:
-					'Otwórzcie app.manawg.com w Chrome. Stuknijcie „Więcej”, wybierzcie „Zainstaluj i utwórz skrót”, a potem „Zainstaluj”.',
+				steps: 'Chrome: „Więcej”, „Zainstaluj i utwórz skrót”, „Zainstaluj”.',
 			},
 			{
 				name: 'Komputer',
-				steps:
-					'W Chrome i Edge kliknijcie przycisk instalacji na pasku adresu („Zainstaluj”). W Safari wybierzcie „Plik”, potem „Dodaj do Docka”.',
+				steps: 'Chrome i Edge: „Zainstaluj” na pasku adresu. Safari: „Plik”, „Dodaj do Docka”.',
 			},
 		],
-		open: 'Otwórzcie ManaWG',
-		scan: 'Albo zeskanujcie telefonem',
-		codeAlt: 'Kod QR: app.manawg.com',
 	},
 	faq: [
-		[
-			'Jak się logujemy?',
-			'Kontem Google albo kodem wysłanym e-mailem. Kto ma zaproszenie, otwiera link i tam się loguje.',
-		],
-		[
-			'Ile kosztuje ManaWG?',
-			'Aplikacja jest darmowa, bez abonamentu i bez reklam. Kod źródłowy jest publiczny i możecie ją uruchomić także na własnym serwerze. Interfejs jest na razie tylko po angielsku, niemiecku i hiszpańsku.',
-		],
+		['Jak się logujemy?', 'Kontem Google albo kodem z e-maila. Zaproszeni logują się przez link.'],
 		[
 			'Jak oddajemy sobie pieniądze?',
-			'Gotówką albo przelewem, poza aplikacją. ManaWG podpowiada, kto komu ile płaci w euro, tak żeby płatności było jak najmniej. Potem wpisujecie płatność w aplikacji.',
+			'Gotówką albo przelewem. ManaWG podpowiada, kto komu ile płaci, potem wpisujecie płatność.',
 		],
 	],
 	faqTitle: 'Częste pytania',
 	finale: {
-		title: ['Załóżcie', 'konto'],
+		title: ['Za darmo', 'dla was'],
 		create: 'Utwórzcie mieszkanie',
 		invite: 'Mamy zaproszenie',
 	},
