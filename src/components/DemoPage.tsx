@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { LanguageLinks } from '@/components/LanguageLinks';
-import { PLATES } from '@/components/landing/film/plates';
+import { PLATES, plate, plateSrcSet } from '@/components/landing/film/plates';
 import { appUrl } from '@/lib/app-origin';
 import { type FullLocale, localiseHref } from '@/lib/locale';
 import { LEGAL_PAGES } from '@/lib/page-metadata';
@@ -29,7 +29,7 @@ const TEXT = {
 /** The app on sample data, without an account: the recorded app in public/app-demo, in a phone beside the house. */
 export function DemoPage({ locale }: { locale: FullLocale }) {
 	const t = TEXT[locale];
-	const [w, h, v] = PLATES.house;
+	const [w, h] = PLATES.house;
 	return (
 		<div className={`night ${s.page}`}>
 			<header className={s.home}>
@@ -53,8 +53,8 @@ export function DemoPage({ locale }: { locale: FullLocale }) {
 					{t.cta}
 				</a>
 				<img
-					src={`/film/house-n-s.avif?v=${v}`}
-					srcSet={`/film/house-n-s.avif?v=${v} ${w / 2}w, /film/house-n.avif?v=${v} ${w}w`}
+					src={plate('house', '-n-s')}
+					srcSet={plateSrcSet('house', '-n')}
 					sizes="74vw"
 					alt=""
 					width={w}

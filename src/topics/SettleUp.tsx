@@ -14,16 +14,11 @@ import {
 	settle,
 	uniqueLabels,
 } from './settle-up';
+import { cellCls, fieldBase, invalidCls, mono, removeCls } from './tool-styles';
 import { useRowFocus } from './use-row-focus';
 
-const fieldCls =
-	'min-h-[44px] min-w-0 w-full px-3 rounded border border-(--ink) bg-transparent text-(--text) text-[16px] aria-invalid:border-(--ink) aria-invalid:border-2';
-const removeCls =
-	'inline-flex items-center justify-center size-[44px] border border-(--ink) bg-transparent text-(--text) text-[20px] leading-none cursor-pointer hover:bg-[rgb(var(--ink-rgb)/0.1)] transition-colors disabled:opacity-40 disabled:cursor-default';
+const fieldCls = `min-w-0 w-full px-3 ${fieldBase} ${invalidCls}`;
 const rowCls = 'grid grid-cols-[minmax(0,1fr)_minmax(0,6.5rem)_44px] gap-2 items-center';
-const cellCls =
-	'px-2 first:pl-0 last:pr-0 py-2 border-b border-[rgb(var(--ink-rgb)/0.14)] align-top [overflow-wrap:anywhere]';
-const mono = 'text-[12px] tracking-[0.01em] tabular-nums text-(--text)';
 
 const TEXT: Record<
 	FullLocale,

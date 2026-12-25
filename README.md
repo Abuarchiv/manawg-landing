@@ -88,9 +88,7 @@ The CSP allows only the configured endpoints.
 - `film/` holds the opening, which is printed line by line (`opening.ts` gives it depth at the pointer),
   and the large plates. `drive.ts` gives every element marked `data-p` one number,
   `--p`, for how far it has travelled through the window, and the style sheet turns that into
-  everything that travels. `live.ts` draws the plates of a scene marked `data-live` a second
-  time in WebGL, on a net that the wind bends: cloaks, wings and sails stir, waves roll, and the scroll
-  and the pointer decide how hard it blows. Its `LIFE` table says what is cloth or water in which plate.
+  everything that travels. The plates stand still while the page stands.
 - `show/` is the engraved column with the phone that shows the app. `gl.ts` draws it in WebGL,
   `scene.ts` is the way down it as one function of the scroll, `stations.ts` says what the phone and
   the pieces of the app do at each station, `stage.ts` how they are placed, and `sheets.ts` where they
@@ -102,7 +100,9 @@ The CSP allows only the configured endpoints.
   and the footer with the language menu. `shell/` is the header.
 - `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
   [Lenis](https://lenis.darkroom.engineering), touch stays native, and with reduced motion Lenis is
-  off.
+  off. `reveal.ts` with `Split.tsx` brings the words in: titles gain their ink letter by letter, lines
+  rise 40 px while they darken, and the large statement under the opening follows the scroll. Without
+  JavaScript or with reduced motion every word simply stands.
 
 ## Languages
 

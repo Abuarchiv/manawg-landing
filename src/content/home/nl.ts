@@ -12,7 +12,7 @@ export const nl: HomeCopy = {
 	skip: 'Naar de inhoud',
 	header: { cta: 'Huis aanmaken' },
 	hero: {
-		title: ['De gratis app ', 'voor jullie huis'],
+		title: ['Gratis app ', 'voor jullie huis'],
 		sub: 'Beheer samen uitgaven, boodschappen en schoonmaak. Zonder reclame, direct in de browser.',
 		create: 'Huis aanmaken',
 		next: 'Naar het volgende onderdeel',
@@ -20,83 +20,78 @@ export const nl: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'Zo werkt ManaWG',
-			text: 'Eén persoon maakt het huis aan en stuurt een uitnodigingslink. Daarna ziet en bewerkt iedereen dezelfde uitgaven, boodschappen en taken.',
+			text: 'Wie wat heeft betaald, wat er gekocht moet worden en wie de badkamer schoonmaakt, staat voor iedereen op één plek.',
 		},
 		house: {
-			title: 'Huur en kosten verdelen',
-			text: 'In gelijke delen, naar aandeel of met vaste bedragen. Zo kan de grootste kamer bijvoorbeeld meer huur betalen.',
+			title: 'Open broncode',
+			text: 'Geen abonnement, geen reclame, open broncode.',
 		},
 		ship: {
-			title: 'Uitgaven uit andere apps importeren',
-			text: 'Exporteer jullie gegevens uit Splitwise, Splid of Settle Up als CSV-bestand en upload dat in ManaWG.',
+			title: 'Overstappen van Splitwise',
+			text: 'Upload jullie uitgaven uit Splitwise, Splid of Settle Up als CSV-bestand.',
 		},
 	},
 	show: [
 		{
 			name: 'Uitgaven',
-			text: 'Voer in wie wat heeft betaald. ManaWG berekent wie wie hoeveel schuldig is. Vaste lasten zoals de huur komen er elke maand bij.',
+			text: 'Jullie voeren in wie heeft betaald, ook de huur, verdelen gelijk, naar aandeel of met vaste bedragen, en ManaWG berekent wie wie hoeveel schuldig is.',
 		},
 		{
-			name: 'Boodschappenlijst',
-			text: 'Iedereen kan producten toevoegen en afvinken. Raakt een voorraad op, dan zet ManaWG die automatisch op de lijst.',
+			name: 'Inkopen',
+			text: 'Iedereen voegt toe en vinkt af, en wat bijna op is, komt vanzelf op de lijst.',
 		},
 		{
-			name: 'Schoonmaakrooster',
-			text: 'Elke taak gaat automatisch naar de persoon met het minste werk. Wie afwezig is, wordt overgeslagen.',
+			name: 'Poetsen',
+			text: 'De volgende taak is voor wie tot nu toe het minst heeft gedaan.',
 		},
 		{
 			name: 'Prikbord',
-			text: 'Voor vragen, verzoeken en mededelingen aan het hele huis. Voor gesprekken is er de chat.',
+			text: 'Vragen, verzoeken en mededelingen aan het hele huis, plus een chat.',
 		},
 		{
 			name: 'Agenda',
-			text: 'Toont afspraken en schoonmaaktaken. De app herinnert jullie de dag ervoor aan afspraken, en via iCal staan die ook in de agenda van de telefoon.',
+			text: 'Afspraken en schoonmaaktaken, als jullie willen ook in de agenda van de telefoon.',
 		},
 		{
-			name: 'Maandafrekening',
-			text: 'Aan het begin van de maand krijgen jullie een overzicht van alle uitgaven van de vorige maand, ook per e-mail. Betalingen voeren jullie in de app in.',
+			name: 'Overzicht',
+			text: 'Aan het begin van de maand alle uitgaven van de vorige maand, ook per e-mail.',
 		},
 	],
 	install: {
-		title: 'ManaWG installeren',
-		lead: 'ManaWG werkt in de browser. Jullie kunnen de app ook op het beginscherm zetten, zonder app store.',
+		title: 'Zonder app store',
+		lead: 'ManaWG werkt in de browser en kan op het beginscherm. De app is er alleen in het Engels, Duits en Spaans.',
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'Open app.manawg.com in Safari. Tik in het paginamenu op “Deel”, scrol omlaag en kies “Zet op beginscherm”. Tik daarna op “Voeg toe”.',
+				steps: 'Safari: paginamenu, “Deel”, “Zet op beginscherm”, “Voeg toe”.',
 			},
 			{
 				name: 'Android',
-				steps:
-					'Open app.manawg.com in Chrome. Tik op “Meer”, kies “Installeren en snelkoppeling maken” en bevestig met “Installeren”.',
+				steps: 'Chrome: “Meer”, “Installeren en snelkoppeling maken”, “Installeren”.',
 			},
 			{
 				name: 'Computer',
 				steps:
-					'In Chrome en Edge klikken jullie in de adresbalk op “Installeren”. In Safari kiezen jullie “Archief” en “Voeg toe aan Dock”.',
+					'Chrome en Edge: “Installeren” in de adresbalk. Safari: “Archief”, “Voeg toe aan Dock”.',
 			},
 		],
-		open: 'ManaWG openen',
-		scan: 'Of scan de code met de telefoon',
-		codeAlt: 'QR-code: app.manawg.com',
 	},
 	faq: [
 		[
 			'Hoe loggen we in?',
-			'Met Google of met een code die jullie per e-mail krijgen. Wie is uitgenodigd, opent de uitnodigingslink en logt daar in.',
-		],
-		[
-			'Wat kost ManaWG?',
-			'ManaWG is gratis, zonder abonnement en zonder reclame. De broncode is openbaar en jullie kunnen de app ook op een eigen server draaien. De app is alleen beschikbaar in het Engels, Duits en Spaans.',
+			'Met Google of met een code per e-mail. Wie is uitgenodigd, logt in via de link.',
 		],
 		[
 			'Hoe betalen we elkaar terug?',
-			'Contant of per overschrijving, buiten de app. ManaWG stelt voor wie hoeveel aan wie betaalt, in euro’s, met zo min mogelijk betalingen. Daarna voeren jullie de betaling in de app in.',
+			'Contant of per overschrijving. ManaWG stelt voor wie hoeveel aan wie betaalt, daarna voeren jullie de betaling in.',
 		],
 	],
 	faqTitle: 'Veelgestelde vragen',
-	finale: { title: ['Nu', 'beginnen'], create: 'Huis aanmaken', invite: 'Deelnemen aan een huis' },
+	finale: {
+		title: ['Gratis voor', 'jullie huis'],
+		create: 'Huis aanmaken',
+		invite: 'Deelnemen aan een huis',
+	},
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Taal',

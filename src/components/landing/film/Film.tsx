@@ -1,20 +1,27 @@
 'use client';
 
-import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from 'react';
+import {
+	type CSSProperties,
+	type MouseEvent,
+	type ReactNode,
+	useEffect,
+	useRef,
+	useState,
+} from 'react';
 import { appUrl } from '@/lib/app-origin';
+import { letters, Split } from '../core/Split';
 import { useDict } from '../dict';
 import { Install } from '../install/Install';
 import { Show } from '../show/Show';
 import { drive } from './drive';
 import s from './Film.module.css';
-import { live } from './live';
 import { open } from './opening';
-import { Art, BLANK, fit, plate } from './parts';
-import { PLATES, type Plate } from './plates';
+import { Art, BLANK, fit, scene, screen } from './parts';
+import { PLATES, type Plate, plate, plateSrcSet } from './plates';
 
 // The home page: engraved plates printed large on the paper in one green ink, one after the other, each with a title and
-// a sentence. It stays day until the last plate, where the night is drawn up (closing/Closing.tsx). What is cloth, wing
-// or water in a plate stirs in the wind (live.ts). One scene stands still while the scroll plays it: the column with the
+// a sentence. It stays day until the last plate, where the night is drawn up (closing/Closing.tsx). The engravings
+// stand still while the page stands. One scene stands still while the scroll plays it: the column with the
 // phone (show/).
 
 declare global {
@@ -25,27 +32,18 @@ declare global {
 }
 
 /** One motif of the opening: its number (the picture is opening-<number>), left edge, top edge and width in
- *  hundredths of the drawing's width. The drawing is 100 wide and 66.7 high. The last three say how it answers:
- *  how many pixels it shifts after the pointer (the nearer it is meant to be, the more), and where it has gone
- *  when the opening has left the window, sideways in hundredths of the window's width and against the way of the
- *  page in hundredths of its height (negative: ahead of the page). */
-const MOTIFS: readonly (readonly [number, number, number, number, number, number, number])[] = [
-	[1, 0, 0, 19.53, 7, -24, 14], // the house
-	[2, 2.15, 43.75, 37.5, 15, -50, 4], // the procession
-	[3, 15.63, 19.92, 16.99, 4, -42, -18], // the sun
-	[4, 15.82, 33.79, 13.87, 9, -52, -4], // the shrub under it
-	[5, 15.6, 0, 25, 11, -46, -30], // the victory
-	[6, 41.21, -3, 33.59, 17, 0, -34], // the garland
-	[7, 39.1, 44.81, 29, 13, 0, 2], // the lemon tree
-	[8, 69.34, 13.67, 20.31, 8, 46, -24], // the ground under the horse
-	[9, 70.51, 0, 29.49, 11, 44, -32], // the winged horse
-	[10, 68.36, 39.65, 31.64, 16, 52, 4], // the ship
-	[11, 72.46, 16.02, 26.76, 12, 48, -14], // the eagle
-	[12, 72.85, 19.73, 27.15, 5, 34, 0], // the temple
+ *  hundredths of the drawing's width, and how many pixels it shifts after the pointer. The drawing is 100 wide and
+ *  66.7 high. The motifs overlap, a later one lies over an earlier one, and the window cuts the outer ones. */
+const MOTIFS: readonly (readonly [number, number, number, number, number])[] = [
+	[1, -7.5, -1.5, 29, 2], // the house
+	[6, 29, -4, 42, 3], // the garland
+	[12, 67, 12, 39.5, 2], // the temple
+	[8, 75, 12.8, 29, 2], // the ground under the horse
+	[9, 69, -2.5, 34, 3], // the winged horse
+	[10, 58.5, 35.5, 46, 4], // the ship
+	[2, -6, 47, 46, 4], // the procession
+	[7, 36, 54, 28, 3], // the lemon tree
 ];
-/** How far the axis of the title lies right of the middle of the drawing. */
-const AXIS = 2;
-
 /** The drawing laid out for the window: every motif stands at the edge it touched or lay closest to in the
  *  drawing, and those between the edges stay around the middle, so the drawing opens up in a window wider or
  *  higher than itself and is never cut. clear is the white that holds the title: under the motif that hangs
@@ -54,7 +52,7 @@ const { pieces, clear } = (() => {
 	const v = (n: number) => `calc(${+n.toFixed(2)} * var(--v))`;
 	let top = 0;
 	let foot = 0;
-	const pieces = MOTIFS.map(([n, x, y, w, d, ox, oy]) => {
+	const pieces = MOTIFS.map(([n, x, y, w, d]) => {
 		const name = `opening-${n}` as Plate;
 		const h = (w * PLATES[name][1]) / PLATES[name][0];
 		const [cx, cy] = [x + w / 2, y + h / 2];
@@ -70,8 +68,6 @@ const { pieces, clear } = (() => {
 		const at: Record<string, string | number> = {
 			'--w': w,
 			'--d': d,
-			'--ox': ox,
-			'--oy': oy,
 			...(side === 'left'
 				? { left: out(x < 1, x) }
 				: side === 'right'
@@ -85,35 +81,84 @@ const { pieces, clear } = (() => {
 		};
 		return { name, w, at: at as CSSProperties };
 	});
-	const clear = { '--ax': AXIS, '--ct': +top.toFixed(2), '--cb': +foot.toFixed(2) };
+	const clear = { '--ct': +top.toFixed(2), '--cb': +foot.toFixed(2) };
 	return { pieces, clear: clear as CSSProperties };
 })();
 
-/** The screen the opening is printed through: full ink behind, then lines that get finer towards the front, down to
- *  a hairline, and bare paper ahead. --q is the front, moved one line at a time, so the lines stay where they are
- *  and swell. */
-const SCREEN = (() => {
-	const lines = 40;
-	const at = (k: number, w = 0) => `calc(var(--q) + ${+(k + w).toFixed(3)} * var(--line))`;
-	const stops = Array.from({ length: lines }, (_, k) => {
-		const w = (1 - k / lines) ** 1.4;
-		return `#000 ${at(k)} ${at(k, w)}, #0000 ${at(k, w)} ${at(k + 1)}`;
-	});
-	return `radial-gradient(circle at var(--from), #000 var(--q), ${stops.join(', ')})`;
-})();
-const screen = { '--screen': SCREEN } as CSSProperties;
+/** A section title is set smaller when it would not fit two rows of a wide window, or three of a narrow one
+ *  (about 12 letters of the display face to a row there, and the longest word has to fit one). */
+const rows = (title: string) =>
+	({
+		'--wide': Math.min(1, 38 / title.length),
+		'--small': Math.min(
+			1,
+			32 / title.length,
+			10.6 / Math.max(...title.split(' ').map((w) => w.length)),
+		),
+	}) as CSSProperties;
 
-/** Height of a scene in hundredths of its width; the part of it a narrow window looks at, and how many
- *  hundredths of the window width one hundredth of the scene measures there. */
-const scene = (h: number, focus = 50, narrow = 1.75) =>
-	({ '--h': h, '--focus': focus, '--narrow': narrow }) as CSSProperties;
+/** A title in the two most even rows its words give: the spaces inside a row do not break, and in a narrow
+ *  window the longer row sets the size (about 11.5 letters of the display face to a row). */
+const pair = (title: string) => {
+	const words = title.split(' ');
+	const [first = [title, '']] = words
+		.slice(1)
+		.map((_, k) => [words.slice(0, k + 1), words.slice(k + 1)].map((row) => row.join('\u00a0')))
+		.sort((a, b) => longest(a) - longest(b));
+	return {
+		text: first.join(' ').trim(),
+		style: { ...rows(title), '--small': Math.min(1, 11.5 / longest(first)) } as CSSProperties,
+	};
+};
+const longest = (rows: string[]) => Math.max(...rows.map((row) => row.length));
 
-/** The title of a picture and what there is to say beside it. */
-function Head({ title, text }: { title: string; text: string }) {
+/** The title of a picture and what there is to say beside it. two sets it in two rows in a narrow window. */
+function Head({ title, text, two }: { title: string; text: string; two?: boolean }) {
+	const head = two ? pair(title) : { text: title, style: rows(title) };
 	return (
-		<div className={s.head}>
-			<h2 className={`display ${s.line}`}>{title}</h2>
-			<p className={s.note}>{text}</p>
+		<div className={s.head} data-reveal="">
+			<h2 className={`display ${s.line}`} data-cue="letters" style={head.style}>
+				<Split text={head.text} by="letter" />
+			</h2>
+			<p className={s.note} data-cue="lines" style={{ '--d': '0.2s' } as CSSProperties}>
+				<Split text={text} by="word" />
+			</p>
+		</div>
+	);
+}
+
+/** Some pictures are introduced by one large statement instead; its title is only read out. after marks the one
+ *  further down the page, which does not have to clear the opening. */
+function Statement({
+	title,
+	text,
+	after,
+	art,
+	held,
+	children,
+}: {
+	title: string;
+	text: string;
+	after?: boolean;
+	/** A plate that comes in from the right edge, into the white beside the statement */
+	art: Plate;
+	held?: boolean;
+	children?: ReactNode;
+}) {
+	return (
+		<div className={after ? `${s.statement} ${s.after}` : s.statement}>
+			<h2 className="sr-only">{title}</h2>
+			<p data-scrub="">
+				<Split text={text} by="letter" />
+			</p>
+			{children}
+			<div
+				className={s.beside}
+				data-p=""
+				style={{ '--ratio': PLATES[art][1] / PLATES[art][0] } as CSSProperties}
+			>
+				<Art held={held ?? false} name={art} w={100} x={0} y={0} narrow={1} />
+			</div>
 		</div>
 	);
 }
@@ -144,16 +189,26 @@ export function Film() {
 	const root = useRef<HTMLDivElement>(null);
 	useEffect(() => {
 		const page = root.current?.closest('#final') as HTMLElement;
-		const stops = [
-			drive(page),
-			live(page),
-			open(page.querySelector(`.${s.wreath}`) as HTMLElement),
-		];
+		const stops = [drive(page), open(page.querySelector(`.${s.wreath}`) as HTMLElement)];
 		if (new URLSearchParams(location.search).get('qa') === '1') window.__landing = { ready: true };
 		return () => {
 			for (const stop of stops) stop();
 			window.__landing = undefined;
 		};
+	}, []);
+	// The print of the opening waits for its pictures, so that on a slow line it does not run over bare paper and
+	// let them all pop in afterwards. The title and the button keep their own time.
+	const opening = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		const scene = opening.current;
+		if (!scene) return;
+		const shown = [...scene.querySelectorAll('img')].filter(
+			(img) => img.getClientRects().length > 0,
+		);
+		const print = () => scene.setAttribute('data-ready', '');
+		const late = setTimeout(print, 2500);
+		void Promise.all(shown.map((img) => img.decode().catch(() => {}))).then(print);
+		return () => clearTimeout(late);
 	}, []);
 	// On a slow line plates that load together all arrive late: the opening has it to itself until it is there or the
 	// visitor scrolls.
@@ -171,14 +226,22 @@ export function Film() {
 	// One sentence to a line
 	const sentences = hero.sub.match(/[^.]+\.\s*/g) ?? [hero.sub];
 
+	// A narrow window breaks the title between words, but not after a short word that leads to the next one
+	// (German and English articles may stand alone, so the long word after them gets the size); there the
+	// longest piece sets the size
+	const rows = hero.title.map((row) =>
+		row.trim().replace(/(?<=^| )(De|La|A|a|el|la|pour|per|Ev|için) /g, '$1\u00a0'),
+	);
+	const words = rows.flatMap((row) => row.split(' '));
+
 	return (
 		<div ref={root} className={s.film}>
 			{/* The opening: the motifs of one drawing stand along the edges of the window, the title in the white
-			    between them. They are printed outwards from the title as the page opens, shift after the pointer and
-			    part like a curtain as the page is scrolled. A narrow window shows one upright plate instead. */}
+			    between them. They are printed outwards from the title as the page opens, give a little after the
+			    pointer and leave with the page as one picture. A narrow window shows one upright plate instead. */}
 			<section id="film" data-sec="film" tabIndex={-1} className={s.hero}>
-				<div className={s.scene} data-p="" style={{ ...scene(66.7), ...clear }}>
-					<div className={s.wreath} style={screen} data-live="late">
+				<div ref={opening} className={s.scene} data-p="" style={{ ...scene(66.7), ...clear }}>
+					<div className={s.wreath} style={screen}>
 						{pieces.map(({ name, w, at }) => (
 							<picture key={name}>
 								<source media="(max-aspect-ratio: 4/5)" srcSet={BLANK} />
@@ -186,7 +249,7 @@ export function Film() {
 									className={s.piece}
 									style={at}
 									src={plate(name)}
-									srcSet={`${plate(name, '-s')} ${Math.round(PLATES[name][0] / 2)}w, ${plate(name)} ${PLATES[name][0]}w`}
+									srcSet={plateSrcSet(name)}
 									sizes={`${Math.round(w)}vw`}
 									width={PLATES[name][0]}
 									height={PLATES[name][1]}
@@ -198,7 +261,23 @@ export function Film() {
 							</picture>
 						))}
 					</div>
-					<picture className={s.garden} style={screen} data-live="late">
+					{/* A narrow window has the garland above the title as well, cut by the upper edge */}
+					<picture className={s.crown} style={screen}>
+						<source media="(min-aspect-ratio: 4/5)" srcSet={BLANK} />
+						<img
+							src={plate('opening-6')}
+							srcSet={`${plate('opening-6', '-s')} 688w, ${plate('opening-6')} 1376w`}
+							sizes="112vw"
+							width={PLATES['opening-6'][0]}
+							height={PLATES['opening-6'][1]}
+							alt=""
+							fetchPriority="high"
+							decoding="async"
+							draggable={false}
+							data-art="crown"
+						/>
+					</picture>
+					<picture className={s.garden} style={screen}>
 						<source media="(min-aspect-ratio: 4/5)" srcSet={BLANK} />
 						<img
 							src={plate('garden')}
@@ -220,12 +299,23 @@ export function Film() {
 						</p>
 						<h1
 							className={`display display--caps ${s.title}`}
-							style={fit(11, ...hero.title)}
+							style={
+								{
+									...fit(14, ...hero.title),
+									'--fit-word': Math.min(1, 10.6 / Math.max(...words.map((w) => w.length))),
+								} as CSSProperties
+							}
 							aria-label={`ManaWG. ${hero.title.join('')}`}
 						>
-							{hero.title.map((row) => (
+							{rows.map((row, k) => (
 								<span key={row} className={s.titleRow}>
-									{row.trim()}
+									<Split
+										text={row}
+										by="letter"
+										from={rows.slice(0, k).reduce((n, r) => n + letters(r), 0)}
+										of={rows.reduce((n, r) => n + letters(r), 0)}
+										spoken={false}
+									/>
 								</span>
 							))}
 						</h1>
@@ -241,6 +331,14 @@ export function Film() {
 						>
 							{hero.create}
 						</a>
+						{/* On a phone the offer of the visitor's language (components/LanguageHint.tsx) lies here and
+						    not across the plate at the foot of the window */}
+						<div
+							className={s.hint}
+							ref={(slot) => {
+								slot?.toggleAttribute('data-hint', matchMedia('(max-aspect-ratio: 4/5)').matches);
+							}}
+						/>
 						<a href="#bild-1" className={s.down} onClickCapture={shoot}>
 							<span className="sr-only">{hero.next}</span>
 							<img
@@ -257,9 +355,18 @@ export function Film() {
 
 			{/* The kitchen of the gods: the table on the clouds, and a rope ladder down from it */}
 			<section id="bild-1" tabIndex={-1} className={s.act}>
-				<Head {...film.banquet} />
-				<div className={s.scene} data-p="" data-live="" style={scene(70, 50, 1.3)}>
-					<Art held={!opened} name="banquet" w={104} x={-2} y={0} narrow={1.3} />
+				<Statement {...film.banquet} art="messenger" held={!opened} />
+				<div className={`${s.scene} ${s.table}`} data-p="" style={scene(75, 50, 1.3)}>
+					<Art
+						held={!opened}
+						print
+						name="banquet"
+						w={112}
+						x={-6}
+						y={-3}
+						to={[-6, 3]}
+						narrow={1.3}
+					/>
 				</div>
 			</section>
 
@@ -270,19 +377,29 @@ export function Film() {
 
 			{/* The move: the ship with the whole household, and in the sky over its bow what comes along */}
 			<section id="bild-3" tabIndex={-1} className={`${s.act} ${s.sail}`}>
-				<Head {...film.ship} />
-				<div className={s.scene} data-p="" data-live="" style={scene(68, 60, 1.5)}>
-					<Art name="wave-1" w={104} x={-2} y={51.5} narrow={1.5} />
-					<Art name="ship" w={70} x={18} y={14} to={[34, 14]} span={[0.1, 0.8]} narrow={1.5} />
-					<Art name="wave-2" w={104} x={-2} y={54.5} narrow={1.5} />
+				<Head {...film.ship} two />
+				{/* It sails the whole pass, in from the left edge and on towards the right one, the water running
+				    against it. Half way it stands where a narrow window looks */}
+				<div className={s.scene} data-p="" style={scene(80, 50, 1.5)}>
+					<Art name="wave-1" w={132} x={6} y={62} to={[-24, 62]} narrow={1.5} />
+					<Art print name="ship" w={112} x={-44} y={6} to={[30, -1]} narrow={1.5} />
+					<Art name="wave-2" w={132} x={-22} y={65} to={[4, 65]} narrow={1.5} />
 				</div>
 			</section>
 
-			{/* The house, cut open. A narrow window walks along it */}
+			{/* The house, cut open, under what ManaWG costs: the rent is split under the expenses on the column. A
+			    narrow window walks along it */}
 			<section id="bild-4" tabIndex={-1} className={s.act}>
-				<Head {...film.house} />
-				<div className={`${s.scene} ${s.walk}`} data-p="" style={scene(66.7, 50, 2)}>
-					<Art name="house" w={96} x={2} y={0} narrow={2} />
+				<Statement {...film.house} art="cornucopia" after>
+					{/* The one way into the app between the opening and the last plate */}
+					<div className={s.start} data-reveal="">
+						<a href={appUrl(links.create)} data-cta="story_create" data-cue="rise" className="btn">
+							{hero.create}
+						</a>
+					</div>
+				</Statement>
+				<div className={`${s.scene} ${s.walk}`} data-p="" style={scene(78, 50, 2)}>
+					<Art print name="house" w={118} x={-9} y={-3} to={[-9, 3]} narrow={2} />
 				</div>
 			</section>
 

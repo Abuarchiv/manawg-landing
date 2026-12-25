@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { LanguageLinks } from '@/components/LanguageLinks';
-import { PLATES, type Plate } from '@/components/landing/film/plates';
+import { PLATES, type Plate, plate, plateSrcSet } from '@/components/landing/film/plates';
 import { appUrl } from '@/lib/app-origin';
-import { type FullLocale, localiseHref, PATHS, TOPIC_SLUG_EN } from '@/lib/locale';
+import { type FullLocale, localiseHref, PATHS, SIGNUP_PATH, TOPIC_SLUG_EN } from '@/lib/locale';
 import { LEGAL_PAGES } from '@/lib/page-metadata';
 import { GROUPS } from './groups';
 import { groupName, topics, ui } from './registry';
@@ -41,12 +41,12 @@ const SECOND: Partial<Record<Plate, Plate>> = {
 };
 export function Interlude({ after }: { after: Plate }) {
 	const name = SECOND[after] ?? 'banquet';
-	const [w, h, v] = PLATES[name];
+	const [w, h] = PLATES[name];
 	return (
 		<div className="no-print pointer-events-none overflow-x-clip my-4 md:my-8 max-md:-mx-5">
 			<img
-				src={`/film/${name}-s.avif?v=${v}`}
-				srcSet={`/film/${name}-s.avif?v=${v} ${w / 2}w, /film/${name}.avif?v=${v} ${w}w`}
+				src={plate(name, '-s')}
+				srcSet={plateSrcSet(name)}
 				sizes="(min-width: 768px) min(76vw, 1120px), 116vw"
 				alt=""
 				width={w}
@@ -81,7 +81,7 @@ export function TextPage({
 	head: React.ReactNode;
 	children: React.ReactNode;
 }) {
-	const [w, h, v] = PLATES[art];
+	const [w, h] = PLATES[art];
 	return (
 		<div className="topic-page relative min-h-screen flex flex-col bg-(--paper) text-(--text)">
 			<a
@@ -99,8 +99,8 @@ export function TextPage({
 				>
 					{head}
 					<img
-						src={`/film/${art}-n-s.avif?v=${v}`}
-						srcSet={`/film/${art}-n-s.avif?v=${v} ${w / 2}w, /film/${art}-n.avif?v=${v} ${w}w`}
+						src={plate(art, '-n-s')}
+						srcSet={plateSrcSet(art, '-n')}
 						sizes="(min-width: 768px) min(40vw, 700px), 84vw"
 						alt=""
 						width={w}
@@ -148,7 +148,7 @@ export function TopicCta({ locale }: { locale: FullLocale }) {
 	const t = ui(locale);
 	return (
 		<div className="no-print mt-8 md:mt-12 md:ml-[calc((100%+2rem)*5/12)] flex flex-wrap items-center gap-x-6 gap-y-1">
-			<a href={appUrl(PATHS[locale].signup)} data-cta="topic_create" className="btn">
+			<a href={appUrl(SIGNUP_PATH)} data-cta="topic_create" className="btn">
 				{t.ctaTopCreate}
 			</a>
 			<Link
@@ -177,7 +177,7 @@ function TopicFooter({
 	const t = ui(locale);
 	const data = topics(locale);
 	const localSlug = (slug: string) => (locale === 'de' ? slug : TOPIC_SLUG_EN[slug]);
-	const [w, h, v] = PLATES.frieze;
+	const [w, h] = PLATES.frieze;
 	return (
 		<footer className="night mt-24 md:mt-32 overflow-hidden">
 			<div className={`${gutter} pt-14 md:pt-20`}>
@@ -230,8 +230,8 @@ function TopicFooter({
 				</p>
 			</div>
 			<img
-				src={`/film/frieze-n-s.avif?v=${v}`}
-				srcSet={`/film/frieze-n-s.avif?v=${v} ${w / 2}w, /film/frieze-n.avif?v=${v} ${w}w`}
+				src={plate('frieze', '-n-s')}
+				srcSet={plateSrcSet('frieze', '-n')}
 				sizes="(min-width: 768px) 100vw, 200vw"
 				alt=""
 				width={w}

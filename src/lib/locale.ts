@@ -40,19 +40,20 @@ export function localeOfPath(path: string): Locale {
 	return isLocale(first) ? first : 'de';
 }
 
-/** Paths linked from several places. `signup` is a path in the app, for appUrl(). */
+/** Path in the app, for appUrl(). */
+export const SIGNUP_PATH = '/signup?action=create';
+
+/** Paths of this site linked from several places. */
 export const PATHS = {
 	de: {
 		guides: '/ratgeber',
 		about: '/ueber-manawg',
 		feed: '/feed.xml',
-		signup: '/signup?action=create',
 	},
 	en: {
 		guides: '/en/guides',
 		about: '/en/about-manawg',
 		feed: '/en/feed.xml',
-		signup: '/signup?action=create',
 	},
 } as const;
 

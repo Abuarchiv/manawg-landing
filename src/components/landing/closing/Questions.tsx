@@ -1,13 +1,14 @@
 'use client';
 
+import type { CSSProperties } from 'react';
+import { Split } from '../core/Split';
 import { useDict } from '../dict';
-import { plate } from '../film/parts';
-import { PLATES } from '../film/plates';
+import { screen } from '../film/parts';
+import { PLATES, plate, plateSrcSet } from '../film/plates';
 import s from './Questions.module.css';
 
-// The questions, put to the sphinx. She sits in a drinking cup seen into from above, as on the cup in the Vatican with
-// Oedipus before her, and stays in the window while the questions pass beside her; its rim turns with the page. The
-// words are plain text, nothing has to be opened.
+// The questions, put to the sphinx. She sits on her column, free on the paper and larger than the window, beside the
+// questions. The words are plain text, nothing has to be opened.
 
 const [WIDTH, HEIGHT] = PLATES.sphinx;
 
@@ -17,29 +18,32 @@ export function Questions() {
 		<section
 			id="fragen"
 			data-sec="fragen"
-			data-p=""
 			tabIndex={-1}
 			aria-labelledby="faq-title"
 			className={s.questions}
 		>
-			<h2 id="faq-title" className={`display ${s.title}`}>
-				{faqTitle}
-			</h2>
-			<div className={s.cup} aria-hidden="true">
+			<div className={s.text}>
+				<h2 id="faq-title" className={`display ${s.title}`} data-reveal="96" data-cue="letters">
+					<Split text={faqTitle} by="letter" />
+				</h2>
+				<div className={s.list}>
+					{faq.map(([question, answer]) => (
+						<div key={question} data-reveal="96">
+							<h3 data-cue="rise">{question}</h3>
+							<p data-cue="rise" style={{ '--d': '0.08s' } as CSSProperties}>
+								{answer}
+							</p>
+						</div>
+					))}
+				</div>
+			</div>
+			{/* She is printed as she comes up (--p from drive.ts) */}
+			<div className={s.sphinx} data-p="">
 				<img
-					className={s.rim}
-					src="/film/cup.svg"
-					width={1000}
-					height={1000}
-					alt=""
-					loading="lazy"
-					draggable={false}
-				/>
-				<img
-					className={s.sphinx}
+					style={screen}
 					src={plate('sphinx')}
-					srcSet={`${plate('sphinx', '-s')} ${WIDTH / 2}w, ${plate('sphinx')} ${WIDTH}w`}
-					sizes="(max-aspect-ratio: 4/5) 56vw, 30vw"
+					srcSet={plateSrcSet('sphinx')}
+					sizes="(max-aspect-ratio: 4/5) 150vw, 62vw"
 					width={WIDTH}
 					height={HEIGHT}
 					alt=""
@@ -47,14 +51,6 @@ export function Questions() {
 					decoding="async"
 					draggable={false}
 				/>
-			</div>
-			<div className={s.list}>
-				{faq.map(([question, answer]) => (
-					<div key={question}>
-						<h3>{question}</h3>
-						<p>{answer}</p>
-					</div>
-				))}
 			</div>
 		</section>
 	);

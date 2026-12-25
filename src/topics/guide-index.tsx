@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
-import { PLATES, type Plate } from '@/components/landing/film/plates';
+import { PLATES, type Plate, plate } from '@/components/landing/film/plates';
 import { type FullLocale, LANGUAGES, localiseHref, PATHS, toEnglishSlug } from '@/lib/locale';
 import { pageMetadata } from '@/lib/page-metadata';
 import { schemaIds } from '@/lib/schema-ids';
@@ -175,7 +175,7 @@ export function GuideIndex({ locale }: { locale: FullLocale }) {
 									{name}
 								</h2>
 								<img
-									src={`/film/${art}-s.avif?v=${PLATES[art][2]}`}
+									src={plate(art, '-s')}
 									alt=""
 									width={PLATES[art][0] / 2}
 									height={PLATES[art][1] / 2}

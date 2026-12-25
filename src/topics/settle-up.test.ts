@@ -1,4 +1,3 @@
-// Run with: pnpm test (node test runner, no framework)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { balances, equalShares, parseCents, settle, type Transfer } from './settle-up.ts';
@@ -133,7 +132,7 @@ test('amount input in whole cents, invalid input is null', () => {
 });
 
 test('amounts follow the notation of the page language, malformed ones are null', () => {
-	// Mixed or repeated separators used to be cut off at the second one and gave wrong money.
+	// Mixed or repeated separators are rejected, not cut off at the second one (wrong money).
 	for (const text of ['1.2.3', '1,2,3', '1..5', '1,,5', '1.234,56.7', '.', ',', '1.2345']) {
 		assert.equal(parseCents(text, 'de'), null, `de ${text}`);
 		assert.equal(parseCents(text, 'en'), null, `en ${text}`);

@@ -49,10 +49,6 @@ const nextConfig: NextConfig = {
 	// no generated AGENTS.md in the repo root on dev start
 	agentRules: false,
 	devIndicators: false,
-	typescript: {
-		ignoreBuildErrors: false,
-		tsconfigPath: process.env.NEXT_TSCONFIG_PATH ?? 'tsconfig.json',
-	},
 	async headers() {
 		// The last rule with the same key wins: only the app's demo document may be embedded, by /demo.
 		return [

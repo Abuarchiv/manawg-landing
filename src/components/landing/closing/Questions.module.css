@@ -1,97 +1,107 @@
-/* The questions: the words on the left, and beside them the cup, which stands in the middle of the window as long as they
-   pass. --d is the width of the cup. */
+/* The questions on the left margin, and beside them the sphinx on her column, so large that her column and its
+   landscape leave the window on the right and their foot goes down towards Nyx. On a phone she follows the
+   questions, cut on both sides. */
 .questions {
-	--d: min(46vw, 86svh);
-	position: relative;
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) var(--d);
-	column-gap: calc(7 * var(--u));
+	grid-template-columns: minmax(0, 1fr) 50vw;
+	column-gap: 4vw;
 	align-items: start;
-	padding: calc(8 * var(--u)) calc(3 * var(--u)) calc(4 * var(--u)) var(--margin);
+	padding: calc(2 * var(--u)) 0 0 var(--margin);
+	overflow-x: clip;
+}
+/* Two questions are short beside her: they stay in the window while she passes, and leave with the section. A low
+   window lets them stick higher, so that the last line stays inside it. */
+.text {
+	position: sticky;
+	top: clamp(72px, 100svh - 600px, 30svh);
 }
 .questions:focus {
 	outline: none;
 }
-.title {
-	font-size: max(26px, calc(4.4 * var(--u)));
+.questions .title {
+	font-size: clamp(46px, 5.83vw, 100px);
+	line-height: 0.92;
+	letter-spacing: -0.03em;
 }
 .list {
-	grid-column: 1;
 	display: grid;
-	gap: calc(3.4 * var(--u));
-	padding-block: calc(5 * var(--u)) calc(6 * var(--u));
+	gap: 28px;
+	margin-top: clamp(32px, 6svh, 64px);
 }
 .list h3 {
+	max-width: 26em;
 	margin: 0;
-	font-family: var(--font-display);
-	font-size: clamp(21px, calc(2.1 * var(--u)), 66px);
-	font-weight: 400;
-	line-height: 1.12;
-	letter-spacing: -0.012em;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.35;
 	text-wrap: balance;
 }
 .list p {
-	max-width: 34em;
-	margin: calc(0.9 * var(--u)) 0 0;
-	font-size: clamp(16px, calc(1.2 * var(--u)), 38px);
-	line-height: 1.45;
+	max-width: 26em;
+	margin: 4px 0 0;
+	font-size: 15px;
+	line-height: 1.35;
 	text-wrap: pretty;
 }
-.cup {
-	position: sticky;
-	top: calc(50svh - var(--d) / 2);
-	grid-row: 1 / span 2;
-	grid-column: 2;
-	width: var(--d);
-	aspect-ratio: 1;
-	border-radius: 50%;
-	background: var(--ink);
-	overflow: hidden;
+.sphinx {
+	width: 62vw;
+	/* her head rises into the foot of the part above, and her island ends behind Nyx */
+	margin: calc(-10 * var(--u)) 0 calc(-18 * var(--u));
+}
+.sphinx img {
+	display: block;
+	width: 100%;
+	height: auto;
 	user-select: none;
 }
-.rim {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	rotate: calc(var(--p, 0) * -200deg);
-}
-.sphinx {
-	position: absolute;
-	top: 49.5%;
-	left: 50%;
-	width: 61%;
-	height: auto;
-	translate: -50% -50%;
+/* The ink spreads from her head in engraved lines, bound to the scroll: it stands when the page stands. The print is
+   whole once a little over a quarter of the plate is in the window. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+	.sphinx img {
+		--from: 60% 20%;
+		--line: clamp(5px, 0.38vw, 9px);
+		--front: calc(
+			round(down, clamp(0, (var(--p, 0.5) - 0.04) / 0.12, 1) * (80vmax + 360px), var(--line)) -
+			40 *
+			var(--line)
+		);
+		mask-image: var(--screen);
+	}
 }
 
 @media (max-aspect-ratio: 4 / 5), (max-width: 760px) {
 	.questions {
-		--d: min(100vw - 2 * var(--margin), 70svh);
 		grid-template-columns: minmax(0, 1fr);
-		padding: calc(6 * var(--u)) var(--margin) calc(6 * var(--u));
+		padding: calc(2 * var(--u)) var(--margin) 0;
 	}
-	.title {
-		font-size: clamp(26px, 8.2vw, 60px);
+	.text {
+		position: static;
 	}
-	.cup {
-		position: relative;
-		top: 0;
-		grid-area: auto;
-		order: -1;
-		justify-self: center;
-		margin-bottom: calc(4 * var(--u));
+	.questions .title {
+		font-size: clamp(36px, 12vw, 60px);
+	}
+	/* The questions first, so that the title stands at once; under them the sphinx, cut on both sides, her island
+	   going down towards the wings of Nyx */
+	.sphinx {
+		width: 150vw;
+		margin: 24px 0 -30vw calc(-9vw - var(--margin));
+	}
+	/* printed from the foot of her column upwards and complete before she reaches the middle of the window: a half
+	   print is a column, never rings in the white */
+	.sphinx img {
+		--from: 50% 100%;
+		--front: calc(
+			round(down, clamp(0, (var(--p, 0.5) - 0.02) / 0.12, 1) * (80vmax + 360px), var(--line)) -
+			40 *
+			var(--line)
+		);
 	}
 	.list {
-		gap: calc(5 * var(--u));
-		padding-bottom: 0;
+		gap: 24px;
+		margin-top: 32px;
 	}
+	.list h3,
 	.list p {
-		margin-top: 10px;
-	}
-}
-@media (prefers-reduced-motion: reduce) {
-	.rim {
-		rotate: none;
+		font-size: 14px;
 	}
 }

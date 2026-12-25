@@ -12,7 +12,7 @@ export const en: HomeCopy = {
 	skip: 'Skip to content',
 	header: { cta: 'Create a flat' },
 	hero: {
-		title: ['The free app ', 'for shared flats'],
+		title: ['Free app ', 'for shared flats'],
 		sub: 'Manage bills, shopping and chores together. No ads, right in the browser.',
 		create: 'Create a flat',
 		next: 'To the next section',
@@ -20,83 +20,73 @@ export const en: HomeCopy = {
 	film: {
 		banquet: {
 			title: 'How ManaWG works',
-			text: 'One person creates the flat and sends an invite link. After that, everyone sees and edits the same expenses, shopping list and chores.',
+			text: 'Who paid for what, what needs buying and who cleans the bathroom, all in one place for everyone.',
 		},
 		house: {
-			title: 'Split the rent and other costs',
-			text: 'Evenly, by shares or by fixed amounts. For example, the larger room can pay more rent.',
+			title: 'Open source',
+			text: 'No subscription, no ads, open source code.',
 		},
 		ship: {
-			title: 'Import expenses from other apps',
-			text: 'Export your data from Splitwise, Splid or Settle Up as a CSV file and upload it to ManaWG.',
+			title: 'Switch from Splitwise',
+			text: 'Upload your expenses from Splitwise, Splid or Settle Up as a CSV file.',
 		},
 	},
 	show: [
 		{
 			name: 'Expenses',
-			text: 'Enter who paid for what. ManaWG works out who owes whom how much. Fixed costs such as the rent are added every month.',
+			text: 'Enter who paid, rent included, split it evenly, by shares or by fixed amounts, and ManaWG works out who owes whom how much.',
 		},
 		{
 			name: 'Shopping list',
-			text: 'Everyone can add items and tick them off. When a supply runs low, ManaWG puts it on the list automatically.',
+			text: 'Everyone adds items and ticks them off, and supplies running low land on the list by themselves.',
 		},
 		{
 			name: 'Cleaning rota',
-			text: 'Each chore automatically goes to the person with the least work. Anyone marked as away is skipped.',
+			text: 'The next chore goes to whoever has done the least so far.',
 		},
 		{
-			name: 'Noticeboard',
-			text: 'For questions, requests and notices to the whole flat. For conversations there is a chat.',
+			name: 'Pinboard',
+			text: 'Questions, requests and notices to the whole flat, plus a chat.',
 		},
 		{
 			name: 'Calendar',
-			text: 'Shows events and chores. The app reminds you of events the day before, and you can subscribe to them on your phone through iCal.',
+			text: 'Events and chores, in your phone’s calendar if you like.',
 		},
 		{
-			name: 'Monthly statement',
-			text: 'At the start of each month you get an overview of last month’s expenses, also by email. You record payments in the app.',
+			name: 'Statement',
+			text: 'At the start of the month, all of last month’s expenses, also by email.',
 		},
 	],
 	install: {
-		title: 'Install ManaWG',
-		lead: 'ManaWG runs in the browser. You can also add it to your home screen, without an app store.',
+		title: 'No app store needed',
+		lead: 'ManaWG runs in the browser and can be added to your home screen.',
 		ways: [
 			{
 				name: 'iPhone',
-				steps:
-					'Open app.manawg.com in Safari. In the page menu tap “Share”, then “View More” and “Add to Home Screen”.',
+				steps: 'Safari: page menu, “Share”, “View More”, “Add to Home Screen”.',
 			},
 			{
 				name: 'Android',
-				steps:
-					'Open app.manawg.com in Chrome. In the menu tap “Install and create shortcut” and confirm with “Install”.',
+				steps: 'Chrome: menu, “Install and create shortcut”, “Install”.',
 			},
 			{
 				name: 'Computer',
-				steps:
-					'In Chrome and Edge, click “Install” in the address bar. In Safari, choose “File” and “Add to Dock”.',
+				steps: 'Chrome and Edge: “Install” in the address bar. Safari: “File”, “Add to Dock”.',
 			},
 		],
-		open: 'Open ManaWG',
-		scan: 'Or scan with your phone',
-		codeAlt: 'QR code: app.manawg.com',
 	},
 	faq: [
 		[
 			'How do we sign in?',
-			'With Google or with a code sent to you by email. If you were invited, open the invite link and sign in there.',
-		],
-		[
-			'What does ManaWG cost?',
-			'ManaWG is free, with no subscription and no ads. The source code is public, and you can also run the app on your own server.',
+			'With Google or with a code by email. If you were invited, sign in through the invite link.',
 		],
 		[
 			'How do we pay each other back?',
-			'In cash or by bank transfer, outside the app. ManaWG suggests who pays whom how much in euros, with as few payments as possible. You then record the payment in the app.',
+			'In cash or by bank transfer. ManaWG suggests who pays whom how much, then you record the payment.',
 		],
 	],
 	faqTitle: 'Common questions',
-	finale: { title: ['Get', 'started'], create: 'Create a flat', invite: 'Accept an invitation' },
+	finale: { title: ['Free for', 'your flat'], create: 'Create a flat', invite: 'Join a flat' },
 	footer: {
 		copyright: '© 2026 ManaWG',
 		languages: 'Language',

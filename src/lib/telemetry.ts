@@ -41,7 +41,7 @@ export function ctaId(id: string | undefined): string {
  * a link never reaches the analytics. Nothing is stored in the browser: the tags are read from the URL in memory. They only
  * identify campaign links ManaWG sets itself (a directory name), not people.
  */
-export const CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'ref'] as const;
+const CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'ref'] as const;
 
 type Campaign = Partial<Record<(typeof CAMPAIGN_KEYS)[number], string>>;
 

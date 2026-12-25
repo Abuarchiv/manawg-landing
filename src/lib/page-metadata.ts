@@ -60,22 +60,19 @@ export function pageMetadata({
 
 export type LegalPageId = 'notice' | 'privacy' | 'terms';
 
-/** The three legal pages per language: path and short name (footer links). */
-export const LEGAL_PAGES: Record<
-	LegalPageId,
-	Record<FullLocale, { path: string; name: string }>
-> = {
+/** The three legal pages per language: path. */
+export const LEGAL_PAGES: Record<LegalPageId, Record<FullLocale, { path: string }>> = {
 	notice: {
-		de: { path: '/impressum', name: 'Impressum' },
-		en: { path: '/en/legal-notice', name: 'Legal notice' },
+		de: { path: '/impressum' },
+		en: { path: '/en/legal-notice' },
 	},
 	privacy: {
-		de: { path: '/datenschutz', name: 'Datenschutz' },
-		en: { path: '/en/privacy', name: 'Privacy policy' },
+		de: { path: '/datenschutz' },
+		en: { path: '/en/privacy' },
 	},
 	terms: {
-		de: { path: '/agb', name: 'AGB' },
-		en: { path: '/en/terms', name: 'Terms' },
+		de: { path: '/agb' },
+		en: { path: '/en/terms' },
 	},
 };
 
