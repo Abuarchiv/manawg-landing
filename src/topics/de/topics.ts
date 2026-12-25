@@ -161,7 +161,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Abwesenheit eintragen',
-				'Urlaub, Praktikum, Heimatbesuch: Mitglieder tragen Zeiträume mit Grund ein. Wer abwesend ist, wird bei der nächsten Zuweisung übergangen, und die App nennt, wie viele Personen deshalb ausgelassen werden. Schon zugewiesene Aufgaben verteilt die App nicht um. Sie markiert sie als abwesend, und jemand anderes kann sie mit „Übernehmen“ übernehmen. Sobald der Zeitraum endet, gilt die Person nicht mehr als abwesend.',
+				'Urlaub, Praktikum, Heimatbesuch: Mitglieder tragen Zeiträume mit Grund ein. Wer abwesend ist, wird bei der nächsten Zuweisung übergangen. Schon zugewiesene Aufgaben verteilt die App nicht um. Sie markiert sie als abwesend, und jemand anderes kann sie mit „Übernehmen“ übernehmen. Sobald der Zeitraum endet, gilt die Person nicht mehr als abwesend.',
 			],
 			[
 				'Erinnerung aufs Handy',
@@ -187,7 +187,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Was passiert, wenn jemand im Urlaub ist?',
-				'Die Person trägt den Zeitraum als Abwesenheit ein. Bei der nächsten Zuweisung nach dem Erledigen einer Aufgabe wird sie übergangen. Schon zugewiesene Aufgaben bleiben bei ihr und sind als abwesend markiert. Die App zeigt an, wie viele Personen wegen Abwesenheit ausgelassen werden.',
+				'Die Person trägt den Zeitraum als Abwesenheit ein. Bei der nächsten Zuweisung nach dem Erledigen einer Aufgabe wird sie übergangen. Schon zugewiesene Aufgaben bleiben bei ihr und sind als abwesend markiert.',
 			],
 			[
 				'Kostet die WG-Putzplan-App etwas?',
@@ -733,7 +733,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Putzplan mit fairer Rotation',
-				'Aufgaben wiederholen sich im Rhythmus von Tagen oder Monaten. Beim Erledigen bestimmt ManaWG nach Auslastung, wer als Nächstes zuständig ist. Wer abwesend ist, wird dabei übergangen, und die App nennt, wie viele Personen deshalb ausgelassen werden. Monatsintervalle bleiben kalendertreu, gerechnet wird nach Berliner Zeit. Erledigte Aufgaben landen in der Historie. Mehr dazu steht auf der Seite [WG-Putzplan-App](/putzplan).',
+				'Aufgaben wiederholen sich im Rhythmus von Tagen oder Monaten. Beim Erledigen bestimmt ManaWG nach Auslastung, wer als Nächstes zuständig ist. Wer abwesend ist, wird dabei übergangen. Monatsintervalle bleiben kalendertreu, gerechnet wird nach Berliner Zeit. Erledigte Aufgaben landen in der Historie. Mehr dazu steht auf der Seite [WG-Putzplan-App](/putzplan).',
 			],
 			[
 				'WG-Kasse und Umstieg',

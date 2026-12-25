@@ -26,3 +26,9 @@ test('Fixed-cost rhythms use the app labels', () => {
 	const english = source(en, 'guides-money.ts');
 	assert.ok(english.includes('“Every 3 months”') && english.includes('“Every year”'));
 });
+
+test('No topic says the app counts the people a chore skips', () => {
+	for (const [file, text] of [...de, ...en]) {
+		assert.ok(!/wie viele Personen[^.]*ausgelassen|how many people were left out/.test(text), file);
+	}
+});
