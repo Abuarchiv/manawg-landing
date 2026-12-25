@@ -1,0 +1,37 @@
+# Checks every pull request against .github/commit-policy.sh, pull requests from forks included, and
+# again whenever the title or body is edited. pull_request_target runs this workflow and the script
+# from the base branch with the repository variables; nothing from the pull request is checked out
+# or run, its title, body and branch name reach the script only as environment variables.
+name: Commit policy
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: commit-policy-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  commit-policy:
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check commits and pull request text
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PATTERN: ${{ vars.COMMIT_POLICY_PATTERN }}
+          PR: ${{ github.event.pull_request.number }}
+          COMMITS: ${{ github.event.pull_request.commits }}
+          BRANCH: ${{ github.head_ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: bash .github/commit-policy.sh

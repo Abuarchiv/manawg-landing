@@ -17,10 +17,28 @@ jobs:
     name: Lint, typecheck, test, build and smoke test
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Reads the pull request's commits for the commit policy step.
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      # Same-repository pull requests, so a failing policy blocks the merge. Forks, which get no
+      # repository variables here, and later edits of the title or body are checked by commit-policy.yml.
+      - name: Commit policy
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PATTERN: ${{ vars.COMMIT_POLICY_PATTERN }}
+          PR: ${{ github.event.pull_request.number }}
+          COMMITS: ${{ github.event.pull_request.commits }}
+          BRANCH: ${{ github.head_ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: bash .github/commit-policy.sh
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
