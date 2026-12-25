@@ -1076,6 +1076,15 @@
 			Object.assign(entry, { ...book(body, entry), id: entry.id, createdAt: entry.createdAt });
 			return entry;
 		}
+		if (path === 'shopping/trip') return { sent: members.length - 1, warning: null };
+		if (path === 'chores/restart') {
+			for (const { id: chore, nextDueAt } of body.chores)
+				Object.assign(
+					list.find((c) => c.id === chore),
+					{ nextDueAt, updatedAt: iso() },
+				);
+			return { moved: body.chores.map((c) => c.id), skipped: [] };
+		}
 		if (!list) return null;
 		const one = ONE[kind];
 		if (!id) {
@@ -1104,6 +1113,15 @@
 			return { [one]: named };
 		}
 		if (!entry) return fail('not_found', 404);
+		if (action === 'remind') return { delivered: true, warning: null };
+		if (action === 'handover') {
+			for (const { choreId, toMemberId } of body.handovers)
+				Object.assign(
+					db.chores.find((c) => c.id === choreId),
+					{ assignedMemberId: toMemberId, updatedAt: iso() },
+				);
+			return { handedOver: body.handovers.map((h) => h.choreId), skipped: [] };
+		}
 		if (action === 'complete' && sub === 'undo') {
 			Object.assign(entry, body.previous);
 			done.splice(
