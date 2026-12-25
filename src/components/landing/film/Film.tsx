@@ -293,7 +293,7 @@ export function Film() {
 						/>
 					</picture>
 					<div className={s.opening}>
-						<p className={s.brand}>
+						<p className={`wordmark ${s.brand}`}>
 							<span className={s.mark} />
 							ManaWG
 						</p>

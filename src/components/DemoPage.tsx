@@ -33,7 +33,7 @@ export function DemoPage({ locale }: { locale: FullLocale }) {
 	return (
 		<div className={`night ${s.page}`}>
 			<header className={s.home}>
-				<Link href={t.home} prefetch={false} className={s.brand}>
+				<Link href={t.home} prefetch={false} className={`wordmark ${s.brand}`}>
 					<span className="mark h-5" />
 					ManaWG
 				</Link>

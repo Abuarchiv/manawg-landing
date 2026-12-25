@@ -29,9 +29,9 @@ export default function NotFound() {
 			<body>
 				{/* Whoever is lost stands in the labyrinth; the thread of Ariadne leads to the home page */}
 				<main className="night box-border h-dvh min-h-[600px] overflow-hidden flex flex-col items-center justify-between gap-6 pt-[max(1.25rem,env(safe-area-inset-top))] text-center">
-					<p className="m-0 inline-flex items-center gap-3 min-h-[44px]">
+					<p className="m-0 inline-flex items-center gap-2.5 min-h-[44px]">
 						<span className="mark h-5" />
-						<span className="text-[16px] font-semibold tracking-[-0.02em]">ManaWG</span>
+						<span className="wordmark text-[17px]">ManaWG</span>
 					</p>
 					{LOCALES.map((l) => (
 						<div

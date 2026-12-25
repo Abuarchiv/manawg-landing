@@ -223,8 +223,6 @@
 	gap: 0.45em;
 	margin: 0 0 calc(1.6 * var(--u));
 	font-size: clamp(16px, calc(1.3 * var(--u)), 26px);
-	font-weight: 600;
-	letter-spacing: -0.02em;
 	color: var(--ink);
 }
 /* The mark is a stencil: the ink of the page shows through it */

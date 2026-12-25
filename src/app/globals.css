@@ -8,10 +8,11 @@
 	--font-display: "Newsreader", "Newsreader Fallback", "Times New Roman", serif;
 }
 
+/* Running text, the face of the app */
 @font-face {
-	font-family: "Inter";
-	src: url("/fonts/inter-latin.woff2") format("woff2");
-	font-weight: 400 700;
+	font-family: "Mona Sans";
+	src: url("/fonts/mona-sans-latin.woff2") format("woff2");
+	font-weight: 200 900;
 	font-display: swap;
 }
 /* The face of the titles: a roman cut like the lettering under a plate */
@@ -31,9 +32,10 @@
 	unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
 }
 @font-face {
-	font-family: "Inter";
-	src: url("@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2");
-	font-weight: 400 700;
+	font-family: "Mona Sans";
+	src: url("@fontsource-variable/mona-sans/files/mona-sans-latin-ext-wght-normal.woff2")
+		format("woff2");
+	font-weight: 200 900;
 	font-display: swap;
 	unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
 }
@@ -44,11 +46,11 @@
 	size-adjust: 104.5%;
 }
 @font-face {
-	font-family: "Inter Fallback";
+	font-family: "Mona Sans Fallback";
 	src: local("Arial");
-	size-adjust: 107.3%;
-	ascent-override: 90.3%;
-	descent-override: 22.5%;
+	size-adjust: 102.6%;
+	ascent-override: 106.2%;
+	descent-override: 31.2%;
 	line-gap-override: 0%;
 }
 html,
@@ -56,7 +58,7 @@ body {
 	margin: 0;
 	background: var(--paper);
 	color: var(--text);
-	font-family: Inter, "Inter Fallback", system-ui, sans-serif;
+	font-family: "Mona Sans", "Mona Sans Fallback", system-ui, sans-serif;
 	-webkit-font-smoothing: antialiased;
 }
 html {
@@ -206,6 +208,11 @@ a:hover {
 	--ink-rgb: 252 252 252;
 	background: var(--paper);
 	color: var(--text);
+}
+/* The name beside the mark, set as in the app */
+.wordmark {
+	font-weight: 640;
+	letter-spacing: -0.03em;
 }
 /* The mark, cut out of the ink; its size is the height the element is given */
 .mark {
@@ -438,7 +445,8 @@ a:hover {
 	}
 	html,
 	body,
-	.topic-page {
+	.topic-page,
+	.topic-page .night {
 		background: #fff !important;
 		color: #000 !important;
 		min-height: 0 !important;
@@ -447,6 +455,7 @@ a:hover {
 	.topic-page footer,
 	.topic-page nav,
 	.topic-page button,
+	.topic-page .night img,
 	.topic-page .no-print {
 		display: none !important;
 	}
