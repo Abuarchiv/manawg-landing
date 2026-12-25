@@ -123,7 +123,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Using the result in ManaWG',
-				'Set the rent up as a fixed cost in [shared expenses](/shared-expenses): enter the amount, choose an interval of one month, and under “Paid by” pick the person who transfers the rent to the landlord. Under the split, choose “Manually” and enter each person’s amount from the calculator. ManaWG shows whether the shares add up to the rent. Splitting by percentage is not available; you enter euro amounts. After that, the app books the rent as an expense every month automatically.',
+				'Set the rent up as a fixed cost in [shared expenses](/shared-expenses): enter the amount, set “Repeats” to “Every month”, and under “Paid by” pick the person who transfers the rent to the landlord. Under the split, choose “Manually” and enter each person’s amount from the calculator. ManaWG shows whether the shares add up to the rent. Splitting by percentage is not available; you enter euro amounts. After that, the app books the rent as an expense every month automatically.',
 			],
 		],
 		tables: [
@@ -283,7 +283,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'As a fixed cost in ManaWG',
-				`Set the fee up in [shared expenses](/shared-expenses) as a fixed cost: amount ${euro(LICENCE_FEE_QUARTER_CENT, 'en')}, interval “3 months”, under “Paid by” the person who pays, and the split “Equally” among everyone taking part. Use the next direct debit date as the first due date. ManaWG then books the fee as an expense every three months automatically, and the shares go into the balance. If you pay yearly, choose the interval “12 months” and enter the annual amount.`,
+				`Set the fee up in [shared expenses](/shared-expenses) as a fixed cost: amount ${euro(LICENCE_FEE_QUARTER_CENT, 'en')}, repeats “Every 3 months”, under “Paid by” the person who pays, and the split “Equally” among everyone taking part. Use the next direct debit date as the first due date. ManaWG then books the fee as an expense every three months automatically, and the shares go into the balance. If you pay yearly, choose “Every year” and enter the annual amount.`,
 			],
 		],
 		tables: [
@@ -608,7 +608,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Enter the result in ManaWG',
-				'ManaWG does not split costs by days. Create the expense in the [shared expenses](/shared-expenses), choose “Manually” under “People involved and split” and enter each person’s amount from the calculator. ManaWG shows whether the shares add up to the expense. ManaWG does not move any money itself: you pay by bank transfer, in cash or however you like and mark the settlement as paid.',
+				'ManaWG does not split costs by days. Create the expense in the [shared expenses](/shared-expenses), choose “Manually” under “Split” and enter each person’s amount from the calculator. ManaWG shows whether the shares add up to the expense. ManaWG does not move any money itself: you pay by bank transfer, in cash or however you like and mark the settlement as paid.',
 			],
 			[
 				'Open source',
