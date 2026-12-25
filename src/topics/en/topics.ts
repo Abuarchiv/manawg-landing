@@ -206,7 +206,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Entering time away',
-				'Holiday, internship, a visit home: members enter their dates with a reason. Anyone who is away is skipped at the next assignment, and the app says how many people were left out for that reason. Tasks that are already assigned are not redistributed. The app marks them as away, and someone else can take them with “I’ll do it”. As soon as the period ends, the person counts as present again.',
+				'Holiday, internship, a visit home: members enter their dates with a reason. Anyone who is away is skipped at the next assignment. Tasks that are already assigned are not redistributed. The app marks them as away, and someone else can take them with “I’ll do it”. As soon as the period ends, the person counts as present again.',
 			],
 			[
 				'Reminders on your phone',
@@ -232,7 +232,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'What happens when someone is on holiday?',
-				'The person enters the dates as time away. At the next assignment after a task is completed, they are skipped. Tasks that were already assigned stay with them and are marked as away. The app shows how many people were left out because of time away.',
+				'The person enters the dates as time away. At the next assignment after a task is completed, they are skipped. Tasks that were already assigned stay with them and are marked as away.',
 			],
 			[
 				'Is this a chore chart app for roommates?',
@@ -750,7 +750,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'A cleaning rota with fair rotation',
-				'Tasks repeat every few days or months. When one is done, ManaWG decides by workload who is responsible next. Anyone who is away is skipped, and the app says how many people were left out for that reason. Monthly intervals stay true to the calendar, and dates are worked out in Berlin time. Completed tasks go into the history. More is on [Cleaning rota app](/cleaning-rota). Flatastic describes a points system in its chore planner. ManaWG has none. If you would rather build a plan of your own first, see [Make a cleaning rota](/make-a-cleaning-rota).',
+				'Tasks repeat every few days or months. When one is done, ManaWG decides by workload who is responsible next. Anyone who is away is skipped. Monthly intervals stay true to the calendar, and dates are worked out in Berlin time. Completed tasks go into the history. More is on [Cleaning rota app](/cleaning-rota). Flatastic describes a points system in its chore planner. ManaWG has none. If you would rather build a plan of your own first, see [Make a cleaning rota](/make-a-cleaning-rota).',
 			],
 			[
 				'Shared expenses and switching',
