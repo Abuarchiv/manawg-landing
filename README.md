@@ -128,6 +128,10 @@ To add a language, see [CONTRIBUTING.md](CONTRIBUTING.md).
 Machine-readable files: `/llms.txt` and `/en/llms.txt` (`public/`), `/llms-full.txt` and
 `/en/llms-full.txt`, `/feed.xml` and `/en/feed.xml`, plus `sitemap.xml` and `robots.txt`.
 
+`public/.well-known/` holds `security.txt` and `mcp-registry-auth`, the public key with which the
+[manawg-mcp](https://github.com/Abuarchiv/manawg-mcp) release proves to the MCP Registry that
+`com.manawg/mcp` belongs to this domain. Every other `/.well-known` path is proxied to the app.
+
 ## Tests and CI
 
 - `pnpm test` runs the unit tests with `node --test`: the language rules and the copy of every
