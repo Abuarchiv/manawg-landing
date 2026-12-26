@@ -87,7 +87,7 @@ export function Closing() {
 					</section>
 					<footer id="fusszeile" data-sec="fusszeile" tabIndex={-1} className={s.foot}>
 						<div className={s.columns}>
-							<p className={s.brand}>
+							<p className={`wordmark ${s.brand}`}>
 								<span className="mark" />
 								ManaWG
 							</p>

@@ -29,7 +29,7 @@
 		"format": "biome format --write ."
 	},
 	"dependencies": {
-		"@fontsource-variable/inter": "^5.3.2",
+		"@fontsource-variable/mona-sans": "^5.3.1",
 		"@fontsource-variable/newsreader": "^5.3.1",
 		"@sentry/browser": "11.28.0",
 		"lenis": "^1.3.31",
@@ -39,6 +39,8 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.11",
+		"@fontsource/mona-sans": "^5.3.1",
+		"@pdf-lib/fontkit": "^1.1.1",
 		"@playwright/test": "^1.66.1",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@types/node": "^24",
@@ -47,6 +49,7 @@
 		"fflate": "^0.8.4",
 		"pdf-lib": "^1.17.1",
 		"postcss": "^8.5.35",
+		"sharp": "0.35.6",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^7.1.2"
 	},

@@ -67,8 +67,9 @@ export interface TopicUi {
 	/** Group display names and the parent crumb of each group as [label, German-or-English path]. */
 	groupNames: Record<'features' | 'compare' | 'guides' | 'about', string>;
 	parentCrumbs: Record<'features' | 'compare' | 'guides', [label: string, path: string]>;
-	/** OG image. */
-	ogSubtitle: string;
+	/** Text for the picture of the app on the feature pages. */
+	screenAlt: string;
+	/** Preview picture of a page without a title. */
 	ogFallback: string;
 	/** Guide index. */
 	guideIndex: {

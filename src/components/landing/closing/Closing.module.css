@@ -161,11 +161,8 @@
 	align-items: center;
 	gap: 0.22em;
 	margin: 0;
-	font-family: var(--font-display);
-	font-size: clamp(48px, min(7.4vw, 11svh), 140px);
-	font-weight: 400;
+	font-size: clamp(44px, min(6.6vw, 10svh), 124px);
 	line-height: 0.92;
-	letter-spacing: -0.03em;
 }
 .brand :global(.mark) {
 	height: 0.62em;

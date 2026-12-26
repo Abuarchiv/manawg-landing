@@ -103,7 +103,7 @@ function SiteHead({ locale }: { locale: Locale }) {
 				rel="preload"
 				as="font"
 				type="font/woff2"
-				href="/fonts/inter-latin.woff2"
+				href="/fonts/mona-sans-latin.woff2"
 				crossOrigin="anonymous"
 			/>
 			<JsonLd data={organizationSchema(locale)} />

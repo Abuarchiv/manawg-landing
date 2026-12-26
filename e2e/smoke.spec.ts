@@ -611,6 +611,8 @@ test('the demo app works', async ({ page }) => {
 		.toBeGreaterThan(50);
 
 	await app.getByRole('link', { name: 'Shopping', exact: true }).click();
+	await app.getByRole('button', { name: 'I am going shopping' }).click();
+	await expect(app.getByRole('button', { name: 'The others know' })).toBeVisible();
 	const item = app.getByRole('textbox', { name: 'Item name' });
 	await item.fill('Tomatoes');
 	await item.press('Enter');

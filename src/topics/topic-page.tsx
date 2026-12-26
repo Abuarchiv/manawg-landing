@@ -471,7 +471,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					{t.sections.slice(0, 1).map(section)}
 					{toolFirst && contents}
 					{t.sections.slice(1, middle).map(section)}
-					{t.sections.length >= 4 && <Interlude after={artOf(deSlug)} />}
+					{t.sections.length >= 4 && <Interlude slug={deSlug} locale={locale} />}
 					{t.sections.slice(middle).map(section)}
 				</div>
 

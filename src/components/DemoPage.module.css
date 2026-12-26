@@ -27,11 +27,9 @@
 	min-height: 44px;
 }
 .brand {
-	gap: 12px;
+	gap: 10px;
 	color: var(--ink);
-	font-size: 16px;
-	font-weight: 600;
-	letter-spacing: -0.02em;
+	font-size: 17px;
 	text-decoration: none;
 }
 .action {

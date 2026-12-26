@@ -1,22 +1,36 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
+import sharp from 'sharp';
+import { PLATES } from '@/components/landing/film/plates';
 import type { FullLocale } from '@/lib/locale';
-import { topics, ui } from './registry';
+import { artOf } from './frame';
+import { germanSlug, topics, ui } from './registry';
 
-const ogSize = { width: 1200, height: 630 };
+const size = { width: 1200, height: 630 };
+const PLATE_WIDTH = 700;
 
-// OG image per topic page: the green block of the page's head, mark, H1. Font from src/topics.
+const file = (path: string) => readFile(join(process.cwd(), path));
+const dataUrl = (type: string, data: Buffer) =>
+	`data:image/${type};base64,${data.toString('base64')}`;
+
+/** Preview picture of a topic page: its head in small, with the title and the same plate. */
 export async function topicOgImage(locale: FullLocale, slug: string) {
-	const t = topics(locale)[slug];
 	const txt = ui(locale);
+	const heading = topics(locale)[slug]?.h1 ?? txt.ogFallback;
+	const art = artOf(germanSlug(locale, slug));
+	const [w, h] = PLATES[art];
 
-	const [font, mark] = await Promise.all([
-		readFile(join(process.cwd(), 'src/topics/newsreader.woff')),
-		readFile(join(process.cwd(), 'public/manawg-mark-white.png')),
+	const [serif, sans, mark, engraving] = await Promise.all([
+		file('src/topics/newsreader.woff'),
+		file('node_modules/@fontsource/mona-sans/files/mona-sans-latin-600-normal.woff'),
+		file('public/manawg-mark-white.png'),
+		// The renderer reads no AVIF
+		file(`public/film/${art}-n-s.avif`).then((avif) =>
+			sharp(avif).resize(PLATE_WIDTH).png().toBuffer(),
+		),
 	]);
-	const markSrc = `data:image/png;base64,${mark.toString('base64')}`;
-	return new ImageResponse(
+	const png = await new ImageResponse(
 		<div
 			style={{
 				width: '100%',
@@ -24,23 +38,45 @@ export async function topicOgImage(locale: FullLocale, slug: string) {
 				display: 'flex',
 				flexDirection: 'column',
 				justifyContent: 'space-between',
-				padding: 72,
+				padding: 64,
 				background: '#0a6938',
 				color: '#fcfcfc',
-				fontFamily: 'Newsreader',
 			}}
 		>
-			<div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-				<img src={markSrc} alt="" width={58} height={48} />
-				<span style={{ fontSize: 40, letterSpacing: '-0.01em' }}>ManaWG</span>
+			<img
+				src={dataUrl('png', engraving)}
+				alt=""
+				width={PLATE_WIDTH}
+				height={(PLATE_WIDTH * h) / w}
+				style={{ position: 'absolute', right: -154, bottom: -24 }}
+			/>
+			<div
+				style={{ display: 'flex', alignItems: 'center', gap: 16, fontFamily: 'Mona', fontSize: 38 }}
+			>
+				<img src={dataUrl('png', mark)} alt="" width={55} height={46} />
+				<span style={{ letterSpacing: '-0.03em' }}>ManaWG</span>
 			</div>
-			<div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-				<div style={{ fontSize: 70, letterSpacing: '-0.018em', lineHeight: 1.05 }}>
-					{t?.h1 ?? txt.ogFallback}
-				</div>
-				<div style={{ fontSize: 28 }}>{txt.ogSubtitle}</div>
+			<div
+				style={{
+					width: 550,
+					fontFamily: 'Newsreader',
+					fontSize: heading.length > 60 ? 50 : 62,
+					letterSpacing: '-0.018em',
+					lineHeight: 1.06,
+				}}
+			>
+				{heading}
 			</div>
 		</div>,
-		{ ...ogSize, fonts: [{ name: 'Newsreader', data: font, weight: 400, style: 'normal' }] },
-	);
+		{
+			...size,
+			fonts: [
+				{ name: 'Newsreader', data: serif, weight: 400 },
+				{ name: 'Mona', data: sans, weight: 600 },
+			],
+		},
+	).arrayBuffer();
+	// The lines of a plate make a PNG too heavy for the previews of messengers
+	const jpeg = await sharp(png).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+	return new Response(new Uint8Array(jpeg), { headers: { 'content-type': 'image/jpeg' } });
 }

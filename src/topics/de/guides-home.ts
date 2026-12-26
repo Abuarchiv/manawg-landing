@@ -285,7 +285,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'So sind PDF und Excel-Datei aufgebaut',
-				'Das PDF ist ein A4-Blatt zum Aushängen: Die Namen tragt ihr von Hand ein, die Rotation läuft über mindestens acht Wochen, jede Woche hat eine Spalte für das Datum und jedes Feld ein Kästchen zum Abhaken. In der Excel-Datei tragt ihr eure Namen in die gelben Felder ein, und die Tabelle übernimmt sie. Aufgaben benennt ihr in den Spaltenköpfen um, das Datum jeder Woche tragt ihr selbst ein. Beide Dateien nutzen dieselbe Rotation wie die Tabellen weiter unten.',
+				'Das PDF ist ein A4-Blatt zum Aushängen: Die Namen tragt ihr von Hand ein, die Rotation läuft über mindestens acht Wochen, jede Woche hat eine Spalte für das Datum und jedes Feld ein Kästchen zum Abhaken. In der Excel-Datei tragt ihr eure Namen in die grünen Felder ein, und die Tabelle übernimmt sie. Aufgaben benennt ihr in den Spaltenköpfen um, das Datum jeder Woche tragt ihr selbst ein. Beide Dateien nutzen dieselbe Rotation wie die Tabellen weiter unten.',
 			],
 			[
 				'Vorlage für vier Personen',
@@ -394,7 +394,7 @@ export const GUIDES_DE_HOME: Record<string, Topic> = {
 			],
 			[
 				'Gibt es die WG-Putzplan-Vorlage als Excel-Datei?',
-				'Ja. Für zwei, drei, vier und fünf Personen gibt es je eine Excel-Datei (xlsx) zum Herunterladen, siehe oben. Ihr tragt eure Namen in gelbe Felder ein, die Rotation übernimmt sie, und das Datum jeder Woche tragt ihr selbst ein. Zusätzlich gibt es eine CSV-Datei, die sich in Excel, Numbers und Google Tabellen öffnen lässt und die Rotation mit euren Namen aus dem Generator enthält. Zusätzliche Spalten wie „Erledigt“ ergänzt ihr selbst.',
+				'Ja. Für zwei, drei, vier und fünf Personen gibt es je eine Excel-Datei (xlsx) zum Herunterladen, siehe oben. Ihr tragt eure Namen in grüne Felder ein, die Rotation übernimmt sie, und das Datum jeder Woche tragt ihr selbst ein. Zusätzlich gibt es eine CSV-Datei, die sich in Excel, Numbers und Google Tabellen öffnen lässt und die Rotation mit euren Namen aus dem Generator enthält. Zusätzliche Spalten wie „Erledigt“ ergänzt ihr selbst.',
 			],
 		],
 	},
