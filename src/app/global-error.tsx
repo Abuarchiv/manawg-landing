@@ -5,6 +5,8 @@ import { useSyncExternalStore } from 'react';
 import { ErrorPage, type ErrorProps } from '@/components/ErrorView';
 import { LANGUAGES, type Locale, localeOfPath } from '@/lib/locale';
 
+import { siteIcons } from '@/lib/site-icons';
+
 const noSubscription = () => () => {};
 
 export default function GlobalError(props: ErrorProps) {
@@ -17,6 +19,13 @@ export default function GlobalError(props: ErrorProps) {
 	);
 	return (
 		<html lang={LANGUAGES[locale].lang} suppressHydrationWarning>
+			<head>
+				<title>ManaWG</title>
+				{siteIcons.icon.map(({ url, ...attributes }) => (
+					<link key={url} rel="icon" href={url} {...attributes} />
+				))}
+				<link rel="apple-touch-icon" href={siteIcons.apple.url} sizes={siteIcons.apple.sizes} />
+			</head>
 			<body>
 				<ErrorPage {...props} locale={locale} boundary="global" />
 			</body>

@@ -8,6 +8,7 @@ import { getAppUrl } from '@/lib/app-url';
 import { homePath, LANGUAGES, LOCALES, type Locale } from '@/lib/locale';
 import { pageMetadata } from '@/lib/page-metadata';
 import { schemaIds } from '@/lib/schema-ids';
+import { siteIcons } from '@/lib/site-icons';
 
 // The root layout, one per language tree: German, English, and the languages with a home page only.
 
@@ -22,7 +23,7 @@ function organizationSchema(locale: Locale) {
 		name: 'ManaWG',
 		url: ids.site,
 		logo: { '@type': 'ImageObject', url: `${appUrl}/icon-512.png`, width: 512, height: 512 },
-		image: `${appUrl}/og-de.jpg`,
+		image: `${appUrl}/og-${locale}.jpg`,
 		description: HOME_COPY[locale].meta.description,
 		email: 'info@manawg.com',
 		contactPoint: {
@@ -63,18 +64,7 @@ export function siteMetadata(locale: Locale): Metadata {
 		applicationName: 'ManaWG',
 		robots: { index: true, follow: true },
 		// Deliberately no manifest: manawg.com is the marketing site, only app.manawg.com is installable.
-		icons: {
-			// ?v=2 forces search engines to reload the icons (Google keeps favicons for weeks)
-			icon: [
-				{ url: '/favicon.ico?v=2', sizes: '48x48' },
-				{ url: '/favicon.svg?v=2', type: 'image/svg+xml' },
-				{ url: '/favicon-96.png?v=2', sizes: '96x96', type: 'image/png' },
-				{ url: '/icon-192.png?v=2', sizes: '192x192', type: 'image/png' },
-				{ url: '/icon-512.png?v=2', sizes: '512x512', type: 'image/png' },
-			],
-			shortcut: '/favicon.ico?v=2',
-			apple: { url: '/apple-touch-icon.png?v=2', sizes: '180x180' },
-		},
+		icons: siteIcons,
 		formatDetection: { telephone: false },
 	};
 }

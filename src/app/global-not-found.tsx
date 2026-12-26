@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import { PLATES, plate, plateSrcSet } from '@/components/landing/film/plates';
 import { SYSTEM } from '@/content/system';
 import { homePath, LANGUAGES, LOCALES } from '@/lib/locale';
+import { siteIcons } from '@/lib/site-icons';
 import './globals.css';
 
 export const metadata: Metadata = {
 	title: '404 | ManaWG',
+	icons: siteIcons,
 	robots: { index: false, follow: false },
 };
 
