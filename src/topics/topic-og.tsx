@@ -24,7 +24,7 @@ export async function topicOgImage(locale: FullLocale, slug: string) {
 	const [serif, sans, mark, engraving] = await Promise.all([
 		file('src/topics/newsreader.woff'),
 		file('node_modules/@fontsource/mona-sans/files/mona-sans-latin-600-normal.woff'),
-		file('public/manawg-mark-white.png'),
+		file('src/topics/og-mark.png'),
 		// The renderer reads no AVIF
 		file(`public/film/${art}-n-s.avif`).then((avif) =>
 			sharp(avif).resize(PLATE_WIDTH).png().toBuffer(),
@@ -53,7 +53,14 @@ export async function topicOgImage(locale: FullLocale, slug: string) {
 			<div
 				style={{ display: 'flex', alignItems: 'center', gap: 16, fontFamily: 'Mona', fontSize: 38 }}
 			>
-				<img src={dataUrl('png', mark)} alt="" width={55} height={46} />
+				{/* As large as its file, so it stays sharp; it has room for a shadow around the mark */}
+				<img
+					src={dataUrl('png', mark)}
+					alt=""
+					width={63}
+					height={54}
+					style={{ margin: '-1px -2px -4px' }}
+				/>
 				<span style={{ letterSpacing: '-0.03em' }}>ManaWG</span>
 			</div>
 			<div

@@ -44,8 +44,8 @@ The home page can be offered in any language; the guides, calculators, demo and 
 German and English. A native speaker's review is the best contribution. The steps:
 
 1. Add the language to `LANGUAGES` in `src/lib/locale.ts`: its name in itself, the `<html lang>`
-   value, the full BCP 47 tag, and the `og:locale`. If the app itself has the language, add it to
-   `APP_LOCALES` too.
+   value, the full BCP 47 tag, and the `og:locale`. If `public/app-demo/` has the demo in
+   that language, add it to `DEMO_LOCALES` too.
 2. Copy `src/content/home/en.ts` to `src/content/home/<locale>.ts` and translate every string. The
    exported constant is named after the language code, as in `export const pl: HomeCopy`. Keep the
    limits checked by `home.test.ts`: at most 16 characters to a line of the title and 9 to a line of
@@ -62,8 +62,9 @@ German and English. A native speaker's review is the best contribution. The step
 ## Add or change a guide
 
 1. Write the German page in the file of its kind in `src/topics/de/` (`topics.ts` for product and
-   comparison pages, `guides-money.ts`, `guides-home.ts` or `guides-moving.ts` for guides) and the
-   English page in the same file of `src/topics/en/`.
+   comparison pages, `guides-money.ts`, `guides-home.ts` or `guides-moving.ts` for guides,
+   `answers.ts`, `open-source.ts` or `ai-assistant.ts` for the pages on those subjects) and the English
+   page in the same file of `src/topics/en/`.
 2. Map the slugs in `TOPIC_SLUG_EN` in `src/lib/locale.ts`, and place the German slug in a group in
    `src/topics/groups.ts`.
 3. List the page in `public/llms.txt` and `public/en/llms.txt`; a unit test fails when a topic is

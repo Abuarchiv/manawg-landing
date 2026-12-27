@@ -121,7 +121,8 @@ and the language menu all read it.
   `manawg_locale`, and it beats the system from then on.
 - On any other address `src/components/LanguageHint.tsx` offers the page in the visitor's language
   instead of redirecting.
-- The app itself is available in German, English and Spanish.
+- The app itself is available in all nine languages. The demo on this site is built in German, English
+  and Spanish; other visitors see the English one.
 
 To add a language, see [CONTRIBUTING.md](CONTRIBUTING.md).
 

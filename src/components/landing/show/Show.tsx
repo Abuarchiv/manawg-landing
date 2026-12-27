@@ -1,7 +1,7 @@
 'use client';
 
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
-import { APP_LOCALES } from '@/lib/locale';
+import { DEMO_LOCALES } from '@/lib/locale';
 import { loop, onFrame } from '../core/loop';
 import { Split } from '../core/Split';
 import { useDict } from '../dict';
@@ -25,7 +25,7 @@ const SLIDE = 380;
 const MOST_PIXELS = 8e6;
 
 /** One up whenever a sheet or a still picture is made anew: a browser may keep the old one for a week. */
-const EDITION = 7;
+const EDITION = 8;
 
 const load = async (name: string, small: boolean) => {
 	const reply = await fetch(`/show/${name}${small ? '-s' : ''}.avif?v=${EDITION}`, {
@@ -39,7 +39,7 @@ const load = async (name: string, small: boolean) => {
 
 export function Show() {
 	const { show, locale } = useDict();
-	const app = APP_LOCALES.includes(locale) ? locale : 'en';
+	const app = DEMO_LOCALES.includes(locale) ? locale : 'en';
 	const way = useRef<HTMLDivElement>(null);
 	const stage = useRef<HTMLDivElement>(null);
 	const canvas = useRef<HTMLCanvasElement>(null);

@@ -60,11 +60,11 @@ export const AI_ASSISTANT_DE: Record<string, Topic> = {
 					['Claude Code', 'claude mcp add --transport http manawg https://mcp.manawg.com/mcp'],
 					[
 						'Claude (Web, Desktop)',
-						'Settings, Connectors, Add custom connector, Adresse https://mcp.manawg.com/mcp',
+						'claude.ai/customize/connectors, Add, Add custom connector, Adresse https://mcp.manawg.com/mcp, Anmeldung OAuth',
 					],
 					[
 						'ChatGPT',
-						'Settings, Apps & Connectors, Advanced settings, Developer mode, dann Create mit der Adresse und OAuth',
+						'chatgpt.com/plugins, Plus-Knopf, Add custom MCP server, dann die Adresse und OAuth (laut OpenAI für Business, Enterprise und Edu, nur im Web)',
 					],
 					[
 						'Cursor, VS Code, andere',

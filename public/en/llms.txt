@@ -8,7 +8,7 @@ Note on the name: ManaWG is a household app for shared flats and has nothing to 
 
 - Split expenses: equally or with custom amounts per person, balances, settling up with as few transfers as possible
 - Fixed costs and monthly statement: recurring costs such as rent or internet
-- Import: bring in matching CSV files from Splitwise, Splid, Tricount (only exports from versions before 8) and Settle Up (preview, undo); read a photo or screenshot of an expense list with text recognition, a receipt photo on a single expense is an attachment only
+- Import: bring in matching CSV files from Splitwise, Splid, Tricount (only exports from versions before 8) and Settle Up (preview, undo); read a photo or screenshot of an expense list with text recognition, on a single expense, amount, shop and date can be taken from the receipt photo
 - Shopping list and supplies: one list for everyone, ticked-off purchases can be booked straight as an expense
 - Cleaning rota: tasks repeat, rotate fairly, and absent flatmates are skipped
 - Calendar (also as a calendar subscription), noticeboard and chat
@@ -86,7 +86,7 @@ Note on the name: ManaWG is a household app for shared flats and has nothing to 
 ## Details
 
 - Price: free
-- Languages of the app: English, German and Spanish
+- Languages of the app: English, German, Spanish, French, Italian, Dutch, Polish, Portuguese and Turkish
 - Languages of the website: the home page in nine languages (German, English, Spanish, French, Italian, Dutch, Polish, Portuguese, Turkish), all other pages in German and English
 - Platform: web app (PWA) for iPhone, Android and desktop, plus an app for Android 7 or newer (APK, not on Google Play)
 - No ads; data is stored in Frankfurt am Main (EU)

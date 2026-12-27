@@ -221,6 +221,11 @@ a:hover {
 	background: var(--ink);
 	mask: url("/manawg-mark-white-240.webp") center / contain no-repeat;
 }
+/* On green it is white glass, as on the app icon */
+.night .mark {
+	background: url("/manawg-mark-glass.svg") center / contain no-repeat;
+	mask: none;
+}
 /* Button: an engraved label, a block of ink with scooped corners; the quiet one is paper with a line of ink
    around it. The shape is drawn behind the words, so the focus ring is not cut. Under the pointer a filled button
    stays filled and takes a second engraved line inside its edge; the quiet one fills up. */
