@@ -1,4 +1,5 @@
 // The topic pages as machine-readable files per language: Atom feed (feed.xml) and full Markdown text (llms-full.txt).
+import { ANDROID_APK_PATH } from '@/content/android-app';
 import { appUrl } from '@/lib/app-origin';
 import { getAppUrl } from '@/lib/app-url';
 import { type FullLocale, localiseHref, PATHS, SIGNUP_PATH } from '@/lib/locale';
@@ -65,6 +66,9 @@ export function llmsFull(locale: FullLocale): Response {
 		if (!prefix || url.startsWith(prefix)) return `${base}${url}`;
 		return `${base}${prefix}${url === '/' ? '' : url}`;
 	};
+	// The file has one address for all languages, so it goes without the prefix.
+	const download = (t: Topic) =>
+		t.download ? [`[${t.download.label}](${base}${ANDROID_APK_PATH}): ${t.download.note}`] : [];
 	const pages = Object.entries(topics(locale)).map(([slug, t]) => {
 		const tablesAfter = (anchor: string) =>
 			(t.tables ?? []).filter((tab) => tab.after === anchor).map(markdownTable);
@@ -74,7 +78,7 @@ export function llmsFull(locale: FullLocale): Response {
 			txt.source(`${base}${localiseHref(locale, `/${slug}`)}`, t.updated),
 			...(groupOf(locale, slug)?.id === 'compare' ? [ui(locale).comparisonNotice] : []),
 			...(t.guest ? [`Gastbeitrag von ${t.guest.name}. ${t.guest.note}`] : []),
-			[absolute(t.intro), ...tablesAfter('intro')].join('\n\n'),
+			[absolute(t.intro), ...download(t), ...tablesAfter('intro')].join('\n\n'),
 			...t.sections.map(([heading, text]) =>
 				[`## ${heading}\n\n${absolute(text)}`, ...tablesAfter(heading)].join('\n\n'),
 			),

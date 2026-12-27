@@ -80,7 +80,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 	},
 	'open-source-splitwise-alternativen': {
 		link: 'Open-Source-Splitwise-Alternativen',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-11-06',
 		title: 'Open-Source-Splitwise-Alternativen zum Selbsthosten | ManaWG',
 		description:
@@ -139,7 +139,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 					[
 						'ManaWG',
 						'Docker Compose, oder Vercel und Supabase',
-						'Installierbare PWA, offline, Push',
+						'Installierbare PWA, offline, Push; Android-App als APK',
 					],
 					['Spliit', 'Docker-Image mit PostgreSQL, oder Vercel', 'PWA'],
 					[
@@ -203,7 +203,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Selbst hosten und Handy',
-				'Fünf der sechs laufen als Docker-Image oder mit einer Compose-Datei. Cospend ist die Ausnahme: Es ist eine App in einer Nextcloud, die ihr schon betreibt. IHateMoney lässt sich auch mit pip installieren, Abrechnung gibt es als Debian-Paket. Vier sind als PWA auf dem Startbildschirm installierbar (ManaWG, Spliit, SplitPro, Abrechnung). IHateMoney und Cospend sind Web-Apps, für Cospend nennt die README Android-Clients. Spliit, SplitPro und IHateMoney nennen in der README außerdem eine gehostete Instanz zum Ausprobieren, Abrechnung eine Demo-Instanz.',
+				'Fünf der sechs laufen als Docker-Image oder mit einer Compose-Datei. Cospend ist die Ausnahme: Es ist eine App in einer Nextcloud, die ihr schon betreibt. IHateMoney lässt sich auch mit pip installieren, Abrechnung gibt es als Debian-Paket. Vier sind als PWA auf dem Startbildschirm installierbar (ManaWG, Spliit, SplitPro, Abrechnung). Für ManaWG gibt es außerdem eine [Android-App](/android). IHateMoney und Cospend sind Web-Apps, für Cospend nennt die README Android-Clients. Spliit, SplitPro und IHateMoney nennen in der README außerdem eine gehostete Instanz zum Ausprobieren, Abrechnung eine Demo-Instanz.',
 			],
 			[
 				'Schwerpunkt und Import',

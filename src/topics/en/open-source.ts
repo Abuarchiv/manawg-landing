@@ -80,7 +80,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 	},
 	'open-source-splitwise-alternatives': {
 		link: 'Open-source Splitwise alternatives',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-11-06',
 		title: 'Open-source Splitwise alternatives you can self-host | ManaWG',
 		description:
@@ -136,7 +136,11 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 				title: 'Ways to self-host and phone support',
 				header: ['Project', 'Self-hosting', 'Phone'],
 				rows: [
-					['ManaWG', 'Docker Compose, or Vercel and Supabase', 'Installable PWA, offline, push'],
+					[
+						'ManaWG',
+						'Docker Compose, or Vercel and Supabase',
+						'Installable PWA, offline, push; Android app as an APK',
+					],
 					['Spliit', 'Docker image with PostgreSQL, or Vercel', 'PWA'],
 					['SplitPro', 'Docker Compose, Proxmox script', 'PWA, push needs extra setup'],
 					['Cospend', 'App inside your own Nextcloud', 'Web UI; Android client, iOS in progress'],
@@ -187,7 +191,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Self-hosting and phone use',
-				'Five of the six run from a Docker image or a Compose file. Cospend is the exception: it is an app inside a Nextcloud you already run. IHateMoney also installs with pip, and Abrechnung comes as a Debian package. Four can be installed as a PWA on the home screen (ManaWG, Spliit, SplitPro, Abrechnung). IHateMoney and Cospend are web apps, and the Cospend README lists Android clients. Spliit, SplitPro and IHateMoney also name a hosted instance in their README that you can try, and Abrechnung names a demo instance.',
+				'Five of the six run from a Docker image or a Compose file. Cospend is the exception: it is an app inside a Nextcloud you already run. IHateMoney also installs with pip, and Abrechnung comes as a Debian package. Four can be installed as a PWA on the home screen (ManaWG, Spliit, SplitPro, Abrechnung). ManaWG also has an [Android app](/android). IHateMoney and Cospend are web apps, and the Cospend README lists Android clients. Spliit, SplitPro and IHateMoney also name a hosted instance in their README that you can try, and Abrechnung names a demo instance.',
 			],
 			[
 				'Focus and import',
