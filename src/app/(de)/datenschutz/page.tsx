@@ -91,8 +91,10 @@ export default function PrivacyPage() {
 						<strong>Speicherdauer:</strong> Kontodaten speichern wir, bis du dein Konto über{' '}
 						<em>Einstellungen → Zugang → „Konto löschen“</em> löschst. Lokale Daten bleiben im
 						Browser, bis du dessen Speicher manuell löschst, und in der Android-App, bis du dich
-						abmeldest oder die App löschst; offline vorgemerkte Aktionen samt Belegfotos hält die
-						App bis zu etwa 7 Tage vor, bis sie synchronisiert sind.
+						abmeldest oder die App löschst. Nur die Liste ausgeblendeter Mitglieder bleibt auch nach
+						dem Abmelden auf dem Gerät, bis du dein Konto in der App löschst oder die App entfernst.
+						Im Browser offline vorgemerkte Aktionen samt Belegfotos hält ManaWG bis zu etwa 7 Tage
+						vor, bis sie synchronisiert sind.
 					</li>
 					<li>
 						<strong>Empfänger und Auftragsverarbeiter:</strong> Supabase für Anmeldung und
@@ -124,10 +126,10 @@ export default function PrivacyPage() {
 						<strong>Speicherdauer:</strong> Gemeinsame WG-Daten bleiben erhalten, solange die WG
 						besteht. Wenn ein Mitglied die WG verlässt, werden diese Daten nicht deshalb gelöscht.
 						Wird die WG dauerhaft gelöscht, entfernen wir die zugehörigen Daten aus der aktiven
-						Datenbank. Löschst du dein Konto, während andere in der WG bleiben, bleibt dein
-						Anzeigename an den von dir erfassten Ausgaben und Beiträgen stehen, damit die übrigen
-						Mitglieder weiter korrekt abrechnen können (Art. 6 Abs. 1 lit. f DSGVO). Die Verknüpfung
-						dieser Einträge mit deinem Konto wird entfernt.
+						Datenbank. Löschst du dein Konto und hat noch ein anderes aktives Mitglied der WG ein
+						Konto, bleibt dein Anzeigename an den von dir erfassten Ausgaben und Beiträgen stehen,
+						damit die übrigen Mitglieder weiter korrekt abrechnen können (Art. 6 Abs. 1 lit. f
+						DSGVO). Die Verknüpfung dieser Einträge mit deinem Konto wird entfernt.
 					</li>
 					<li>
 						<strong>Empfänger und Auftragsverarbeiter:</strong> Supabase für das Datenbankhosting.
@@ -353,24 +355,20 @@ export default function PrivacyPage() {
 					</li>
 					<li>
 						<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO (deine Einwilligung über
-						die Abfrage des Browsers oder des Handys). Du kannst sie jederzeit in ManaWG, im Browser
-						oder in den Einstellungen des Handys widerrufen.
+						die Abfrage des Browsers). Du kannst sie jederzeit in ManaWG, im Browser oder in den
+						Einstellungen des Handys widerrufen.
 					</li>
 					<li>
 						<strong>Verarbeitete Daten:</strong> Die vom Browser erzeugte Push-Adresse, deren
 						Schlüssel, die Browserkennung (User-Agent) des Geräts und der Text der Benachrichtigung.
-						In der Android-App ist es statt der Push-Adresse eine Gerätekennung, die Google für
-						diese App vergibt.
 					</li>
 					<li>
 						<strong>Speicherdauer:</strong> Bis du Benachrichtigungen ausschaltest, die WG verlässt
-						oder dein Konto löschst. Meldest du dich in der Android-App ab, löschen wir die
-						Gerätekennung ebenfalls.
+						oder dein Konto löschst.
 					</li>
 					<li>
 						<strong>Empfänger:</strong> Der Push-Dienst des Browser- oder Betriebssystemherstellers
-						(z. B. Google, Apple oder Mozilla) stellt die Nachricht an dein Gerät zu. Bei der
-						Android-App ist das Firebase Cloud Messaging von Google.
+						(z. B. Google, Apple oder Mozilla) stellt die Nachricht an dein Gerät zu.
 					</li>
 					<li>
 						<strong>Drittlandübermittlung:</strong> Möglich, da diese Push-Dienste Server in den USA
@@ -536,11 +534,10 @@ export default function PrivacyPage() {
 					schließt. Im Local Storage und im Session Storage legt die Website nichts ab.
 				</p>
 				<p className="mt-3">
-					Die Android-App speichert auf dem Gerät die Anmeldung, die zuletzt geöffnete WG, eine
-					angetippte Einladung für höchstens eine Stunde, welche Mitglieder du ausgeblendet hast und
-					ob Benachrichtigungen auf diesem Gerät eingeschaltet sind. Die App selbst enthält keine
-					Produktanalyse und kein Werkzeug für Absturzberichte. Öffnest du aus ihr eine Seite im
-					Browser, gilt dort Abschnitt <a href="#4f">4f</a>.
+					Die Android-App speichert auf dem Gerät die Anmeldung, die zuletzt geöffnete WG und welche
+					Mitglieder du ausgeblendet hast. Die App selbst enthält keine Produktanalyse und kein
+					Werkzeug für Absturzberichte. Öffnest du aus ihr eine Seite im Browser, gilt dort
+					Abschnitt <a href="#4f">4f</a>.
 				</p>
 			</section>
 
@@ -560,14 +557,15 @@ export default function PrivacyPage() {
 					<li>
 						<strong>Art. 17 DSGVO</strong>: Löschung. Du kannst dein Konto jederzeit löschen. Wähle
 						dazu <em>Einstellungen → Zugang → „Konto löschen“</em>. Dabei werden deine Anmeldedaten
-						entfernt und du verlässt alle WGs. Daten einer WG, in der du allein bist, werden aus der
-						aktiven Datenbank entfernt; zugehörige Fotos siehe Abschnitt <a href="#4d">4d</a>.
-						Bleiben weitere Mitglieder in einer WG, bleibt dein Anzeigename an deinen bisherigen
-						Beiträgen stehen (siehe Abschnitt <a href="#4b">4b</a>). Wer in der WG Admin ist, kann
-						sie über <em>Einstellungen → Zugang → „WG dauerhaft löschen“</em> unwiderruflich
-						entfernen. Dann werden alle Mitglieder, Ausgaben, Listen, Aufgaben und Pinnwand-Beiträge
-						der WG aus der aktiven Datenbank entfernt. Der Abruf zugehöriger Bilder wird sofort
-						gesperrt; die physische Löschung folgt später (siehe Abschnitt <a href="#4d">4d</a>
+						entfernt und du verlässt alle WGs. Daten einer WG, in der kein anderes aktives Mitglied
+						ein Konto hat, werden aus der aktiven Datenbank entfernt; zugehörige Fotos siehe
+						Abschnitt <a href="#4d">4d</a>. In den übrigen WGs bleibt dein Anzeigename an deinen
+						bisherigen Beiträgen stehen (siehe Abschnitt <a href="#4b">4b</a>). Wer in der WG Admin
+						ist, kann sie über <em>Einstellungen → Zugang → „WG dauerhaft löschen“</em>{' '}
+						unwiderruflich entfernen. Dann werden alle Mitglieder, Ausgaben, Listen, Aufgaben und
+						Pinnwand-Beiträge der WG aus der aktiven Datenbank entfernt. Der Abruf zugehöriger
+						Bilder wird sofort gesperrt; die physische Löschung folgt später (siehe Abschnitt{' '}
+						<a href="#4d">4d</a>
 						). Du kannst eine weitergehende Löschung per E-Mail an{' '}
 						<a href="mailto:info@manawg.com" className="break-words">
 							info@manawg.com
@@ -649,10 +647,10 @@ export default function PrivacyPage() {
 					</li>
 				</ul>
 				<p className="mt-2">
-					Gelöscht werden deine Anmeldedaten, deine Mitgliedschaften, Gerätekennungen für
-					Benachrichtigungen und WGs, in denen du allein bist. In WGs mit anderen bleiben deine
-					Einträge mit deinem Anzeigenamen stehen, damit die Abrechnung stimmt (siehe Abschnitt{' '}
-					<a href="#4b">4b</a>).
+					Gelöscht werden deine Anmeldedaten, deine Mitgliedschaften, deine Push-Adressen und WGs,
+					in denen kein anderes aktives Mitglied ein Konto hat, samt allen Einträgen und Salden. In
+					den übrigen WGs bleiben deine Einträge mit deinem Anzeigenamen stehen, damit die
+					Abrechnung stimmt (siehe Abschnitt <a href="#4b">4b</a>).
 				</p>
 			</section>
 
