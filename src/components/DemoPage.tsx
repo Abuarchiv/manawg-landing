@@ -13,7 +13,7 @@ const TEXT = {
 		frame: '/app-demo/de/index.html',
 		heading: 'WG-App-Demo ohne Anmeldung',
 		start: 'Erstellt eure WG in der App und ladet die anderen per Link ein.',
-		cta: 'WG erstellen',
+		cta: 'Starten & einladen',
 		frameTitle: 'ManaWG-Demo mit Beispieldaten',
 	},
 	en: {
@@ -21,7 +21,7 @@ const TEXT = {
 		frame: '/app-demo/en/index.html',
 		heading: 'Try ManaWG without an account',
 		start: 'Create your own flat in the app, then invite a flatmate with a link.',
-		cta: 'Create your flat',
+		cta: 'Create & invite',
 		frameTitle: 'ManaWG demo with sample data',
 	},
 } as const;
