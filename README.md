@@ -23,8 +23,8 @@
 
 ## What is on the site
 
-- **A home page in nine languages.** Green line engravings frame plain words about the app. An
-  engraved column, drawn in WebGL, shows six parts of the app as you scroll.
+- **A home page in nine languages.** It explains the app beside green line engravings, and
+  a column drawn in WebGL shows six parts of the app as you scroll.
 - **Guides and calculators** in German and English, from splitting the rent to a cleaning rota you
   can print.
 - **A demo** of the app that runs in the browser without an account.
@@ -47,40 +47,40 @@ pnpm install
 pnpm dev
 ```
 
-Then open [localhost:3100](http://localhost:3100). No configuration is needed, and nothing is sent to
-analytics or error tracking from your machine.
+Then open [localhost:3100](http://localhost:3100). No configuration is needed, and on localhost
+the site sends nothing to analytics or error tracking.
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` | dev server on port 3100 |
-| `pnpm build`, `pnpm start` | production build, and serving it |
-| `pnpm lint`, `pnpm format` | Biome check, and fixing the format |
-| `pnpm typecheck` | TypeScript |
-| `pnpm test` | unit tests |
-| `pnpm test:e2e` | smoke test of the production build in Chromium, desktop and phone; build first |
-| `pnpm templates` | rebuilds the printable cleaning rotas in `public/vorlagen/` |
+| Command                    | What it does                                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`                 | dev server on port 3100                                                                                                              |
+| `pnpm build`, `pnpm start` | production build, and serving it                                                                                                     |
+| `pnpm lint`, `pnpm format` | Biome check, and fixing the format                                                                                                   |
+| `pnpm typecheck`           | TypeScript                                                                                                                           |
+| `pnpm test`                | unit tests                                                                                                                           |
+| `pnpm test:e2e`            | smoke test of the production build in Chromium, desktop and phone; build first, and run `pnpm exec playwright install chromium` once |
+| `pnpm templates`           | rebuilds the printable cleaning rotas in `public/vorlagen/`                                                                          |
 
 <details>
 <summary>Optional environment variables</summary>
 
-| Variable | Effect |
-| --- | --- |
-| `NEXT_PUBLIC_APP_URL` | public origin for canonical links, the sitemap and structured data; leave it unset locally |
-| `NEXT_PUBLIC_POSTHOG_KEY` | sends cookieless page views and app-link clicks to PostHog Cloud EU |
-| `NEXT_PUBLIC_SENTRY_DSN` | loads the Sentry browser SDK when the first error happens |
-| `NEXT_DIST_DIR` | build folder instead of `.next`, for a check beside a running dev server |
+| Variable                  | Effect                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_APP_URL`     | public origin for canonical links, the sitemap and structured data; leave it unset locally |
+| `NEXT_PUBLIC_POSTHOG_KEY` | sends cookieless page views and clicks on app and demo links to PostHog Cloud EU           |
+| `NEXT_PUBLIC_SENTRY_DSN`  | loads the Sentry browser SDK when the first error happens                                  |
+| `NEXT_DIST_DIR`           | build folder instead of `.next`, for a check beside a running dev server                   |
 
 </details>
 
 ## Find your way around
 
-| You want to change | Look in |
-| --- | --- |
-| Words on the home page | `src/content/home/<language>.ts` |
-| A guide, comparison or calculator page | `src/topics/de/` and `src/topics/en/` |
-| The look or motion of the home page | `src/components/landing/` |
-| Languages, addresses and redirects | `src/lib/locale.ts`, `src/lib/language.ts` |
-| Legal pages | `src/app/(de)/` and `src/app/(en)/en/` |
+| You want to change                     | Look in                                                      |
+| -------------------------------------- | ------------------------------------------------------------ |
+| Words on the home page                 | `src/content/home/<language>.ts`                             |
+| A guide, comparison or calculator page | `src/topics/de/` and `src/topics/en/`                        |
+| The look or motion of the home page    | `src/components/landing/`                                    |
+| Languages, addresses and redirects     | `src/lib/locale.ts`, `src/lib/language.ts`, `next.config.ts` |
+| Legal pages                            | `src/app/(de)/` and `src/app/(en)/en/`                       |
 
 [How the website is built](docs/architecture.md) explains the rest: the full layout, the home page,
 the language rules, tests, CI and deployment.

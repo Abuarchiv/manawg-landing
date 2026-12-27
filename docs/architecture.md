@@ -101,3 +101,7 @@ routes. `vercel.json` selects the Next.js framework preset, and `next.config.ts`
 Strict-Transport-Security header only when `VERCEL` is set, so a local production start over http
 stays reachable. The app runs on its own origin, `app.manawg.com`; old app paths on this site
 redirect there.
+
+Telemetry is optional (`src/lib/telemetry.ts`). Without the PostHog key and the Sentry DSN nothing is
+sent, and on localhost or in automated browsers nothing is sent even with them. The CSP allows only
+the configured endpoints.
