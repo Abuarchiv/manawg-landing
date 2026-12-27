@@ -1021,7 +1021,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Wer steckt hinter ManaWG?',
-				'Betreiber ist Abubakar Abditube, mehr unter [Über ManaWG](/ueber-manawg). ManaWG wird privat und nicht kommerziell betrieben, Kontakt: info@manawg.com.',
+				'Betreiber ist Abubakar Abdi Tube, mehr unter [Über ManaWG](/ueber-manawg). ManaWG wird privat und nicht kommerziell betrieben, Kontakt: info@manawg.com.',
 			],
 			[
 				'Hat ManaWG etwas mit WireGuard zu tun?',
@@ -1059,7 +1059,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Betreiber und Kontakt',
-				'Betreiber ist Abubakar Abditube. ManaWG wird privat und nicht kommerziell betrieben. Kontakt: info@manawg.com.',
+				'Betreiber ist Abubakar Abdi Tube. ManaWG wird privat und nicht kommerziell betrieben. Kontakt: info@manawg.com.',
 			],
 			[
 				'Für wen die App gedacht ist',

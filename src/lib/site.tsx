@@ -33,7 +33,7 @@ function organizationSchema(locale: Locale) {
 			availableLanguage: ['de', 'en'],
 		},
 		// Operator named in the legal notice
-		founder: { '@type': 'Person', name: 'Abubakar Abditube' },
+		founder: { '@type': 'Person', name: 'Abubakar Abdi Tube' },
 		sameAs: ['https://github.com/Abuarchiv/manawg', 'https://github.com/Abuarchiv/manawg-landing'],
 	};
 }

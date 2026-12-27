@@ -29,7 +29,7 @@ export default function TermsPage() {
 				<h2 className="text-lg font-semibold text-(--text) mb-2">1. Scope</h2>
 				<p>
 					These terms apply to your use of the ManaWG web app, which helps people organise a shared
-					flat (a WG, or Wohngemeinschaft). The operator is Abubakar Abditube. You can reach him at{' '}
+					flat (a WG, or Wohngemeinschaft). The operator is Abubakar Abdi Tube. You can reach him at{' '}
 					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>

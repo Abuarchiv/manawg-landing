@@ -27,7 +27,7 @@ export default function PrivacyPage() {
 			{/* 1. Controller */}
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">1. Controller</h2>
-				<p>Abubakar Abditube</p>
+				<p>Abubakar Abdi Tube</p>
 				<p>
 					Email:{' '}
 					<a href="mailto:info@manawg.com" className="break-words">
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">2. Data protection officer</h2>
 				<p>
-					ManaWG is run privately by Abubakar Abditube. No data protection officer has been
+					ManaWG is run privately by Abubakar Abdi Tube. No data protection officer has been
 					appointed.
 				</p>
 			</section>
