@@ -28,9 +28,9 @@ export default function TermsPage() {
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">1. Scope</h2>
 				<p>
-					These terms apply to your use of ManaWG in the browser and as an app for iPhone and
-					Android, which helps people organise a shared flat (a WG, or Wohngemeinschaft). The
-					operator is Abubakar Abditube. You can reach him at{' '}
+					These terms apply to your use of ManaWG in the browser and as an app for Android, which
+					helps people organise a shared flat (a WG, or Wohngemeinschaft). The operator is Abubakar
+					Abditube. You can reach him at{' '}
 					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
@@ -129,8 +129,8 @@ export default function TermsPage() {
 					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
-					. In the app for iPhone and Android you can also report entries and members directly. We
-					review every report and remove unlawful content without undue delay.
+					. In the Android app you can also report entries and members directly. We review every
+					report and remove unlawful content without undue delay.
 				</p>
 			</section>
 
