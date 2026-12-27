@@ -28,7 +28,7 @@ export function HomeSchemas({ locale }: { locale: Locale }) {
 		description: dict.schema.description,
 		url: APP_ORIGIN,
 		applicationCategory: 'LifestyleApplication',
-		operatingSystem: 'Web',
+		operatingSystem: 'Web, Android',
 		inLanguage: APP_LOCALES.map((l) => LANGUAGES[l].tag),
 		featureList: dict.schema.featureList,
 		isAccessibleForFree: true,

@@ -67,7 +67,8 @@ export const en: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: menu, “Install and create shortcut”, “Install”.',
+				steps: 'As an app to download, without Google Play. For Android 7 or newer.',
+				link: 'Get the Android app',
 			},
 			{
 				name: 'Computer',

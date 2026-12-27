@@ -67,7 +67,8 @@ export const tr: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: “Diğer”, “Yükle ve kısayol oluştur”, “Yükle”.',
+				steps: 'İndirilebilir uygulama olarak, Google Play olmadan. Android 7 ve üzeri için.',
+				link: 'Android uygulamasına git',
 			},
 			{
 				name: 'Bilgisayar',

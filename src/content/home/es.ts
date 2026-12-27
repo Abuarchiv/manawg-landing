@@ -67,7 +67,8 @@ export const es: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: “Más” (⋮), “Instalar y crear acceso directo”, “Instalar”.',
+				steps: 'Como app para descargar, sin Google Play. Para Android 7 o posterior.',
+				link: 'Ver la app para Android',
 			},
 			{
 				name: 'Ordenador',

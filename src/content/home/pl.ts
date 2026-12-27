@@ -67,7 +67,8 @@ export const pl: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: „Więcej”, „Zainstaluj i utwórz skrót”, „Zainstaluj”.',
+				steps: 'Jako aplikacja do pobrania, bez Google Play. Dla Androida 7 lub nowszego.',
+				link: 'Zobacz aplikację na Androida',
 			},
 			{
 				name: 'Komputer',

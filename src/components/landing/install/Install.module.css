@@ -24,10 +24,22 @@
 	line-height: 1.35;
 	text-wrap: pretty;
 }
+/* A line of its own and a whole target for a finger */
+.more {
+	display: flex;
+	align-items: center;
+	width: fit-content;
+	min-height: 44px;
+	color: inherit;
+	text-underline-offset: 4px;
+}
+.more:hover {
+	text-decoration-thickness: 2px;
+}
 .plate {
 	--u: 1vw;
-	/* the plate is empty above the birds: drawn up towards the ways */
-	margin: calc(-12 * var(--u)) 0 0;
+	/* the plate is empty above the birds: drawn up towards the ways, but clear of the link */
+	margin: calc(-12 * var(--u) + 14px) 0 0;
 	/* never over a word of the ways above */
 	pointer-events: none;
 }

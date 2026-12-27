@@ -67,7 +67,8 @@ export const it: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: «Altro», «Installa e crea scorciatoia», «Installa».',
+				steps: 'Come app da scaricare, senza Google Play. Per Android 7 o versioni successive.',
+				link: 'Vai all’app per Android',
 			},
 			{
 				name: 'Computer',

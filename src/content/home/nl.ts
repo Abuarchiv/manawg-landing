@@ -67,7 +67,8 @@ export const nl: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: “Meer”, “Installeren en snelkoppeling maken”, “Installeren”.',
+				steps: 'Als app om te downloaden, zonder Google Play. Voor Android 7 of nieuwer.',
+				link: 'Naar de Android-app',
 			},
 			{
 				name: 'Computer',

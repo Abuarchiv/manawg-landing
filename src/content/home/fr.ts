@@ -67,7 +67,8 @@ export const fr: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome : « Plus », « Installer et créer un raccourci », « Installer ».',
+				steps: 'En appli à télécharger, sans Google Play. Pour Android 7 ou plus récent.',
+				link: 'Voir l’appli Android',
 			},
 			{
 				name: 'Ordinateur',

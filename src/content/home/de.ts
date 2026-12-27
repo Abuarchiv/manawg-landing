@@ -67,7 +67,8 @@ export const de: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: Menü, „Installieren und Verknüpfung erstellen“, „Installieren“.',
+				steps: 'Als App zum Herunterladen, ohne Google Play. Für Android 7 oder neuer.',
+				link: 'Zur Android-App',
 			},
 			{
 				name: 'Computer',

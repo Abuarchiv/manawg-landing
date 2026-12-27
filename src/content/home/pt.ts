@@ -66,7 +66,8 @@ export const pt: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: “Mais”, “Instalar e criar atalho”, “Instalar”.',
+				steps: 'Como app para descarregar, sem Google Play. Para Android 7 ou mais recente.',
+				link: 'Ver a app para Android',
 			},
 			{
 				name: 'Computador',
