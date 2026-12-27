@@ -42,11 +42,13 @@ export default function PrivacyPage() {
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">3. Wer wir sind</h2>
 				<p>
-					ManaWG ist eine App für Wohngemeinschaften. Wir verkaufen keine personenbezogenen Daten
-					und schalten keine Werbung. Für die Produktanalyse übermitteln wir nur die in Abschnitt 4f
-					beschriebenen Angaben an PostHog Cloud EU. Die Konten, die du zur Anmeldung und für deine
-					WG-Mitgliedschaft anlegst, sind davon getrennt; dazu steht mehr in Abschnitt 4a. Der
-					Quellcode der App ist als Open Source unter der Apache-Lizenz 2.0 veröffentlicht.
+					ManaWG ist eine App für Wohngemeinschaften. Es gibt sie im Browser und als App für iPhone
+					und Android; beide nutzen dasselbe Konto und dieselben Daten. Wir verkaufen keine
+					personenbezogenen Daten und schalten keine Werbung. Für die Produktanalyse übermitteln wir
+					nur die in Abschnitt 4f beschriebenen Angaben an PostHog Cloud EU. Die Konten, die du zur
+					Anmeldung und für deine WG-Mitgliedschaft anlegst, sind davon getrennt; dazu steht mehr in
+					Abschnitt 4a. Der Quellcode der App ist als Open Source unter der Apache-Lizenz 2.0
+					veröffentlicht.
 				</p>
 			</section>
 
@@ -88,8 +90,9 @@ export default function PrivacyPage() {
 					<li>
 						<strong>Speicherdauer:</strong> Kontodaten speichern wir, bis du dein Konto über{' '}
 						<em>Einstellungen → Zugang → „Konto löschen“</em> löschst. Lokale Daten bleiben im
-						Browser, bis du dessen Speicher manuell löschst; offline vorgemerkte Aktionen samt
-						Belegfotos hält die App bis zu etwa 7 Tage vor, bis sie synchronisiert sind.
+						Browser, bis du dessen Speicher manuell löschst, und in der App für iPhone und Android,
+						bis du dich abmeldest oder die App löschst; offline vorgemerkte Aktionen samt Belegfotos
+						hält die App bis zu etwa 7 Tage vor, bis sie synchronisiert sind.
 					</li>
 					<li>
 						<strong>Empfänger und Auftragsverarbeiter:</strong> Supabase für Anmeldung und
@@ -344,20 +347,25 @@ export default function PrivacyPage() {
 					</li>
 					<li>
 						<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO (deine Einwilligung über
-						die Abfrage des Browsers). Du kannst sie jederzeit in den App-Einstellungen oder im
-						Browser widerrufen.
+						die Abfrage des Browsers oder des Handys). Du kannst sie jederzeit in ManaWG, im Browser
+						oder in den Einstellungen des Handys widerrufen.
 					</li>
 					<li>
 						<strong>Verarbeitete Daten:</strong> Die vom Browser erzeugte Push-Adresse, deren
 						Schlüssel, die Browserkennung (User-Agent) des Geräts und der Text der Benachrichtigung.
+						In der App für iPhone und Android ist es statt der Push-Adresse eine Gerätekennung, die
+						Apple oder Google für diese App vergibt.
 					</li>
 					<li>
 						<strong>Speicherdauer:</strong> Bis du Benachrichtigungen ausschaltest, die WG verlässt
-						oder dein Konto löschst.
+						oder dein Konto löschst. Meldest du dich in der App für iPhone und Android ab, löschen
+						wir die Gerätekennung ebenfalls.
 					</li>
 					<li>
 						<strong>Empfänger:</strong> Der Push-Dienst des Browser- oder Betriebssystemherstellers
-						(z. B. Google, Apple oder Mozilla) stellt die Nachricht an dein Gerät zu.
+						(z. B. Google, Apple oder Mozilla) stellt die Nachricht an dein Gerät zu. Bei der App
+						für das iPhone ist das der Apple Push Notification service, bei der App für Android
+						Firebase Cloud Messaging von Google.
 					</li>
 					<li>
 						<strong>Drittlandübermittlung:</strong> Möglich, da diese Push-Dienste Server in den USA
@@ -522,6 +530,13 @@ export default function PrivacyPage() {
 					auf eine andere Sprache, merkt sich das Cookie manawg_hint das, bis du den Browser
 					schließt. Im Local Storage und im Session Storage legt die Website nichts ab.
 				</p>
+				<p className="mt-3">
+					Die App für iPhone und Android speichert auf dem Gerät die Anmeldung, die zuletzt
+					geöffnete WG, eine angetippte Einladung für höchstens eine Stunde, welche Mitglieder du
+					ausgeblendet hast und ob Benachrichtigungen auf diesem Gerät eingeschaltet sind. Die App
+					selbst enthält keine Produktanalyse und kein Werkzeug für Absturzberichte. Öffnest du aus
+					ihr eine Seite im Browser, gilt dort Abschnitt <a href="#4f">4f</a>.
+				</p>
 			</section>
 
 			{/* 8. Data subject rights */}
@@ -604,6 +619,35 @@ export default function PrivacyPage() {
 					jederzeit mit Wirkung für die Zukunft widerrufen. Der Widerruf berührt die Rechtmäßigkeit
 					der Verarbeitung vor dem Widerruf nicht (Art. 7 Abs. 3 DSGVO). Für Push-Benachrichtigungen
 					siehe Abschnitt <a href="#4g">4g</a>.
+				</p>
+			</section>
+
+			{/* Account deletion, linked from the app */}
+			<section>
+				<h2 id="konto-loeschen" className="text-lg font-semibold text-(--text) mb-2">
+					Konto löschen
+				</h2>
+				<ul className="list-disc pl-5 space-y-1">
+					<li>
+						<strong>In der App für iPhone und Android:</strong> „WG und Konto“ öffnen und „Konto
+						löschen“ wählen. Bist du in keiner WG, steht es auf der Seite mit deinen WGs.
+					</li>
+					<li>
+						<strong>Im Browser:</strong> <em>Einstellungen → Zugang → „Konto löschen“</em>.
+					</li>
+					<li>
+						<strong>Ohne Anmeldung:</strong> Schreib von der E-Mail-Adresse deines Kontos an{' '}
+						<a href="mailto:info@manawg.com" className="break-words">
+							info@manawg.com
+						</a>
+						.
+					</li>
+				</ul>
+				<p className="mt-2">
+					Gelöscht werden deine Anmeldedaten, deine Mitgliedschaften, Gerätekennungen für
+					Benachrichtigungen und WGs, in denen du allein bist. In WGs mit anderen bleiben deine
+					Einträge mit deinem Anzeigenamen stehen, damit die Abrechnung stimmt (siehe Abschnitt{' '}
+					<a href="#4b">4b</a>).
 				</p>
 			</section>
 

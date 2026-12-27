@@ -16,8 +16,9 @@ export default function TermsPage() {
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">1. Geltungsbereich</h2>
 				<p>
-					Diese Bedingungen gelten für die Nutzung der Web-App ManaWG zur Organisation von
-					Wohngemeinschaften. Betreiber ist Abubakar Abditube. Du erreichst ihn unter{' '}
+					Diese Bedingungen gelten für die Nutzung von ManaWG im Browser und als App für iPhone und
+					Android zur Organisation von Wohngemeinschaften. Betreiber ist Abubakar Abditube. Du
+					erreichst ihn unter{' '}
 					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
@@ -48,7 +49,8 @@ export default function TermsPage() {
 					E-Mail-Code an. Für Inhalte, die du einstellst, bist du verantwortlich. Schütze dein Gerät
 					und den darauf gespeicherten Browserzugang vor unbefugtem Zugriff. Es ist untersagt,
 					rechtswidrige Inhalte einzustellen, ManaWG zu missbrauchen oder automatisierte Angriffe
-					auszuführen.
+					auszuführen. Ebenso untersagt sind Belästigung, Drohungen, Hetze, sexuelle oder
+					gewaltverherrlichende Inhalte und private Daten anderer Personen ohne deren Erlaubnis.
 				</p>
 			</section>
 
@@ -122,7 +124,8 @@ export default function TermsPage() {
 					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
-					. Wir prüfen jede Meldung und entfernen rechtswidrige Inhalte unverzüglich.
+					. In der App für iPhone und Android kannst du Einträge und Mitglieder auch direkt melden.
+					Wir prüfen jede Meldung und entfernen rechtswidrige Inhalte unverzüglich.
 				</p>
 			</section>
 
