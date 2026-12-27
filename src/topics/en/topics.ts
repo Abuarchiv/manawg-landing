@@ -958,7 +958,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'The invite link has expired. How do I get a new one?',
-				'An invite link is valid for 14 days. Any member of the flat creates a new one under Settings › Access › Invitations with “New invitation”. You can also use “Invite flatmates” on the welcome card on the flat’s start page while the card is shown. The list under Invitations also lets you revoke links that are still valid.',
+				'An invite link is valid for 14 days. Any member of the flat creates a new one under Settings › Access › Invitations with “Invite”. You can also use “Invite flatmates” on the welcome card on the flat’s start page while the card is shown. The list under Invitations also lets you revoke links that are still valid.',
 			],
 			[
 				'How are expenses split?',
