@@ -1,6 +1,6 @@
 # ManaWG
 
-> ManaWG is a free flat-share app (a WG, or Wohngemeinschaft, is a shared flat in Germany). Flatmates split expenses, keep a shared shopping list, run a rotating cleaning rota and agree things on a noticeboard. The app runs in the browser and can be installed on the home screen without an app store.
+> ManaWG is a free flat-share app (a WG, or Wohngemeinschaft, is a shared flat in Germany). Flatmates split expenses, keep a shared shopping list, run a rotating cleaning rota and agree things on a noticeboard. The app runs in the browser and can be installed on the home screen without an app store. For Android there is also an app to download.
 
 Note on the name: ManaWG is a household app for shared flats and has nothing to do with WireGuard.
 
@@ -38,6 +38,7 @@ Note on the name: ManaWG is a household app for shared flats and has nothing to 
 - [Free cleaning rota app](https://manawg.com/en/free-cleaning-rota-app): short answer, five steps, comparison with Flatastic, Splitwise and Tricount
 - [Open-source Splitwise alternatives](https://manawg.com/en/open-source-splitwise-alternatives): ManaWG, Spliit, SplitPro, Cospend, IHateMoney, Abrechnung by licence, self-hosting, phone use and import
 - [Frequently asked questions](https://manawg.com/en/faq)
+- [Android app](https://manawg.com/en/android): APK download, installation, updates, checksum
 - [What is ManaWG? Facts](https://manawg.com/en/about-manawg)
 - [Best flat-share app: 7 criteria](https://manawg.com/en/best-flat-share-app)
 
@@ -87,5 +88,5 @@ Note on the name: ManaWG is a household app for shared flats and has nothing to 
 - Price: free
 - Languages of the app: English, German and Spanish
 - Languages of the website: the home page in nine languages (German, English, Spanish, French, Italian, Dutch, Polish, Portuguese, Turkish), all other pages in German and English
-- Platform: web app (PWA) for iPhone, Android and desktop
+- Platform: web app (PWA) for iPhone, Android and desktop, plus an app for Android 7 or newer (APK, not on Google Play)
 - No ads; data is stored in Frankfurt am Main (EU)

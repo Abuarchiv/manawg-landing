@@ -48,11 +48,13 @@ export const PATHS = {
 	de: {
 		guides: '/ratgeber',
 		about: '/ueber-manawg',
+		android: '/android',
 		feed: '/feed.xml',
 	},
 	en: {
 		guides: '/en/guides',
 		about: '/en/about-manawg',
+		android: '/en/android',
 		feed: '/en/feed.xml',
 	},
 } as const;
@@ -112,6 +114,7 @@ export const TOPIC_SLUG_EN: Readonly<Record<string, string>> = {
 	'open-source-splitwise-alternativen': 'open-source-splitwise-alternatives',
 	'putzplan-selbst-hosten': 'self-hosted-chore-tracker',
 	'ki-assistent': 'ai-assistant',
+	android: 'android',
 	'wg-kosten-teilen-app': 'app-to-split-flat-costs',
 	'putzplan-wg-app-kostenlos': 'free-cleaning-rota-app',
 };

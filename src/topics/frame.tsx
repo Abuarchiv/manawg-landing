@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { LanguageLinks } from '@/components/LanguageLinks';
 import { PLATES, type Plate, plate, plateSrcSet } from '@/components/landing/film/plates';
+import { ANDROID_APK_PATH } from '@/content/android-app';
 import { appUrl } from '@/lib/app-origin';
 import { type FullLocale, localiseHref, PATHS, SIGNUP_PATH, TOPIC_SLUG_EN } from '@/lib/locale';
 import { LEGAL_PAGES } from '@/lib/page-metadata';
@@ -25,7 +26,7 @@ const ART: Array<[RegExp, Plate]> = [
 	[/einzug|gruenden|anmeldung|finden/, 'house'],
 	[/kosten|miete|kaution|rundfunk|rechner|schuld|kasse/, 'market'],
 	[/streit|casting|regeln/, 'theatre'],
-	[/app|open-source|hosten/, 'messenger'],
+	[/app|android|open-source|hosten/, 'messenger'],
 	[/ueber/, 'lyre'],
 ];
 export const artOf = (slug: string): Plate => ART.find(([re]) => re.test(slug))?.[1] ?? 'loom';
@@ -183,6 +184,18 @@ export function TopicCta({
 			>
 				{t.ctaTopDemo}
 			</Link>
+		</div>
+	);
+}
+
+/** The one button of the Android page: the file itself, with its version and size under it. */
+export function TopicDownload({ label, note }: { label: string; note: string }) {
+	return (
+		<div className="no-print mt-8 md:mt-12 md:ml-[calc((100%+2rem)*5/12)]">
+			<a href={ANDROID_APK_PATH} download className="btn">
+				{label}
+			</a>
+			<p className={`${mono} mt-4 mb-0`}>{note}</p>
 		</div>
 	);
 }

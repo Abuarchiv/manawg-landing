@@ -326,6 +326,7 @@ const PAGES = [
 	'/open-source-splitwise-alternativen',
 	'/putzplan-selbst-hosten',
 	'/ki-assistent',
+	'/android',
 	'/sachen-einlagern-auslandssemester',
 	'/wg-anmeldung',
 	'/impressum',
@@ -337,6 +338,7 @@ const PAGES = [
 	'/en/open-source-splitwise-alternatives',
 	'/en/self-hosted-chore-tracker',
 	'/en/ai-assistant',
+	'/en/android',
 	'/en/anmeldung-shared-flat',
 	'/en/privacy',
 ];

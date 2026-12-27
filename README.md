@@ -77,7 +77,7 @@ The CSP allows only the configured endpoints.
 | `src/proxy.ts`            | Content-Security-Policy and the language of the arrival                                                                                                   |
 | `src/components/landing/` | The home page, see below                                                                                                                                  |
 | `src/components/`         | Shared parts: language menu and offer, frame of the legal pages, error view, JSON-LD block, telemetry                                                     |
-| `src/content/`            | Copy of the home page per language (`home/<locale>.ts`) and the texts of errors and offers (`system.ts`)                                                  |
+| `src/content/`            | Copy of the home page (`home/<locale>.ts`), texts of errors and offers (`system.ts`), version and checksum of the Android app (`android-app.ts`)          |
 | `src/topics/`             | Topic pages and guides: German data in `de/`, English data in `en/`, shared renderers, calculators, and the feeds and `llms-full.txt` built from the data |
 | `src/lib/`                | The language register and detection, slug map, app and site URLs, page metadata, security headers, telemetry                                              |
 | `public/`                 | Engraved plates (`film/`), textures of the column (`show/`), fonts, the app for the demo, printable templates, `llms.txt` files                           |
@@ -96,7 +96,7 @@ The CSP allows only the configured endpoints.
   The statue of Athena is carved in the round (`relief.ts`): her engraving lies on a net as deep as a depth map says,
   and burin strokes shade it, as wide as the lamp that goes round her makes them. `node scripts/depths.mjs` writes
   both the map and the strokes (`scripts/hatch.mjs`) from the measures in `carved.ts`.
-- `install/` is the way onto a phone. `closing/` holds the questions, Nyx, who draws the night up over the page,
+- `install/` is the way onto a phone, with the link to the Android app. `closing/` holds the questions, Nyx, who draws the night up over the page,
   and the footer with the language menu. `shell/` is the header.
 - `core/` is the shared frame loop and the scroll: mouse wheel and trackpad glide through
   [Lenis](https://lenis.darkroom.engineering), touch stays native, and with reduced motion Lenis is
@@ -162,6 +162,10 @@ routes. `vercel.json` selects the Next.js framework preset, and `next.config.ts`
 Strict-Transport-Security header only when `VERCEL` is set, so a local production start over http
 stays reachable. The app runs on its own origin, `app.manawg.com`; old app paths on this site
 redirect there.
+
+The Android app at `/download/manawg.apk` is not part of this repository: the web server in front of the
+site serves the file. With every new file, update `src/content/android-app.ts`; a unit test fails while it
+holds placeholders.
 
 ## Contributing
 
