@@ -5,7 +5,7 @@ import type { Topic } from '../types.ts';
 export const OPEN_SOURCE_DE: Record<string, Topic> = {
 	'open-source-wg-app': {
 		link: 'Open-Source-WG-App',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'Open-Source-WG-App zum Selbsthosten | ManaWG',
 		description:
@@ -56,7 +56,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Grenzen',
-				'In der App tragt ihr Beträge nur in Euro ein, Wechselkurse gibt es nicht. Franken, US-Dollar und Pfund lassen sich nur über die API buchen.\nEine WG fasst höchstens 20 aktive Mitglieder.\nEine Bankanbindung gibt es nicht: Ihr überweist selbst und markiert Beträge als bezahlt.\nEs ist eine Web-App, die ihr auf den Home-Bildschirm legt, keine App aus einem Store.\nSelbst gehostet: Die Anmeldung braucht ein SMTP-Konto, und Google-Anmeldung und Push-Meldungen bleiben aus, bis ihr eigene Schlüssel einrichtet.\nSelbst gehostet: Datum, Erinnerungen und Monatsgrenzen folgen der Berliner Zeit, egal in welcher Zeitzone der Server läuft; das lässt sich nicht einstellen.\nSelbst gehostet: Updates, Backups, Rechtstexte und Support liegen bei euch. Fragen gehen an die GitHub Discussions.',
+				'In der App tragt ihr Beträge nur in Euro ein, Wechselkurse gibt es nicht. Franken, US-Dollar und Pfund lassen sich nur über die API buchen.\nEine WG fasst höchstens 20 aktive Mitglieder.\nEine Bankanbindung gibt es nicht: Ihr überweist selbst und markiert Beträge als bezahlt.\nEs ist eine Web-App, die ihr auf den Home-Bildschirm legt, keine App aus einem Store. Die [Android-App](/android) gibt es als Datei.\nSelbst gehostet: Die Android-App von dieser Website verbindet sich nur mit app.manawg.com.\nSelbst gehostet: Die Anmeldung braucht ein SMTP-Konto, und Google-Anmeldung und Push-Meldungen bleiben aus, bis ihr eigene Schlüssel einrichtet.\nSelbst gehostet: Datum, Erinnerungen und Monatsgrenzen folgen der Berliner Zeit, egal in welcher Zeitzone der Server läuft; das lässt sich nicht einstellen.\nSelbst gehostet: Updates, Backups, Rechtstexte und Support liegen bei euch. Fragen gehen an die GitHub Discussions.',
 			],
 		],
 		faq: [
@@ -247,7 +247,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 	},
 	'putzplan-selbst-hosten': {
 		link: 'Putzplan selbst hosten',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-11-08',
 		title: 'Putzplan selbst hosten: Open-Source-WG-App | ManaWG',
 		description:
@@ -291,7 +291,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Grenzen',
-				'ManaWG ist eine Web-App, die ihr auf den Home-Bildschirm legt, keine App aus einem Store.\nSelbst gehostet: Eine öffentliche Instanz braucht ein SMTP-Konto für die Anmeldung, und Google-Anmeldung und Push-Meldungen bleiben aus, bis ihr eigene Schlüssel einrichtet. Für Push baut ihr zusätzlich ein eigenes Image, wie es die Self-Hosting-Anleitung beschreibt.\nDatum, Erinnerungen und Monatsgrenzen folgen der Berliner Zeit, egal in welcher Zeitzone der Server läuft.\nEine WG fasst höchstens 20 aktive Mitglieder.\nFür die Ausgaben gibt es keine Bankanbindung.\nUpdates, Backups und Support sind eure Sache: Das Repository hat Backup- und Restore-Skripte und eine Anleitung fürs Aktualisieren, Fragen gehen an GitHub Discussions.',
+				'ManaWG ist eine Web-App, die ihr auf den Home-Bildschirm legt, keine App aus einem Store. Die [Android-App](/android) von dieser Website verbindet sich nur mit app.manawg.com.\nSelbst gehostet: Eine öffentliche Instanz braucht ein SMTP-Konto für die Anmeldung, und Google-Anmeldung und Push-Meldungen bleiben aus, bis ihr eigene Schlüssel einrichtet. Für Push baut ihr zusätzlich ein eigenes Image, wie es die Self-Hosting-Anleitung beschreibt.\nDatum, Erinnerungen und Monatsgrenzen folgen der Berliner Zeit, egal in welcher Zeitzone der Server läuft.\nEine WG fasst höchstens 20 aktive Mitglieder.\nFür die Ausgaben gibt es keine Bankanbindung.\nUpdates, Backups und Support sind eure Sache: Das Repository hat Backup- und Restore-Skripte und eine Anleitung fürs Aktualisieren, Fragen gehen an GitHub Discussions.',
 			],
 			[
 				'Oder die gehostete App nutzen',

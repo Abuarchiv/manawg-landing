@@ -5,7 +5,7 @@ import type { Topic } from '../types.ts';
 export const OPEN_SOURCE_EN: Record<string, Topic> = {
 	'open-source-flat-share-app': {
 		link: 'Open-source flat-share app',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'Open-source flat-share app you can self-host | ManaWG',
 		description:
@@ -56,7 +56,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Limits',
-				'In the app you enter amounts in euros only, and there are no exchange rates. Swiss francs, US dollars and pounds can only be booked through the API.\nA flat holds at most 20 active members.\nThere is no bank connection: you make transfers yourselves and mark them as paid.\nIt is a web app you add to the home screen, not an app in a store.\nSelf-hosted: sign-in needs an SMTP account, and Google sign-in and push notifications stay off until you set up your own keys.\nSelf-hosted: dates, reminders and month boundaries follow Berlin time, whatever time zone the server uses, and this is not configurable.\nSelf-hosted: updates, backups, legal pages and support are your job. Questions go to GitHub Discussions.',
+				'In the app you enter amounts in euros only, and there are no exchange rates. Swiss francs, US dollars and pounds can only be booked through the API.\nA flat holds at most 20 active members.\nThere is no bank connection: you make transfers yourselves and mark them as paid.\nIt is a web app you add to the home screen, not an app in a store. The [Android app](/android) comes as a file.\nSelf-hosted: the Android app from this website connects to app.manawg.com only.\nSelf-hosted: sign-in needs an SMTP account, and Google sign-in and push notifications stay off until you set up your own keys.\nSelf-hosted: dates, reminders and month boundaries follow Berlin time, whatever time zone the server uses, and this is not configurable.\nSelf-hosted: updates, backups, legal pages and support are your job. Questions go to GitHub Discussions.',
 			],
 		],
 		faq: [
@@ -231,7 +231,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 	},
 	'self-hosted-chore-tracker': {
 		link: 'Self-hosted chore tracker',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-11-08',
 		title: 'Self-hosted chore tracker for a flat share | ManaWG',
 		description:
@@ -275,7 +275,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Limits',
-				'It is a web app that you add to the home screen, not an app in a store.\nSelf-hosted: a public instance needs an SMTP account for sign-in, and Google sign-in and push notifications stay off until you set up your own keys. For push you also build your own image, as the self-hosting guide describes.\nDates, reminders and month boundaries follow Berlin time, whatever time zone the server uses.\nA flat holds at most 20 active members.\nThere is no bank connection for the expenses.\nUpdates, backups and support are yours: the repository has backup and restore scripts and a guide for updating, and questions go to GitHub Discussions.',
+				'It is a web app that you add to the home screen, not an app in a store. The [Android app](/android) from this website connects to app.manawg.com only.\nSelf-hosted: a public instance needs an SMTP account for sign-in, and Google sign-in and push notifications stay off until you set up your own keys. For push you also build your own image, as the self-hosting guide describes.\nDates, reminders and month boundaries follow Berlin time, whatever time zone the server uses.\nA flat holds at most 20 active members.\nThere is no bank connection for the expenses.\nUpdates, backups and support are yours: the repository has backup and restore scripts and a guide for updating, and questions go to GitHub Discussions.',
 			],
 			[
 				'Or use the hosted app',

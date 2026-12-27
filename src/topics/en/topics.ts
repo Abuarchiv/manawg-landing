@@ -47,7 +47,7 @@ function comparisonTable(
 export const TOPICS_EN_CORE: Record<string, Topic> = {
 	'flat-share-app': {
 		link: 'Flat-share app',
-		updated: '2026-12-24',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'Free flatmate app: split bills, rota, shopping | ManaWG',
 		description:
@@ -90,7 +90,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Installing ManaWG: iPhone, Android, desktop',
-				'iPhone: in Safari, tap ≡, then Share, then Show More, choose “Add to Home Screen” and tap Add. Then open ManaWG from the home screen and sign in once.\nAndroid: in Chrome, tap the menu ⋮, choose “Install and create shortcut”, then “Install” and confirm.\nDesktop: click the “Install” icon on the right of the address bar, then “Install” in the dialog.',
+				'iPhone: in Safari, tap ≡, then Share, then Show More, choose “Add to Home Screen” and tap Add. Then open ManaWG from the home screen and sign in once.\nAndroid: download the [Android app](/android). Or add ManaWG from the browser: in Chrome, tap the menu ⋮, choose “Install and create shortcut”, then “Install” and confirm.\nDesktop: click the “Install” icon on the right of the address bar, then “Install” in the dialog.',
 			],
 			[
 				'Working without a connection',
@@ -139,7 +139,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 					],
 					[
 						'Access',
-						'in the browser, installable on the home screen, join by invite link or email invitation',
+						'in the browser, installable on the home screen, as an app for Android, join by invite link or email invitation',
 						'no app store, English, German and Spanish only, up to 20 active members',
 					],
 				],
@@ -153,7 +153,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is ManaWG in the App Store, and is it available in English?',
-				'It is available in English, but not in the App Store. ManaWG is not a native app: you open app.manawg.com in the browser and add it to your home screen. The interface is in English, German and Spanish, and you enter amounts in euros in the app.',
+				'It is available in English, but not in the App Store. You open app.manawg.com in the browser and add it to your home screen. For Android there is also an [app to download](/android). The interface is in English, German and Spanish, and you enter amounts in euros in the app.',
 			],
 			[
 				'How many people fit in one flat?',
@@ -187,7 +187,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'cleaning-rota': {
 		link: 'Cleaning rota app',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'Cleaning rota & chore app for flatmates & roommates | ManaWG',
 		description:
@@ -218,7 +218,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Setting up and scope',
-				'Members join through an invite link or an email invitation, and up to 20 active people fit in one flat. ManaWG is free, has no ads and is available in English, German and Spanish. You install it as a PWA through the browser, and there is no app store listing. Besides the cleaning rota there are expenses, shopping, supplies, calendar, chat and noticeboard. All areas are introduced on [Flat-share app](/flat-share-app). If you want to run the cleaning rota on a machine of your own, read [Self-hosted chore tracker](/self-hosted-chore-tracker).',
+				'Members join through an invite link or an email invitation, and up to 20 active people fit in one flat. ManaWG is free, has no ads and is available in English, German and Spanish. You install it as a PWA through the browser or as an [Android app](/android), and there is no app store listing. Besides the cleaning rota there are expenses, shopping, supplies, calendar, chat and noticeboard. All areas are introduced on [Flat-share app](/flat-share-app). If you want to run the cleaning rota on a machine of your own, read [Self-hosted chore tracker](/self-hosted-chore-tracker).',
 			],
 		],
 		faq: [
@@ -244,7 +244,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is the app in the App Store?',
-				'No, ManaWG is not a native app. You install it as a PWA through the browser. iOS and Firefox offer no install prompt, so there you follow the manual steps. You can switch push notifications on or off for each area.',
+				'No. You install ManaWG as a PWA through the browser. iOS and Firefox offer no install prompt, so there you follow the manual steps. In the browser you can switch push notifications on or off for each area. For Android there is also an [app to download](/android).',
 			],
 		],
 		tables: [
@@ -262,7 +262,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'shared-expenses': {
 		link: 'Shared expenses',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'Split bills with roommates and flatmates: free app | ManaWG',
 		description:
@@ -313,7 +313,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'What ManaWG is not',
-				'ManaWG is meant for flats with up to 20 active members, is available in English, German and Spanish and takes amounts in euros. It is installed as a PWA through the browser, not through an app store. You sign in with Google or email. The app is free and has no ads. What the app offers beyond expenses is on [Flat-share app](/flat-share-app).',
+				'ManaWG is meant for flats with up to 20 active members, is available in English, German and Spanish and takes amounts in euros. It is installed as a PWA through the browser or as an [Android app](/android), not through an app store. You sign in with Google or email. The app is free and has no ads. What the app offers beyond expenses is on [Flat-share app](/flat-share-app).',
 			],
 		],
 		faq: [
@@ -345,7 +345,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'shopping-list': {
 		link: 'Shopping list',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'Shared shopping list app for your flat | ManaWG',
 		description:
@@ -390,7 +390,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Do I need an app store for this?',
-				'No. ManaWG runs in the browser at app.manawg.com. On iPhone and Android you add it to the home screen. There is no native app in the App Store or on Google Play.',
+				'No. ManaWG runs in the browser at app.manawg.com. On iPhone and Android you can add it to the home screen. There is no app in the App Store or on Google Play. For Android there is also an [app to download](/android).',
 			],
 			[
 				'How many people can use the list?',
@@ -538,7 +538,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'splitwise-alternative': {
 		link: 'Splitwise alternative',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'Free Splitwise alternative: no ads, open source | ManaWG',
 		description:
@@ -610,13 +610,13 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is there an app in the App Store?',
-				'No. ManaWG runs in the browser at app.manawg.com and can be added to the home screen as a PWA. There is no native app, but there are push notifications that you can switch off for each area.',
+				'No. ManaWG runs in the browser at app.manawg.com and can be added to the home screen as a PWA, with push notifications that you can switch off for each area. For Android there is also an [app to download](/android).',
 			],
 		],
 	},
 	'splid-alternative': {
 		link: 'Splid alternative',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'Splid alternative with a cleaning rota and list | ManaWG',
 		description:
@@ -658,7 +658,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'The limits of ManaWG',
-				'A flat holds at most 20 active members. The app is available in English, German and Spanish and takes amounts in euros. There is no app in the App Store: you use ManaWG in the browser at app.manawg.com and add it to your phone’s home screen. Calendar subscription and push notifications work that way too, with nothing to install from a store. Still choosing between apps? Here are [all flat-share apps compared](/best-flat-share-app).',
+				'A flat holds at most 20 active members. The app is available in English, German and Spanish and takes amounts in euros. There is no app in the App Store: you use ManaWG in the browser at app.manawg.com and add it to your phone’s home screen. Calendar subscription and push notifications work that way too, with nothing to install from a store. For Android there is also an [app to download](/android). Still choosing between apps? Here are [all flat-share apps compared](/best-flat-share-app).',
 			],
 		],
 		faq: [
@@ -680,13 +680,13 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is ManaWG in the App Store?',
-				'No. ManaWG runs in the browser and can be added to the home screen as an app on iPhone and Android. No download from a store is needed.',
+				'No. ManaWG runs in the browser and can be added to the home screen as an app on iPhone and Android. No download from a store is needed. For Android there is also an [app to download](/android).',
 			],
 		],
 	},
 	'flatastic-alternative': {
 		link: 'Flatastic alternative',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'Flatastic alternative with no ads or Premium | ManaWG',
 		description:
@@ -762,7 +762,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'What ManaWG cannot do',
-				'The interface is in English, German and Spanish, you enter amounts in euros, and a flat holds at most 20 active members. There is no app in a store: you install ManaWG as a web app on the home screen. You mark settlements as paid yourselves, and the app does not trigger a transfer. The calendar is available as a subscription for Apple and Google Calendar, but in one direction only. How ManaWG and the other apps compare on seven criteria is on [Best flat-share app](/best-flat-share-app).',
+				'The interface is in English, German and Spanish, you enter amounts in euros, and a flat holds at most 20 active members. There is no app in a store: you install ManaWG as a web app on the home screen or as an [Android app](/android) from this website. You mark settlements as paid yourselves, and the app does not trigger a transfer. The calendar is available as a subscription for Apple and Google Calendar, but in one direction only. How ManaWG and the other apps compare on seven criteria is on [Best flat-share app](/best-flat-share-app).',
 			],
 		],
 		faq: [
@@ -780,7 +780,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is ManaWG in the App Store?',
-				'No. ManaWG runs in the browser at app.manawg.com and can be added to the home screen on iPhone and Android. No store download is needed.',
+				'No. ManaWG runs in the browser at app.manawg.com and can be added to the home screen on iPhone and Android. No store download is needed. For Android there is also an [app to download](/android).',
 			],
 			[
 				'Can I choose which notifications I get?',
@@ -798,7 +798,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'tricount-alternative': {
 		link: 'Tricount alternative',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'Tricount alternative for flats and fixed groups | ManaWG',
 		description:
@@ -836,7 +836,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Limits',
-				'Amounts in euros only and no conversion, and the import rejects rows in other currencies one by one.\nManaWG runs in the browser and can be added to the home screen. There is no native app in a store.\nA flat holds at most 20 active members.\nNo bank connection: you make the transfers yourselves and then mark amounts as paid.\nIncome from a Tricount or Settle Up file is not imported: it is listed as not imported, and you enter it by hand.',
+				'Amounts in euros only and no conversion, and the import rejects rows in other currencies one by one.\nManaWG runs in the browser and can be added to the home screen. There is no app in a store; you download the [Android app](/android) from this website.\nA flat holds at most 20 active members.\nNo bank connection: you make the transfers yourselves and then mark amounts as paid.\nIncome from a Tricount or Settle Up file is not imported: it is listed as not imported, and you enter it by hand.',
 			],
 			[
 				'Switching from Tricount',
@@ -858,7 +858,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is ManaWG in the App Store?',
-				'No. ManaWG runs in the browser at app.manawg.com and can be added to the home screen on iPhone and Android.',
+				'No. ManaWG runs in the browser at app.manawg.com and can be added to the home screen on iPhone and Android. For Android there is also an [app to download](/android).',
 			],
 			[
 				'How many people is ManaWG suited for?',
@@ -868,7 +868,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'ourhome-alternative': {
 		link: 'OurHome alternative',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'OurHome no longer available? A free alternative | ManaWG',
 		description:
@@ -920,7 +920,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is ManaWG in the App Store?',
-				'No. ManaWG is a web app. You open app.manawg.com in the browser and add the app to the home screen on iPhone or Android.',
+				'No. ManaWG is a web app. You open app.manawg.com in the browser and add the app to the home screen on iPhone or Android. For Android there is also an [app to download](/android).',
 			],
 			[
 				'Is ManaWG available in English?',
@@ -934,7 +934,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	faq: {
 		link: 'Frequently asked questions',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'ManaWG FAQ: cost, sign-up, data location | ManaWG',
 		description:
@@ -950,7 +950,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Do I need an app store?',
-				'No. ManaWG is a [web app](/flat-share-app) and runs in the browser at app.manawg.com. On your phone you can add the app to the home screen. You switch push notifications on or off for each area.',
+				'No. ManaWG is a [web app](/flat-share-app) and runs in the browser at app.manawg.com. On your phone you can add the app to the home screen. For Android there is also an [app to download](/android). In the browser you switch push notifications on or off for each area.',
 			],
 			[
 				'How do my flatmates join the flat?',
@@ -1036,7 +1036,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'about-manawg': {
 		link: 'About ManaWG',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'What is ManaWG? The free flat-share app | ManaWG',
 		description:
@@ -1056,7 +1056,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Facts at a glance',
-				'Price: free, no ads, no paid tier. Languages: English, German and Spanish. Currency: euros in the app, with no conversion (Swiss francs, US dollars and pounds through the API only). Platform: web app (PWA), installable on iPhone, Android and desktop, no app store. Sign-in: Google or email code, password optional. Size: up to 20 active members per flat. Data: database in the EU (Frankfurt am Main). Joining: by invite link or email invitation. Licence: Apache-2.0, source code on GitHub, self-hostable with Docker; see [Open-source flat-share app](/open-source-flat-share-app).',
+				'Price: free, no ads, no paid tier. Languages: English, German and Spanish. Currency: euros in the app, with no conversion (Swiss francs, US dollars and pounds through the API only). Platform: web app (PWA), installable on iPhone, Android and desktop, plus an [Android app](/android) to download, no app store. Sign-in: Google or email code, password optional. Size: up to 20 active members per flat. Data: database in the EU (Frankfurt am Main). Joining: by invite link or email invitation. Licence: Apache-2.0, source code on GitHub, self-hostable with Docker; see [Open-source flat-share app](/open-source-flat-share-app).',
 			],
 			[
 				'Features',

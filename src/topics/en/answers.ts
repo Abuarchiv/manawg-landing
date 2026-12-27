@@ -6,7 +6,7 @@ const CHECKED = 'as of 22 November 2026';
 export const ANSWERS_EN: Record<string, Topic> = {
 	'app-to-split-flat-costs': {
 		link: 'App to split flat costs',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-11-22',
 		title: 'App to split flat costs: free, no daily limit | ManaWG',
 		description:
@@ -56,7 +56,7 @@ export const ANSWERS_EN: Record<string, Topic> = {
 					[
 						'Platform',
 						'App Store, Google Play, web app',
-						'web app (PWA), no app store',
+						'web app (PWA), Android app as a file, no app store',
 						'not checked',
 						'not checked',
 					],
@@ -101,7 +101,7 @@ export const ANSWERS_EN: Record<string, Topic> = {
 			],
 			[
 				'Do I need to get the app from an app store?',
-				'No. ManaWG runs in the browser at app.manawg.com and can be added to the home screen of an iPhone, Android phone or desktop as a PWA. There is no version in the App Store or on Google Play.',
+				'No. ManaWG runs in the browser at app.manawg.com and can be added to the home screen of an iPhone, Android phone or desktop as a PWA. There is no version in the App Store or on Google Play. For Android there is also an [app to download](/android).',
 			],
 			[
 				'Can I bring old expenses over from Splitwise or Tricount?',

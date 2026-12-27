@@ -6,7 +6,7 @@ import { COMPARISON_ROWS, comparisonTable, MANAWG_CELLS, NOT_CHECKED } from './c
 export const TOPICS_DE_CORE: Record<string, Topic> = {
 	'wg-app': {
 		link: 'WG-App',
-		updated: '2026-12-24',
+		updated: '2026-12-27',
 		published: '2026-10-10',
 		title: 'WG-App kostenlos, ohne Werbung: Kasse, Putzplan | ManaWG',
 		description:
@@ -49,7 +49,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'ManaWG installieren: iPhone, Android, Desktop',
-				'iPhone: In Safari ≡ antippen, dann „Teilen“ › „Mehr anzeigen“ › „Zum Home-Bildschirm“ › „Hinzufügen“. Danach ManaWG vom Home-Bildschirm öffnen und einmal anmelden.\nAndroid: In Chrome Menü ⋮ › „Installieren und Verknüpfung erstellen“ › „Installieren“.\nDesktop: Symbol „Installieren“ rechts in der Adressleiste klicken, dann im Dialog „App installieren“ auf „Installieren“.',
+				'iPhone: In Safari ≡ antippen, dann „Teilen“ › „Mehr anzeigen“ › „Zum Home-Bildschirm“ › „Hinzufügen“. Danach ManaWG vom Home-Bildschirm öffnen und einmal anmelden.\nAndroid: Die [Android-App](/android) herunterladen. Oder ManaWG aus dem Browser hinzufügen: in Chrome Menü ⋮ › „Installieren und Verknüpfung erstellen“ › „Installieren“.\nDesktop: Symbol „Installieren“ rechts in der Adressleiste klicken, dann im Dialog „App installieren“ auf „Installieren“.',
 			],
 			[
 				'Auch ohne Netz',
@@ -98,7 +98,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 					],
 					[
 						'Zugang',
-						'im Browser, auf dem Home-Bildschirm installierbar, Beitritt per Einladungslink oder E-Mail-Einladung',
+						'im Browser, auf dem Home-Bildschirm installierbar, als App für Android, Beitritt per Einladungslink oder E-Mail-Einladung',
 						'kein App Store, auf Deutsch, Englisch und Spanisch, bis zu 20 aktive Mitglieder',
 					],
 				],
@@ -112,7 +112,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Gibt es ManaWG im App Store oder auf Englisch?',
-				'Im App Store nicht, auf Englisch ja. ManaWG ist keine native App: Ihr öffnet app.manawg.com im Browser und legt die App auf den Home-Bildschirm. Die Oberfläche gibt es auf Deutsch, Englisch und Spanisch, Beträge tragt ihr in der App in Euro ein.',
+				'Im App Store nicht, auf Englisch ja. Ihr öffnet app.manawg.com im Browser und legt die App auf den Home-Bildschirm. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android). Die Oberfläche gibt es auf Deutsch, Englisch und Spanisch, Beträge tragt ihr in der App in Euro ein.',
 			],
 			[
 				'Wie viele Leute passen in eine WG?',
@@ -142,7 +142,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	putzplan: {
 		link: 'WG-Putzplan-App',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-09',
 		title: 'WG-Putzplan-App: fair verteilt, kostenlos | ManaWG',
 		description:
@@ -173,7 +173,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Einrichten und Umfang',
-				'Mitglieder treten per Einladungslink oder E-Mail-Einladung bei, bis zu 20 aktive Personen passen in eine WG. ManaWG ist kostenlos, ohne Werbung und auf Deutsch, Englisch und Spanisch verfügbar. Installiert wird als PWA über den Browser, einen App-Store-Eintrag gibt es nicht. Neben dem Putzplan gibt es Ausgaben, Einkauf, Vorräte, Kalender, Chat und Pinnwand. Alle Bereiche stellt die Seite [WG-App kostenlos](/wg-app) vor. Wer den Putzplan auf einer eigenen Maschine betreiben will, liest [Putzplan selbst hosten](/putzplan-selbst-hosten).',
+				'Mitglieder treten per Einladungslink oder E-Mail-Einladung bei, bis zu 20 aktive Personen passen in eine WG. ManaWG ist kostenlos, ohne Werbung und auf Deutsch, Englisch und Spanisch verfügbar. Installiert wird als PWA über den Browser oder als [Android-App](/android), einen App-Store-Eintrag gibt es nicht. Neben dem Putzplan gibt es Ausgaben, Einkauf, Vorräte, Kalender, Chat und Pinnwand. Alle Bereiche stellt die Seite [WG-App kostenlos](/wg-app) vor. Wer den Putzplan auf einer eigenen Maschine betreiben will, liest [Putzplan selbst hosten](/putzplan-selbst-hosten).',
 			],
 		],
 		faq: [
@@ -195,7 +195,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Gibt es die App im App Store?',
-				'Nein, ManaWG ist keine native App. Ihr installiert sie als PWA über den Browser, unter iOS und Firefox mit manuellen Schritten, und könnt Push-Benachrichtigungen je Bereich einstellen.',
+				'Nein. Ihr installiert ManaWG als PWA über den Browser, unter iOS und Firefox mit manuellen Schritten, und könnt dort Push-Benachrichtigungen je Bereich einstellen. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android).',
 			],
 		],
 		tables: [
@@ -213,7 +213,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'wg-kasse': {
 		link: 'WG-Kasse',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-09',
 		title: 'WG-Kasse per App: Ausgaben teilen, Abrechnung | ManaWG',
 		description:
@@ -252,7 +252,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Was ManaWG nicht ist',
-				'ManaWG ist für WGs mit bis zu 20 aktiven Mitgliedern gedacht, auf Deutsch, Englisch und Spanisch nutzbar, Beträge tragt ihr in Euro ein. Es wird als PWA über den Browser installiert, nicht über App Store oder Play Store. Ihr meldet euch per Google oder E-Mail an. Die App ist kostenlos und ohne Werbung. Was die App außer der Kasse bietet, steht unter [WG-App kostenlos](/wg-app).',
+				'ManaWG ist für WGs mit bis zu 20 aktiven Mitgliedern gedacht, auf Deutsch, Englisch und Spanisch nutzbar, Beträge tragt ihr in Euro ein. Es wird als PWA über den Browser oder als [Android-App](/android) installiert, nicht über App Store oder Play Store. Ihr meldet euch per Google oder E-Mail an. Die App ist kostenlos und ohne Werbung. Was die App außer der Kasse bietet, steht unter [WG-App kostenlos](/wg-app).',
 			],
 		],
 		tables: [
@@ -319,7 +319,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	einkaufsliste: {
 		link: 'Einkaufsliste',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-09',
 		title: 'Gemeinsame Einkaufsliste App für die WG | ManaWG',
 		description:
@@ -364,7 +364,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Brauche ich dafür einen App Store?',
-				'Nein. ManaWG läuft im Browser unter app.manawg.com. Auf iPhone und Android legt ihr es auf den Home-Bildschirm. Eine native App im App Store oder bei Google Play gibt es nicht.',
+				'Nein. ManaWG läuft im Browser unter app.manawg.com. Auf iPhone und Android könnt ihr es auf den Home-Bildschirm legen. Eine App im App Store oder bei Google Play gibt es nicht. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android).',
 			],
 			[
 				'Wie viele Leute können die Liste nutzen?',
@@ -512,7 +512,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'splitwise-alternative': {
 		link: 'Splitwise-Alternative',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-09',
 		title: 'Splitwise-Alternative ohne Werbung und Paywall | ManaWG',
 		description:
@@ -585,13 +585,13 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Gibt es eine App im App Store?',
-				'Nein. ManaWG läuft im Browser unter app.manawg.com und lässt sich als PWA auf den Home-Bildschirm legen. Es gibt keine native App, dafür Push-Benachrichtigungen, die ihr pro Bereich abschalten könnt.',
+				'Nein. ManaWG läuft im Browser unter app.manawg.com und lässt sich als PWA auf den Home-Bildschirm legen, mit Push-Benachrichtigungen, die ihr pro Bereich abschalten könnt. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android).',
 			],
 		],
 	},
 	'splid-alternative': {
 		link: 'Splid-Alternative',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-10',
 		title: 'Splid-Alternative mit Putzplan und Einkaufsliste | ManaWG',
 		description:
@@ -641,7 +641,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Grenzen von ManaWG',
-				'Eine WG fasst höchstens 20 aktive Mitglieder. Die App gibt es auf Deutsch, Englisch und Spanisch, Beträge tragt ihr in Euro ein. Es gibt keine App im App Store, ihr nutzt ManaWG im Browser unter app.manawg.com und legt sie auf dem Handy auf den Home-Bildschirm. Auch Kalender-Abo und Push-Hinweise funktionieren so, ohne dass ihr etwas aus dem Store installieren müsst. Wer noch zwischen mehreren Apps wählt, findet hier [alle WG-Apps im Vergleich](/beste-wg-app).',
+				'Eine WG fasst höchstens 20 aktive Mitglieder. Die App gibt es auf Deutsch, Englisch und Spanisch, Beträge tragt ihr in Euro ein. Es gibt keine App im App Store, ihr nutzt ManaWG im Browser unter app.manawg.com und legt es auf dem Handy auf den Home-Bildschirm. Auch Kalender-Abo und Push-Hinweise funktionieren so, ohne dass ihr etwas aus dem Store installieren müsst. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android). Wer noch zwischen mehreren Apps wählt, findet hier [alle WG-Apps im Vergleich](/beste-wg-app).',
 			],
 		],
 		faq: [
@@ -663,13 +663,13 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Gibt es ManaWG im App Store?',
-				'Nein. ManaWG läuft im Browser und lässt sich auf iPhone und Android als App auf den Home-Bildschirm legen. Ein Download aus dem Store ist nicht nötig.',
+				'Nein. ManaWG läuft im Browser und lässt sich auf iPhone und Android als App auf den Home-Bildschirm legen. Ein Download aus dem Store ist nicht nötig. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android).',
 			],
 		],
 	},
 	'flatastic-alternative': {
 		link: 'Flatastic-Alternative',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-10',
 		title: 'Flatastic-Alternative ohne Werbung und Premium | ManaWG',
 		description:
@@ -745,7 +745,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Was ManaWG nicht kann',
-				'Die Oberfläche gibt es auf Deutsch, Englisch und Spanisch, Beträge tragt ihr in Euro ein, und eine WG fasst höchstens 20 aktive Mitglieder. Es gibt keine App im Store, ManaWG installiert ihr als Web-App auf dem Home-Bildschirm. Ausgleiche markiert ihr selbst als bezahlt, eine Überweisung löst die App nicht aus. Kalender gibt es als Abo für Apple und Google Kalender, aber nur in eine Richtung. Wie Flatastic und weitere Apps im Überblick abschneiden, steht unter [alle WG-Apps im Vergleich](/beste-wg-app).',
+				'Die Oberfläche gibt es auf Deutsch, Englisch und Spanisch, Beträge tragt ihr in Euro ein, und eine WG fasst höchstens 20 aktive Mitglieder. Es gibt keine App im Store: ManaWG installiert ihr als Web-App auf dem Home-Bildschirm oder als [Android-App](/android) von dieser Website. Ausgleiche markiert ihr selbst als bezahlt, eine Überweisung löst die App nicht aus. Kalender gibt es als Abo für Apple und Google Kalender, aber nur in eine Richtung. Wie Flatastic und weitere Apps im Überblick abschneiden, steht unter [alle WG-Apps im Vergleich](/beste-wg-app).',
 			],
 		],
 		faq: [
@@ -763,7 +763,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Gibt es ManaWG im App Store?',
-				'Nein. ManaWG läuft im Browser unter app.manawg.com und lässt sich auf iPhone und Android auf den Home-Bildschirm legen. Es braucht keinen Store-Download.',
+				'Nein. ManaWG läuft im Browser unter app.manawg.com und lässt sich auf iPhone und Android auf den Home-Bildschirm legen. Es braucht keinen Store-Download. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android).',
 			],
 			[
 				'Wie genau lassen sich Erinnerungen einstellen?',
@@ -781,7 +781,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'tricount-alternative': {
 		link: 'Tricount-Alternative',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-27',
 		title: 'Tricount-Alternative für WG und feste Gruppen | ManaWG',
 		description:
@@ -831,7 +831,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Grenzen',
-				'Beträge nur in Euro und ohne Umrechnung, Zeilen in anderen Währungen lehnt der Import einzeln ab.\nManaWG läuft im Browser und lässt sich auf den Home-Bildschirm legen. Eine native App im Store gibt es nicht.\nEine WG fasst höchstens 20 aktive Mitglieder.\nKeine Bankanbindung: Ihr überweist selbst und markiert Beträge danach als bezahlt.\nEinnahmen aus einer Tricount- oder Settle-Up-Datei übernimmt der Import nicht, sie stehen als nicht importiert in der Liste und werden von Hand eingetragen.',
+				'Beträge nur in Euro und ohne Umrechnung, Zeilen in anderen Währungen lehnt der Import einzeln ab.\nManaWG läuft im Browser und lässt sich auf den Home-Bildschirm legen. Eine App im Store gibt es nicht, die [Android-App](/android) ladet ihr auf dieser Website.\nEine WG fasst höchstens 20 aktive Mitglieder.\nKeine Bankanbindung: Ihr überweist selbst und markiert Beträge danach als bezahlt.\nEinnahmen aus einer Tricount- oder Settle-Up-Datei übernimmt der Import nicht, sie stehen als nicht importiert in der Liste und werden von Hand eingetragen.',
 			],
 			[
 				'Umstieg von Tricount',
@@ -853,7 +853,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Gibt es ManaWG im App Store?',
-				'Nein. ManaWG läuft im Browser unter app.manawg.com und lässt sich auf iPhone und Android auf den Home-Bildschirm legen.',
+				'Nein. ManaWG läuft im Browser unter app.manawg.com und lässt sich auf iPhone und Android auf den Home-Bildschirm legen. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android).',
 			],
 			[
 				'Für wie viele Personen eignet sich ManaWG?',
@@ -863,7 +863,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'ourhome-alternative': {
 		link: 'OurHome-Alternative',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-10',
 		title: 'OurHome nicht mehr verfügbar? Kostenlose Alternative | ManaWG',
 		description:
@@ -915,7 +915,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Gibt es ManaWG im App Store?',
-				'Nein. ManaWG ist eine Web-App. Ihr öffnet app.manawg.com im Browser und legt die App auf iPhone oder Android auf den Home-Bildschirm.',
+				'Nein. ManaWG ist eine Web-App. Ihr öffnet app.manawg.com im Browser und legt die App auf iPhone oder Android auf den Home-Bildschirm. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android).',
 			],
 			[
 				'Gibt es ManaWG auch auf Englisch?',
@@ -929,7 +929,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	faq: {
 		link: 'Häufige Fragen',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-09',
 		title: 'Häufige Fragen zu ManaWG: Kosten, Anmeldung, Datenort',
 		description:
@@ -945,7 +945,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Brauche ich einen App Store?',
-				'Nein. ManaWG ist eine [Web-App](/wg-app) und läuft im Browser unter app.manawg.com. Auf dem Handy könnt ihr die App auf den Home-Bildschirm legen. Push-Meldungen schaltet ihr je Bereich ein oder aus.',
+				'Nein. ManaWG ist eine [Web-App](/wg-app) und läuft im Browser unter app.manawg.com. Auf dem Handy könnt ihr die App auf den Home-Bildschirm legen. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android). Push-Meldungen im Browser schaltet ihr je Bereich ein oder aus.',
 			],
 			[
 				'Wie kommen meine Mitbewohner in die WG?',
@@ -1031,7 +1031,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'ueber-manawg': {
 		link: 'Über ManaWG',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-11',
 		title: 'Was ist ManaWG? Die kostenlose WG-App im Überblick',
 		description:
@@ -1051,7 +1051,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Fakten auf einen Blick',
-				'Preis: kostenlos, keine Werbung, keine Bezahlstufe\nSprachen: Deutsch, Englisch und Spanisch\nWährung: Euro in der App, ohne Umrechnung (Franken, US-Dollar und Pfund nur über die API)\nPlattform: Web-App (PWA), installierbar auf iPhone, Android und Desktop, ohne App Store\nAnmeldung: Google oder E-Mail-Code, Passwort optional\nGröße: bis zu 20 aktive Mitglieder pro WG\nDaten: in der EU gespeichert (Frankfurt am Main)\nBeitritt: per Einladungslink\nLizenz: Apache-2.0, Quellcode auf GitHub, selbst hostbar mit Docker, mehr unter [Open-Source-WG-App](/open-source-wg-app)',
+				'Preis: kostenlos, keine Werbung, keine Bezahlstufe\nSprachen: Deutsch, Englisch und Spanisch\nWährung: Euro in der App, ohne Umrechnung (Franken, US-Dollar und Pfund nur über die API)\nPlattform: Web-App (PWA), installierbar auf iPhone, Android und Desktop, dazu eine [Android-App](/android) zum Herunterladen, ohne App Store\nAnmeldung: Google oder E-Mail-Code, Passwort optional\nGröße: bis zu 20 aktive Mitglieder pro WG\nDaten: in der EU gespeichert (Frankfurt am Main)\nBeitritt: per Einladungslink\nLizenz: Apache-2.0, Quellcode auf GitHub, selbst hostbar mit Docker, mehr unter [Open-Source-WG-App](/open-source-wg-app)',
 			],
 			[
 				'Funktionen',
