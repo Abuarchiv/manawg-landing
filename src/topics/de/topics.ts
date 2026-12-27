@@ -953,7 +953,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Der Einladungslink ist abgelaufen. Wie bekomme ich einen neuen?',
-				'Ein Einladungslink gilt 14 Tage. Einen neuen erstellt jedes Mitglied der WG unter Einstellungen › Zugang › Einladungen mit „Neue Einladung“. Solange die Willkommenskarte auf der Startseite der WG zu sehen ist, geht es auch mit „Mitbewohner einladen“. In der Liste unter Einladungen lassen sich noch gültige Links widerrufen.',
+				'Ein Einladungslink gilt 14 Tage. Einen neuen erstellt jedes Mitglied der WG unter Einstellungen › Zugang › Einladungen mit „Einladen“. Solange die Willkommenskarte auf der Startseite der WG zu sehen ist, geht es auch mit „Mitbewohner einladen“. In der Liste unter Einladungen lassen sich noch gültige Links widerrufen.',
 			],
 			[
 				'Wie werden Ausgaben aufgeteilt?',
