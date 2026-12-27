@@ -67,7 +67,8 @@ export const es: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'App para descargar desde esta web, sin Google Play. Para Android 7 o posterior.',
+				steps:
+					'App para descargar desde esta web, sin Google Play. Para Android\u00a07 o posterior.',
 				link: 'Ver la app para Android',
 			},
 			{

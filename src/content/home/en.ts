@@ -67,7 +67,8 @@ export const en: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Download the app from this site, no Google Play needed. For Android 7 or newer.',
+				steps:
+					'Download the app from this site, no Google Play needed. For Android\u00a07 or newer.',
 				link: 'Get the Android app',
 			},
 			{

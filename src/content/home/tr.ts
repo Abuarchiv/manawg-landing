@@ -68,7 +68,7 @@ export const tr: HomeCopy = {
 			{
 				name: 'Android',
 				steps:
-					'Uygulamayı bu siteden indirebilirsiniz, Google Play gerekmez. Android 7 ve üzeri için.',
+					'Uygulamayı bu siteden indirebilirsiniz, Google Play gerekmez. Android\u00a07 ve üzeri için.',
 				link: 'Android uygulamasına git',
 			},
 			{

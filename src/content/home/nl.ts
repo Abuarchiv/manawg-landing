@@ -67,7 +67,8 @@ export const nl: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'App om van deze site te downloaden, zonder Google Play. Voor Android 7 of nieuwer.',
+				steps:
+					'App om van deze site te downloaden, zonder Google Play. Voor Android\u00a07 of nieuwer.',
 				link: 'Naar de Android-app',
 			},
 			{
