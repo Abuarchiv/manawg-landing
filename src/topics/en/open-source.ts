@@ -12,7 +12,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			'ManaWG is an open-source flat-share app under Apache-2.0: use it free at app.manawg.com or self-host it with Docker. A Splitwise alternative with no ads.',
 		h1: 'An open-source app for shared flats: use it free or host it yourself',
 		intro:
-			'ManaWG is open source under the Apache License 2.0. The hosted app at app.manawg.com is free and ad-free, and anyone who wants the data on their own machine can run a copy with Docker Compose. It works as a Splitwise alternative for flatmates and roommates in Germany. It is available in English, German and Spanish and uses euros.',
+			'ManaWG is open source under the Apache License 2.0. The hosted app at app.manawg.com is free and ad-free, and anyone who wants the data on their own machine can run a copy with Docker Compose. It works as a Splitwise alternative for flatmates and roommates in Germany. It is available in nine languages and uses euros.',
 		sources: [
 			['ManaWG app repository (GitHub)', 'https://github.com/Abuarchiv/manawg'],
 			[
@@ -195,7 +195,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'What ManaWG is and what it is not',
-				'Built for one flat of up to 20 members: expenses, cleaning rota, shopping list, calendar, chat and pinboard in one app.\nAmounts are in euros, with no currency conversion.\nManaWG moves no money: you pay each other yourselves and mark the transfer as paid in the app.\nExpenses are split equally, by shares or with custom amounts. There is no split by days. For bills by days there is the [calculator](/split-bill-by-days-calculator).\nThe youngest of the six with the smallest community: fewer people to ask, and less time in everyday use than the others.\nNo ads and no paid tier; the hosted app keeps its data in the EU.',
+				'Built for one flat of up to 20 members: expenses, cleaning rota, shopping list, calendar, chat and noticeboard in one app.\nAmounts are in euros, with no currency conversion.\nManaWG moves no money: you pay each other yourselves and mark the transfer as paid in the app.\nExpenses are split equally, by shares or with custom amounts. There is no split by days. For bills by days there is the [calculator](/split-bill-by-days-calculator).\nThe youngest of the six with the smallest community: fewer people to ask, and less time in everyday use than the others.\nNo ads and no paid tier; the hosted app keeps its data in the EU.',
 			],
 			[
 				'Try ManaWG or run your own',

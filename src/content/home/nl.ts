@@ -59,7 +59,7 @@ export const nl: HomeCopy = {
 	],
 	install: {
 		title: 'Zonder app store',
-		lead: 'ManaWG werkt in de browser en kan op het beginscherm. De app is er alleen in het Engels, Duits en Spaans.',
+		lead: 'ManaWG werkt in de browser en kan op het beginscherm.',
 		ways: [
 			{
 				name: 'iPhone',

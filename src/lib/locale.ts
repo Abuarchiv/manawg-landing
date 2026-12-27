@@ -28,8 +28,8 @@ export const fullLocale = (locale: Locale): FullLocale => (locale === 'de' ? 'de
 /** Languages that have the home page only; it is rendered by app/(intl). */
 export const HOME_ONLY = LOCALES.filter((l) => l !== 'de' && l !== 'en');
 
-/** Interface languages of the app itself. */
-export const APP_LOCALES: readonly Locale[] = ['de', 'en', 'es'];
+/** Languages of the app demo in public/app-demo. The app itself has every language in LANGUAGES. */
+export const DEMO_LOCALES: readonly Locale[] = ['de', 'en', 'es'];
 
 /** German is the site's default and has no prefix. */
 export const homePath = (locale: Locale): string => (locale === 'de' ? '/' : `/${locale}`);

@@ -54,7 +54,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			'ManaWG is a free flat-share app for flatmates and roommates, not a room search: expenses, cleaning rota, shopping list, calendar and chat in your browser.',
 		h1: 'The flat-share app for money, cleaning, shopping and plans',
 		intro:
-			'ManaWG brings expenses, cleaning rota, shopping, supplies, calendar, chat and noticeboard into one free app for flatmates and roommates in shared flats (WGs, as they are called in Germany), in English, German and Spanish. One flatmate creates the flat and shares an invite link. Once the others join, you can use the app together.',
+			'ManaWG brings expenses, cleaning rota, shopping, supplies, calendar, chat and noticeboard into one free app for flatmates and roommates in shared flats (WGs, as they are called in Germany), in nine languages. One flatmate creates the flat and shares an invite link. Once the others join, you can use the app together.',
 		sections: [
 			[
 				'Why an app instead of notes and WhatsApp',
@@ -82,7 +82,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Who ManaWG is for',
-				'Student flats, professional flat shares and a couple sharing with a flatmate: up to 20 active members fit in one flat. People join through an invite link, and invitations can also go out by email. You sign up with Google or with your name, email address and an 8-digit code from the email; no password is needed. Whoever opens an invite link sees who is inviting them to which flat before signing up. The app runs in the browser and can be added to your home screen. The interface is in English, German and Spanish and follows the language of your device.',
+				'Student flats, professional flat shares and a couple sharing with a flatmate: up to 20 active members fit in one flat. People join through an invite link, and invitations can also go out by email. You sign up with Google or with your name, email address and an 8-digit code from the email; no password is needed. Whoever opens an invite link sees who is inviting them to which flat before signing up. The app runs in the browser and can be added to your home screen. The interface is in nine languages and follows the language of your device.',
 			],
 			[
 				'How your flat gets started',
@@ -140,7 +140,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 					[
 						'Access',
 						'in the browser, installable on the home screen, join by invite link or email invitation',
-						'no app store, English, German and Spanish only, up to 20 active members',
+						'no app store, nine languages, up to 20 active members',
 					],
 				],
 				note: 'Details from the app, as of 27 October 2026.',
@@ -153,7 +153,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is ManaWG in the App Store, and is it available in English?',
-				'It is available in English, but not in the App Store. ManaWG is not a native app: you open app.manawg.com in the browser and add it to your home screen. The interface is in English, German and Spanish, and you enter amounts in euros in the app.',
+				'It is available in English, but not in the App Store. ManaWG is not a native app: you open app.manawg.com in the browser and add it to your home screen. The interface is in nine languages, and you enter amounts in euros in the app.',
 			],
 			[
 				'How many people fit in one flat?',
@@ -218,7 +218,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Setting up and scope',
-				'Members join through an invite link or an email invitation, and up to 20 active people fit in one flat. ManaWG is free, has no ads and is available in English, German and Spanish. You install it as a PWA through the browser, and there is no app store listing. Besides the cleaning rota there are expenses, shopping, supplies, calendar, chat and noticeboard. All areas are introduced on [Flat-share app](/flat-share-app). If you want to run the cleaning rota on a machine of your own, read [Self-hosted chore tracker](/self-hosted-chore-tracker).',
+				'Members join through an invite link or an email invitation, and up to 20 active people fit in one flat. ManaWG is free, has no ads and is available in nine languages. You install it as a PWA through the browser, and there is no app store listing. Besides the cleaning rota there are expenses, shopping, supplies, calendar, chat and noticeboard. All areas are introduced on [Flat-share app](/flat-share-app). If you want to run the cleaning rota on a machine of your own, read [Self-hosted chore tracker](/self-hosted-chore-tracker).',
 			],
 		],
 		faq: [
@@ -240,7 +240,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Does the cleaning rota app cost anything?',
-				'No. ManaWG is free and shows no ads. The app is available in English, German and Spanish, and a flat can have at most 20 active members.',
+				'No. ManaWG is free and shows no ads. The app is available in nine languages, and a flat can have at most 20 active members.',
 			],
 			[
 				'Is the app in the App Store?',
@@ -269,7 +269,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			'Free app to split bills with flatmates or roommates equally, by shares or with custom amounts. Fixed costs such as rent, few transfers, monthly statement.',
 		h1: 'The shared expenses app for costs, fixed costs and statements',
 		intro:
-			'ManaWG is a free shared expenses app in English, German and Spanish for a WG (shared flat). Every expense lands in everyone’s balance at once, with no notes and no spreadsheet. The short answer with a comparison to Splitwise, Tricount and Flatastic is on [App to split flat costs](/app-to-split-flat-costs).',
+			'ManaWG is a free shared expenses app in nine languages for a WG (shared flat). Every expense lands in everyone’s balance at once, with no notes and no spreadsheet. The short answer with a comparison to Splitwise, Tricount and Flatastic is on [App to split flat costs](/app-to-split-flat-costs).',
 		tables: [
 			{
 				after: 'intro',
@@ -313,7 +313,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'What ManaWG is not',
-				'ManaWG is meant for flats with up to 20 active members, is available in English, German and Spanish and takes amounts in euros. It is installed as a PWA through the browser, not through an app store. You sign in with Google or email. The app is free and has no ads. What the app offers beyond expenses is on [Flat-share app](/flat-share-app).',
+				'ManaWG is meant for flats with up to 20 active members, is available in nine languages and takes amounts in euros. It is installed as a PWA through the browser, not through an app store. You sign in with Google or email. The app is free and has no ads. What the app offers beyond expenses is on [Flat-share app](/flat-share-app).',
 			],
 		],
 		faq: [
@@ -498,7 +498,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'6. Privacy and language',
-				'Where is the data stored, are there ads and tracking, and is the app in your language? With ManaWG the database is hosted in the EU (Frankfurt am Main), there are no ads, and the app is available in English, German and Spanish. The code is open source under Apache-2.0, and you can host it yourself, see [Open-source flat-share app](/open-source-flat-share-app). Other open-source apps you can self-host are compared in [Open-source Splitwise alternatives](/open-source-splitwise-alternatives). In the app you enter amounts in euros only. Swiss francs, US dollars and pounds can only be booked through the API, and there is no conversion. If you split costs in many currencies internationally, an app with currency conversion is the better choice.',
+				'Where is the data stored, are there ads and tracking, and is the app in your language? With ManaWG the database is hosted in the EU (Frankfurt am Main), there are no ads, and the app is available in nine languages. The code is open source under Apache-2.0, and you can host it yourself, see [Open-source flat-share app](/open-source-flat-share-app). Other open-source apps you can self-host are compared in [Open-source Splitwise alternatives](/open-source-splitwise-alternatives). In the app you enter amounts in euros only. Swiss francs, US dollars and pounds can only be booked through the API, and there is no conversion. If you split costs in many currencies internationally, an app with currency conversion is the better choice.',
 			],
 			[
 				'7. How easy is switching?',
@@ -506,7 +506,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Which app suits which flat?',
-				'You mostly share money, also on trips and in several currencies: Splid lists over 150 currencies, Tricount multiple currencies and Splitwise conversion in its Pro plan, each per the provider. In ManaWG you enter amounts in euros, and there is no conversion.\nYou want money, cleaning rota, shopping, calendar and noticeboard in one app with no subscription and no app store, in English, German or Spanish: ManaWG has these.\nYou want points or rewards for cleaning: ManaWG does not offer that, as the cleaning rota distributes by workload.\nYou have old expenses from Splitwise, Splid, Tricount or Settle Up as a CSV file: ManaWG imports them with a preview, and the steps are in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).\nThere are more than 20 of you: a flat in ManaWG holds at most 20 active members.',
+				'You mostly share money, also on trips and in several currencies: Splid lists over 150 currencies, Tricount multiple currencies and Splitwise conversion in its Pro plan, each per the provider. In ManaWG you enter amounts in euros, and there is no conversion.\nYou want money, cleaning rota, shopping, calendar and noticeboard in one app with no subscription and no app store, in nine languages: ManaWG has these.\nYou want points or rewards for cleaning: ManaWG does not offer that, as the cleaning rota distributes by workload.\nYou have old expenses from Splitwise, Splid, Tricount or Settle Up as a CSV file: ManaWG imports them with a preview, and the steps are in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).\nThere are more than 20 of you: a flat in ManaWG holds at most 20 active members.',
 			],
 		],
 		faq: [
@@ -516,7 +516,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is there a flat-share app with a cleaning rota and expenses in one?',
-				'Yes. ManaWG combines expense splitting, cleaning rota, shopping list, calendar, noticeboard and chat in one app, in English, German and Spanish, in euros and for up to 20 members per flat.',
+				'Yes. ManaWG combines expense splitting, cleaning rota, shopping list, calendar, noticeboard and chat in one app, in nine languages, in euros and for up to 20 members per flat.',
 			],
 			[
 				'Which app suits trips with several currencies?',
@@ -532,7 +532,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Flatastic or Splitwise: which suits a flat better?',
-				'It depends on what you need. Splitwise is built around shared expenses. Flatastic combines cleaning rota, shopping list, finances and a pinboard per the provider, and offers a paid Premium. If you want money and household in a free web app with no ads, in English, German or Spanish, you will find that in the [ManaWG flat-share app](/flat-share-app), which takes amounts in euros only and holds at most 20 members per flat.',
+				'It depends on what you need. Splitwise is built around shared expenses. Flatastic combines cleaning rota, shopping list, finances and a pinboard per the provider, and offers a paid Premium. If you want money and household in a free web app with no ads, in nine languages, you will find that in the [ManaWG flat-share app](/flat-share-app), which takes amounts in euros only and holds at most 20 members per flat.',
 			],
 		],
 	},
@@ -576,7 +576,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Reading expense lists from a photo',
-				'In the import you choose the source Screenshot. ManaWG reads a photo or screenshot of an expense list with text recognition in the browser and shows a preview you can correct. Only euro amounts are recognised, and reading can take up to 30 seconds. A photo of a single receipt is only attached to the expense, not analysed.',
+				'In the import you choose the source Screenshot. ManaWG reads a photo or screenshot of an expense list with text recognition in the browser and shows a preview you can correct. Only euro amounts are recognised, and reading can take up to 30 seconds. From a photo of a single receipt the expense form can read amount, shop and date, which you apply with one tap.',
 			],
 			[
 				'CSV import, if your data exists as a file',
@@ -602,7 +602,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Does ManaWG read receipts from a photo?',
-				'Not in the strict sense. The import reads photos or screenshots of expense lists and recognises euro amounts. A photo of a single receipt is only attached, not analysed.',
+				'Yes, amount, shop and date, but not the individual items. The expense form reads them from a photo of a receipt and you apply them with one tap. The import also reads photos or screenshots of expense lists and recognises euro amounts.',
 			],
 			[
 				'Does ManaWG work with foreign currencies?',
@@ -658,7 +658,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'The limits of ManaWG',
-				'A flat holds at most 20 active members. The app is available in English, German and Spanish and takes amounts in euros. There is no app in the App Store: you use ManaWG in the browser at app.manawg.com and add it to your phone’s home screen. Calendar subscription and push notifications work that way too, with nothing to install from a store. Still choosing between apps? Here are [all flat-share apps compared](/best-flat-share-app).',
+				'A flat holds at most 20 active members. The app is available in nine languages and takes amounts in euros. There is no app in the App Store: you use ManaWG in the browser at app.manawg.com and add it to your phone’s home screen. Calendar subscription and push notifications work that way too, with nothing to install from a store. Still choosing between apps? Here are [all flat-share apps compared](/best-flat-share-app).',
 			],
 		],
 		faq: [
@@ -730,7 +730,11 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 						'CSV of financial entries with Premium',
 						'JSON and CSV for each area, for any member',
 					],
-					['Images on expenses', 'Premium', 'receipt photo on an expense, attached, not analysed'],
+					[
+						'Images on expenses',
+						'Premium',
+						'receipt photo on an expense, amount, shop and date are read',
+					],
 				],
 				note: 'Details on Flatastic come from the provider’s Premium page, checked on 27 October 2026.',
 			},
@@ -762,7 +766,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'What ManaWG cannot do',
-				'The interface is in English, German and Spanish, you enter amounts in euros, and a flat holds at most 20 active members. There is no app in a store: you install ManaWG as a web app on the home screen. You mark settlements as paid yourselves, and the app does not trigger a transfer. The calendar is available as a subscription for Apple and Google Calendar, but in one direction only. How ManaWG and the other apps compare on seven criteria is on [Best flat-share app](/best-flat-share-app).',
+				'The interface is in nine languages, you enter amounts in euros, and a flat holds at most 20 active members. There is no app in a store: you install ManaWG as a web app on the home screen. You mark settlements as paid yourselves, and the app does not trigger a transfer. The calendar is available as a subscription for Apple and Google Calendar, but in one direction only. How ManaWG and the other apps compare on seven criteria is on [Best flat-share app](/best-flat-share-app).',
 			],
 		],
 		faq: [
@@ -805,7 +809,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			'Tricount handles several currencies and suits trips. For a flat with rent, fixed costs and a cleaning rota, ManaWG is free, in the browser, with statements.',
 		h1: 'Tricount alternative for flats and fixed groups',
 		intro:
-			'Tricount splits expenses in groups and, per the provider, works with several currencies. If you live together long term, you usually also need rent, fixed costs and a cleaning rota. ManaWG joins them in a free web app in English, German and Spanish. Details on Tricount come from the provider’s linked pages, checked on 27 October 2026.',
+			'Tricount splits expenses in groups and, per the provider, works with several currencies. If you live together long term, you usually also need rent, fixed costs and a cleaning rota. ManaWG joins them in a free web app in nine languages. Details on Tricount come from the provider’s linked pages, checked on 27 October 2026.',
 		sources: [
 			['Tricount features', 'https://tricount.com/features'],
 			[
@@ -924,7 +928,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is ManaWG available in English?',
-				'Yes. The app is available in English, German and Spanish, follows the language of your device and can be switched in the app. You enter amounts in euros; other currencies can only be booked through the API.',
+				'Yes. The app is available in nine languages, English among them, follows the language of your device and can be switched in the app. You enter amounts in euros; other currencies can only be booked through the API.',
 			],
 			[
 				'How many people fit in one flat?',
@@ -974,7 +978,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Can I take data from Splitwise, Splid, Tricount or Settle Up with me?',
-				'If your data exists as a CSV file, through the [CSV import with a preview](/switch-from-splitwise-or-splid); for Tricount only exports from before version 8 work. In the import you can also read in a photo or screenshot of an expense list with text recognition and correct it before saving; a photo of a single receipt is only attached, not analysed.',
+				'If your data exists as a CSV file, through the [CSV import with a preview](/switch-from-splitwise-or-splid); for Tricount only exports from before version 8 work. In the import you can also read in a photo or screenshot of an expense list with text recognition and correct it before saving; from a photo of a single receipt the expense form reads amount, shop and date.',
 			],
 			[
 				'What is there besides money and cleaning?',
@@ -1040,10 +1044,10 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 		published: '2026-10-29',
 		title: 'What is ManaWG? The free flat-share app | ManaWG',
 		description:
-			'ManaWG is a free, open-source flat-share app for expenses, shopping, cleaning rota, calendar and chat, in English, German and Spanish. Facts, not WireGuard.',
+			'ManaWG is a free, open-source flat-share app for expenses, shopping, cleaning rota, calendar and chat, in nine languages. Facts, not WireGuard.',
 		h1: 'What is ManaWG?',
 		intro:
-			'ManaWG is a free, open-source web app for a WG (Wohngemeinschaft, a shared flat), in English, German and Spanish. It brings together expense splitting, shopping list, cleaning rota, calendar, noticeboard and chat.',
+			'ManaWG is a free, open-source web app for a WG (Wohngemeinschaft, a shared flat), in nine languages. It brings together expense splitting, shopping list, cleaning rota, calendar, noticeboard and chat.',
 		sources: [
 			['Legal notice', '/en/legal-notice'],
 			['Privacy policy', '/en/privacy'],
@@ -1056,7 +1060,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Facts at a glance',
-				'Price: free, no ads, no paid tier. Languages: English, German and Spanish. Currency: euros in the app, with no conversion (Swiss francs, US dollars and pounds through the API only). Platform: web app (PWA), installable on iPhone, Android and desktop, no app store. Sign-in: Google or email code, password optional. Size: up to 20 active members per flat. Data: database in the EU (Frankfurt am Main). Joining: by invite link or email invitation. Licence: Apache-2.0, source code on GitHub, self-hostable with Docker; see [Open-source flat-share app](/open-source-flat-share-app).',
+				'Price: free, no ads, no paid tier. Languages: English, German, Spanish, French, Italian, Dutch, Polish, Portuguese and Turkish. Currency: euros in the app, with no conversion (Swiss francs, US dollars and pounds through the API only). Platform: web app (PWA), installable on iPhone, Android and desktop, no app store. Sign-in: Google or email code, password optional. Size: up to 20 active members per flat. Data: database in the EU (Frankfurt am Main). Joining: by invite link or email invitation. Licence: Apache-2.0, source code on GitHub, self-hostable with Docker; see [Open-source flat-share app](/open-source-flat-share-app).',
 			],
 			[
 				'Features',
@@ -1074,7 +1078,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 		faq: [
 			[
 				'What is ManaWG?',
-				'A free flat-share app in English, German and Spanish for expenses, shopping, cleaning rota, calendar, noticeboard and chat. It runs in the browser at app.manawg.com.',
+				'A free flat-share app in nine languages for expenses, shopping, cleaning rota, calendar, noticeboard and chat. It runs in the browser at app.manawg.com.',
 			],
 			[
 				'Does ManaWG have anything to do with WireGuard?',

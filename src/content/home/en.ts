@@ -45,7 +45,7 @@ export const en: HomeCopy = {
 			text: 'The next chore goes to whoever has done the least so far.',
 		},
 		{
-			name: 'Pinboard',
+			name: 'Noticeboard',
 			text: 'Questions, requests and notices to the whole flat, plus a chat.',
 		},
 		{

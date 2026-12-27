@@ -2,7 +2,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { HOME_COPY } from '@/content/home';
 import { APP_ORIGIN } from '@/lib/app-origin';
 import { getAppUrl } from '@/lib/app-url';
-import { APP_LOCALES, LANGUAGES, type Locale } from '@/lib/locale';
+import { LANGUAGES, LOCALES, type Locale } from '@/lib/locale';
 import { schemaIds } from '@/lib/schema-ids';
 
 /** SoftwareApplication and FAQPage of the home page in the given language. */
@@ -29,7 +29,7 @@ export function HomeSchemas({ locale }: { locale: Locale }) {
 		url: APP_ORIGIN,
 		applicationCategory: 'LifestyleApplication',
 		operatingSystem: 'Web',
-		inLanguage: APP_LOCALES.map((l) => LANGUAGES[l].tag),
+		inLanguage: LOCALES.map((l) => LANGUAGES[l].tag),
 		featureList: dict.schema.featureList,
 		isAccessibleForFree: true,
 		browserRequirements: dict.schema.browserRequirements,

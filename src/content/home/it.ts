@@ -59,7 +59,7 @@ export const it: HomeCopy = {
 	],
 	install: {
 		title: 'Senza App Store',
-		lead: 'ManaWG funziona nel browser e si aggiunge alla schermata Home. L’app è solo in inglese, tedesco e spagnolo.',
+		lead: 'ManaWG funziona nel browser e si aggiunge alla schermata Home.',
 		ways: [
 			{
 				name: 'iPhone',

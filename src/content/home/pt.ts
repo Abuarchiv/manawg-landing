@@ -58,7 +58,7 @@ export const pt: HomeCopy = {
 	],
 	install: {
 		title: 'Sem loja de apps',
-		lead: 'O ManaWG funciona no browser e pode ser adicionado ao ecrã principal. A app só está em inglês, alemão e espanhol.',
+		lead: 'O ManaWG funciona no browser e pode ser adicionado ao ecrã principal.',
 		ways: [
 			{
 				name: 'iPhone',

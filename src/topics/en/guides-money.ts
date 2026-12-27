@@ -89,7 +89,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Is there an app for splitting flat costs?',
-				'Yes, for example ManaWG: free, with no ads, in English, German and Spanish, with balances, settlement suggestions and fixed costs. It runs in the browser, so no app store is needed.',
+				'Yes, for example ManaWG: free, with no ads, in nine languages, with balances, settlement suggestions and fixed costs. It runs in the browser, so no app store is needed.',
 			],
 		],
 	},
@@ -403,7 +403,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Is there an app for a household kitty?',
-				'Yes. ManaWG is free, has no ads, works in English, German and Spanish and shows balances and settlement suggestions.',
+				'Yes. ManaWG is free, has no ads, works in nine languages and shows balances and settlement suggestions.',
 			],
 		],
 	},
@@ -695,7 +695,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Screenshots instead of a file?',
-				'If you have no CSV file, choose Screenshot as the source. ManaWG reads a photo or screenshot of an expense list using text recognition in your browser and shows the result for you to correct. Only euro amounts are recognised, and reading can take up to 30 seconds. The text recognition understands German and English text, and Spanish as well when the app is set to Spanish. A CSV file is more accurate and the better way if you have one. The Splitwise and Splid imports also read files with Spanish column headers.',
+				'If you have no CSV file, choose Screenshot as the source. ManaWG reads a photo or screenshot of an expense list using text recognition in your browser and shows the result for you to correct. Only euro amounts are recognised, and reading can take up to 30 seconds. The text recognition understands German and English text, plus the language the app is set to. A CSV file is more accurate and the better way if you have one. The Splitwise and Splid imports also read files with Spanish column headers.',
 			],
 			[
 				'Undoing an import',
@@ -762,7 +762,7 @@ export const GUIDES_EN_MONEY: Record<string, Topic> = {
 			],
 			[
 				'What you can do',
-				'Wait until the next day, switch to Pro or use another app.\nManaWG is a free flat-share app with no paid tier and no daily or monthly limit on expenses. You enter amounts in euros, and the app comes in English, German and Spanish and holds up to 20 active members.\nYou bring old expenses across from Splitwise with the CSV import and a preview, see [Switching from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). For a comparison, see [Splitwise alternative](/splitwise-alternative). If you want an open-source alternative you can self-host, several are compared in [Open-source Splitwise alternatives](/open-source-splitwise-alternatives).',
+				'Wait until the next day, switch to Pro or use another app.\nManaWG is a free flat-share app with no paid tier and no daily or monthly limit on expenses. You enter amounts in euros, and the app comes in nine languages and holds up to 20 active members.\nYou bring old expenses across from Splitwise with the CSV import and a preview, see [Switching from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). For a comparison, see [Splitwise alternative](/splitwise-alternative). If you want an open-source alternative you can self-host, several are compared in [Open-source Splitwise alternatives](/open-source-splitwise-alternatives).',
 			],
 		],
 		tables: [

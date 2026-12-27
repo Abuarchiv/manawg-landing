@@ -12,7 +12,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			'ManaWG ist eine Open-Source-WG-App unter Apache-2.0: kostenlos unter app.manawg.com nutzen oder per Docker selbst hosten. Splitwise-Alternative ohne Werbung.',
 		h1: 'Eine Open-Source-App für WGs: kostenlos nutzen oder selbst hosten',
 		intro:
-			'ManaWG ist Open Source unter der Apache-Lizenz 2.0. Die gehostete App unter app.manawg.com ist kostenlos und werbefrei, und wer die Daten auf einer eigenen Maschine haben will, startet eine Kopie mit Docker Compose. ManaWG ist eine Splitwise-Alternative für Mitbewohner. Die App gibt es auf Deutsch, Englisch und Spanisch, Beträge rechnet sie in Euro.',
+			'ManaWG ist Open Source unter der Apache-Lizenz 2.0. Die gehostete App unter app.manawg.com ist kostenlos und werbefrei, und wer die Daten auf einer eigenen Maschine haben will, startet eine Kopie mit Docker Compose. ManaWG ist eine Splitwise-Alternative für Mitbewohner. Die App gibt es in neun Sprachen, Beträge rechnet sie in Euro.',
 		sources: [
 			['ManaWG-App-Repository (GitHub)', 'https://github.com/Abuarchiv/manawg'],
 			[
