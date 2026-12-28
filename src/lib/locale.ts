@@ -49,12 +49,15 @@ export const PATHS = {
 		guides: '/ratgeber',
 		about: '/ueber-manawg',
 		android: '/android',
+		/** The page that describes the way onto the home screen. */
+		iphone: '/wg-app',
 		feed: '/feed.xml',
 	},
 	en: {
 		guides: '/en/guides',
 		about: '/en/about-manawg',
 		android: '/en/android',
+		iphone: '/en/flat-share-app',
 		feed: '/en/feed.xml',
 	},
 } as const;

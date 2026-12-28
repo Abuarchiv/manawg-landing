@@ -9,7 +9,7 @@ import {
 	useState,
 } from 'react';
 import { appUrl } from '@/lib/app-origin';
-import { AndroidBadge } from '../../android/AndroidApp';
+import { AppBadges } from '../../apps/AppBadges';
 import { letters, Split } from '../core/Split';
 import { useDict } from '../dict';
 import { Install } from '../install/Install';
@@ -329,7 +329,7 @@ export function Film() {
 							<a href={appUrl(links.create)} data-cta="hero_create" className="btn btn--big">
 								{hero.create}
 							</a>
-							<AndroidBadge />
+							<AppBadges />
 						</div>
 						{/* On a phone the offer of the visitor's language (components/LanguageHint.tsx) lies here and
 						    not across the plate at the foot of the window */}

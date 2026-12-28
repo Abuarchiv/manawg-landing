@@ -31,10 +31,22 @@ export const tr: HomeCopy = {
 		ui: { anyway: 'Yine de indir', open: 'Aç', allow: 'Bu kaynaktan izin ver', install: 'Yükle' },
 		why: 'Android, Google Play’den gelmeyen her uygulamada bunu sorar.',
 		scan: 'Kodu Android telefonunuzun kamerasıyla tarayın.',
-		iphone: 'Burada ManaWG tarayıcıda, app.manawg.com adresinde çalışır. Ana ekrana şöyle eklenir:',
-		open: 'ManaWG’yi aç',
 		more: 'Android uygulaması hakkında daha fazla bilgi',
 		close: 'Kapat',
+	},
+	iphone: {
+		system: 'iPhone için',
+		facts: 'Ücretsiz, App Store gerekmez',
+		open: 'ManaWG’yi aç',
+		steps: [
+			'ManaWG’yi Safari’de açın. Adres çubuğundaki menüye, ardından “Paylaş”a dokunun.',
+			'“Daha Fazla”ya dokunun.',
+			'“Ana Ekrana Ekle”ye dokunun.',
+			'“Ekle”ye dokunun. ManaWG artık diğer uygulamalar gibi açılır.',
+		],
+		ui: { share: 'Paylaş', more: 'Daha Fazla', home: 'Ana Ekrana Ekle', add: 'Ekle' },
+		older: 'Eski iOS sürümlerinde “Paylaş” alttaki çubuktadır: oklu kare.',
+		scan: 'Kodu iPhone’unuzun kamerasıyla tarayın.',
 	},
 	film: {
 		banquet: {
@@ -82,7 +94,7 @@ export const tr: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari: sayfa menüsü, “Paylaş”, “Ana Ekrana Ekle”, “Ekle”.',
+				steps: 'Safari üzerinden ana ekrana, App Store gerekmez.',
 			},
 			{
 				name: 'Android',

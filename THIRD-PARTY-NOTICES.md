@@ -26,10 +26,10 @@ License 1.1. They come from the packages `@fontsource-variable/newsreader`,
 
 ## Pictures
 
-The Android robot on the button for the Android app (`src/components/android/AndroidApp.tsx`) is
+The Android robot on the button for the Android app (`src/components/apps/AppBadges.tsx`) is
 reproduced from work created and shared by Google and used according to terms described in the
 [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/). Android is
-a trademark of Google LLC.
+a trademark of Google LLC. iPhone and Safari are trademarks of Apple Inc.
 
 ## Code in the pages
 

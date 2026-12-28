@@ -36,10 +36,22 @@ export const nl: HomeCopy = {
 		},
 		why: 'Android vraagt dit bij elke app die niet uit Google Play komt.',
 		scan: 'Scan de code met de camera van jullie Android-telefoon.',
-		iphone: 'Hier werkt ManaWG in de browser op app.manawg.com. Zo komt het op het beginscherm:',
-		open: 'ManaWG openen',
 		more: 'Meer over de Android-app',
 		close: 'Sluiten',
+	},
+	iphone: {
+		system: 'Voor iPhone',
+		facts: 'Gratis, zonder App Store',
+		open: 'ManaWG openen',
+		steps: [
+			'Open ManaWG in Safari. Tik in de adresbalk op het menu en dan op “Deel”.',
+			'Tik op “Toon meer”.',
+			'Tik op “Zet op beginscherm”.',
+			'Tik op “Voeg toe”. Daarna opent ManaWG zoals elke andere app.',
+		],
+		ui: { share: 'Deel', more: 'Toon meer', home: 'Zet op beginscherm', add: 'Voeg toe' },
+		older: 'In oudere versies van iOS staat “Deel” in de balk onderaan: het vierkant met de pijl.',
+		scan: 'Scan de code met de camera van jullie iPhone.',
 	},
 	film: {
 		banquet: {
@@ -87,7 +99,7 @@ export const nl: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari: paginamenu, “Deel”, “Zet op beginscherm”, “Voeg toe”.',
+				steps: 'Via Safari op het beginscherm, zonder App Store.',
 			},
 			{
 				name: 'Android',

@@ -90,7 +90,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Installing ManaWG: iPhone, Android, desktop',
-				'iPhone: in Safari, tap ≡, then Share, then Show More, choose “Add to Home Screen” and tap Add. Then open ManaWG from the home screen and sign in once.\nAndroid: download the [Android app](/android). Or add ManaWG from the browser: in Chrome, tap the menu ⋮, choose “Install and create shortcut”, then “Install” and confirm.\nDesktop: click the “Install” icon on the right of the address bar, then “Install” in the dialog.',
+				'iPhone: in Safari, tap ≡, then Share, then View More, choose “Add to Home Screen” and tap Add. Then open ManaWG from the home screen and sign in once.\nAndroid: download the [Android app](/android). Or add ManaWG from the browser: in Chrome, tap the menu ⋮, choose “Install and create shortcut”, then “Install” and confirm.\nDesktop: click the “Install” icon on the right of the address bar, then “Install” in the dialog.',
 			],
 			[
 				'Working without a connection',
@@ -1026,7 +1026,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'How do I install ManaWG on an iPhone?',
-				'Open app.manawg.com in Safari, tap ≡, then Share, then Show More, choose “Add to Home Screen” and tap Add. Then open ManaWG from the home screen and sign in once.',
+				'Open app.manawg.com in Safari, tap ≡, then Share, then View More, choose “Add to Home Screen” and tap Add. Then open ManaWG from the home screen and sign in once.',
 			],
 			[
 				'Who is behind ManaWG?',

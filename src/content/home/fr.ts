@@ -36,11 +36,23 @@ export const fr: HomeCopy = {
 		},
 		why: 'Android pose ces questions pour chaque appli qui ne vient pas de Google Play.',
 		scan: 'Scannez le code avec l’appareil photo de votre téléphone Android.',
-		iphone:
-			'Ici, ManaWG fonctionne dans le navigateur, sur app.manawg.com. Voici comment l’ajouter à l’écran d’accueil\u00a0:',
-		open: 'Ouvrir ManaWG',
 		more: 'En savoir plus sur l’appli Android',
 		close: 'Fermer',
+	},
+	iphone: {
+		system: 'Pour iPhone',
+		facts: 'Gratuit, sans App Store',
+		open: 'Ouvrir ManaWG',
+		steps: [
+			'Ouvrez ManaWG dans Safari. Touchez le menu dans la barre d’adresse, puis «\u00a0Partager\u00a0».',
+			'Touchez «\u00a0En voir plus\u00a0».',
+			'Touchez «\u00a0Sur l’écran d’accueil\u00a0».',
+			'Touchez «\u00a0Ajouter\u00a0». ManaWG s’ouvre ensuite comme n’importe quelle autre appli.',
+		],
+		ui: { share: 'Partager', more: 'En voir plus', home: 'Sur l’écran d’accueil', add: 'Ajouter' },
+		older:
+			'Sur les versions plus anciennes d’iOS, «\u00a0Partager\u00a0» se trouve dans la barre du bas\u00a0: le carré avec la flèche.',
+		scan: 'Scannez le code avec l’appareil photo de votre iPhone.',
 	},
 	film: {
 		banquet: {
@@ -88,7 +100,7 @@ export const fr: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari : menu de la page, « Partager », « Sur l’écran d’accueil ».',
+				steps: 'Depuis Safari sur l’écran d’accueil, sans App Store.',
 			},
 			{
 				name: 'Android',
