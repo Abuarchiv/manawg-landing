@@ -1,9 +1,9 @@
 // The Android app offered for download: the only place that names its version, size and checksum.
 // Fill in all three with every release. The zeros are placeholders, and android-app.test.ts fails while they stand.
 export const ANDROID_APP = {
-	version: '1.1.1',
+	version: '1.2.0',
 	sizeMb: 57,
-	sha256: '9a8a2ee3d6c86b5000252953c6180082543fe9fc7f5d7d36c62844fb9157f1ee',
+	sha256: '8de3acb7f7358cec25f127929cb0820057bfe7d5f1fbf77c983c0e1457c80a54',
 };
 
 /** The web server in front of the site serves this file, not Next.js: link to it with a plain <a>. */
