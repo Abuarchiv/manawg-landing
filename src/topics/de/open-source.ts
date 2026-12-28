@@ -5,14 +5,14 @@ import type { Topic } from '../types.ts';
 export const OPEN_SOURCE_DE: Record<string, Topic> = {
 	'open-source-wg-app': {
 		link: 'Open-Source-WG-App',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'Open-Source-WG-App zum Selbsthosten | ManaWG',
 		description:
 			'ManaWG ist eine Open-Source-WG-App unter Apache-2.0: kostenlos unter app.manawg.com nutzen oder per Docker selbst hosten. Splitwise-Alternative ohne Werbung.',
 		h1: 'Eine Open-Source-App für WGs: kostenlos nutzen oder selbst hosten',
 		intro:
-			'ManaWG ist Open Source unter der Apache-Lizenz 2.0. Die gehostete App unter app.manawg.com ist kostenlos und werbefrei, und wer die Daten auf einer eigenen Maschine haben will, startet eine Kopie mit Docker Compose. ManaWG ist eine Splitwise-Alternative für Mitbewohner. Die App gibt es in neun Sprachen, Beträge rechnet sie in Euro.',
+			'ManaWG ist Open Source unter der Apache-Lizenz 2.0. Die gehostete App unter app.manawg.com ist kostenlos und werbefrei, und wer die Daten auf einer eigenen Maschine haben will, startet eine Kopie mit Docker Compose. ManaWG ist eine Splitwise-Alternative für Mitbewohner. Die App gibt es in neun Sprachen, jede WG wählt ihre Währung.',
 		sources: [
 			['ManaWG-App-Repository (GitHub)', 'https://github.com/Abuarchiv/manawg'],
 			[
@@ -52,11 +52,11 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Von Splitwise, Splid, Tricount oder Settle Up umziehen',
-				'Wenn eure WG schon Splitwise, Splid, Tricount oder Settle Up nutzt, exportiert die Ausgaben aus Splitwise, Splid oder Settle Up als CSV-Datei (Tricount hat den Export mit Version 8 entfernt, nur Dateien aus älteren Versionen lassen sich noch importieren), prüft die Vorschau und macht den Import rückgängig, falls etwas nicht stimmt, so wie es [Von Splitwise, Splid, Tricount oder Settle Up wechseln](/splitwise-splid-wechseln) beschreibt. Der Import ist Teil der App und funktioniert deshalb auf einer selbst gehosteten Kopie genauso. Übernommen werden nur Eurobeträge. Wie ManaWG im Vergleich abschneidet, steht unter [Splitwise-Alternative](/splitwise-alternative), und was die kostenlose Splitwise-Version pro Tag erlaubt, unter [Splitwise kostenlos](/splitwise-kostenlos). Andere quelloffene Apps vergleicht die Seite [Open-Source-Splitwise-Alternativen](/open-source-splitwise-alternativen).',
+				'Wenn eure WG schon Splitwise, Splid, Tricount oder Settle Up nutzt, exportiert die Ausgaben aus Splitwise, Splid oder Settle Up als CSV-Datei (Tricount hat den Export mit Version 8 entfernt, nur Dateien aus älteren Versionen lassen sich noch importieren), prüft die Vorschau und macht den Import rückgängig, falls etwas nicht stimmt, so wie es [Von Splitwise, Splid, Tricount oder Settle Up wechseln](/splitwise-splid-wechseln) beschreibt. Der Import ist Teil der App und funktioniert deshalb auf einer selbst gehosteten Kopie genauso. Jeder Betrag behält die Währung aus der Datei, umgerechnet wird nichts. Wie ManaWG im Vergleich abschneidet, steht unter [Splitwise-Alternative](/splitwise-alternative), und was die kostenlose Splitwise-Version pro Tag erlaubt, unter [Splitwise kostenlos](/splitwise-kostenlos). Andere quelloffene Apps vergleicht die Seite [Open-Source-Splitwise-Alternativen](/open-source-splitwise-alternativen).',
 			],
 			[
 				'Grenzen',
-				'In der App tragt ihr Beträge nur in Euro ein, Wechselkurse gibt es nicht. Franken, US-Dollar und Pfund lassen sich nur über die API buchen.\nEine WG fasst höchstens 20 aktive Mitglieder.\nEine Bankanbindung gibt es nicht: Ihr überweist selbst und markiert Beträge als bezahlt.\nEs ist eine Web-App, die ihr auf den Home-Bildschirm legt, keine App aus einem Store. Die [Android-App](/android) gibt es als Datei.\nSelbst gehostet: Die Android-App von dieser Website verbindet sich nur mit app.manawg.com.\nSelbst gehostet: Die Anmeldung braucht ein SMTP-Konto, und Google-Anmeldung und Push-Meldungen bleiben aus, bis ihr eigene Schlüssel einrichtet.\nSelbst gehostet: Datum, Erinnerungen und Monatsgrenzen folgen der Berliner Zeit, egal in welcher Zeitzone der Server läuft; das lässt sich nicht einstellen.\nSelbst gehostet: Updates, Backups, Rechtstexte und Support liegen bei euch. Fragen gehen an die GitHub Discussions.',
+				'Jede WG hat eine Währung, Wechselkurse gibt es nicht.\nEine WG fasst höchstens 20 aktive Mitglieder.\nEine Bankanbindung gibt es nicht: Ihr überweist selbst und markiert Beträge als bezahlt.\nEs ist eine Web-App, die ihr auf den Home-Bildschirm legt, keine App aus einem Store. Die [Android-App](/android) gibt es als Datei.\nSelbst gehostet: Die Android-App von dieser Website verbindet sich nur mit app.manawg.com.\nSelbst gehostet: Die Anmeldung braucht ein SMTP-Konto, und Google-Anmeldung und Push-Meldungen bleiben aus, bis ihr eigene Schlüssel einrichtet.\nSelbst gehostet: Datum, Erinnerungen und Monatsgrenzen folgen der Berliner Zeit, egal in welcher Zeitzone der Server läuft; das lässt sich nicht einstellen.\nSelbst gehostet: Updates, Backups, Rechtstexte und Support liegen bei euch. Fragen gehen an die GitHub Discussions.',
 			],
 		],
 		faq: [
@@ -74,13 +74,13 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Kann ich meine Splitwise-Daten übernehmen?',
-				'Falls eure Ausgaben als CSV-Datei vorliegen, ja: Der Import zeigt vorher eine Vorschau und lässt sich rückgängig machen. Übernommen werden nur Eurobeträge. Die Schritte stehen unter [Von Splitwise, Splid, Tricount oder Settle Up wechseln](/splitwise-splid-wechseln).',
+				'Falls eure Ausgaben als CSV-Datei vorliegen, ja: Der Import zeigt vorher eine Vorschau und lässt sich rückgängig machen. Jeder Betrag behält die Währung aus der Datei, umgerechnet wird nichts. Die Schritte stehen unter [Von Splitwise, Splid, Tricount oder Settle Up wechseln](/splitwise-splid-wechseln).',
 			],
 		],
 	},
 	'open-source-splitwise-alternativen': {
 		link: 'Open-Source-Splitwise-Alternativen',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-11-06',
 		title: 'Open-Source-Splitwise-Alternativen zum Selbsthosten | ManaWG',
 		description:
@@ -211,7 +211,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Was ManaWG ist und was nicht',
-				'Gebaut für eine WG mit bis zu 20 Mitgliedern: Ausgaben, Putzplan, Einkaufsliste, Kalender, Chat und Pinnwand in einer App.\nBeträge in Euro, keine Währungsumrechnung.\nManaWG bewegt kein Geld: Ihr überweist selbst und markiert den Betrag in der App als bezahlt.\nGeteilt wird gleichmäßig, nach Anteilen oder mit eigenen Beträgen. Eine Aufteilung nach Tagen gibt es nicht. Für Rechnungen nach Tagen gibt es den [Rechner](/nebenkosten-tagesgenau-rechner).\nDie jüngste der sechs Apps mit der kleinsten Community: weniger Leute, die ihr fragen könnt, und weniger Erfahrung im Alltag als bei den anderen.\nKeine Werbung, keine Bezahlstufe, Daten der gehosteten App in der EU.',
+				'Gebaut für eine WG mit bis zu 20 Mitgliedern: Ausgaben, Putzplan, Einkaufsliste, Kalender, Chat und Pinnwand in einer App.\nEine Währung je WG, keine Währungsumrechnung.\nManaWG bewegt kein Geld: Ihr überweist selbst und markiert den Betrag in der App als bezahlt.\nGeteilt wird gleichmäßig, nach Anteilen oder mit eigenen Beträgen. Eine Aufteilung nach Tagen gibt es nicht. Für Rechnungen nach Tagen gibt es den [Rechner](/nebenkosten-tagesgenau-rechner).\nDie jüngste der sechs Apps mit der kleinsten Community: weniger Leute, die ihr fragen könnt, und weniger Erfahrung im Alltag als bei den anderen.\nKeine Werbung, keine Bezahlstufe, Daten der gehosteten App in der EU.',
 			],
 			[
 				'ManaWG ausprobieren oder selbst betreiben',

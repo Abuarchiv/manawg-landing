@@ -5,14 +5,14 @@ import type { Topic } from '../types.ts';
 export const OPEN_SOURCE_EN: Record<string, Topic> = {
 	'open-source-flat-share-app': {
 		link: 'Open-source flat-share app',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'Open-source flat-share app you can self-host | ManaWG',
 		description:
 			'ManaWG is an open-source flat-share app under Apache-2.0: use it free at app.manawg.com or self-host it with Docker. A Splitwise alternative with no ads.',
 		h1: 'An open-source app for shared flats: use it free or host it yourself',
 		intro:
-			'ManaWG is open source under the Apache License 2.0. The hosted app at app.manawg.com is free and ad-free, and anyone who wants the data on their own machine can run a copy with Docker Compose. It works as a Splitwise alternative for flatmates and roommates in Germany. It is available in nine languages and uses euros.',
+			'ManaWG is open source under the Apache License 2.0. The hosted app at app.manawg.com is free and ad-free, and anyone who wants the data on their own machine can run a copy with Docker Compose. It works as a Splitwise alternative for flatmates and roommates in Germany. It is available in nine languages, and each flat chooses its currency.',
 		sources: [
 			['ManaWG app repository (GitHub)', 'https://github.com/Abuarchiv/manawg'],
 			[
@@ -52,11 +52,11 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Moving from Splitwise, Splid, Tricount or Settle Up',
-				'If your flat already uses Splitwise, Splid, Tricount or Settle Up, export the expenses from Splitwise, Splid or Settle Up as a CSV file (Tricount removed its export in version 8, only files from older versions still import), check the preview and undo the import if something is wrong, as set out in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). The import is part of the app, so it works the same on a self-hosted copy. Only euro amounts are imported. How ManaWG compares is on [Splitwise alternative](/splitwise-alternative), and what the free Splitwise version allows per day is in [Splitwise’s free limit](/splitwise-free-limit). Other open-source apps are compared on [Open-source Splitwise alternatives](/open-source-splitwise-alternatives).',
+				'If your flat already uses Splitwise, Splid, Tricount or Settle Up, export the expenses from Splitwise, Splid or Settle Up as a CSV file (Tricount removed its export in version 8, only files from older versions still import), check the preview and undo the import if something is wrong, as set out in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). The import is part of the app, so it works the same on a self-hosted copy. Each amount keeps the currency named in the file. How ManaWG compares is on [Splitwise alternative](/splitwise-alternative), and what the free Splitwise version allows per day is in [Splitwise’s free limit](/splitwise-free-limit). Other open-source apps are compared on [Open-source Splitwise alternatives](/open-source-splitwise-alternatives).',
 			],
 			[
 				'Limits',
-				'In the app you enter amounts in euros only, and there are no exchange rates. Swiss francs, US dollars and pounds can only be booked through the API.\nA flat holds at most 20 active members.\nThere is no bank connection: you make transfers yourselves and mark them as paid.\nIt is a web app you add to the home screen, not an app in a store. The [Android app](/android) comes as a file.\nSelf-hosted: the Android app from this website connects to app.manawg.com only.\nSelf-hosted: sign-in needs an SMTP account, and Google sign-in and push notifications stay off until you set up your own keys.\nSelf-hosted: dates, reminders and month boundaries follow Berlin time, whatever time zone the server uses, and this is not configurable.\nSelf-hosted: updates, backups, legal pages and support are your job. Questions go to GitHub Discussions.',
+				'Each flat has one currency, and there are no exchange rates.\nA flat holds at most 20 active members.\nThere is no bank connection: you make transfers yourselves and mark them as paid.\nIt is a web app you add to the home screen, not an app in a store. The [Android app](/android) comes as a file.\nSelf-hosted: the Android app from this website connects to app.manawg.com only.\nSelf-hosted: sign-in needs an SMTP account, and Google sign-in and push notifications stay off until you set up your own keys.\nSelf-hosted: dates, reminders and month boundaries follow Berlin time, whatever time zone the server uses, and this is not configurable.\nSelf-hosted: updates, backups, legal pages and support are your job. Questions go to GitHub Discussions.',
 			],
 		],
 		faq: [
@@ -74,13 +74,13 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'Can I move my Splitwise data over?',
-				'If your expenses exist as a CSV file, yes: the import shows a preview first and can be undone. Only euro amounts are imported. The steps are in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).',
+				'If your expenses exist as a CSV file, yes: the import shows a preview first and can be undone. Each amount keeps the currency named in the file. The steps are in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).',
 			],
 		],
 	},
 	'open-source-splitwise-alternatives': {
 		link: 'Open-source Splitwise alternatives',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-11-06',
 		title: 'Open-source Splitwise alternatives you can self-host | ManaWG',
 		description:
@@ -199,7 +199,7 @@ export const OPEN_SOURCE_EN: Record<string, Topic> = {
 			],
 			[
 				'What ManaWG is and what it is not',
-				'Built for one flat of up to 20 members: expenses, cleaning rota, shopping list, calendar, chat and noticeboard in one app.\nAmounts are in euros, with no currency conversion.\nManaWG moves no money: you pay each other yourselves and mark the transfer as paid in the app.\nExpenses are split equally, by shares or with custom amounts. There is no split by days. For bills by days there is the [calculator](/split-bill-by-days-calculator).\nThe youngest of the six with the smallest community: fewer people to ask, and less time in everyday use than the others.\nNo ads and no paid tier; the hosted app keeps its data in the EU.',
+				'Built for one flat of up to 20 members: expenses, cleaning rota, shopping list, calendar, chat and noticeboard in one app.\nOne currency per flat, with no currency conversion.\nManaWG moves no money: you pay each other yourselves and mark the transfer as paid in the app.\nExpenses are split equally, by shares or with custom amounts. There is no split by days. For bills by days there is the [calculator](/split-bill-by-days-calculator).\nThe youngest of the six with the smallest community: fewer people to ask, and less time in everyday use than the others.\nNo ads and no paid tier; the hosted app keeps its data in the EU.',
 			],
 			[
 				'Try ManaWG or run your own',

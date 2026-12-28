@@ -118,7 +118,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Ergebnis in ManaWG übernehmen',
-				'Legt die Miete in der [WG-Kasse](/wg-kasse) als Fixkosten an: Betrag eintragen, Rhythmus „Jeden Monat“, bei „Bezahlt von“ die Person, die an den Vermieter überweist. Unter „Aufteilung“ wählt ihr „Manuell“ und tragt für jede Person den Betrag aus dem Rechner ein. ManaWG zeigt an, ob die Anteile zusammen die Miete ergeben. Eine Aufteilung in Prozent gibt es nicht, ihr tragt Eurobeträge ein. Danach bucht die App die Miete jeden Monat automatisch als Ausgabe.',
+				'Legt die Miete in der [WG-Kasse](/wg-kasse) als Fixkosten an: Betrag eintragen, Rhythmus „Jeden Monat“, bei „Bezahlt von“ die Person, die an den Vermieter überweist. Unter „Aufteilung“ wählt ihr „Manuell“ und tragt für jede Person den Betrag aus dem Rechner ein. ManaWG zeigt an, ob die Anteile zusammen die Miete ergeben. Eine Aufteilung in Prozent gibt es nicht, ihr tragt Beträge ein. Danach bucht die App die Miete jeden Monat automatisch als Ausgabe.',
 			],
 		],
 		tables: [
@@ -630,7 +630,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'splitwise-splid-wechseln': {
 		link: 'Von Splitwise, Splid, Tricount oder Settle Up wechseln',
-		updated: '2026-12-11',
+		updated: '2026-12-28',
 		published: '2026-10-21',
 		title: 'Von Splitwise, Splid, Tricount oder Settle Up wechseln | ManaWG',
 		description:
@@ -641,7 +641,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 		sections: [
 			[
 				'Was ihr vorher braucht',
-				'1. Eine CSV-Datei mit den Ausgaben aus Splitwise, Splid, Tricount oder Settle Up. Den Export bieten Splitwise, Splid und Settle Up an. Die Menüs ändern sich, schaut deshalb dort nach. Tricount hat den Export mit Version 8 (2024) entfernt: Nur eine Datei, die ihr mit einer früheren Version exportiert habt, lässt sich noch importieren (Excel-Export vorher als CSV speichern). Ohne so eine Datei lest ihr ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein.\n2. Eine WG in ManaWG, in der alle Mitbewohner schon Mitglied sind. Die Namen aus der Datei ordnet ihr später den Mitgliedern zu.\n3. Wer die Historie anderer Mitglieder importiert, braucht Admin-Rechte in der WG.\n4. Nur Euro-Beträge: Der Import übernimmt nur Zeilen in Euro und rechnet nichts um.',
+				'1. Eine CSV-Datei mit den Ausgaben aus Splitwise, Splid, Tricount oder Settle Up. Den Export bieten Splitwise, Splid und Settle Up an. Die Menüs ändern sich, schaut deshalb dort nach. Tricount hat den Export mit Version 8 (2024) entfernt: Nur eine Datei, die ihr mit einer früheren Version exportiert habt, lässt sich noch importieren (Excel-Export vorher als CSV speichern). Ohne so eine Datei lest ihr ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein.\n2. Eine WG in ManaWG, in der alle Mitbewohner schon Mitglied sind. Die Namen aus der Datei ordnet ihr später den Mitgliedern zu.\n3. Wer die Historie anderer Mitglieder importiert, braucht Admin-Rechte in der WG.\n4. Währungen: Jede Zeile behält die Währung aus der Datei, Zeilen ohne Angabe zählen in der Währung eurer WG. Umgerechnet wird nichts.',
 			],
 			[
 				'Der Import in vier Schritten',
@@ -653,11 +653,11 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Was nicht übernommen wird',
-				'Zeilen in anderen Währungen lehnt ManaWG einzeln ab, ebenso Zeilen mit ungültigem Datum, ungültigem Betrag oder ohne Beteiligte. Aus Tricount und Settle Up werden zudem Einnahmen nicht übernommen, sie stehen als nicht importiert in der Liste und werden von Hand eingetragen. Überweisungen zwischen Personen markiert der Import wie Zahlungen aus Splitwise als Rückzahlungen. Der Rest wird übernommen, die abgelehnten Einträge listet das Ergebnis mit Grund auf. Wer Ausgaben in Fremdwährung hatte, legt diese bei Bedarf von Hand in Euro neu an.',
+				'Zeilen mit unbekannter Währung lehnt ManaWG einzeln ab, ebenso Zeilen mit ungültigem Datum, ungültigem Betrag oder ohne Beteiligte. Aus Tricount und Settle Up werden zudem Einnahmen nicht übernommen, sie stehen als nicht importiert in der Liste und werden von Hand eingetragen. Überweisungen zwischen Personen markiert der Import wie Zahlungen aus Splitwise als Rückzahlungen. Der Rest wird übernommen, die abgelehnten Einträge listet das Ergebnis mit Grund auf.',
 			],
 			[
 				'Nur Screenshots statt Datei?',
-				'Liegt keine CSV-Datei vor, wählt ihr als Quelle Screenshot. ManaWG liest ein Foto oder Bildschirmfoto einer Ausgabenliste per Texterkennung im Browser und zeigt das Ergebnis zum Korrigieren. Erkannt werden nur Eurobeträge, und das Lesen kann bis zu 30 Sekunden dauern. Die Texterkennung versteht deutschen und englischen Text, dazu die Sprache der Oberfläche. Eine CSV-Datei ist genauer und der bessere Weg, wenn es sie gibt. Die Splitwise- und Splid-Importe lesen auch Dateien mit spanischen Spaltenüberschriften.',
+				'Liegt keine CSV-Datei vor, wählt ihr als Quelle Screenshot. ManaWG liest ein Foto oder Bildschirmfoto einer Ausgabenliste per Texterkennung im Browser und zeigt das Ergebnis zum Korrigieren. Beträge liest die App in der Währung eurer WG, und das Lesen kann bis zu 30 Sekunden dauern. Die Texterkennung versteht deutschen und englischen Text, dazu die Sprache der Oberfläche. Eine CSV-Datei ist genauer und der bessere Weg, wenn es sie gibt. Die Splitwise- und Splid-Importe lesen auch Dateien mit spanischen Spaltenüberschriften.',
 			],
 			[
 				'Import rückgängig machen',
@@ -671,7 +671,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 		faq: [
 			[
 				'Kann ich Splitwise-Ausgaben in ManaWG importieren?',
-				'Ja, falls sie als CSV-Datei vorliegen. Ihr wählt im Import die Quelle Splitwise CSV, prüft die Vorschau und bestätigt. Übernommen werden nur Euro-Zeilen.',
+				'Ja, falls sie als CSV-Datei vorliegen. Ihr wählt im Import die Quelle Splitwise CSV, prüft die Vorschau und bestätigt. Jede Zeile behält die Währung aus der Datei.',
 			],
 			[
 				'Kann ich Splid-Ausgaben in ManaWG importieren?',
@@ -679,11 +679,11 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Kann ich Tricount-Ausgaben in ManaWG importieren?',
-				'Nur mit einer alten Datei. Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV-Datei und wählt die Quelle Tricount CSV, dann geht es weiter wie bei Splitwise. Sonst lest ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein. Übernommen werden nur Euro-Zeilen, Einnahmen und andere Währungen stehen als nicht importiert in der Liste.',
+				'Nur mit einer alten Datei. Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV-Datei und wählt die Quelle Tricount CSV, dann geht es weiter wie bei Splitwise. Sonst lest ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein. Jede Zeile behält ihre Währung, Einnahmen stehen als nicht importiert in der Liste.',
 			],
 			[
 				'Kann ich Settle-Up-Ausgaben in ManaWG importieren?',
-				'Ja, über die Quelle Settle Up CSV. Der Ablauf ist derselbe wie bei Splitwise. Übernommen werden nur Euro-Zeilen, Einnahmen und andere Währungen stehen als nicht importiert in der Liste.',
+				'Ja, über die Quelle Settle Up CSV. Der Ablauf ist derselbe wie bei Splitwise. Jede Zeile behält ihre Währung, Einnahmen stehen als nicht importiert in der Liste.',
 			],
 			[
 				'Kann ich einen Import rückgängig machen?',
@@ -691,7 +691,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Was passiert mit Ausgaben in anderen Währungen?',
-				'Der Import übernimmt nur Euro und rechnet nichts um. Zeilen in anderen Währungen werden einzeln abgelehnt und im Ergebnis aufgelistet, der Rest wird übernommen.',
+				'Sie behalten ihre Währung, umgerechnet wird nichts, und die Salden laufen je Währung getrennt. Zeilen mit unbekannter Währung werden einzeln abgelehnt und im Ergebnis aufgelistet, der Rest wird übernommen.',
 			],
 			[
 				'Gibt es einen Import aus Flatastic oder OurHome?',
@@ -701,7 +701,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 	},
 	'splitwise-kostenlos': {
 		link: 'Splitwise kostenlos',
-		updated: '2026-12-22',
+		updated: '2026-12-28',
 		published: '2026-10-27',
 		title: 'Splitwise kostenlos: Tageslimit und Pro | ManaWG',
 		description:
@@ -724,7 +724,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Was ihr tun könnt',
-				'Wartet bis zum nächsten Tag, wechselt zu Pro oder nutzt eine andere App.\nManaWG ist eine kostenlose WG-App ohne Bezahlstufe und kennt kein Tages- oder Monatslimit für Ausgaben. Beträge tragt ihr in Euro ein, die App ist in neun Sprachen verfügbar und fasst bis zu 20 aktive Mitglieder.\nAlte Ausgaben aus Splitwise übernehmt ihr per CSV-Import mit Vorschau, siehe [Umstieg](/splitwise-splid-wechseln). Einen Vergleich findet ihr unter [Splitwise-Alternative](/splitwise-alternative). Wer eine quelloffene Alternative zum Selbsthosten sucht, findet mehrere unter [Open-Source-Splitwise-Alternativen](/open-source-splitwise-alternativen).',
+				'Wartet bis zum nächsten Tag, wechselt zu Pro oder nutzt eine andere App.\nManaWG ist eine kostenlose WG-App ohne Bezahlstufe und kennt kein Tages- oder Monatslimit für Ausgaben. Jede WG wählt eine von rund 150 Währungen, die App ist in neun Sprachen verfügbar und fasst bis zu 20 aktive Mitglieder.\nAlte Ausgaben aus Splitwise übernehmt ihr per CSV-Import mit Vorschau, siehe [Umstieg](/splitwise-splid-wechseln). Einen Vergleich findet ihr unter [Splitwise-Alternative](/splitwise-alternative). Wer eine quelloffene Alternative zum Selbsthosten sucht, findet mehrere unter [Open-Source-Splitwise-Alternativen](/open-source-splitwise-alternativen).',
 			],
 		],
 		tables: [
@@ -759,7 +759,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Kann ich meine Splitwise-Daten mitnehmen?',
-				'Liegen eure Ausgaben als CSV-Datei vor, importiert ManaWG sie mit Vorschau. Übernommen werden Beträge in Euro.',
+				'Liegen eure Ausgaben als CSV-Datei vor, importiert ManaWG sie mit Vorschau. Die Beträge behalten ihre Währung.',
 			],
 		],
 		sources: [

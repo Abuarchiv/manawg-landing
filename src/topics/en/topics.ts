@@ -22,7 +22,7 @@ const MANAWG_CELLS = [
 	'with supplies',
 	'with calendar subscription',
 	'chat and noticeboard',
-	'euros in the app, no conversion',
+	'one per flat, no conversion',
 	'free, no ads',
 ];
 
@@ -47,7 +47,7 @@ function comparisonTable(
 export const TOPICS_EN_CORE: Record<string, Topic> = {
 	'flat-share-app': {
 		link: 'Flat-share app',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'Free flatmate app: split bills, rota, shopping | ManaWG',
 		description:
@@ -110,7 +110,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 					[
 						'Expenses',
 						'split equally, by shares or with custom amounts, book fixed costs automatically, suggested transfers, monthly statement as PDF',
-						'amounts in euros, you transfer the money yourselves',
+						'one currency per flat, you transfer the money yourselves',
 					],
 					[
 						'Cleaning rota',
@@ -153,7 +153,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is ManaWG in the App Store, and is it available in English?',
-				'It is available in English, but not in the App Store. You open app.manawg.com in the browser and add it to your home screen. For Android there is also an [app to download](/android). The interface is in nine languages, and you enter amounts in euros in the app.',
+				'It is available in English, but not in the App Store. You open app.manawg.com in the browser and add it to your home screen. For Android there is also an [app to download](/android). The interface is in nine languages, and each flat chooses one of about 150 currencies.',
 			],
 			[
 				'How many people fit in one flat?',
@@ -161,7 +161,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Can I switch from Splitwise, Splid, Tricount or Settle Up?',
-				'Yes, with a CSV import from Splitwise, Splid, Tricount or Settle Up that has a preview and an undo. Tricount removed its export in 2024, so for Tricount only an older file works. Rows in euros are imported, and rows in other currencies are rejected one by one without stopping the whole import.',
+				'Yes, with a CSV import from Splitwise, Splid, Tricount or Settle Up that has a preview and an undo. Tricount removed its export in 2024, so for Tricount only an older file works. Each row keeps the currency named in the file. Rows with an unknown currency are rejected one by one without stopping the whole import.',
 			],
 			[
 				'Does ManaWG work without internet?',
@@ -173,7 +173,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is ManaWG an app for roommates to split bills and chores?',
-				'Yes. Whether you say flatmates, roommates or housemates, ManaWG shows who owes whom and whose turn it is. Expenses are split in euros with suggested settle-up transfers, and the cleaning rota hands each task to whoever has the lowest workload.',
+				'Yes. Whether you say flatmates, roommates or housemates, ManaWG shows who owes whom and whose turn it is. Expenses are split with suggested settle-up transfers, and the cleaning rota hands each task to whoever has the lowest workload.',
 			],
 			[
 				'Is ManaWG an app for finding a room?',
@@ -262,7 +262,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'shared-expenses': {
 		link: 'Shared expenses',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'Split bills with roommates and flatmates: free app | ManaWG',
 		description:
@@ -309,11 +309,11 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Moving over from Splitwise, Splid, Tricount or Settle Up',
-				'If your previous accounts exist as a CSV file, you bring them into your flat with the import, and the steps are in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). If the daily expense limit of the free Splitwise version is what drives you away, [Splitwise’s free limit](/splitwise-free-limit) sets out what Splitwise’s help page says. You see a preview first, an import history shows earlier runs, and an import can be undone. Only euro amounts are imported, and ManaWG rejects other currencies row by row. A photo or screenshot of an expense list can also be read in and corrected before saving. If you come from Tricount, the differences are on [Tricount alternative](/tricount-alternative).',
+				'If your previous accounts exist as a CSV file, you bring them into your flat with the import, and the steps are in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). If the daily expense limit of the free Splitwise version is what drives you away, [Splitwise’s free limit](/splitwise-free-limit) sets out what Splitwise’s help page says. You see a preview first, an import history shows earlier runs, and an import can be undone. Each row keeps the currency named in the file, and nothing is converted. Rows with an unknown currency are rejected one by one. A photo or screenshot of an expense list can also be read in and corrected before saving. If you come from Tricount, the differences are on [Tricount alternative](/tricount-alternative).',
 			],
 			[
 				'What ManaWG is not',
-				'ManaWG is meant for flats with up to 20 active members, is available in nine languages and takes amounts in euros. It is installed as a PWA through the browser or as an [Android app](/android), not through an app store. You sign in with Google or email. The app is free and has no ads. What the app offers beyond expenses is on [Flat-share app](/flat-share-app).',
+				'ManaWG is meant for flats with up to 20 active members, is available in nine languages and keeps one currency per flat. It is installed as a PWA through the browser or as an [Android app](/android), not through an app store. You sign in with Google or email. The app is free and has no ads. What the app offers beyond expenses is on [Flat-share app](/flat-share-app).',
 			],
 		],
 		faq: [
@@ -335,7 +335,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Can I bring over data from Splitwise?',
-				'If it exists as a CSV file, yes: through the CSV import from Splitwise, Splid, Tricount or Settle Up, with a preview and an undo. For Tricount this works only with exports from before version 8. Only amounts in euros are imported, and rows in other currencies are rejected one by one.',
+				'If it exists as a CSV file, yes: through the CSV import from Splitwise, Splid, Tricount or Settle Up, with a preview and an undo. For Tricount this works only with exports from before version 8. Each row keeps the currency named in the file, and nothing is converted. Rows with an unknown currency are rejected one by one.',
 			],
 			[
 				'How many people fit in one flat?',
@@ -345,7 +345,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'shopping-list': {
 		link: 'Shopping list',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'Shared shopping list app for your flat | ManaWG',
 		description:
@@ -372,7 +372,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Splitting to the cent',
-				'ManaWG stores amounts in whole cents. With an equal split the shares add up to exactly the amount, and no share differs from another by more than one cent. With custom amounts, each person pays only the amount you enter for them. The balances then show who owes whom. You enter the amounts in euros, and there are no exchange rates. Whether you pay from a shared pot or settle up afterwards is covered in [Household kitty](/household-kitty).',
+				'ManaWG stores amounts in whole cents. With an equal split the shares add up to exactly the amount, and no share differs from another by more than one cent. With custom amounts, each person pays only the amount you enter for them. The balances then show who owes whom. Each flat has one currency, chosen when it is created or later in the settings by the admin. There are no exchange rates. Whether you pay from a shared pot or settle up afterwards is covered in [Household kitty](/household-kitty).',
 			],
 			[
 				'Without a connection',
@@ -404,7 +404,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'best-flat-share-app': {
 		link: 'Best flat-share app',
-		updated: '2026-12-22',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'Best roommate app 2026: Splitwise, Flatastic & more | ManaWG',
 		description:
@@ -498,7 +498,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'6. Privacy and language',
-				'Where is the data stored, are there ads and tracking, and is the app in your language? With ManaWG the database is hosted in the EU (Frankfurt am Main), there are no ads, and the app is available in nine languages. The code is open source under Apache-2.0, and you can host it yourself, see [Open-source flat-share app](/open-source-flat-share-app). Other open-source apps you can self-host are compared in [Open-source Splitwise alternatives](/open-source-splitwise-alternatives). In the app you enter amounts in euros only. Swiss francs, US dollars and pounds can only be booked through the API, and there is no conversion. If you split costs in many currencies internationally, an app with currency conversion is the better choice.',
+				'Where is the data stored, are there ads and tracking, and is the app in your language? With ManaWG the database is hosted in the EU (Frankfurt am Main), there are no ads, and the app is available in nine languages. The code is open source under Apache-2.0, and you can host it yourself, see [Open-source flat-share app](/open-source-flat-share-app). Other open-source apps you can self-host are compared in [Open-source Splitwise alternatives](/open-source-splitwise-alternatives). Each flat chooses one of about 150 currencies, and there is no conversion. If you split costs in many currencies internationally, an app with currency conversion is the better choice.',
 			],
 			[
 				'7. How easy is switching?',
@@ -506,7 +506,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Which app suits which flat?',
-				'You mostly share money, also on trips and in several currencies: Splid lists over 150 currencies, Tricount multiple currencies and Splitwise conversion in its Pro plan, each per the provider. In ManaWG you enter amounts in euros, and there is no conversion.\nYou want money, cleaning rota, shopping, calendar and noticeboard in one app with no subscription and no app store, in nine languages: ManaWG has these.\nYou want points or rewards for cleaning: ManaWG does not offer that, as the cleaning rota distributes by workload.\nYou have old expenses from Splitwise, Splid, Tricount or Settle Up as a CSV file: ManaWG imports them with a preview, and the steps are in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).\nThere are more than 20 of you: a flat in ManaWG holds at most 20 active members.',
+				'You mostly share money, also on trips and in several currencies: Splid lists over 150 currencies, Tricount multiple currencies and Splitwise conversion in its Pro plan, each per the provider. In ManaWG each flat has one currency, and there is no conversion.\nYou want money, cleaning rota, shopping, calendar and noticeboard in one app with no subscription and no app store, in nine languages: ManaWG has these.\nYou want points or rewards for cleaning: ManaWG does not offer that, as the cleaning rota distributes by workload.\nYou have old expenses from Splitwise, Splid, Tricount or Settle Up as a CSV file: ManaWG imports them with a preview, and the steps are in [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).\nThere are more than 20 of you: a flat in ManaWG holds at most 20 active members.',
 			],
 		],
 		faq: [
@@ -516,11 +516,11 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is there a flat-share app with a cleaning rota and expenses in one?',
-				'Yes. ManaWG combines expense splitting, cleaning rota, shopping list, calendar, noticeboard and chat in one app, in nine languages, in euros and for up to 20 members per flat.',
+				'Yes. ManaWG combines expense splitting, cleaning rota, shopping list, calendar, noticeboard and chat in one app, in nine languages, with one currency per flat and for up to 20 members.',
 			],
 			[
 				'Which app suits trips with several currencies?',
-				'An expense app with exchange rates suits that better. In ManaWG you enter amounts in euros only, and there is no conversion. The app is meant for everyday flat life.',
+				'An expense app with exchange rates suits that better. In ManaWG each flat has one currency, and there is no conversion. The app is meant for everyday flat life.',
 			],
 			[
 				'Where is ManaWG’s data stored?',
@@ -532,13 +532,13 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Flatastic or Splitwise: which suits a flat better?',
-				'It depends on what you need. Splitwise is built around shared expenses. Flatastic combines cleaning rota, shopping list, finances and a pinboard per the provider, and offers a paid Premium. If you want money and household in a free web app with no ads, in nine languages, you will find that in the [ManaWG flat-share app](/flat-share-app), which takes amounts in euros only and holds at most 20 members per flat.',
+				'It depends on what you need. Splitwise is built around shared expenses. Flatastic combines cleaning rota, shopping list, finances and a pinboard per the provider, and offers a paid Premium. If you want money and household in a free web app with no ads, in nine languages, you will find that in the [ManaWG flat-share app](/flat-share-app), which converts no currencies and holds at most 20 members per flat.',
 			],
 		],
 	},
 	'splitwise-alternative': {
 		link: 'Splitwise alternative',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'Free Splitwise alternative: no ads, open source | ManaWG',
 		description:
@@ -576,15 +576,15 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Reading expense lists from a photo',
-				'In the import you choose the source Screenshot. ManaWG reads a photo or screenshot of an expense list with text recognition in the browser and shows a preview you can correct. Only euro amounts are recognised, and reading can take up to 30 seconds. From a photo of a single receipt the expense form can read amount, shop and date, which you apply with one tap.',
+				'In the import you choose the source Screenshot. ManaWG reads a photo or screenshot of an expense list with text recognition in the browser and shows a preview you can correct. Amounts are recognised in the currency of your flat, and reading can take up to 30 seconds. From a photo of a single receipt the expense form can read amount, shop and date, which you apply with one tap.',
 			],
 			[
 				'CSV import, if your data exists as a file',
 				'If your Splitwise expenses exist as a CSV file, you open your flat’s import and choose the source. Before anything is saved you see a preview of all recognised rows. Afterwards the import appears in the history and can be undone if something is wrong. The steps are in the guide [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid). Only flat admins may import other members’ history.',
 			],
 			[
-				'Euros, no conversion',
-				'In the app you enter amounts in euros only, and nothing is converted; there are no exchange rates. Through the API you can also book Swiss francs, US dollars and pounds, and the balances then run separately per currency. The import rejects rows in other currencies one by one and takes the rest. For trips with several currencies an app with currency conversion is the better choice, and for everyday flat life in euros ManaWG is enough. Amounts are stored in cents, and shares add up with no rounding remainder.',
+				'One per flat, no conversion',
+				'Each flat has one of about 150 currencies, chosen when it is created or in the settings by the admin. Nothing is converted; there are no exchange rates. Amounts already entered keep their currency, and in an import each row keeps the currency named in the file. For trips with several currencies an app with currency conversion is the better choice, and for everyday flat life in one currency ManaWG is enough. Amounts are stored in the smallest unit of the currency, and shares add up with no rounding remainder.',
 			],
 			[
 				'Other features',
@@ -594,19 +594,19 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 		faq: [
 			[
 				'Is ManaWG really free?',
-				'Yes. There is no paid tier and no ads. Every feature is open to every flat, including import, fixed costs and the monthly statement. The main limit is 20 active members per flat, along with entering amounts in euros only, without conversion, and size limits on images.',
+				'Yes. There is no paid tier and no ads. Every feature is open to every flat, including import, fixed costs and the monthly statement. The main limit is 20 active members per flat, along with one currency per flat without conversion, and size limits on images.',
 			],
 			[
 				'Can I take my Splitwise data with me?',
-				'If it exists as a CSV file, yes, through the CSV import. You see a preview first, and the import can be undone from the history. Only euro rows are imported.',
+				'If it exists as a CSV file, yes, through the CSV import. You see a preview first, and the import can be undone from the history. Each row keeps the currency named in the file.',
 			],
 			[
 				'Does ManaWG read receipts from a photo?',
-				'Yes, amount, shop and date, but not the individual items. The expense form reads them from a photo of a receipt and you apply them with one tap. The import also reads photos or screenshots of expense lists and recognises euro amounts.',
+				'Yes, amount, shop and date, but not the individual items. The expense form reads them from a photo of a receipt and you apply them with one tap. The import also reads photos or screenshots of expense lists and recognises amounts in the currency of your flat.',
 			],
 			[
 				'Does ManaWG work with foreign currencies?',
-				'Only in part. In the app you enter amounts in euros only. Through the API you can also book Swiss francs, US dollars and pounds, and the balances then run separately per currency. ManaWG converts nothing, and there are no exchange rates. If you split costs in several currencies on trips, an app with currency conversion suits you better.',
+				'Yes, with one currency per flat. You choose it when you create the flat, or later in the settings as admin, from about 150 currencies. ManaWG converts nothing, there are no exchange rates, and amounts already entered keep their currency. If you split costs in several currencies on trips, an app with currency conversion suits you better.',
 			],
 			[
 				'Is there an app in the App Store?',
@@ -616,7 +616,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'splid-alternative': {
 		link: 'Splid alternative',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'Splid alternative with a cleaning rota and list | ManaWG',
 		description:
@@ -650,7 +650,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Moving over with a CSV import',
-				'If your Splid expenses exist as a CSV file, you upload them under Import in your flat. You see a preview before anything is saved, and you can undo the import from the history. Only euro rows are imported, and ManaWG rejects other currencies one by one. Only flat admins may import other people’s history. If you only have screenshots, you read in a photo of an expense list and correct it before saving. The guide [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid) walks through every step.',
+				'If your Splid expenses exist as a CSV file, you upload them under Import in your flat. You see a preview before anything is saved, and you can undo the import from the history. Each row keeps the currency named in the file, and nothing is converted. Rows with an unknown currency are rejected one by one. Only flat admins may import other people’s history. If you only have screenshots, you read in a photo of an expense list and correct it before saving. The guide [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid) walks through every step.',
 			],
 			[
 				'Splitting and settling up',
@@ -658,7 +658,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'The limits of ManaWG',
-				'A flat holds at most 20 active members. The app is available in nine languages and takes amounts in euros. There is no app in the App Store: you use ManaWG in the browser at app.manawg.com and add it to your phone’s home screen. Calendar subscription and push notifications work that way too, with nothing to install from a store. For Android there is also an [app to download](/android). Still choosing between apps? Here are [all flat-share apps compared](/best-flat-share-app).',
+				'A flat holds at most 20 active members. The app is available in nine languages and keeps one currency per flat. There is no app in the App Store: you use ManaWG in the browser at app.manawg.com and add it to your phone’s home screen. Calendar subscription and push notifications work that way too, with nothing to install from a store. For Android there is also an [app to download](/android). Still choosing between apps? Here are [all flat-share apps compared](/best-flat-share-app).',
 			],
 		],
 		faq: [
@@ -676,7 +676,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Can I enter foreign currencies?',
-				'Only in part. In the app you enter amounts in euros only. Through the API you can also book Swiss francs, US dollars and pounds, and the balances then run separately per currency. ManaWG converts nothing, and there are no exchange rates. In an import, rows in other currencies are rejected one by one, and the rest of the import is unaffected.',
+				'Yes, as your flat’s currency: new entries are in the currency the flat has set. You choose it when you create the flat, or later in the settings as admin, from about 150 currencies. ManaWG converts nothing, there are no exchange rates, and amounts already entered keep their currency. In an import, each row keeps the currency named in the file.',
 			],
 			[
 				'Is ManaWG in the App Store?',
@@ -686,7 +686,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'flatastic-alternative': {
 		link: 'Flatastic alternative',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'Flatastic alternative with no ads or Premium | ManaWG',
 		description:
@@ -766,7 +766,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'What ManaWG cannot do',
-				'The interface is in nine languages, you enter amounts in euros, and a flat holds at most 20 active members. There is no app in a store: you install ManaWG as a web app on the home screen or as an [Android app](/android) from this website. You mark settlements as paid yourselves, and the app does not trigger a transfer. The calendar is available as a subscription for Apple and Google Calendar, but in one direction only. How ManaWG and the other apps compare on seven criteria is on [Best flat-share app](/best-flat-share-app).',
+				'The interface is in nine languages, each flat has one currency, and a flat holds at most 20 active members. There is no app in a store: you install ManaWG as a web app on the home screen or as an [Android app](/android) from this website. You mark settlements as paid yourselves, and the app does not trigger a transfer. The calendar is available as a subscription for Apple and Google Calendar, but in one direction only. How ManaWG and the other apps compare on seven criteria is on [Best flat-share app](/best-flat-share-app).',
 			],
 		],
 		faq: [
@@ -780,7 +780,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Can I bring my data over from Flatastic?',
-				'There is no direct Flatastic import. If your expenses from Splitwise, Splid, Tricount or Settle Up exist as a CSV file, you import them with a preview, an import history and an undo. Only euro amounts are imported, and other currencies are rejected.',
+				'There is no direct Flatastic import. If your expenses from Splitwise, Splid, Tricount or Settle Up exist as a CSV file, you import them with a preview, an import history and an undo. Each amount keeps the currency named in the file, and nothing is converted.',
 			],
 			[
 				'Is ManaWG in the App Store?',
@@ -802,7 +802,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'tricount-alternative': {
 		link: 'Tricount alternative',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'Tricount alternative for flats and fixed groups | ManaWG',
 		description:
@@ -832,7 +832,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'When to stay with Tricount',
-				'For trips with a foreign currency Tricount is the better choice, because ManaWG converts nothing and takes amounts in euros only in the app. The same goes if you split costs for a group of more than 20 people. And if you are only sharing a single trip, you need neither fixed costs nor a cleaning rota. Which other app might fit is covered in [all flat-share apps compared](/best-flat-share-app).',
+				'For trips with a foreign currency Tricount is the better choice, because ManaWG converts nothing and keeps one currency per flat. The same goes if you split costs for a group of more than 20 people. And if you are only sharing a single trip, you need neither fixed costs nor a cleaning rota. Which other app might fit is covered in [all flat-share apps compared](/best-flat-share-app).',
 			],
 			[
 				'When ManaWG fits better',
@@ -840,21 +840,21 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Limits',
-				'Amounts in euros only and no conversion, and the import rejects rows in other currencies one by one.\nManaWG runs in the browser and can be added to the home screen. There is no app in a store; you download the [Android app](/android) from this website.\nA flat holds at most 20 active members.\nNo bank connection: you make the transfers yourselves and then mark amounts as paid.\nIncome from a Tricount or Settle Up file is not imported: it is listed as not imported, and you enter it by hand.',
+				'One currency per flat and no conversion.\nManaWG runs in the browser and can be added to the home screen. There is no app in a store; you download the [Android app](/android) from this website.\nA flat holds at most 20 active members.\nNo bank connection: you make the transfers yourselves and then mark amounts as paid.\nIncome from a Tricount or Settle Up file is not imported: it is listed as not imported, and you enter it by hand.',
 			],
 			[
 				'Switching from Tricount',
-				'It is best to settle open amounts in Tricount and start in ManaWG with a clean slate. Tricount removed its export in version 8 (2024). If you still have an Excel export from an earlier version, save it as a CSV file, choose the source Tricount CSV in the import and check the preview. Money transfers between people are marked as repayments, while income and rows in currencies other than euros are listed as not imported. Without such a file, you can read in a screenshot of the expense list instead. Alternatively, for each person who is still owed money, enter one expense with that person as the payer and split it by hand across those who owe. How an import works is explained in the guide [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).',
+				'It is best to settle open amounts in Tricount and start in ManaWG with a clean slate. Tricount removed its export in version 8 (2024). If you still have an Excel export from an earlier version, save it as a CSV file, choose the source Tricount CSV in the import and check the preview. Money transfers between people are marked as repayments, while income and rows with an unknown currency are listed as not imported. Without such a file, you can read in a screenshot of the expense list instead. Alternatively, for each person who is still owed money, enter one expense with that person as the payer and split it by hand across those who owe. How an import works is explained in the guide [Switch from Splitwise, Splid, Tricount or Settle Up](/switch-from-splitwise-or-splid).',
 			],
 		],
 		faq: [
 			[
 				'Can I import data from Tricount into ManaWG?',
-				'Only with an old file: Tricount removed its export in version 8 (2024). If you still have an Excel export from an earlier version, save it as CSV and choose the source Tricount CSV in the import. Otherwise read in a screenshot of the expense list, which you can correct before saving, or enter the balances by hand. You see a preview first, and the import can be undone. Only euro rows are imported. Money transfers between people are marked as repayments, while income and rows in other currencies are not imported.',
+				'Only with an old file: Tricount removed its export in version 8 (2024). If you still have an Excel export from an earlier version, save it as CSV and choose the source Tricount CSV in the import. Otherwise read in a screenshot of the expense list, which you can correct before saving, or enter the balances by hand. You see a preview first, and the import can be undone. Each row keeps the currency named in the file. Money transfers between people are marked as repayments, while income and rows with an unknown currency are not imported.',
 			],
 			[
 				'Can ManaWG handle foreign currencies?',
-				'Only in part. In the app you enter amounts in euros only. Through the API you can also book Swiss francs, US dollars and pounds, and the balances then run separately per currency. ManaWG converts nothing, and there are no exchange rates. For trips with several currencies Tricount suits you better.',
+				'Yes, with one currency per flat. You choose it when you create the flat, or later in the settings as admin, from about 150 currencies. ManaWG converts nothing, there are no exchange rates, and amounts already entered keep their currency. For trips with several currencies Tricount suits you better.',
 			],
 			[
 				'What does ManaWG cost?',
@@ -872,7 +872,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'ourhome-alternative': {
 		link: 'OurHome alternative',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'OurHome no longer available? A free alternative | ManaWG',
 		description:
@@ -928,7 +928,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Is ManaWG available in English?',
-				'Yes. The app is available in nine languages, English among them, follows the language of your device and can be switched in the app. You enter amounts in euros; other currencies can only be booked through the API.',
+				'Yes. The app is available in nine languages, English among them, follows the language of your device and can be switched in the app. You choose the currency per flat, when you create it or in the settings.',
 			],
 			[
 				'How many people fit in one flat?',
@@ -938,7 +938,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	faq: {
 		link: 'Frequently asked questions',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'ManaWG FAQ: cost, sign-up, data location | ManaWG',
 		description:
@@ -994,7 +994,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Does ManaWG work with other currencies?',
-				'Only in part. In the app you enter amounts in euros only. Through the API you can also book Swiss francs, US dollars and pounds, and the balances then run separately per currency. ManaWG converts nothing, and there are no exchange rates. If you split costs in several currencies on trips, an app with currency conversion suits you better. What matters when choosing an app is covered on [Best flat-share app](/best-flat-share-app).',
+				'Yes, with one currency per flat. You choose it when you create the flat, or later in the settings as admin, from about 150 currencies. ManaWG converts nothing, there are no exchange rates, and amounts already entered keep their currency. If you split costs in several currencies on trips, an app with currency conversion suits you better. What matters when choosing an app is covered on [Best flat-share app](/best-flat-share-app).',
 			],
 			[
 				'Does ManaWG transfer money automatically?',
@@ -1040,7 +1040,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 	},
 	'about-manawg': {
 		link: 'About ManaWG',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-29',
 		title: 'What is ManaWG? The free flat-share app | ManaWG',
 		description:
@@ -1060,7 +1060,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Facts at a glance',
-				'Price: free, no ads, no paid tier. Languages: English, German, Spanish, French, Italian, Dutch, Polish, Portuguese and Turkish. Currency: euros in the app, with no conversion (Swiss francs, US dollars and pounds through the API only). Platform: web app (PWA), installable on iPhone, Android and desktop, plus an [Android app](/android) to download, no app store. Sign-in: Google or email code, password optional. Size: up to 20 active members per flat. Data: database in the EU (Frankfurt am Main). Joining: by invite link or email invitation. Licence: Apache-2.0, source code on GitHub, self-hostable with Docker; see [Open-source flat-share app](/open-source-flat-share-app).',
+				'Price: free, no ads, no paid tier. Languages: English, German, Spanish, French, Italian, Dutch, Polish, Portuguese and Turkish. Currency: one per flat out of about 150, with no conversion. Platform: web app (PWA), installable on iPhone, Android and desktop, plus an [Android app](/android) to download, no app store. Sign-in: Google or email code, password optional. Size: up to 20 active members per flat. Data: database in the EU (Frankfurt am Main). Joining: by invite link or email invitation. Licence: Apache-2.0, source code on GitHub, self-hostable with Docker; see [Open-source flat-share app](/open-source-flat-share-app).',
 			],
 			[
 				'Features',
