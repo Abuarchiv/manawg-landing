@@ -355,12 +355,14 @@ export default function PrivacyPage() {
 					</li>
 					<li>
 						<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO (deine Einwilligung über
-						die Abfrage des Browsers). Du kannst sie jederzeit in ManaWG, im Browser oder in den
-						Einstellungen des Handys widerrufen.
+						die Abfrage des Browsers oder des Handys). Du kannst sie jederzeit in ManaWG, im Browser
+						oder in den Einstellungen des Handys widerrufen.
 					</li>
 					<li>
 						<strong>Verarbeitete Daten:</strong> Die vom Browser erzeugte Push-Adresse, deren
 						Schlüssel, die Browserkennung (User-Agent) des Geräts und der Text der Benachrichtigung.
+						In der Android-App tritt an die Stelle von Adresse und Schlüsseln eine Gerätekennung,
+						die Google für die App vergibt.
 					</li>
 					<li>
 						<strong>Speicherdauer:</strong> Bis du Benachrichtigungen ausschaltest, die WG verlässt
@@ -368,7 +370,8 @@ export default function PrivacyPage() {
 					</li>
 					<li>
 						<strong>Empfänger:</strong> Der Push-Dienst des Browser- oder Betriebssystemherstellers
-						(z. B. Google, Apple oder Mozilla) stellt die Nachricht an dein Gerät zu.
+						(z. B. Google, Apple oder Mozilla) stellt die Nachricht an dein Gerät zu. Bei der
+						Android-App ist das Firebase Cloud Messaging von Google.
 					</li>
 					<li>
 						<strong>Drittlandübermittlung:</strong> Möglich, da diese Push-Dienste Server in den USA

@@ -30,7 +30,7 @@ export const ANDROID_EN: Record<string, Topic> = {
 			],
 			[
 				'What the app can do',
-				'In the app: creating or joining a flat, start page, shopping, cleaning rota, expenses, settling up and members.\nIn the browser: chat, noticeboard, calendar and supplies. The app opens them there.\nSigning in: with a code by email or with a password. The app has no Google button. If you usually sign in with Google, have the code sent to the same address.',
+				'In the app: creating or joining a flat, start page, shopping, cleaning rota, expenses, settling up and members.\nIn the browser: chat, noticeboard, calendar and supplies. The app opens them there.\nNotifications: about chores, shopping, expenses and new people in the flat. The switch is under “Flat and account”.\nSigning in: with a code by email or with a password. The app has no Google button. If you usually sign in with Google, have the code sent to the same address.',
 			],
 		],
 		faq: [

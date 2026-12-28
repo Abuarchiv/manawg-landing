@@ -30,7 +30,7 @@ export const ANDROID_DE: Record<string, Topic> = {
 			],
 			[
 				'Was die App kann',
-				'In der App: WG erstellen oder beitreten, Startseite, Einkauf, Putzplan, Ausgaben, Ausgleich und Mitglieder.\nIm Browser: Chat, Pinnwand, Kalender und Vorräte. Die App öffnet sie dort.\nAnmeldung: mit einem Code per E-Mail oder mit Passwort. Einen Google-Knopf hat die App nicht. Wer sich sonst mit Google anmeldet, lässt sich den Code an dieselbe Adresse schicken.',
+				'In der App: WG erstellen oder beitreten, Startseite, Einkauf, Putzplan, Ausgaben, Ausgleich und Mitglieder.\nIm Browser: Chat, Pinnwand, Kalender und Vorräte. Die App öffnet sie dort.\nMitteilungen: zu Aufgaben, Einkauf, Ausgaben und neuen Leuten in der WG. Den Schalter findet ihr unter „WG und Konto“.\nAnmeldung: mit einem Code per E-Mail oder mit Passwort. Einen Google-Knopf hat die App nicht. Wer sich sonst mit Google anmeldet, lässt sich den Code an dieselbe Adresse schicken.',
 			],
 		],
 		faq: [
