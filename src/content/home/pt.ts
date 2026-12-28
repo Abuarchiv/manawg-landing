@@ -16,6 +16,11 @@ export const pt: HomeCopy = {
 		create: 'Criar uma casa',
 		next: 'Ir para a secção seguinte',
 	},
+	android: {
+		link: 'Instalar a app para Android',
+		started: 'A transferência começou. Depois, abram o ficheiro e toquem em “Instalar”.',
+		help: 'Instruções',
+	},
 	film: {
 		banquet: {
 			title: 'Como funciona o ManaWG',
@@ -68,7 +73,6 @@ export const pt: HomeCopy = {
 				name: 'Android',
 				steps:
 					'App para descarregar neste site, sem Google Play. Para Android\u00a07 ou mais recente.',
-				link: 'Ver a app para Android',
 			},
 			{
 				name: 'Computador',

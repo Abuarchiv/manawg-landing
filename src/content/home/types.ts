@@ -19,6 +19,8 @@ export interface HomeCopy {
 		/** Name of the arrow that leads on to the first plate. */
 		next: string;
 	};
+	/** The app for Android: the link, what to do once its download has started, and the way to the whole guide. */
+	android: { link: string; started: string; help: string };
 	/** The large plates: a title and what stands beside it. */
 	film: {
 		banquet: { title: string; text: string };
@@ -30,12 +32,12 @@ export interface HomeCopy {
 	show: readonly { name: string; text: string }[];
 	/**
 	 * On the phone: the title, what it takes, the way onto a home screen on each kind of device in the words of its
-	 * own menus. Android has an app to download: `link` leads to its page.
+	 * own menus. The way named Android carries the link to the app (`android`).
 	 */
 	install: {
 		title: string;
 		lead: string;
-		ways: readonly { name: string; steps: string; link?: string }[];
+		ways: readonly { name: string; steps: string }[];
 	};
 	/** Question and answer pairs; also the source of the FAQPage schema. */
 	faq: readonly (readonly [question: string, answer: string])[];

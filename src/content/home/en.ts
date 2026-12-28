@@ -17,6 +17,11 @@ export const en: HomeCopy = {
 		create: 'Create a flat',
 		next: 'To the next section',
 	},
+	android: {
+		link: 'Install the Android app',
+		started: 'The download has started. Then open the file and tap “Install”.',
+		help: 'Guide',
+	},
 	film: {
 		banquet: {
 			title: 'How ManaWG works',
@@ -69,7 +74,6 @@ export const en: HomeCopy = {
 				name: 'Android',
 				steps:
 					'Download the app from this site, no Google Play needed. For Android\u00a07 or newer.',
-				link: 'Get the Android app',
 			},
 			{
 				name: 'Computer',

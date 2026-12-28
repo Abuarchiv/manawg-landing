@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
+import { AndroidLink } from '../AndroidLink';
 import { useDict } from '../dict';
 import f from '../film/Film.module.css';
 import { Art, scene } from '../film/parts';
-import { SitePage } from '../SitePage';
 import s from './Install.module.css';
 
 // On the phone: ManaWG is a web app, so the way onto a home screen leads through the browser's own menu; for Android
@@ -13,7 +13,7 @@ import s from './Install.module.css';
 const PLATE = 104;
 
 export function Install() {
-	const { install, links } = useDict();
+	const { install } = useDict();
 	return (
 		<div className={s.install}>
 			<dl className={s.ways}>
@@ -24,11 +24,7 @@ export function Install() {
 						</dt>
 						<dd className={s.steps} data-cue="rise" style={{ '--d': '0.08s' } as CSSProperties}>
 							{way.steps}
-							{way.link && (
-								<SitePage href={links.android} className={s.more}>
-									{way.link}
-								</SitePage>
-							)}
+							{way.name === 'Android' && <AndroidLink className={s.more} note={s.started} />}
 						</dd>
 					</div>
 				))}
