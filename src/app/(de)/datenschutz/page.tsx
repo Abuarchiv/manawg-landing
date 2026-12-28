@@ -15,7 +15,7 @@ export default function PrivacyPage() {
 			locale="de"
 			page="privacy"
 			title="Datenschutzerklärung"
-			intro={<p className="text-sm text-(--text) mb-8">Stand: 27. Dezember 2026</p>}
+			intro={<p className="text-sm text-(--text) mb-8">Stand: 28. Dezember 2026</p>}
 		>
 			{/* 1. Controller */}
 			<section>
@@ -535,9 +535,10 @@ export default function PrivacyPage() {
 				</p>
 				<p className="mt-3">
 					Die Android-App speichert auf dem Gerät die Anmeldung, die zuletzt geöffnete WG und welche
-					Mitglieder du ausgeblendet hast. Die App selbst enthält keine Produktanalyse und kein
-					Werkzeug für Absturzberichte. Öffnest du aus ihr eine Seite im Browser, gilt dort
-					Abschnitt <a href="#4f">4f</a>.
+					Mitglieder du ausgeblendet hast. Legst du nach dem Antippen einer Einladung erst ein Konto
+					an, merkt sie sich die Einladung dafür höchstens eine Stunde. Die App selbst enthält keine
+					Produktanalyse und kein Werkzeug für Absturzberichte. Öffnest du aus ihr eine Seite im
+					Browser, gilt dort Abschnitt <a href="#4f">4f</a>.
 				</p>
 			</section>
 

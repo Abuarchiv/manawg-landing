@@ -17,7 +17,7 @@ export default function PrivacyPage() {
 			page="privacy"
 			title="Privacy policy"
 			intro=<p className="text-sm text-(--text) mb-8">
-				Last updated: 27 December 2026. This is a convenience translation. Only the{' '}
+				Last updated: 28 December 2026. This is a convenience translation. Only the{' '}
 				<a href="/datenschutz" hrefLang="de" lang="de" className={TEXT_LINK}>
 					German version
 				</a>{' '}
@@ -520,9 +520,10 @@ export default function PrivacyPage() {
 				</p>
 				<p className="mt-3">
 					The Android app stores on the device your sign-in, the flat you opened last and which
-					members you have hidden. The app itself contains no product analytics and no crash
-					reporting tool. If you open a page in the browser from it, section <a href="#4f">4f</a>{' '}
-					applies there.
+					members you have hidden. If you tap an invitation and first create an account, it
+					remembers the invitation for that, for one hour at most. The app itself contains no
+					product analytics and no crash reporting tool. If you open a page in the browser from it,
+					section <a href="#4f">4f</a> applies there.
 				</p>
 			</section>
 
