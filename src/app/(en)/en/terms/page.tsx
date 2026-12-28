@@ -129,7 +129,8 @@ export default function TermsPage() {
 					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
-					. We review every report and remove unlawful content without undue delay.
+					. In the Android app you can also report entries and members directly. We review every
+					report and remove unlawful content without undue delay.
 				</p>
 			</section>
 
