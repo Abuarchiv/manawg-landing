@@ -36,10 +36,23 @@ export const en: HomeCopy = {
 		},
 		why: 'Android asks about every app that does not come from Google Play.',
 		scan: 'Scan the code with the camera of your Android phone.',
-		iphone: 'Here ManaWG runs in the browser at app.manawg.com. This puts it on your home screen:',
-		open: 'Open ManaWG',
 		more: 'More about the Android app',
 		close: 'Close',
+	},
+	iphone: {
+		system: 'For iPhone',
+		facts: 'Free, no App Store',
+		open: 'Open ManaWG',
+		steps: [
+			'Open ManaWG in Safari. Tap the menu in the address bar, then “Share”.',
+			'Tap “View More”.',
+			'Tap “Add to Home Screen”.',
+			'Tap “Add”. From then on ManaWG opens like any other app.',
+		],
+		ui: { share: 'Share', more: 'View More', home: 'Add to Home Screen', add: 'Add' },
+		older:
+			'On older versions of iOS, “Share” is in the bar at the bottom: the square with the arrow.',
+		scan: 'Scan the code with the camera of your iPhone.',
 	},
 	film: {
 		banquet: {
@@ -87,7 +100,7 @@ export const en: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari: page menu, “Share”, “View More”, “Add to Home Screen”.',
+				steps: 'Through Safari onto the home screen, no App Store needed.',
 			},
 			{
 				name: 'Android',

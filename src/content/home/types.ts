@@ -19,7 +19,7 @@ export interface HomeCopy {
 		/** Name of the arrow that leads on to the first plate. */
 		next: string;
 	};
-	/** The app for Android (components/android/): the badge, the window it opens and the guide in pictures. */
+	/** The app for Android (components/apps/): the badge, the window it opens and the guide in pictures. */
 	android: {
 		/** The two lines of the badge. */
 		system: string;
@@ -34,11 +34,20 @@ export interface HomeCopy {
 		why: string;
 		/** On a computer, beside the code to scan. */
 		scan: string;
-		/** On the iPhone there is no such app: what there is instead, before the steps of `install.ways`. */
-		iphone: string;
-		open: string;
 		more: string;
 		close: string;
+	};
+	/** The way onto the home screen of an iPhone, in the same form; `install` and `close` come from `android`. */
+	iphone: {
+		system: string;
+		facts: string;
+		open: string;
+		steps: Lines;
+		/** The words of iOS 27 in the pictures, from the tables of the system. */
+		ui: { share: string; more: string; home: string; add: string };
+		/** Where “Share” is on an older system. */
+		older: string;
+		scan: string;
 	};
 	/** The large plates: a title and what stands beside it. */
 	film: {
@@ -50,8 +59,8 @@ export interface HomeCopy {
 	/** The way down the column (show/): a name and a sentence for each of its six stations. */
 	show: readonly { name: string; text: string }[];
 	/**
-	 * On the phone: the title, what it takes, the way onto a home screen on each kind of device in the words of its
-	 * own menus. The way named Android carries the link to the app (`android`).
+	 * On the phone: the title, what it takes, the way onto each kind of device. The ways named iPhone and Android carry
+	 * the link to their window (`iphone`, `android`).
 	 */
 	install: {
 		title: string;

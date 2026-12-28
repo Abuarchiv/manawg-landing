@@ -262,12 +262,23 @@
 .lead span {
 	display: block;
 }
-/* The two ways in side by side: the browser and the app for Android. A narrow window sets one under the other. */
+/* The ways in side by side: the browser and the app on each kind of phone. Where the plates leave less room the two
+   badges of a computer stand under the button. */
 .ways {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 12px;
+}
+@media (hover: hover) and (max-width: 1600px) and (min-aspect-ratio: 4 / 5) {
+	.ways {
+		display: grid;
+		grid-template-columns: auto auto;
+	}
+	.ways > :first-child {
+		grid-column: 1 / -1;
+		justify-self: center;
+	}
 }
 /* As the page opens the title gains its ink letter by letter from a fifth of it;
    then the sentence and the button rise into place. They hold their start only while they wait, so hover and the

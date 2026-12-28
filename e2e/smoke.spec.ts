@@ -109,9 +109,9 @@ for (const locale of LOCALES) {
 }
 
 // ---------------------------------------------------------------------------------------------------------
-// The app for Android
+// The two ways to the app
 
-test('the Android badge opens a window that fits the device', async ({ page, isMobile }) => {
+test('the app badges open a window that fits the device', async ({ page, isMobile }) => {
 	await page.route('**/download/manawg.apk', (route) =>
 		route.fulfill({
 			body: 'apk',
@@ -121,27 +121,38 @@ test('the Android badge opens a window that fits the device', async ({ page, isM
 	);
 	await page.goto('/en?qa=1');
 	await homeReady(page);
-	const dialog = page.locator('dialog#android');
-	await expect(dialog).toBeHidden();
+	const android = page.locator('dialog#android');
+	const iphone = page.locator('dialog#iphone');
+	const iphoneBadge = page.locator('h1 ~ div a[href="/en/flat-share-app"]');
+	await expect(android).toBeHidden();
 	await page.locator('h1 ~ div a[href="/en/android"]').click();
-	await expect(dialog).toBeVisible();
-	const file = dialog.locator('a[download]');
+	await expect(android).toBeVisible();
+	// The guide in pictures stays in sight after the download
+	await expect(android.locator('ol > li')).toHaveCount(4);
+	const file = android.locator('a[download]');
 	if (isMobile) {
-		// The file and, still in sight after the download, the guide in pictures
 		const download = page.waitForEvent('download');
 		await file.click();
 		expect((await download).suggestedFilename()).toBe('manawg.apk');
-		await expect(dialog.locator('ol > li')).toHaveCount(4);
 	} else {
 		await expect(file).toHaveCount(0);
-		await expect(dialog.locator('img[src="/android-qr.svg"]')).toBeVisible();
+		await expect(android.locator('img[src="/app-qr.svg"]')).toBeVisible();
 	}
-	await dialog.locator('form button').click();
-	await expect(dialog).toBeHidden();
-	// Where the code leads
-	await page.goto('/en?qa=1#android');
+	await android.locator('form button').click();
+	await expect(android).toBeHidden();
+	if (isMobile) {
+		// An Android phone shows only its own badge
+		await expect(iphoneBadge).toBeHidden();
+	} else {
+		await iphoneBadge.click();
+		await expect(iphone).toBeVisible();
+		await expect(iphone.locator('ol > li')).toHaveCount(4);
+		await expect(iphone.locator('img[src="/app-qr.svg"]')).toBeVisible();
+	}
+	// Where the code leads: a phone opens its own window, whichever was asked for
+	await page.goto('/en?qa=1#iphone');
 	await page.reload();
-	await expect(dialog).toBeVisible();
+	await expect(isMobile ? android : iphone).toBeVisible();
 });
 
 // ---------------------------------------------------------------------------------------------------------

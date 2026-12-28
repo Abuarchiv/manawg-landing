@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Fragment } from 'react';
-import { AndroidSteps } from '@/components/android/AndroidSteps';
+import { AndroidSteps } from '@/components/apps/AndroidSteps';
 import { JsonLd } from '@/components/JsonLd';
 import { HOME_COPY } from '@/content/home';
 import { appUrl } from '@/lib/app-origin';

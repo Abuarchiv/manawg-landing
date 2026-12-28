@@ -36,11 +36,23 @@ export const pl: HomeCopy = {
 		},
 		why: 'Android pyta o to przy każdej aplikacji spoza Google Play.',
 		scan: 'Zeskanujcie kod aparatem telefonu z Androidem.',
-		iphone:
-			'Tutaj ManaWG działa w przeglądarce pod adresem app.manawg.com. Tak dodacie ją do ekranu początkowego:',
-		open: 'Otwórz ManaWG',
 		more: 'Więcej o aplikacji na Androida',
 		close: 'Zamknij',
+	},
+	iphone: {
+		system: 'Na iPhone’a',
+		facts: 'Za darmo, bez App Store',
+		open: 'Otwórz ManaWG',
+		steps: [
+			'Otwórzcie ManaWG w Safari. Dotknijcie menu na pasku adresu, a potem „Udostępnij”.',
+			'Dotknijcie „Pokaż więcej”.',
+			'Dotknijcie „Do ekranu głównego”.',
+			'Dotknijcie „Dodaj”. Od tej chwili ManaWG otwiera się jak każda inna aplikacja.',
+		],
+		ui: { share: 'Udostępnij', more: 'Pokaż więcej', home: 'Do ekranu głównego', add: 'Dodaj' },
+		older:
+			'W starszych wersjach systemu iOS „Udostępnij” znajduje się na dolnym pasku: to kwadrat ze strzałką.',
+		scan: 'Zeskanujcie kod aparatem iPhone’a.',
 	},
 	film: {
 		banquet: {
@@ -88,7 +100,7 @@ export const pl: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari: menu strony, „Udostępnij”, „Dodaj do ekranu początkowego”, „Dodaj”.',
+				steps: 'Przez Safari na ekran główny, bez App Store.',
 			},
 			{
 				name: 'Android',

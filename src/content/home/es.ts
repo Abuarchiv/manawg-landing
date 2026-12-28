@@ -36,11 +36,23 @@ export const es: HomeCopy = {
 		},
 		why: 'Android pregunta con cada app que no viene de Google Play.',
 		scan: 'Escanead el código con la cámara de vuestro móvil Android.',
-		iphone:
-			'Aquí ManaWG funciona en el navegador, en app.manawg.com. Así llega a la pantalla de inicio:',
-		open: 'Abrir ManaWG',
 		more: 'Más sobre la app para Android',
 		close: 'Cerrar',
+	},
+	iphone: {
+		system: 'Para iPhone',
+		facts: 'Gratis, sin App Store',
+		open: 'Abrir ManaWG',
+		steps: [
+			'Abrid ManaWG en Safari. Tocad el menú de la barra de direcciones y después “Compartir”.',
+			'Tocad “Ver más”.',
+			'Tocad “Añadir a pantalla de inicio”.',
+			'Tocad “Añadir”. A partir de ahí, ManaWG se abre como cualquier otra app.',
+		],
+		ui: { share: 'Compartir', more: 'Ver más', home: 'Añadir a pantalla de inicio', add: 'Añadir' },
+		older:
+			'En versiones anteriores de iOS, “Compartir” está en la barra inferior: el cuadrado con la flecha.',
+		scan: 'Escanead el código con la cámara de vuestro iPhone.',
 	},
 	film: {
 		banquet: {
@@ -88,7 +100,7 @@ export const es: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari: menú de página, “Compartir”, “Añadir a pantalla de inicio”, “Añadir”.',
+				steps: 'Desde Safari a la pantalla de inicio, sin App Store.',
 			},
 			{
 				name: 'Android',
