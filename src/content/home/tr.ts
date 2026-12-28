@@ -17,6 +17,11 @@ export const tr: HomeCopy = {
 		create: 'Ortak ev kurun',
 		next: 'Sonraki bölüme geç',
 	},
+	android: {
+		link: 'Android uygulamasını yükleyin',
+		started: 'İndirme başladı. Ardından dosyayı açıp “Yükle”ye dokunun.',
+		help: 'Kılavuz',
+	},
 	film: {
 		banquet: {
 			title: 'ManaWG nasıl çalışır?',
@@ -69,7 +74,6 @@ export const tr: HomeCopy = {
 				name: 'Android',
 				steps:
 					'Uygulamayı bu siteden indirebilirsiniz, Google Play gerekmez. Android\u00a07 ve üzeri için.',
-				link: 'Android uygulamasına git',
 			},
 			{
 				name: 'Bilgisayar',

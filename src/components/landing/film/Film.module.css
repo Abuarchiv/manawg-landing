@@ -176,6 +176,12 @@
 	.hero .lead {
 		margin-inline: -3vw;
 	}
+	.hero .go {
+		height: 50px;
+	}
+	.hero .android {
+		margin-top: 0;
+	}
 	.hero .down img {
 		height: 68px;
 	}
@@ -262,11 +268,33 @@
 .lead span {
 	display: block;
 }
+/* The second way in, quieter than the button: the app for Android. Once its download runs, the next step stands
+   in the place of the link. */
+.android {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	margin-top: 4px;
+	color: inherit;
+	font-size: 15px;
+	text-underline-offset: 4px;
+}
+.android:hover {
+	text-decoration-thickness: 2px;
+}
+.started {
+	max-width: 26em;
+	margin: 12px 0 0;
+	font-size: 15px;
+	line-height: 1.35;
+	text-wrap: balance;
+}
 /* As the page opens the title gains its ink letter by letter from a fifth of it;
    then the sentence and the button rise into place. They hold their start only while they wait, so hover and the
    reduced-motion rule keep the last word. */
 .lead span,
-.hero .go {
+.hero .go,
+.hero .android {
 	animation: rise 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
 }
 .lead span {
@@ -275,7 +303,8 @@
 .lead span + span {
 	animation-delay: 0.23s;
 }
-.hero .go {
+.hero .go,
+.hero .android {
 	animation-delay: 0.3s;
 }
 .title [data-shown] > span {
@@ -619,6 +648,7 @@
 	.garden,
 	.lead span,
 	.hero .go,
+	.hero .android,
 	.title [data-shown] > span {
 		mask-image: none;
 		animation: none;

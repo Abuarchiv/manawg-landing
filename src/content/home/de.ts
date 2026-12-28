@@ -17,6 +17,11 @@ export const de: HomeCopy = {
 		create: 'WG erstellen',
 		next: 'Zum nächsten Abschnitt',
 	},
+	android: {
+		link: 'Android-App installieren',
+		started: 'Der Download läuft. Öffnet danach die Datei und tippt auf „Installieren“.',
+		help: 'Anleitung',
+	},
 	film: {
 		banquet: {
 			title: 'So funktioniert ManaWG',
@@ -68,7 +73,6 @@ export const de: HomeCopy = {
 			{
 				name: 'Android',
 				steps: 'Als App zum Herunterladen, ohne Google Play. Für Android\u00a07 oder neuer.',
-				link: 'Zur Android-App',
 			},
 			{
 				name: 'Computer',

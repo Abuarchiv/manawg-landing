@@ -17,6 +17,11 @@ export const fr: HomeCopy = {
 		create: 'Créer une coloc',
 		next: 'Aller à la section suivante',
 	},
+	android: {
+		link: 'Installer l’appli Android',
+		started: 'Le téléchargement a commencé. Ouvrez ensuite le fichier et touchez « Installer ».',
+		help: 'Guide d’installation',
+	},
 	film: {
 		banquet: {
 			title: 'Comment fonctionne ManaWG',
@@ -69,7 +74,6 @@ export const fr: HomeCopy = {
 				name: 'Android',
 				steps:
 					'Appli à télécharger sur ce site, sans passer par Google Play. Pour Android\u00a07 ou version ultérieure.',
-				link: 'Voir l’appli Android',
 			},
 			{
 				name: 'Ordinateur',

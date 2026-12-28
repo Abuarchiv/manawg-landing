@@ -109,6 +109,36 @@ for (const locale of LOCALES) {
 }
 
 // ---------------------------------------------------------------------------------------------------------
+// The app for Android
+
+test('the Android link loads the app on Android and leads to its page elsewhere', async ({
+	page,
+	isMobile,
+}) => {
+	await page.route('**/download/manawg.apk', (route) =>
+		route.fulfill({
+			body: 'apk',
+			contentType: 'application/vnd.android.package-archive',
+			headers: { 'Content-Disposition': 'attachment' },
+		}),
+	);
+	await page.goto('/en?qa=1');
+	await homeReady(page);
+	const link = page.locator('h1 ~ a[href="/en/android"]');
+	if (isMobile) {
+		const download = page.waitForEvent('download');
+		await link.click();
+		expect((await download).suggestedFilename()).toBe('manawg.apk');
+		// The page stays and says what comes next
+		await expect(page).toHaveURL(/\/en\?qa=1$/);
+		await expect(page.locator('h1 ~ [role="status"] p')).toBeVisible();
+	} else {
+		await link.click();
+		await expect(page).toHaveURL(/\/en\/android$/);
+	}
+});
+
+// ---------------------------------------------------------------------------------------------------------
 // Which language a visitor gets
 
 test.describe('language of the arrival', () => {

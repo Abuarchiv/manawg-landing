@@ -9,6 +9,7 @@ import {
 	useState,
 } from 'react';
 import { appUrl } from '@/lib/app-origin';
+import { AndroidLink } from '../AndroidLink';
 import { letters, Split } from '../core/Split';
 import { useDict } from '../dict';
 import { Install } from '../install/Install';
@@ -331,6 +332,7 @@ export function Film() {
 						>
 							{hero.create}
 						</a>
+						<AndroidLink className={s.android} note={s.started} />
 						{/* On a phone the offer of the visitor's language (components/LanguageHint.tsx) lies here and
 						    not across the plate at the foot of the window */}
 						<div

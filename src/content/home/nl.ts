@@ -17,6 +17,11 @@ export const nl: HomeCopy = {
 		create: 'Huis aanmaken',
 		next: 'Naar het volgende onderdeel',
 	},
+	android: {
+		link: 'Android-app installeren',
+		started: 'De download is gestart. Open daarna het bestand en tik op “Installeren”.',
+		help: 'Handleiding',
+	},
 	film: {
 		banquet: {
 			title: 'Zo werkt ManaWG',
@@ -69,7 +74,6 @@ export const nl: HomeCopy = {
 				name: 'Android',
 				steps:
 					'App om van deze site te downloaden, zonder Google Play. Voor Android\u00a07 of nieuwer.',
-				link: 'Naar de Android-app',
 			},
 			{
 				name: 'Computer',
