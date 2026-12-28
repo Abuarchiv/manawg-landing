@@ -20,7 +20,7 @@ export default function PrivacyPage() {
 			{/* 1. Controller */}
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">1. Verantwortlicher</h2>
-				<p>Abubakar Abditube</p>
+				<p>Abubakar Abdi Tube</p>
 				<p>
 					E-Mail:{' '}
 					<a href="mailto:info@manawg.com" className="break-words">
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">2. Datenschutzbeauftragter</h2>
 				<p>
-					ManaWG wird von Abubakar Abditube privat betrieben. Ein Datenschutzbeauftragter ist nicht
+					ManaWG wird von Abubakar Abdi Tube privat betrieben. Ein Datenschutzbeauftragter ist nicht
 					benannt.
 				</p>
 			</section>

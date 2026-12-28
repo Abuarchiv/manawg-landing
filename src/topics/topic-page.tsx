@@ -238,7 +238,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 			? { '@type': 'Organization', name: t.guest.name, url: t.guest.url }
 			: {
 					'@type': 'Person',
-					name: 'Abubakar Abditube',
+					name: 'Abubakar Abdi Tube',
 					url: `${site}${PATHS[locale].about}`,
 				},
 		// Name and URL included directly so the article is complete even without a resolved @id (Rich Results Test).

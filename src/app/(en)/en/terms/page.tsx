@@ -30,7 +30,7 @@ export default function TermsPage() {
 				<p>
 					These terms apply to your use of ManaWG in the browser and as an app for Android, which
 					helps people organise a shared flat (a WG, or Wohngemeinschaft). The operator is Abubakar
-					Abditube. You can reach him at{' '}
+					Abdi Tube. You can reach him at{' '}
 					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>

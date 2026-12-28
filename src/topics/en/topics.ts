@@ -1030,7 +1030,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Who is behind ManaWG?',
-				'The operator is Abubakar Abditube, and there is more on [About ManaWG](/about-manawg). ManaWG is run privately and non-commercially. Contact: info@manawg.com.',
+				'The operator is Abubakar Abdi Tube, and there is more on [About ManaWG](/about-manawg). ManaWG is run privately and non-commercially. Contact: info@manawg.com.',
 			],
 			[
 				'Does ManaWG have anything to do with WireGuard?',
@@ -1068,7 +1068,7 @@ export const TOPICS_EN_CORE: Record<string, Topic> = {
 			],
 			[
 				'Operator and contact',
-				'The operator is Abubakar Abditube. ManaWG is run privately and non-commercially. Contact: info@manawg.com.',
+				'The operator is Abubakar Abdi Tube. ManaWG is run privately and non-commercially. Contact: info@manawg.com.',
 			],
 			[
 				'Who the app is for',

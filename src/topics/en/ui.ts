@@ -10,7 +10,7 @@ export const UI_EN: TopicUi = {
 	breadcrumbLabel: 'Breadcrumb',
 	contents: 'Contents',
 	by: 'By',
-	authorName: 'Abubakar Abditube (ManaWG)',
+	authorName: 'Abubakar Abdi Tube (ManaWG)',
 	published: 'Published',
 	updated: 'Updated',
 	// One fixed section title; deriving it from the page link reads badly for verb phrases and German nouns.

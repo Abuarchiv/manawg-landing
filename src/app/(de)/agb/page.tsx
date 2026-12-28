@@ -17,7 +17,7 @@ export default function TermsPage() {
 				<h2 className="text-lg font-semibold text-(--text) mb-2">1. Geltungsbereich</h2>
 				<p>
 					Diese Bedingungen gelten für die Nutzung von ManaWG im Browser und als App für Android zur
-					Organisation von Wohngemeinschaften. Betreiber ist Abubakar Abditube. Du erreichst ihn
+					Organisation von Wohngemeinschaften. Betreiber ist Abubakar Abdi Tube. Du erreichst ihn
 					unter{' '}
 					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
