@@ -7,7 +7,7 @@ export const es: HomeCopy = {
 		description:
 			'La app gratis y sin publicidad para pisos compartidos, en español: dividid gastos, montad el plan de limpieza y haced la compra juntos. En el navegador.',
 		imageAlt:
-			'La app gratuita para el piso: título y botón entre grabados verdes de una casa, figuras y un barco',
+			'La app gratuita para el piso: logotipo y título entre grabados verdes de una casa, figuras y un barco',
 	},
 	skip: 'Saltar al contenido',
 	header: { cta: 'Crear piso' },

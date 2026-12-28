@@ -225,12 +225,9 @@
 	font-size: clamp(16px, calc(1.3 * var(--u)), 26px);
 	color: var(--ink);
 }
-/* The mark is a stencil: the ink of the page shows through it */
-.mark {
-	width: 1.2em;
-	height: 1em;
-	background: currentColor;
-	mask: url(/manawg-mark-white-240.webp) center / contain no-repeat;
+.brand img {
+	width: 1.7em;
+	height: 1.7em;
 }
 /* The floor of the size is for a page zoomed in */
 .title {

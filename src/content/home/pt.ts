@@ -6,7 +6,7 @@ export const pt: HomeCopy = {
 		description:
 			'A app grátis, sem anúncios e de código aberto para colegas de casa: dividir despesas, escala de limpezas e lista de compras. Corre no browser.',
 		imageAlt:
-			'A app gratuita para a casa: título e botão entre gravuras verdes de uma casa, figuras e um navio',
+			'A app gratuita para a casa: logótipo e título entre gravuras verdes de uma casa, figuras e um navio',
 	},
 	skip: 'Ir para o conteúdo',
 	header: { cta: 'Criar uma casa' },

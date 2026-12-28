@@ -295,7 +295,7 @@ export function Film() {
 					</picture>
 					<div className={s.opening}>
 						<p className={`wordmark ${s.brand}`}>
-							<span className={s.mark} />
+							<img src="/icon.svg?v=6" width={48} height={48} alt="" draggable={false} />
 							ManaWG
 						</p>
 						<h1

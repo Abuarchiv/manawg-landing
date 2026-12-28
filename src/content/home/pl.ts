@@ -7,7 +7,7 @@ export const pl: HomeCopy = {
 		description:
 			'Darmowa aplikacja dla współlokatorów, bez reklam i z otwartym kodem: dzielenie rachunków, grafik sprzątania i wspólne zakupy. W przeglądarce.',
 		imageAlt:
-			'Aplikacja dla współlokatorów: tytuł i przycisk między zielonymi rycinami domu, postaci i statku',
+			'Aplikacja dla współlokatorów: logo i tytuł między zielonymi rycinami domu, postaci i statku',
 	},
 	skip: 'Przejdź do treści',
 	header: { cta: 'Utwórzcie mieszkanie' },
