@@ -9,7 +9,7 @@ import {
 	useState,
 } from 'react';
 import { appUrl } from '@/lib/app-origin';
-import { AndroidLink } from '../AndroidLink';
+import { AndroidBadge } from '../../android/AndroidApp';
 import { letters, Split } from '../core/Split';
 import { useDict } from '../dict';
 import { Install } from '../install/Install';
@@ -325,14 +325,12 @@ export function Film() {
 								<span key={sentence}>{sentence}</span>
 							))}
 						</p>
-						<a
-							href={appUrl(links.create)}
-							data-cta="hero_create"
-							className={`btn btn--big ${s.go}`}
-						>
-							{hero.create}
-						</a>
-						<AndroidLink className={s.android} note={s.started} />
+						<div className={s.ways}>
+							<a href={appUrl(links.create)} data-cta="hero_create" className="btn btn--big">
+								{hero.create}
+							</a>
+							<AndroidBadge />
+						</div>
 						{/* On a phone the offer of the visitor's language (components/LanguageHint.tsx) lies here and
 						    not across the plate at the foot of the window */}
 						<div

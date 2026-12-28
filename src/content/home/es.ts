@@ -18,9 +18,29 @@ export const es: HomeCopy = {
 		next: 'Ir a la siguiente sección',
 	},
 	android: {
-		link: 'Instalar la app para Android',
-		started: 'La descarga ha empezado. Después, abrid el archivo y tocad “Instalar”.',
-		help: 'Instrucciones',
+		system: 'Para Android',
+		install: 'Instalar la app',
+		facts: 'Gratis, {size}\u00a0MB, Android\u00a07 o posterior',
+		download: 'Descargar la app',
+		steps: [
+			'El navegador avisa sobre el archivo. Tocad “Descargar de todos modos”.',
+			'Tocad “Abrir”. Si el aviso ya no está, deslizad desde el borde superior hacia abajo y tocad “manawg.apk”.',
+			'La primera vez: tocad “Ajustes” y activad “Autorizar de esta fuente”.',
+			'Tocad “Instalar”. Si Google propone un análisis, dejad que termine y tocad “Instalar” otra vez.',
+		],
+		ui: {
+			anyway: 'Descargar de todos modos',
+			open: 'Abrir',
+			allow: 'Autorizar de esta fuente',
+			install: 'Instalar',
+		},
+		why: 'Android pregunta con cada app que no viene de Google Play.',
+		scan: 'Escanead el código con la cámara de vuestro móvil Android.',
+		iphone:
+			'Aquí ManaWG funciona en el navegador, en app.manawg.com. Así llega a la pantalla de inicio:',
+		open: 'Abrir ManaWG',
+		more: 'Más sobre la app para Android',
+		close: 'Cerrar',
 	},
 	film: {
 		banquet: {

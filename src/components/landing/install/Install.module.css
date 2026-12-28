@@ -33,9 +33,6 @@
 	color: inherit;
 	text-underline-offset: 4px;
 }
-.started {
-	margin: 12px 0 0;
-}
 .more:hover {
 	text-decoration-thickness: 2px;
 }

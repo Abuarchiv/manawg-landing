@@ -18,9 +18,28 @@ export const en: HomeCopy = {
 		next: 'To the next section',
 	},
 	android: {
-		link: 'Install the Android app',
-		started: 'The download has started. Then open the file and tap “Install”.',
-		help: 'Guide',
+		system: 'For Android',
+		install: 'Install the app',
+		facts: 'Free, {size}\u00a0MB, Android\u00a07 or newer',
+		download: 'Download the app',
+		steps: [
+			'The browser warns you about the file. Tap “Download anyway”.',
+			'Tap “Open”. If the message is already gone, swipe down from the top edge and tap “manawg.apk”.',
+			'The first time: tap “Settings” and turn on “Allow from this source”.',
+			'Tap “Install”. If Google suggests a scan, let it run and then tap “Install” again.',
+		],
+		ui: {
+			anyway: 'Download anyway',
+			open: 'Open',
+			allow: 'Allow from this source',
+			install: 'Install',
+		},
+		why: 'Android asks about every app that does not come from Google Play.',
+		scan: 'Scan the code with the camera of your Android phone.',
+		iphone: 'Here ManaWG runs in the browser at app.manawg.com. This puts it on your home screen:',
+		open: 'Open ManaWG',
+		more: 'More about the Android app',
+		close: 'Close',
 	},
 	film: {
 		banquet: {

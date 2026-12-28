@@ -18,9 +18,23 @@ export const tr: HomeCopy = {
 		next: 'Sonraki bölüme geç',
 	},
 	android: {
-		link: 'Android uygulamasını yükleyin',
-		started: 'İndirme başladı. Ardından dosyayı açıp “Yükle”ye dokunun.',
-		help: 'Kılavuz',
+		system: 'Android için',
+		install: 'Uygulamayı yükleyin',
+		facts: 'Ücretsiz, {size}\u00a0MB, Android\u00a07 ve üzeri',
+		download: 'Uygulamayı indirin',
+		steps: [
+			'Tarayıcı dosya için uyarı gösterir. “Yine de indir”e dokunun.',
+			'“Aç”a dokunun. Bildirim kaybolduysa ekranın üst kenarından aşağı kaydırın ve “manawg.apk”ya dokunun.',
+			'İlk seferde: “Ayarlar”a dokunun ve “Bu kaynaktan izin ver”i açın.',
+			'“Yükle”ye dokunun. Google tarama önerirse bitmesini bekleyin, ardından tekrar “Yükle”ye dokunun.',
+		],
+		ui: { anyway: 'Yine de indir', open: 'Aç', allow: 'Bu kaynaktan izin ver', install: 'Yükle' },
+		why: 'Android, Google Play’den gelmeyen her uygulamada bunu sorar.',
+		scan: 'Kodu Android telefonunuzun kamerasıyla tarayın.',
+		iphone: 'Burada ManaWG tarayıcıda, app.manawg.com adresinde çalışır. Ana ekrana şöyle eklenir:',
+		open: 'ManaWG’yi aç',
+		more: 'Android uygulaması hakkında daha fazla bilgi',
+		close: 'Kapat',
 	},
 	film: {
 		banquet: {

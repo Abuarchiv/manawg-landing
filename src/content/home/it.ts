@@ -18,9 +18,28 @@ export const it: HomeCopy = {
 		next: 'Vai alla sezione successiva',
 	},
 	android: {
-		link: 'Installa l’app per Android',
-		started: 'Il download è iniziato. Poi aprite il file e toccate «Installa».',
-		help: 'Istruzioni',
+		system: 'Per Android',
+		install: 'Installa l’app',
+		facts: 'Gratis, {size}\u00a0MB, da Android\u00a07 in poi',
+		download: 'Scarica l’app',
+		steps: [
+			'Il browser vi avvisa sul file. Toccate «Scarica comunque».',
+			'Toccate «Apri». Se il messaggio è già sparito, scorrete verso il basso dal bordo superiore e toccate «manawg.apk».',
+			'La prima volta: toccate «Impostazioni» e attivate «Consenti da questa origine».',
+			'Toccate «Installa». Se Google propone una scansione, lasciatela finire e toccate di nuovo «Installa».',
+		],
+		ui: {
+			anyway: 'Scarica comunque',
+			open: 'Apri',
+			allow: 'Consenti da questa origine',
+			install: 'Installa',
+		},
+		why: 'Android lo chiede per ogni app che non arriva da Google Play.',
+		scan: 'Scansionate il codice con la fotocamera del vostro telefono Android.',
+		iphone: 'Qui ManaWG funziona nel browser, su app.manawg.com. Così arriva nella schermata Home:',
+		open: 'Apri ManaWG',
+		more: 'Altro sull’app per Android',
+		close: 'Chiudi',
 	},
 	film: {
 		banquet: {

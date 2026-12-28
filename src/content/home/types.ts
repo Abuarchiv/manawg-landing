@@ -19,8 +19,27 @@ export interface HomeCopy {
 		/** Name of the arrow that leads on to the first plate. */
 		next: string;
 	};
-	/** The app for Android: the link, what to do once its download has started, and the way to the whole guide. */
-	android: { link: string; started: string; help: string };
+	/** The app for Android (components/android/): the badge, the window it opens and the guide in pictures. */
+	android: {
+		/** The two lines of the badge. */
+		system: string;
+		install: string;
+		/** Under the name of the app; {size} is the size of the file in megabytes. */
+		facts: string;
+		download: string;
+		/** What the phone asks between download and app, one sentence for each of the four pictures. */
+		steps: Lines;
+		/** The buttons in the pictures, word for word as Chrome and Android have them. */
+		ui: { anyway: string; open: string; allow: string; install: string };
+		why: string;
+		/** On a computer, beside the code to scan. */
+		scan: string;
+		/** On the iPhone there is no such app: what there is instead, before the steps of `install.ways`. */
+		iphone: string;
+		open: string;
+		more: string;
+		close: string;
+	};
 	/** The large plates: a title and what stands beside it. */
 	film: {
 		banquet: { title: string; text: string };
