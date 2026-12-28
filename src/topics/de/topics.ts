@@ -6,7 +6,7 @@ import { COMPARISON_ROWS, comparisonTable, MANAWG_CELLS, NOT_CHECKED } from './c
 export const TOPICS_DE_CORE: Record<string, Topic> = {
 	'wg-app': {
 		link: 'WG-App',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-10',
 		title: 'WG-App kostenlos, ohne Werbung: Kasse, Putzplan | ManaWG',
 		description:
@@ -69,7 +69,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 					[
 						'Ausgaben',
 						'gleichmäßig, nach Anteilen oder mit eigenen Beträgen teilen, Fixkosten automatisch buchen, Überweisungsvorschläge, Monatsabrechnung als PDF',
-						'Beträge in Euro, ihr überweist selbst',
+						'eine Währung je WG, ihr überweist selbst',
 					],
 					[
 						'Putzplan',
@@ -112,7 +112,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Gibt es ManaWG im App Store oder auf Englisch?',
-				'Im App Store nicht, auf Englisch ja. Ihr öffnet app.manawg.com im Browser und legt die App auf den Home-Bildschirm. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android). Die Oberfläche gibt es in neun Sprachen, Beträge tragt ihr in der App in Euro ein.',
+				'Im App Store nicht, auf Englisch ja. Ihr öffnet app.manawg.com im Browser und legt die App auf den Home-Bildschirm. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android). Die Oberfläche gibt es in neun Sprachen, jede WG wählt eine von rund 150 Währungen.',
 			],
 			[
 				'Wie viele Leute passen in eine WG?',
@@ -120,7 +120,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Kann ich von Splitwise, Splid, Tricount oder Settle Up wechseln?',
-				'Ja, per CSV-Import aus Splitwise, Splid, Tricount oder Settle Up, mit Vorschau und Rückgängig-Funktion. Bei Tricount geht das nur mit Exporten aus Versionen vor 8. Übernommen werden Zeilen in Euro, andere Währungen lehnt ManaWG zeilenweise ab, ohne den ganzen Import zu stoppen.',
+				'Ja, per CSV-Import aus Splitwise, Splid, Tricount oder Settle Up, mit Vorschau und Rückgängig-Funktion. Bei Tricount geht das nur mit Exporten aus Versionen vor 8. Jede Zeile behält die Währung aus der Datei. Zeilen mit unbekannter Währung lehnt ManaWG zeilenweise ab, ohne den ganzen Import zu stoppen.',
 			],
 			[
 				'Funktioniert ManaWG ohne Internet?',
@@ -213,7 +213,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'wg-kasse': {
 		link: 'WG-Kasse',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-09',
 		title: 'WG-Kasse per App: Ausgaben teilen, Abrechnung | ManaWG',
 		description:
@@ -248,11 +248,11 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Umzug aus Splitwise, Splid, Tricount oder Settle Up',
-				'Falls eure bisherigen Abrechnungen als CSV-Datei vorliegen, übernehmt ihr sie per Import in eurer WG, die Schritte stehen im [Umstieg](/splitwise-splid-wechseln). Ihr seht vorher eine Vorschau, ein Importverlauf zeigt frühere Läufe, und ein Import lässt sich rückgängig machen. Übernommen werden nur Euro-Beträge, andere Währungen lehnt ManaWG zeilenweise ab. Auch ein Foto oder Bildschirmfoto einer Ausgabenliste lässt sich einlesen und vor dem Speichern korrigieren. Wer von Tricount kommt, findet die Unterschiede unter [Tricount-Alternative](/tricount-alternative).',
+				'Falls eure bisherigen Abrechnungen als CSV-Datei vorliegen, übernehmt ihr sie per Import in eurer WG, die Schritte stehen im [Umstieg](/splitwise-splid-wechseln). Ihr seht vorher eine Vorschau, ein Importverlauf zeigt frühere Läufe, und ein Import lässt sich rückgängig machen. Jede Zeile behält die Währung aus der Datei, umgerechnet wird nichts. Zeilen mit unbekannter Währung lehnt ManaWG einzeln ab. Auch ein Foto oder Bildschirmfoto einer Ausgabenliste lässt sich einlesen und vor dem Speichern korrigieren. Wer von Tricount kommt, findet die Unterschiede unter [Tricount-Alternative](/tricount-alternative).',
 			],
 			[
 				'Was ManaWG nicht ist',
-				'ManaWG ist für WGs mit bis zu 20 aktiven Mitgliedern gedacht, in neun Sprachen nutzbar, Beträge tragt ihr in Euro ein. Es wird als PWA über den Browser oder als [Android-App](/android) installiert, nicht über App Store oder Play Store. Ihr meldet euch per Google oder E-Mail an. Die App ist kostenlos und ohne Werbung. Was die App außer der Kasse bietet, steht unter [WG-App kostenlos](/wg-app).',
+				'ManaWG ist für WGs mit bis zu 20 aktiven Mitgliedern gedacht, in neun Sprachen nutzbar, mit einer Währung je WG. Es wird als PWA über den Browser oder als [Android-App](/android) installiert, nicht über App Store oder Play Store. Ihr meldet euch per Google oder E-Mail an. Die App ist kostenlos und ohne Werbung. Was die App außer der Kasse bietet, steht unter [WG-App kostenlos](/wg-app).',
 			],
 		],
 		tables: [
@@ -309,7 +309,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Kann ich Daten aus Splitwise übernehmen?',
-				'Falls sie als CSV-Datei vorliegen: per CSV-Import aus Splitwise, Splid, Tricount oder Settle Up, mit Vorschau und Rückgängig-Funktion. Übernommen werden nur Beträge in Euro, Zeilen mit anderen Währungen werden einzeln abgelehnt.',
+				'Falls sie als CSV-Datei vorliegen: per CSV-Import aus Splitwise, Splid, Tricount oder Settle Up, mit Vorschau und Rückgängig-Funktion. Jede Zeile behält die Währung aus der Datei, umgerechnet wird nichts. Zeilen mit unbekannter Währung lehnt ManaWG einzeln ab.',
 			],
 			[
 				'Wie viele Leute passen in eine WG?',
@@ -319,7 +319,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	einkaufsliste: {
 		link: 'Einkaufsliste',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-09',
 		title: 'Gemeinsame Einkaufsliste App für die WG | ManaWG',
 		description:
@@ -346,7 +346,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Centgenau aufteilen',
-				'Beträge speichert ManaWG in ganzen Cent. Bei gleichmäßiger Aufteilung ergibt die Summe der Anteile genau den Betrag, die Anteile weichen höchstens um einen Cent voneinander ab. Ihr könnt auch nach Anteilen teilen (1 bis 9 pro Person) oder eigene Beträge eintragen. Die Salden zeigen danach, wer wem etwas schuldet. Ihr tragt die Beträge in Euro ein, Wechselkurse gibt es nicht.',
+				'Beträge speichert ManaWG in der kleinsten Einheit der Währung, beim Euro in Cent. Bei gleichmäßiger Aufteilung ergibt die Summe der Anteile genau den Betrag, die Anteile weichen höchstens um einen Cent voneinander ab. Ihr könnt auch nach Anteilen teilen (1 bis 9 pro Person) oder eigene Beträge eintragen. Die Salden zeigen danach, wer wem etwas schuldet. Jede WG hat eine Währung, gewählt beim Anlegen oder später vom Admin in den Einstellungen. Wechselkurse gibt es nicht.',
 			],
 			[
 				'Ohne Netz',
@@ -378,7 +378,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'beste-wg-app': {
 		link: 'Beste WG-App',
-		updated: '2026-12-22',
+		updated: '2026-12-28',
 		published: '2026-10-11',
 		title: 'Beste WG-App 2026: Flatastic, Splitwise, Splid | ManaWG',
 		description:
@@ -472,7 +472,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'6. Datenschutz und Sprache',
-				'Wo liegen die Daten, gibt es Werbung und Tracking, ist die App auf Deutsch? Bei ManaWG liegen die Daten in der EU, es gibt keine Werbung, und die App gibt es in neun Sprachen. Der Code ist Open Source unter Apache-2.0 und lässt sich selbst hosten, siehe [Open-Source-WG-App](/open-source-wg-app). Andere quelloffene Apps zum Selbsthosten stehen im Vergleich [Open-Source-Splitwise-Alternativen](/open-source-splitwise-alternativen). In der App tragt ihr Beträge nur in Euro ein, Franken, US-Dollar und Pfund lassen sich nur über die API buchen, eine Umrechnung gibt es nicht. Wer international in vielen Währungen teilt, ist bei einer App mit Währungsumrechnung besser aufgehoben.',
+				'Wo liegen die Daten, gibt es Werbung und Tracking, ist die App auf Deutsch? Bei ManaWG liegen die Daten in der EU, es gibt keine Werbung, und die App gibt es in neun Sprachen. Der Code ist Open Source unter Apache-2.0 und lässt sich selbst hosten, siehe [Open-Source-WG-App](/open-source-wg-app). Andere quelloffene Apps zum Selbsthosten stehen im Vergleich [Open-Source-Splitwise-Alternativen](/open-source-splitwise-alternativen). Jede WG wählt eine von rund 150 Währungen, eine Umrechnung gibt es nicht. Wer international in vielen Währungen teilt, ist bei einer App mit Währungsumrechnung besser aufgehoben.',
 			],
 			[
 				'7. Wie leicht ist der Umstieg?',
@@ -480,7 +480,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Welche App passt zu welcher WG?',
-				'Ihr teilt vor allem Geld, auch auf Reisen und in mehreren Währungen: Splid nennt über 150 Währungen, Tricount mehrere Währungen, Splitwise die Umrechnung im Pro-Tarif, jeweils laut Anbieter. In ManaWG tragt ihr Beträge in Euro ein, eine Umrechnung gibt es nicht.\nIhr wollt Geld, Putzplan, Einkauf, Kalender und Pinnwand in einer App in neun Sprachen ohne Abo und ohne App Store: dafür ist ManaWG gebaut.\nIhr wollt Punkte oder Belohnungen fürs Putzen: Das bietet ManaWG nicht, der Putzplan verteilt nach Auslastung.\nIhr habt alte Ausgaben aus Splitwise, Splid, Tricount oder Settle Up als CSV-Datei: ManaWG übernimmt sie mit Vorschau, die Schritte stehen im [Umstieg](/splitwise-splid-wechseln).\nIhr seid mehr als 20 Personen: Eine WG in ManaWG fasst höchstens 20 aktive Mitglieder.',
+				'Ihr teilt vor allem Geld, auch auf Reisen und in mehreren Währungen: Splid nennt über 150 Währungen, Tricount mehrere Währungen, Splitwise die Umrechnung im Pro-Tarif, jeweils laut Anbieter. In ManaWG hat jede WG eine Währung, eine Umrechnung gibt es nicht.\nIhr wollt Geld, Putzplan, Einkauf, Kalender und Pinnwand in einer App in neun Sprachen ohne Abo und ohne App Store: dafür ist ManaWG gebaut.\nIhr wollt Punkte oder Belohnungen fürs Putzen: Das bietet ManaWG nicht, der Putzplan verteilt nach Auslastung.\nIhr habt alte Ausgaben aus Splitwise, Splid, Tricount oder Settle Up als CSV-Datei: ManaWG übernimmt sie mit Vorschau, die Schritte stehen im [Umstieg](/splitwise-splid-wechseln).\nIhr seid mehr als 20 Personen: Eine WG in ManaWG fasst höchstens 20 aktive Mitglieder.',
 			],
 		],
 		faq: [
@@ -490,11 +490,11 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Gibt es eine WG-App mit Putzplan und Kasse in einem?',
-				'Ja. ManaWG verbindet Ausgaben teilen, Putzplan, Einkaufsliste, Kalender, Pinnwand und Chat in einer App, in neun Sprachen, in Euro und für bis zu 20 Mitglieder pro WG.',
+				'Ja. ManaWG verbindet Ausgaben teilen, Putzplan, Einkaufsliste, Kalender, Pinnwand und Chat in einer App, in neun Sprachen, mit einer Währung je WG und für bis zu 20 Mitglieder.',
 			],
 			[
 				'Welche App eignet sich für Reisen mit mehreren Währungen?',
-				'Dafür ist eine Ausgaben-App mit Wechselkursen besser geeignet. In ManaWG tragt ihr Beträge nur in Euro ein, eine Umrechnung gibt es nicht. Die App ist für den WG-Alltag gedacht.',
+				'Dafür ist eine Ausgaben-App mit Wechselkursen besser geeignet. In ManaWG hat jede WG eine Währung, eine Umrechnung gibt es nicht. Die App ist für den WG-Alltag gedacht.',
 			],
 			[
 				'Wo liegen die Daten von ManaWG?',
@@ -506,13 +506,13 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Flatastic oder Splitwise: Was passt besser zu einer WG?',
-				'Das hängt davon ab, was ihr braucht. Splitwise ist auf geteilte Ausgaben ausgerichtet. Flatastic verbindet laut Anbieter Putzplan, Einkaufsliste, Finanzen und Pinnwand, Premium ist kostenpflichtig. Wer Geld und Haushalt in einer kostenlosen Web-App in neun Sprachen ohne Werbung möchte, findet das in der [WG-App ManaWG](/wg-app), die dafür Beträge nur in Euro kennt und höchstens 20 Mitglieder pro WG fasst.',
+				'Das hängt davon ab, was ihr braucht. Splitwise ist auf geteilte Ausgaben ausgerichtet. Flatastic verbindet laut Anbieter Putzplan, Einkaufsliste, Finanzen und Pinnwand, Premium ist kostenpflichtig. Wer Geld und Haushalt in einer kostenlosen Web-App in neun Sprachen ohne Werbung möchte, findet das in der [WG-App ManaWG](/wg-app), die dafür nichts umrechnet und höchstens 20 Mitglieder pro WG fasst.',
 			],
 		],
 	},
 	'splitwise-alternative': {
 		link: 'Splitwise-Alternative',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-09',
 		title: 'Splitwise-Alternative ohne Werbung und Paywall | ManaWG',
 		description:
@@ -551,15 +551,15 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Ausgabenlisten per Foto importieren',
-				'Im Import wählt ihr die Quelle Screenshot. ManaWG liest ein Foto oder Bildschirmfoto einer Ausgabenliste per Texterkennung im Browser und zeigt eine Vorschau zum Korrigieren. Erkannt werden nur Eurobeträge, das Lesen kann bis zu 30 Sekunden dauern. Aus dem Foto eines einzelnen Belegs kann das Ausgabenformular Betrag, Geschäft und Datum lesen, ihr übernehmt sie mit einem Tipp.',
+				'Im Import wählt ihr die Quelle Screenshot. ManaWG liest ein Foto oder Bildschirmfoto einer Ausgabenliste per Texterkennung im Browser und zeigt eine Vorschau zum Korrigieren. Beträge liest die App in der Währung eurer WG, das Lesen kann bis zu 30 Sekunden dauern. Aus dem Foto eines einzelnen Belegs kann das Ausgabenformular Betrag, Geschäft und Datum lesen, ihr übernehmt sie mit einem Tipp.',
 			],
 			[
 				'CSV-Import, falls eure Daten als Datei vorliegen',
 				'Falls eure Splitwise-Ausgaben als CSV-Datei vorliegen, öffnet ihr den Import eurer WG und wählt die Quelle. Vor dem Speichern seht ihr eine Vorschau mit allen erkannten Zeilen. Danach steht der Import im Verlauf und lässt sich rückgängig machen, falls etwas nicht stimmt. Die Schritte stehen in der Anleitung zum [Umstieg](/splitwise-splid-wechseln). Die Historie anderer Mitglieder importieren dürfen nur WG-Admins.',
 			],
 			[
-				'Euro, keine Umrechnung',
-				'In der App tragt ihr Beträge nur in Euro ein und rechnet nichts um, Wechselkurse gibt es nicht. Über die API lassen sich auch Franken, US-Dollar und Pfund buchen, die Salden laufen dann je Währung getrennt. Zeilen in anderen Währungen lehnt der Import einzeln ab, der Rest wird übernommen. Für Reisen mit mehreren Währungen ist eine App mit Währungsumrechnung die bessere Wahl, für den WG-Alltag in Euro genügt ManaWG. Die Beträge werden in Cent gespeichert, die Anteile gehen ohne Rundungsrest auf.',
+				'eine je WG, keine Umrechnung',
+				'Jede WG hat eine Währung aus rund 150, gewählt beim Anlegen oder vom Admin in den Einstellungen. ManaWG rechnet nichts um, Wechselkurse gibt es nicht. Schon eingetragene Beträge behalten ihre Währung, und beim Import behält jede Zeile die Währung aus der Datei. Für Reisen mit mehreren Währungen ist eine App mit Währungsumrechnung die bessere Wahl, für den WG-Alltag in einer Währung genügt ManaWG. Die Beträge werden in der kleinsten Einheit der Währung gespeichert, die Anteile gehen ohne Rundungsrest auf.',
 			],
 			[
 				'Mehr als eine Kasse',
@@ -569,19 +569,19 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 		faq: [
 			[
 				'Ist ManaWG wirklich kostenlos?',
-				'Ja. Es gibt keine Bezahlstufe und keine Werbung. Alle Funktionen stehen jeder WG offen, einschließlich Import, Fixkosten und Monatsabrechnung. Die wichtigste Grenze sind 20 aktive Mitglieder pro WG, dazu kommen etwa die Eingabe nur in Euro ohne Umrechnung und Größenlimits für Bilder.',
+				'Ja. Es gibt keine Bezahlstufe und keine Werbung. Alle Funktionen stehen jeder WG offen, einschließlich Import, Fixkosten und Monatsabrechnung. Die wichtigste Grenze sind 20 aktive Mitglieder pro WG, dazu kommen etwa eine Währung je WG ohne Umrechnung und Größenlimits für Bilder.',
 			],
 			[
 				'Kann ich meine Splitwise-Daten mitnehmen?',
-				'Falls sie als CSV-Datei vorliegen: per CSV-Import. Ihr seht vorab eine Vorschau, und der Import lässt sich im Verlauf rückgängig machen. Nur Euro-Zeilen werden übernommen.',
+				'Falls sie als CSV-Datei vorliegen: per CSV-Import. Ihr seht vorab eine Vorschau, und der Import lässt sich im Verlauf rückgängig machen. Jede Zeile behält die Währung aus der Datei.',
 			],
 			[
 				'Liest ManaWG Kassenbons per Foto?',
-				'Ja, Betrag, Geschäft und Datum, aber keine einzelnen Positionen. Das Ausgabenformular liest sie aus dem Foto eines Belegs, und ihr übernehmt sie mit einem Tipp. Der Import liest außerdem Fotos oder Bildschirmfotos von Ausgabenlisten und erkennt Eurobeträge.',
+				'Ja, Betrag, Geschäft und Datum, aber keine einzelnen Positionen. Das Ausgabenformular liest sie aus dem Foto eines Belegs, und ihr übernehmt sie mit einem Tipp. Der Import liest außerdem Fotos oder Bildschirmfotos von Ausgabenlisten und erkennt Beträge in der Währung eurer WG.',
 			],
 			[
 				'Funktioniert ManaWG auch mit Fremdwährungen?',
-				'Nur eingeschränkt. In der App tragt ihr Beträge nur in Euro ein. Über die API lassen sich auch Franken, US-Dollar und Pfund buchen, die Salden laufen dann je Währung getrennt. ManaWG rechnet nichts um, Wechselkurse gibt es nicht. Wer auf Reisen in mehreren Währungen teilt, ist bei einer App mit Währungsumrechnung besser aufgehoben.',
+				'Ja, mit einer Währung je WG. Ihr wählt sie beim Anlegen oder später als Admin in den Einstellungen, aus rund 150 Währungen. ManaWG rechnet nichts um, Wechselkurse gibt es nicht, und schon eingetragene Beträge behalten ihre Währung. Wer auf Reisen in mehreren Währungen teilt, ist bei einer App mit Währungsumrechnung besser aufgehoben.',
 			],
 			[
 				'Gibt es eine App im App Store?',
@@ -591,7 +591,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'splid-alternative': {
 		link: 'Splid-Alternative',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-10',
 		title: 'Splid-Alternative mit Putzplan und Einkaufsliste | ManaWG',
 		description:
@@ -633,7 +633,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Umzug per CSV-Import',
-				'Falls eure Splid-Ausgaben als CSV-Datei vorliegen, ladet ihr sie unter Import in eurer WG hoch. Ihr seht erst eine Vorschau, bevor etwas gespeichert wird, und könnt den Import im Verlauf wieder rückgängig machen. Übernommen werden nur Euro-Zeilen, andere Währungen lehnt ManaWG einzeln ab. Fremde Historie importieren dürfen nur WG-Admins. Wer nur Screenshots hat, liest ein Foto einer Ausgabenliste ein und korrigiert es vor dem Speichern. Die Anleitung zum [Umstieg](/splitwise-splid-wechseln) führt durch alle Schritte.',
+				'Falls eure Splid-Ausgaben als CSV-Datei vorliegen, ladet ihr sie unter Import in eurer WG hoch. Ihr seht erst eine Vorschau, bevor etwas gespeichert wird, und könnt den Import im Verlauf wieder rückgängig machen. Jede Zeile behält die Währung aus der Datei, umgerechnet wird nichts. Zeilen mit unbekannter Währung lehnt ManaWG einzeln ab. Fremde Historie importieren dürfen nur WG-Admins. Wer nur Screenshots hat, liest ein Foto einer Ausgabenliste ein und korrigiert es vor dem Speichern. Die Anleitung zum [Umstieg](/splitwise-splid-wechseln) führt durch alle Schritte.',
 			],
 			[
 				'Aufteilen und ausgleichen',
@@ -641,7 +641,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Grenzen von ManaWG',
-				'Eine WG fasst höchstens 20 aktive Mitglieder. Die App gibt es in neun Sprachen, Beträge tragt ihr in Euro ein. Es gibt keine App im App Store, ihr nutzt ManaWG im Browser unter app.manawg.com und legt es auf dem Handy auf den Home-Bildschirm. Auch Kalender-Abo und Push-Hinweise funktionieren so, ohne dass ihr etwas aus dem Store installieren müsst. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android). Wer noch zwischen mehreren Apps wählt, findet hier [alle WG-Apps im Vergleich](/beste-wg-app).',
+				'Eine WG fasst höchstens 20 aktive Mitglieder. Die App gibt es in neun Sprachen, jede WG hat eine Währung. Es gibt keine App im App Store, ihr nutzt ManaWG im Browser unter app.manawg.com und legt es auf dem Handy auf den Home-Bildschirm. Auch Kalender-Abo und Push-Hinweise funktionieren so, ohne dass ihr etwas aus dem Store installieren müsst. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android). Wer noch zwischen mehreren Apps wählt, findet hier [alle WG-Apps im Vergleich](/beste-wg-app).',
 			],
 		],
 		faq: [
@@ -659,7 +659,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Kann ich Fremdwährungen eintragen?',
-				'Nur eingeschränkt. In der App tragt ihr Beträge nur in Euro ein. Über die API lassen sich auch Franken, US-Dollar und Pfund buchen, die Salden laufen dann je Währung getrennt. ManaWG rechnet nichts um, Wechselkurse gibt es nicht. Beim Import werden Zeilen in anderen Währungen einzeln abgelehnt, der Rest des Imports bleibt davon unberührt.',
+				'Ja, als Währung eurer WG: Neue Einträge laufen in der Währung, die die WG eingestellt hat. Ihr wählt sie beim Anlegen oder später als Admin in den Einstellungen, aus rund 150 Währungen. ManaWG rechnet nichts um, Wechselkurse gibt es nicht, und schon eingetragene Beträge behalten ihre Währung. Beim Import behält jede Zeile die Währung aus der Datei.',
 			],
 			[
 				'Gibt es ManaWG im App Store?',
@@ -669,7 +669,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'flatastic-alternative': {
 		link: 'Flatastic-Alternative',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-10',
 		title: 'Flatastic-Alternative ohne Werbung und Premium | ManaWG',
 		description:
@@ -749,7 +749,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Was ManaWG nicht kann',
-				'Die Oberfläche gibt es in neun Sprachen, Beträge tragt ihr in Euro ein, und eine WG fasst höchstens 20 aktive Mitglieder. Es gibt keine App im Store: ManaWG installiert ihr als Web-App auf dem Home-Bildschirm oder als [Android-App](/android) von dieser Website. Ausgleiche markiert ihr selbst als bezahlt, eine Überweisung löst die App nicht aus. Kalender gibt es als Abo für Apple und Google Kalender, aber nur in eine Richtung. Wie Flatastic und weitere Apps im Überblick abschneiden, steht unter [alle WG-Apps im Vergleich](/beste-wg-app).',
+				'Die Oberfläche gibt es in neun Sprachen, jede WG hat eine Währung und fasst höchstens 20 aktive Mitglieder. Es gibt keine App im Store: ManaWG installiert ihr als Web-App auf dem Home-Bildschirm oder als [Android-App](/android) von dieser Website. Ausgleiche markiert ihr selbst als bezahlt, eine Überweisung löst die App nicht aus. Kalender gibt es als Abo für Apple und Google Kalender, aber nur in eine Richtung. Wie Flatastic und weitere Apps im Überblick abschneiden, steht unter [alle WG-Apps im Vergleich](/beste-wg-app).',
 			],
 		],
 		faq: [
@@ -763,7 +763,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Kann ich meine Daten aus Flatastic übernehmen?',
-				'Einen direkten Flatastic-Import gibt es nicht. Falls eure Ausgaben aus Splitwise, Splid, Tricount oder Settle Up als CSV-Datei vorliegen, importiert ihr sie mit Vorschau, Importverlauf und Rückgängig-Funktion. Es werden nur Euro-Beträge übernommen, andere Währungen werden abgelehnt.',
+				'Einen direkten Flatastic-Import gibt es nicht. Falls eure Ausgaben aus Splitwise, Splid, Tricount oder Settle Up als CSV-Datei vorliegen, importiert ihr sie mit Vorschau, Importverlauf und Rückgängig-Funktion. Jeder Betrag behält die Währung aus der Datei, umgerechnet wird nichts.',
 			],
 			[
 				'Gibt es ManaWG im App Store?',
@@ -785,7 +785,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'tricount-alternative': {
 		link: 'Tricount-Alternative',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-27',
 		title: 'Tricount-Alternative für WG und feste Gruppen | ManaWG',
 		description:
@@ -827,7 +827,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Wann ihr bei Tricount bleiben solltet',
-				'Für Reisen mit Fremdwährung ist Tricount die bessere Wahl, denn ManaWG rechnet nicht um und nimmt in der App nur Euro an. Das Gleiche gilt, wenn ihr eine Gruppe mit mehr als 20 Personen abrechnet. Auch wer nur eine einzelne Reise teilt, braucht weder Fixkosten noch Putzplan. Welche App sonst passt, zeigt der Überblick [alle WG-Apps im Vergleich](/beste-wg-app).',
+				'Für Reisen mit Fremdwährung ist Tricount die bessere Wahl, denn ManaWG rechnet nicht um und führt je WG eine Währung. Das Gleiche gilt, wenn ihr eine Gruppe mit mehr als 20 Personen abrechnet. Auch wer nur eine einzelne Reise teilt, braucht weder Fixkosten noch Putzplan. Welche App sonst passt, zeigt der Überblick [alle WG-Apps im Vergleich](/beste-wg-app).',
 			],
 			[
 				'Wann ManaWG besser passt',
@@ -835,21 +835,21 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Grenzen',
-				'Beträge nur in Euro und ohne Umrechnung, Zeilen in anderen Währungen lehnt der Import einzeln ab.\nManaWG läuft im Browser und lässt sich auf den Home-Bildschirm legen. Eine App im Store gibt es nicht, die [Android-App](/android) ladet ihr auf dieser Website.\nEine WG fasst höchstens 20 aktive Mitglieder.\nKeine Bankanbindung: Ihr überweist selbst und markiert Beträge danach als bezahlt.\nEinnahmen aus einer Tricount- oder Settle-Up-Datei übernimmt der Import nicht, sie stehen als nicht importiert in der Liste und werden von Hand eingetragen.',
+				'Eine Währung je WG und keine Umrechnung.\nManaWG läuft im Browser und lässt sich auf den Home-Bildschirm legen. Eine App im Store gibt es nicht, die [Android-App](/android) ladet ihr auf dieser Website.\nEine WG fasst höchstens 20 aktive Mitglieder.\nKeine Bankanbindung: Ihr überweist selbst und markiert Beträge danach als bezahlt.\nEinnahmen aus einer Tricount- oder Settle-Up-Datei übernimmt der Import nicht, sie stehen als nicht importiert in der Liste und werden von Hand eingetragen.',
 			],
 			[
 				'Umstieg von Tricount',
-				'Gleicht offene Beträge am besten in Tricount aus und beginnt in ManaWG mit leeren Salden. Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV-Datei, wählt im Import die Quelle Tricount CSV und prüft die Vorschau. Überweisungen zwischen Personen werden als Rückzahlungen markiert, Einnahmen und Zeilen in anderen Währungen als Euro stehen als nicht importiert in der Liste. Ohne so eine Datei lest ihr ein Bildschirmfoto der Ausgabenliste ein. Oder jemand trägt für jede Person, die noch Geld bekommt, eine Ausgabe mit ihr als Zahlerin ein und teilt sie von Hand auf die Schuldner auf. Wie ein Import abläuft, steht in der Anleitung zum [Umstieg](/splitwise-splid-wechseln).',
+				'Gleicht offene Beträge am besten in Tricount aus und beginnt in ManaWG mit leeren Salden. Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV-Datei, wählt im Import die Quelle Tricount CSV und prüft die Vorschau. Überweisungen zwischen Personen werden als Rückzahlungen markiert, Einnahmen und Zeilen mit unbekannter Währung stehen als nicht importiert in der Liste. Ohne so eine Datei lest ihr ein Bildschirmfoto der Ausgabenliste ein. Oder jemand trägt für jede Person, die noch Geld bekommt, eine Ausgabe mit ihr als Zahlerin ein und teilt sie von Hand auf die Schuldner auf. Wie ein Import abläuft, steht in der Anleitung zum [Umstieg](/splitwise-splid-wechseln).',
 			],
 		],
 		faq: [
 			[
 				'Kann ich Daten aus Tricount in ManaWG importieren?',
-				'Nur mit einer alten Datei: Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV und wählt im Import die Quelle Tricount CSV. Sonst lest ihr ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein. Ihr seht vorher eine Vorschau, und der Import lässt sich rückgängig machen. Übernommen werden nur Euro-Zeilen. Überweisungen zwischen Personen werden als Rückzahlungen markiert, Einnahmen und Zeilen in anderen Währungen werden nicht importiert.',
+				'Nur mit einer alten Datei: Tricount hat den Export mit Version 8 (2024) entfernt. Habt ihr noch einen Excel-Export aus einer früheren Version, speichert ihn als CSV und wählt im Import die Quelle Tricount CSV. Sonst lest ihr ein Bildschirmfoto der Ausgabenliste ein oder tragt die Salden von Hand ein. Ihr seht vorher eine Vorschau, und der Import lässt sich rückgängig machen. Jede Zeile behält die Währung aus der Datei. Überweisungen zwischen Personen werden als Rückzahlungen markiert, Einnahmen und Zeilen mit unbekannter Währung werden nicht importiert.',
 			],
 			[
 				'Kann ManaWG Fremdwährungen?',
-				'Nur eingeschränkt. In der App tragt ihr Beträge nur in Euro ein. Über die API lassen sich auch Franken, US-Dollar und Pfund buchen, die Salden laufen dann je Währung getrennt. ManaWG rechnet nichts um, Wechselkurse gibt es nicht. Für Reisen mit mehreren Währungen passt Tricount besser.',
+				'Ja, mit einer Währung je WG. Ihr wählt sie beim Anlegen oder später als Admin in den Einstellungen, aus rund 150 Währungen. ManaWG rechnet nichts um, Wechselkurse gibt es nicht, und schon eingetragene Beträge behalten ihre Währung. Für Reisen mit mehreren Währungen passt Tricount besser.',
 			],
 			[
 				'Was kostet ManaWG?',
@@ -867,7 +867,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'ourhome-alternative': {
 		link: 'OurHome-Alternative',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-10',
 		title: 'OurHome nicht mehr verfügbar? Kostenlose Alternative | ManaWG',
 		description:
@@ -923,7 +923,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Gibt es ManaWG auch auf Englisch?',
-				'Ja. Die App gibt es in neun Sprachen, darunter Englisch, sie folgt der Sprache des Geräts und lässt sich in der App umstellen. Währungen außer Euro lassen sich in der Bedienung nicht auswählen, nur über die API.',
+				'Ja. Die App gibt es in neun Sprachen, darunter Englisch, sie folgt der Sprache des Geräts und lässt sich in der App umstellen. Die Währung wählt ihr je WG, beim Anlegen oder in den Einstellungen.',
 			],
 			[
 				'Wie viele Leute passen in eine WG?',
@@ -933,7 +933,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	faq: {
 		link: 'Häufige Fragen',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-09',
 		title: 'Häufige Fragen zu ManaWG: Kosten, Anmeldung, Datenort',
 		description:
@@ -989,7 +989,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Funktioniert ManaWG mit anderen Währungen?',
-				'Nur eingeschränkt. In der App tragt ihr Beträge nur in Euro ein. Über die API lassen sich auch Franken, US-Dollar und Pfund buchen, die Salden laufen dann je Währung getrennt. ManaWG rechnet nichts um, Wechselkurse gibt es nicht. Wer auf Reisen in mehreren Währungen teilt, ist bei einer App mit Währungsumrechnung besser aufgehoben. Worauf es bei der Wahl einer App ankommt, steht unter [Beste WG-App](/beste-wg-app).',
+				'Ja, mit einer Währung je WG. Ihr wählt sie beim Anlegen oder später als Admin in den Einstellungen, aus rund 150 Währungen. ManaWG rechnet nichts um, Wechselkurse gibt es nicht, und schon eingetragene Beträge behalten ihre Währung. Wer auf Reisen in mehreren Währungen teilt, ist bei einer App mit Währungsumrechnung besser aufgehoben. Worauf es bei der Wahl einer App ankommt, steht unter [Beste WG-App](/beste-wg-app).',
 			],
 			[
 				'Überweist ManaWG Geld automatisch?',
@@ -1035,7 +1035,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 	},
 	'ueber-manawg': {
 		link: 'Über ManaWG',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-10-11',
 		title: 'Was ist ManaWG? Die kostenlose WG-App im Überblick',
 		description:
@@ -1055,7 +1055,7 @@ export const TOPICS_DE_CORE: Record<string, Topic> = {
 			],
 			[
 				'Fakten auf einen Blick',
-				'Preis: kostenlos, keine Werbung, keine Bezahlstufe\nSprachen: Deutsch, Englisch, Spanisch, Französisch, Italienisch, Niederländisch, Polnisch, Portugiesisch und Türkisch\nWährung: Euro in der App, ohne Umrechnung (Franken, US-Dollar und Pfund nur über die API)\nPlattform: Web-App (PWA), installierbar auf iPhone, Android und Desktop, dazu eine [Android-App](/android) zum Herunterladen, ohne App Store\nAnmeldung: Google oder E-Mail-Code, Passwort optional\nGröße: bis zu 20 aktive Mitglieder pro WG\nDaten: in der EU gespeichert (Frankfurt am Main)\nBeitritt: per Einladungslink\nLizenz: Apache-2.0, Quellcode auf GitHub, selbst hostbar mit Docker, mehr unter [Open-Source-WG-App](/open-source-wg-app)',
+				'Preis: kostenlos, keine Werbung, keine Bezahlstufe\nSprachen: Deutsch, Englisch, Spanisch, Französisch, Italienisch, Niederländisch, Polnisch, Portugiesisch und Türkisch\nWährung: eine je WG aus rund 150, ohne Umrechnung\nPlattform: Web-App (PWA), installierbar auf iPhone, Android und Desktop, dazu eine [Android-App](/android) zum Herunterladen, ohne App Store\nAnmeldung: Google oder E-Mail-Code, Passwort optional\nGröße: bis zu 20 aktive Mitglieder pro WG\nDaten: in der EU gespeichert (Frankfurt am Main)\nBeitritt: per Einladungslink\nLizenz: Apache-2.0, Quellcode auf GitHub, selbst hostbar mit Docker, mehr unter [Open-Source-WG-App](/open-source-wg-app)',
 			],
 			[
 				'Funktionen',

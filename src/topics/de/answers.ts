@@ -7,7 +7,7 @@ const CHECKED = 'Stand 22. November 2026';
 export const ANSWERS_DE: Record<string, Topic> = {
 	'wg-kosten-teilen-app': {
 		link: 'WG-Kosten teilen per App',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-11-22',
 		title: 'WG-Kosten teilen: App kostenlos, ohne Limit | ManaWG',
 		description:
@@ -49,7 +49,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 					[
 						'Währungen',
 						'nicht geprüft',
-						'Euro in der App, keine Umrechnung',
+						'eine je WG, keine Umrechnung',
 						'Umrechnung mit Pro',
 						'mehrere Währungen',
 					],
@@ -78,21 +78,21 @@ export const ANSWERS_DE: Record<string, Topic> = {
 			],
 			[
 				'Was die App rechnet und was nicht',
-				'ManaWG speichert Beträge in ganzen Cent. Bei gleicher Teilung weichen die Anteile höchstens um einen Cent voneinander ab, die Summe stimmt immer genau. Aus allen Ausgaben bildet die App für jede Person einen Saldo und schlägt Zahlungen vor, mit denen die WG mit wenigen Überweisungen ausgeglichen ist. Überweisen müsst ihr selbst, eine Bankanbindung gibt es nicht. Prozentanteile und eine Aufteilung nach Tagen kennt die App nicht. Die Miete nach Zimmergröße teilt ihr nach Anteilen (1 bis 9 pro Person) oder mit den Beträgen aus dem [WG-Mietrechner](/wg-miete-rechner). Am Monatsersten kommt eine Abrechnung per E-Mail, die jedes Mitglied abschalten kann.',
+				'ManaWG speichert Beträge in der kleinsten Einheit der Währung, beim Euro in Cent. Bei gleicher Teilung weichen die Anteile höchstens um einen Cent voneinander ab, die Summe stimmt immer genau. Aus allen Ausgaben bildet die App für jede Person einen Saldo und schlägt Zahlungen vor, mit denen die WG mit wenigen Überweisungen ausgeglichen ist. Überweisen müsst ihr selbst, eine Bankanbindung gibt es nicht. Prozentanteile und eine Aufteilung nach Tagen kennt die App nicht. Die Miete nach Zimmergröße teilt ihr nach Anteilen (1 bis 9 pro Person) oder mit den Beträgen aus dem [WG-Mietrechner](/wg-miete-rechner). Am Monatsersten kommt eine Abrechnung per E-Mail, die jedes Mitglied abschalten kann.',
 			],
 			[
 				'Welche App zu welcher WG passt',
-				'Ihr teilt vor allem auf Reisen oder in mehreren Währungen: Tricount nennt mehrere Währungen, Splitwise die Umrechnung im Pro-Tarif. ManaWG kennt in der App nur Euro.\nIhr tragt viele Ausgaben ein: Die kostenlose Version von Splitwise erlaubt laut Splitwise-Hilfe vier Ausgaben pro Tag, Details unter [Splitwise kostenlos](/splitwise-kostenlos). ManaWG und laut Anbieter auch Tricount haben kein Tageslimit.\nIhr wollt Geld und Haushalt an einem Ort: Flatastic und ManaWG verbinden Kasse und Putzplan. Flatastic arbeitet mit Punkten und einem kostenpflichtigen Premium, ManaWG verteilt nach Auslastung und hat keine Bezahlstufe. Mehr dazu unter [Flatastic-Alternative](/flatastic-alternative), alle Apps im Überblick unter [Beste WG-App](/beste-wg-app).',
+				'Ihr teilt vor allem auf Reisen oder in mehreren Währungen: Tricount nennt mehrere Währungen, Splitwise die Umrechnung im Pro-Tarif. ManaWG führt je WG eine Währung und rechnet nichts um.\nIhr tragt viele Ausgaben ein: Die kostenlose Version von Splitwise erlaubt laut Splitwise-Hilfe vier Ausgaben pro Tag, Details unter [Splitwise kostenlos](/splitwise-kostenlos). ManaWG und laut Anbieter auch Tricount haben kein Tageslimit.\nIhr wollt Geld und Haushalt an einem Ort: Flatastic und ManaWG verbinden Kasse und Putzplan. Flatastic arbeitet mit Punkten und einem kostenpflichtigen Premium, ManaWG verteilt nach Auslastung und hat keine Bezahlstufe. Mehr dazu unter [Flatastic-Alternative](/flatastic-alternative), alle Apps im Überblick unter [Beste WG-App](/beste-wg-app).',
 			],
 			[
 				'Umzug aus einer anderen App',
-				'Habt ihr eure Ausgaben schon in Splitwise, Splid, Tricount oder Settle Up, exportiert ihr sie dort als CSV-Datei (Tricount hat den Export mit Version 8 entfernt, nur ältere Dateien lassen sich noch importieren) und importiert sie in ManaWG. Vor dem Speichern seht ihr eine Vorschau, ordnet Namen zu und könnt einzelne Zeilen abwählen; ein Import lässt sich rückgängig machen. Übernommen werden nur Euro-Beträge. Die Schritte stehen unter [Von Splitwise, Splid, Tricount oder Settle Up wechseln](/splitwise-splid-wechseln). Wer die App erst ansehen will, öffnet die [Demo ohne Konto](/demo).',
+				'Habt ihr eure Ausgaben schon in Splitwise, Splid, Tricount oder Settle Up, exportiert ihr sie dort als CSV-Datei (Tricount hat den Export mit Version 8 entfernt, nur ältere Dateien lassen sich noch importieren) und importiert sie in ManaWG. Vor dem Speichern seht ihr eine Vorschau, ordnet Namen zu und könnt einzelne Zeilen abwählen; ein Import lässt sich rückgängig machen. Jeder Betrag behält die Währung aus der Datei, umgerechnet wird nichts. Die Schritte stehen unter [Von Splitwise, Splid, Tricount oder Settle Up wechseln](/splitwise-splid-wechseln). Wer die App erst ansehen will, öffnet die [Demo ohne Konto](/demo).',
 			],
 		],
 		faq: [
 			[
 				'Welche App ist gut, um WG-Kosten zu teilen?',
-				'ManaWG ist eine kostenlose WG-App ohne Werbung, die Ausgaben gleichmäßig, nach Anteilen oder mit eigenen Beträgen teilt, Fixkosten wie die Miete monatlich bucht und Ausgleichszahlungen vorschlägt. Für Reisen in mehreren Währungen passen Apps wie Tricount oder Splitwise besser, weil ManaWG in der App nur Euro kennt.',
+				'ManaWG ist eine kostenlose WG-App ohne Werbung, die Ausgaben gleichmäßig, nach Anteilen oder mit eigenen Beträgen teilt, Fixkosten wie die Miete monatlich bucht und Ausgleichszahlungen vorschlägt. Für Reisen in mehreren Währungen passen Apps wie Tricount oder Splitwise besser, weil ManaWG nichts umrechnet.',
 			],
 			[
 				'Ist ManaWG wirklich kostenlos?',
@@ -112,7 +112,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 			],
 			[
 				'Kann ich alte Ausgaben aus Splitwise oder Tricount mitnehmen?',
-				'Ja, wenn sie als CSV-Datei vorliegen. ManaWG liest Exporte aus Splitwise, Splid, Tricount und Settle Up mit Vorschau und Rückgängig-Funktion. Zeilen in anderen Währungen als Euro werden einzeln abgelehnt.',
+				'Ja, wenn sie als CSV-Datei vorliegen. ManaWG liest Exporte aus Splitwise, Splid, Tricount und Settle Up mit Vorschau und Rückgängig-Funktion. Jede Zeile behält die Währung aus der Datei, umgerechnet wird nichts. Zeilen mit unbekannter Währung lehnt ManaWG einzeln ab.',
 			],
 		],
 	},

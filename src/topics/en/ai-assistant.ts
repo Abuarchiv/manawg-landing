@@ -5,7 +5,7 @@ import type { Topic } from '../types.ts';
 export const AI_ASSISTANT_EN: Record<string, Topic> = {
 	'ai-assistant': {
 		link: 'ManaWG with an AI assistant',
-		updated: '2026-12-22',
+		updated: '2026-12-28',
 		published: '2026-12-11',
 		title: 'Flat-share app with AI: Claude, ChatGPT, Cursor | ManaWG',
 		description:
@@ -40,7 +40,7 @@ export const AI_ASSISTANT_EN: Record<string, Topic> = {
 			],
 			[
 				'Sign-in and consent',
-				'The server uses OAuth 2.1, as the MCP authorization specification describes it. The client registers and starts the sign-in, the app shows a consent page, and only when you allow does the client receive an access token. Sign-in runs through Supabase Auth, which also handles the app’s own sign-in.\nThe MCP server stores nothing. It checks each token and forwards the request to the app, which applies the same membership checks as for your phone. Money is in integer cents, a write is retried only where the app recognises the repeat, so nothing is booked twice, and errors come back as a code from a fixed list.',
+				'The server uses OAuth 2.1, as the MCP authorization specification describes it. The client registers and starts the sign-in, the app shows a consent page, and only when you allow does the client receive an access token. Sign-in runs through Supabase Auth, which also handles the app’s own sign-in.\nThe MCP server stores nothing. It checks each token and forwards the request to the app, which applies the same membership checks as for your phone. Money is in integers of the currency’s smallest unit, cents for the euro, a write is retried only where the app recognises the repeat, so nothing is booked twice, and errors come back as a code from a fixed list.',
 			],
 			[
 				'Staying in control',

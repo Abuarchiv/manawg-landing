@@ -5,7 +5,7 @@ import type { Topic } from '../types.ts';
 export const AI_ASSISTANT_DE: Record<string, Topic> = {
 	'ki-assistent': {
 		link: 'ManaWG mit KI-Assistent',
-		updated: '2026-12-22',
+		updated: '2026-12-28',
 		published: '2026-12-11',
 		title: 'WG-App mit KI-Assistent: Claude, ChatGPT, Cursor | ManaWG',
 		description:
@@ -40,7 +40,7 @@ export const AI_ASSISTANT_DE: Record<string, Topic> = {
 			],
 			[
 				'Anmeldung und Zustimmung',
-				'Der Server nutzt OAuth 2.1, wie es die MCP-Spezifikation für Autorisierung beschreibt. Der Client registriert sich und startet die Anmeldung, die App zeigt eine Zustimmungsseite, und erst wenn ihr erlaubt, bekommt der Client ein Zugriffstoken. Die Anmeldung läuft über Supabase Auth, das auch die Anmeldung der App erledigt.\nDer MCP-Server speichert nichts. Er prüft jedes Token und reicht die Anfrage an die App weiter, die dieselben Mitgliedschaftsprüfungen anwendet wie für euer Handy. Geldbeträge laufen in ganzen Cent, wiederholt wird eine Schreibanfrage nur, wenn die App sie wiedererkennt und nichts doppelt bucht, und Fehler kommen als feste Fehlercodes zurück.',
+				'Der Server nutzt OAuth 2.1, wie es die MCP-Spezifikation für Autorisierung beschreibt. Der Client registriert sich und startet die Anmeldung, die App zeigt eine Zustimmungsseite, und erst wenn ihr erlaubt, bekommt der Client ein Zugriffstoken. Die Anmeldung läuft über Supabase Auth, das auch die Anmeldung der App erledigt.\nDer MCP-Server speichert nichts. Er prüft jedes Token und reicht die Anfrage an die App weiter, die dieselben Mitgliedschaftsprüfungen anwendet wie für euer Handy. Geldbeträge laufen als ganze Zahlen in der kleinsten Einheit der Währung, beim Euro in Cent, wiederholt wird eine Schreibanfrage nur, wenn die App sie wiedererkennt und nichts doppelt bucht, und Fehler kommen als feste Fehlercodes zurück.',
 			],
 			[
 				'Kontrolle behalten',

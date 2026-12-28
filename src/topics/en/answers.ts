@@ -6,7 +6,7 @@ const CHECKED = 'as of 22 November 2026';
 export const ANSWERS_EN: Record<string, Topic> = {
 	'app-to-split-flat-costs': {
 		link: 'App to split flat costs',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-11-22',
 		title: 'App to split flat costs: free, no daily limit | ManaWG',
 		description:
@@ -42,7 +42,7 @@ export const ANSWERS_EN: Record<string, Topic> = {
 					[
 						'Currencies',
 						'not checked',
-						'euros in the app, no conversion',
+						'one per flat, no conversion',
 						'conversion with Pro',
 						'several currencies',
 					],
@@ -71,21 +71,21 @@ export const ANSWERS_EN: Record<string, Topic> = {
 			],
 			[
 				'What the app works out and what it does not',
-				'ManaWG stores amounts in whole cents. With an equal split, shares differ by one cent at most and always add up to the exact total. From all expenses the app builds a balance for each person and suggests payments that settle the flat with few transfers. You make the transfers yourself; there is no bank connection. The app has no percentages and no split by days. To split rent by room size, use shares (1 to 9 per person) or the amounts from the [rent split calculator](/rent-split-calculator). On the first of each month a statement for the past month arrives by email, and each member can switch it off.',
+				'ManaWG stores amounts in the smallest unit of the currency, cents for the euro. With an equal split, shares differ by one cent at most and always add up to the exact total. From all expenses the app builds a balance for each person and suggests payments that settle the flat with few transfers. You make the transfers yourself; there is no bank connection. The app has no percentages and no split by days. To split rent by room size, use shares (1 to 9 per person) or the amounts from the [rent split calculator](/rent-split-calculator). On the first of each month a statement for the past month arrives by email, and each member can switch it off.',
 			],
 			[
 				'Which app suits which flat',
-				'You mostly split on trips or in several currencies: Tricount names several currencies, Splitwise currency conversion in its Pro plan. ManaWG takes euros only in the app.\nYou log a lot of expenses: according to the Splitwise help pages, the free version allows four expenses a day, details on [Splitwise free limit](/splitwise-free-limit). ManaWG has no daily limit, and Tricount says it has none either.\nYou want money and housework in one place: Flatastic and ManaWG both combine expenses and a cleaning rota. Flatastic works with points and a paid Premium; ManaWG assigns by workload and has no paid tier. More on [Flatastic alternative](/flatastic-alternative), and every app side by side on [Best flat-share app](/best-flat-share-app).',
+				'You mostly split on trips or in several currencies: Tricount names several currencies, Splitwise currency conversion in its Pro plan. ManaWG keeps one currency per flat and converts nothing.\nYou log a lot of expenses: according to the Splitwise help pages, the free version allows four expenses a day, details on [Splitwise free limit](/splitwise-free-limit). ManaWG has no daily limit, and Tricount says it has none either.\nYou want money and housework in one place: Flatastic and ManaWG both combine expenses and a cleaning rota. Flatastic works with points and a paid Premium; ManaWG assigns by workload and has no paid tier. More on [Flatastic alternative](/flatastic-alternative), and every app side by side on [Best flat-share app](/best-flat-share-app).',
 			],
 			[
 				'Moving over from another app',
-				'If your expenses already live in Splitwise, Splid, Tricount or Settle Up, export them there as a CSV file (Tricount removed its export in version 8, only older files still import) and import them into ManaWG. Before saving you see a preview, match names and can untick single rows; an import can be undone. Only euro amounts come across. The steps are on [Switch from Splitwise or Splid](/switch-from-splitwise-or-splid). To look at the app first, open the [demo without an account](/demo).',
+				'If your expenses already live in Splitwise, Splid, Tricount or Settle Up, export them there as a CSV file (Tricount removed its export in version 8, only older files still import) and import them into ManaWG. Before saving you see a preview, match names and can untick single rows; an import can be undone. Each amount keeps the currency named in the file, and nothing is converted. The steps are on [Switch from Splitwise or Splid](/switch-from-splitwise-or-splid). To look at the app first, open the [demo without an account](/demo).',
 			],
 		],
 		faq: [
 			[
 				'Which app is good for splitting flat costs?',
-				'ManaWG is a free flat-share app without ads that splits expenses equally, by shares or with custom amounts, books recurring costs such as rent every month and suggests settle-up payments. For trips in several currencies, apps like Tricount or Splitwise fit better, because ManaWG takes euros only in the app.',
+				'ManaWG is a free flat-share app without ads that splits expenses equally, by shares or with custom amounts, books recurring costs such as rent every month and suggests settle-up payments. For trips in several currencies, apps like Tricount or Splitwise fit better, because ManaWG keeps one currency per flat and converts nothing.',
 			],
 			[
 				'Is ManaWG really free?',
@@ -105,7 +105,7 @@ export const ANSWERS_EN: Record<string, Topic> = {
 			],
 			[
 				'Can I bring old expenses over from Splitwise or Tricount?',
-				'Yes, if you have them as a CSV file. ManaWG reads exports from Splitwise, Splid, Tricount and Settle Up with a preview and an undo. For Tricount this works only with exports from before version 8. Rows in currencies other than euros are rejected one by one.',
+				'Yes, if you have them as a CSV file. ManaWG reads exports from Splitwise, Splid, Tricount and Settle Up with a preview and an undo. For Tricount this works only with exports from before version 8. Each row keeps the currency named in the file, and nothing is converted. Rows with an unknown currency are rejected one by one.',
 			],
 		],
 	},
