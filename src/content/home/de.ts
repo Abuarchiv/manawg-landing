@@ -7,7 +7,7 @@ export const de: HomeCopy = {
 		description:
 			'Die kostenlose, werbefreie WG-App auf Deutsch: Ausgaben teilen, Putzplan organisieren und gemeinsam einkaufen. Für eure WG im Browser, ohne App Store.',
 		imageAlt:
-			'Die kostenlose WG-App: Titel und Knopf zwischen grünen Kupferstichen mit Haus, Figuren und Schiff',
+			'Die kostenlose WG-App: Logo und Titel zwischen grünen Kupferstichen mit Haus, Figuren und Schiff',
 	},
 	skip: 'Zum Inhalt springen',
 	header: { cta: 'WG erstellen' },

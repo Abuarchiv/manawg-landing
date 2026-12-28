@@ -7,7 +7,7 @@ export const tr: HomeCopy = {
 		description:
 			'Ev arkadaşları için ücretsiz, reklamsız uygulama: giderleri bölüşün, temizlik çizelgesi ve alışveriş listesi tutun. Tarayıcıda çalışır, mağaza gerekmez.',
 		imageAlt:
-			'Ev arkadaşları için uygulama: ev, figürler ve gemi içeren yeşil gravürler arasında başlık ve düğme',
+			'Ev arkadaşları için uygulama: ev, figürler ve gemi içeren yeşil gravürler arasında logo ve başlık',
 	},
 	skip: 'İçeriğe geç',
 	header: { cta: 'Ortak ev kurun' },

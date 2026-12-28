@@ -7,7 +7,7 @@ export const nl: HomeCopy = {
 		description:
 			'De gratis app voor huisgenoten, zonder reclame: kosten delen, schoonmaakrooster en boodschappenlijst. Open source, in de browser en zonder app store.',
 		imageAlt:
-			'De gratis app voor jullie huis: titel en knop tussen groene gravures van een huis, figuren en een schip',
+			'De gratis app voor jullie huis: logo en titel tussen groene gravures van een huis, figuren en een schip',
 	},
 	skip: 'Naar de inhoud',
 	header: { cta: 'Huis aanmaken' },

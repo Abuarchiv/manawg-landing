@@ -7,7 +7,7 @@ export const en: HomeCopy = {
 		description:
 			'The free, ad-free and open-source app for flatmates and roommates: split bills, run a cleaning rota and shop together. In English, in the browser.',
 		imageAlt:
-			'The free app for shared flats: title and button between green engravings of a house, figures and a ship',
+			'The free app for shared flats: logo and title between green engravings of a house, figures and a ship',
 	},
 	skip: 'Skip to content',
 	header: { cta: 'Create a flat' },

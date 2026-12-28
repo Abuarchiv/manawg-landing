@@ -7,7 +7,7 @@ export const it: HomeCopy = {
 		description:
 			'L’app gratuita e senza pubblicità per coinquilini: dividete le spese, organizzate il piano pulizie e fate la spesa insieme, dal browser.',
 		imageAlt:
-			'L’app gratuita per coinquilini: titolo e pulsante tra incisioni verdi di una casa, figure e una nave',
+			'L’app gratuita per coinquilini: logo e titolo tra incisioni verdi di una casa, figure e una nave',
 	},
 	skip: 'Vai al contenuto',
 	header: { cta: 'Crea una casa' },

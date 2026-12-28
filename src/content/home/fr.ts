@@ -7,7 +7,7 @@ export const fr: HomeCopy = {
 		description:
 			'L’appli de colocation gratuite et sans pub, en français : dépenses partagées, planning ménage et courses communes. Dans le navigateur.',
 		imageAlt:
-			'L’appli gratuite pour la coloc : titre et bouton entre des gravures vertes d’une maison, de personnages et d’un navire',
+			'L’appli gratuite pour la coloc : logo et titre entre des gravures vertes d’une maison, de personnages et d’un navire',
 	},
 	skip: 'Aller au contenu',
 	header: { cta: 'Créer une coloc' },
