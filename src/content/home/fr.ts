@@ -18,9 +18,29 @@ export const fr: HomeCopy = {
 		next: 'Aller à la section suivante',
 	},
 	android: {
-		link: 'Installer l’appli Android',
-		started: 'Le téléchargement a commencé. Ouvrez ensuite le fichier et touchez « Installer ».',
-		help: 'Guide d’installation',
+		system: 'Pour Android',
+		install: 'Installer l’appli',
+		facts: 'Gratuit, {size}\u00a0Mo, Android\u00a07 ou version ultérieure',
+		download: 'Télécharger l’appli',
+		steps: [
+			'Le navigateur vous met en garde contre le fichier. Touchez «\u00a0Télécharger quand même\u00a0».',
+			'Touchez «\u00a0Ouvrir\u00a0». Si le message a disparu, balayez l’écran depuis le bord supérieur vers le bas et touchez «\u00a0manawg.apk\u00a0».',
+			'La première fois\u00a0: touchez «\u00a0Paramètres\u00a0» et activez «\u00a0Autoriser depuis cette source\u00a0».',
+			'Touchez «\u00a0Installer\u00a0». Si Google propose une analyse, laissez-la se terminer, puis touchez de nouveau «\u00a0Installer\u00a0».',
+		],
+		ui: {
+			anyway: 'Télécharger quand même',
+			open: 'Ouvrir',
+			allow: 'Autoriser depuis cette source',
+			install: 'Installer',
+		},
+		why: 'Android pose ces questions pour chaque appli qui ne vient pas de Google Play.',
+		scan: 'Scannez le code avec l’appareil photo de votre téléphone Android.',
+		iphone:
+			'Ici, ManaWG fonctionne dans le navigateur, sur app.manawg.com. Voici comment l’ajouter à l’écran d’accueil\u00a0:',
+		open: 'Ouvrir ManaWG',
+		more: 'En savoir plus sur l’appli Android',
+		close: 'Fermer',
 	},
 	film: {
 		banquet: {

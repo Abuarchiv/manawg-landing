@@ -24,6 +24,13 @@ License 1.1. They come from the packages `@fontsource-variable/newsreader`,
 | Newsreader | Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)                       | [Newsreader-OFL.txt](licenses/Newsreader-OFL.txt) |
 | Mona Sans  | Copyright 2022 The Mona Sans Project Authors (https://github.com/github/mona-sans), with Reserved Font Name "Mona" | [Mona-Sans-OFL.txt](licenses/Mona-Sans-OFL.txt)   |
 
+## Pictures
+
+The Android robot on the button for the Android app (`src/components/android/AndroidApp.tsx`) is
+reproduced from work created and shared by Google and used according to terms described in the
+[Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/). Android is
+a trademark of Google LLC.
+
 ## Code in the pages
 
 | Package                                     | Used for                                                     | Licence | Licence text                            |

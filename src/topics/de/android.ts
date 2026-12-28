@@ -7,14 +7,14 @@ const size = `${ANDROID_APP.sizeMb.toLocaleString('de-DE')}\u00a0MB`;
 export const ANDROID_DE: Record<string, Topic> = {
 	android: {
 		link: 'Android-App',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-12-27',
 		title: 'ManaWG-App für Android: APK kostenlos herunterladen',
 		description:
 			'ManaWG als Android-App: APK von manawg.com herunterladen und in vier Schritten installieren. Kostenlos, ohne Werbung, Open Source, ab Android 7.',
 		h1: 'ManaWG als App für Android',
 		download: {
-			label: 'APK herunterladen',
+			label: 'App herunterladen',
 			note: `Version ${version}, ${size}, für Android 7 oder neuer`,
 		},
 		intro:
@@ -22,7 +22,7 @@ export const ANDROID_DE: Record<string, Topic> = {
 		sections: [
 			[
 				'So installiert ihr die App',
-				'1. Öffnet diese Seite auf dem Android-Handy und tippt auf „APK herunterladen“.\n2. Öffnet die heruntergeladene Datei manawg.apk.\n3. Android fragt einmal, ob der Browser Apps installieren darf. Erlaubt das.\n4. Tippt auf „Installieren“, öffnet ManaWG und meldet euch an. Google Play Protect kann beim Installieren einen Hinweis zeigen.',
+				'1. Öffnet diese Seite auf dem Android-Handy und tippt auf „App herunterladen“. Der Browser warnt vor der Datei, weil sie nicht von Google Play kommt. Tippt auf „Trotzdem herunterladen“.\n2. Tippt auf „Öffnen“. Ist die Meldung schon weg, wischt vom oberen Rand nach unten und tippt auf „manawg.apk“.\n3. Beim ersten Mal: Tippt auf „Einstellungen“ und schaltet „Dieser Quelle vertrauen“ ein.\n4. Tippt auf „Installieren“. Schlägt Google einen Scan vor, lasst ihn laufen und tippt danach noch einmal auf „Installieren“.',
 			],
 			[
 				'So kommt ihr an neue Versionen',

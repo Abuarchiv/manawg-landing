@@ -18,9 +18,28 @@ export const nl: HomeCopy = {
 		next: 'Naar het volgende onderdeel',
 	},
 	android: {
-		link: 'Android-app installeren',
-		started: 'De download is gestart. Open daarna het bestand en tik op “Installeren”.',
-		help: 'Handleiding',
+		system: 'Voor Android',
+		install: 'App installeren',
+		facts: 'Gratis, {size}\u00a0MB, Android\u00a07 of nieuwer',
+		download: 'App downloaden',
+		steps: [
+			'De browser waarschuwt voor het bestand. Tik op “Toch downloaden”.',
+			'Tik op “Openen”. Is de melding al weg, veeg dan vanaf de bovenrand omlaag en tik op “manawg.apk”.',
+			'De eerste keer: tik op “Instellingen” en zet “Toestaan van deze bron” aan.',
+			'Tik op “Installeren”. Stelt Google een scan voor, laat die dan lopen en tik daarna nog een keer op “Installeren”.',
+		],
+		ui: {
+			anyway: 'Toch downloaden',
+			open: 'Openen',
+			allow: 'Toestaan van deze bron',
+			install: 'Installeren',
+		},
+		why: 'Android vraagt dit bij elke app die niet uit Google Play komt.',
+		scan: 'Scan de code met de camera van jullie Android-telefoon.',
+		iphone: 'Hier werkt ManaWG in de browser op app.manawg.com. Zo komt het op het beginscherm:',
+		open: 'ManaWG openen',
+		more: 'Meer over de Android-app',
+		close: 'Sluiten',
 	},
 	film: {
 		banquet: {

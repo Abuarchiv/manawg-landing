@@ -18,9 +18,29 @@ export const pl: HomeCopy = {
 		next: 'Do następnej sekcji',
 	},
 	android: {
-		link: 'Zainstaluj aplikację na Androida',
-		started: 'Pobieranie trwa. Potem otwórzcie plik i dotknijcie „Zainstaluj”.',
-		help: 'Instrukcja',
+		system: 'Na Androida',
+		install: 'Zainstaluj aplikację',
+		facts: 'Za darmo, {size}\u00a0MB, Android\u00a07 lub nowszy',
+		download: 'Pobierz aplikację',
+		steps: [
+			'Przeglądarka ostrzega przed plikiem. Dotknijcie „Pobierz mimo to”.',
+			'Dotknijcie „Otwórz”. Jeśli komunikat już zniknął, przesuńcie palcem w dół od górnej krawędzi i dotknijcie „manawg.apk”.',
+			'Za pierwszym razem: dotknijcie „Ustawienia” i włączcie „Zezwalaj z tego źródła”.',
+			'Dotknijcie „Zainstaluj”. Jeśli Google zaproponuje skanowanie, poczekajcie, aż się skończy, i jeszcze raz dotknijcie „Zainstaluj”.',
+		],
+		ui: {
+			anyway: 'Pobierz mimo to',
+			open: 'Otwórz',
+			allow: 'Zezwalaj z tego źródła',
+			install: 'Zainstaluj',
+		},
+		why: 'Android pyta o to przy każdej aplikacji spoza Google Play.',
+		scan: 'Zeskanujcie kod aparatem telefonu z Androidem.',
+		iphone:
+			'Tutaj ManaWG działa w przeglądarce pod adresem app.manawg.com. Tak dodacie ją do ekranu początkowego:',
+		open: 'Otwórz ManaWG',
+		more: 'Więcej o aplikacji na Androida',
+		close: 'Zamknij',
 	},
 	film: {
 		banquet: {

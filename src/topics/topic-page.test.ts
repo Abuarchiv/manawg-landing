@@ -9,7 +9,7 @@ import { GUIDES_EN_MONEY } from './en/guides-money.ts';
 test('topic body text wraps long tokens', () => {
 	const source = readFileSync(new URL('./topic-page.tsx', import.meta.url), 'utf8');
 	const classNames = source.match(/[^"`]*max-w-\[62ch\][^"`]*/g) ?? [];
-	assert.equal(classNames.length, 3);
+	assert.equal(classNames.length, 4);
 	for (const cls of classNames) assert.match(cls, /\[overflow-wrap:anywhere\]/);
 });
 

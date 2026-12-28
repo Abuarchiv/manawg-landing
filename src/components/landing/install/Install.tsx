@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { AndroidLink } from '../AndroidLink';
+import { AndroidLink } from '../../android/AndroidApp';
 import { useDict } from '../dict';
 import f from '../film/Film.module.css';
 import { Art, scene } from '../film/parts';
@@ -24,7 +24,7 @@ export function Install() {
 						</dt>
 						<dd className={s.steps} data-cue="rise" style={{ '--d': '0.08s' } as CSSProperties}>
 							{way.steps}
-							{way.name === 'Android' && <AndroidLink className={s.more} note={s.started} />}
+							{way.name === 'Android' && <AndroidLink className={s.more} />}
 						</dd>
 					</div>
 				))}

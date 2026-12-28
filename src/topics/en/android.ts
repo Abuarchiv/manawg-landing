@@ -7,14 +7,14 @@ const size = `${ANDROID_APP.sizeMb}\u00a0MB`;
 export const ANDROID_EN: Record<string, Topic> = {
 	android: {
 		link: 'Android app',
-		updated: '2026-12-27',
+		updated: '2026-12-28',
 		published: '2026-12-27',
 		title: 'ManaWG app for Android: free APK download',
 		description:
 			'ManaWG as an Android app: download the APK from manawg.com and install it in four steps. Free, no ads, open source, for Android 7 or newer.',
 		h1: 'ManaWG as an app for Android',
 		download: {
-			label: 'Download the APK',
+			label: 'Download the app',
 			note: `Version ${version}, ${size}, for Android 7 or newer`,
 		},
 		intro:
@@ -22,7 +22,7 @@ export const ANDROID_EN: Record<string, Topic> = {
 		sections: [
 			[
 				'How to install the app',
-				'1. Open this page on your Android phone and tap “Download the APK”.\n2. Open the downloaded file manawg.apk.\n3. Android asks once whether the browser may install apps. Allow it.\n4. Tap “Install”, open ManaWG and sign in. Google Play Protect may show a notice during the installation.',
+				'1. Open this page on your Android phone and tap “Download the app”. The browser warns you about the file, because it does not come from Google Play. Tap “Download anyway”.\n2. Tap “Open”. If the message is already gone, swipe down from the top edge and tap “manawg.apk”.\n3. The first time: tap “Settings” and turn on “Allow from this source”.\n4. Tap “Install”. If Google suggests a scan, let it run and then tap “Install” again.',
 			],
 			[
 				'How to get new versions',
