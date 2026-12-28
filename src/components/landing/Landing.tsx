@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import './landing.css';
+import { AppWindows } from '../apps/AppWindows';
 import { Closing } from './closing/Closing';
 import { start } from './core/loop';
 import { reveal } from './core/reveal';
@@ -39,6 +40,7 @@ function LandingInner() {
 				<Film />
 				<Closing />
 			</main>
+			<AppWindows />
 		</div>
 	);
 }

@@ -10,6 +10,7 @@ export function homeLinks(locale: Locale) {
 		login: '/login',
 		guides: PATHS[full].guides,
 		android: PATHS[full].android,
+		iphone: PATHS[full].iphone,
 		legalNotice: LEGAL_PAGES.notice[full].path,
 		privacy: LEGAL_PAGES.privacy[full].path,
 		terms: LEGAL_PAGES.terms[full].path,

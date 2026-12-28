@@ -9,6 +9,7 @@ import {
 	useState,
 } from 'react';
 import { appUrl } from '@/lib/app-origin';
+import { AppBadges } from '../../apps/AppBadges';
 import { letters, Split } from '../core/Split';
 import { useDict } from '../dict';
 import { Install } from '../install/Install';
@@ -294,7 +295,7 @@ export function Film() {
 					</picture>
 					<div className={s.opening}>
 						<p className={`wordmark ${s.brand}`}>
-							<span className={s.mark} />
+							<img src="/icon.svg?v=6" width={48} height={48} alt="" draggable={false} />
 							ManaWG
 						</p>
 						<h1
@@ -324,13 +325,12 @@ export function Film() {
 								<span key={sentence}>{sentence}</span>
 							))}
 						</p>
-						<a
-							href={appUrl(links.create)}
-							data-cta="hero_create"
-							className={`btn btn--big ${s.go}`}
-						>
-							{hero.create}
-						</a>
+						<div className={s.ways}>
+							<a href={appUrl(links.create)} data-cta="hero_create" className="btn btn--big">
+								{hero.create}
+							</a>
+							<AppBadges />
+						</div>
 						{/* On a phone the offer of the visitor's language (components/LanguageHint.tsx) lies here and
 						    not across the plate at the foot of the window */}
 						<div

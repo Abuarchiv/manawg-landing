@@ -7,7 +7,7 @@ export const de: HomeCopy = {
 		description:
 			'Die kostenlose, werbefreie WG-App auf Deutsch: Ausgaben teilen, Putzplan organisieren und gemeinsam einkaufen. Für eure WG im Browser, ohne App Store.',
 		imageAlt:
-			'Die kostenlose WG-App: Titel und Knopf zwischen grünen Kupferstichen mit Haus, Figuren und Schiff',
+			'Die kostenlose WG-App: Logo und Titel zwischen grünen Kupferstichen mit Haus, Figuren und Schiff',
 	},
 	skip: 'Zum Inhalt springen',
 	header: { cta: 'WG erstellen' },
@@ -16,6 +16,43 @@ export const de: HomeCopy = {
 		sub: 'Ausgaben, Einkauf und Putzplan gemeinsam verwalten. Ohne Werbung, direkt im Browser.',
 		create: 'WG erstellen',
 		next: 'Zum nächsten Abschnitt',
+	},
+	android: {
+		system: 'Für Android',
+		install: 'App installieren',
+		facts: 'Kostenlos, {size}\u00a0MB, ab Android\u00a07',
+		download: 'App herunterladen',
+		steps: [
+			'Der Browser warnt vor der Datei. Tippt auf „Trotzdem herunterladen“.',
+			'Tippt auf „Öffnen“. Ist die Meldung schon weg, wischt vom oberen Rand nach unten und tippt auf „manawg.apk“.',
+			'Beim ersten Mal: Tippt auf „Einstellungen“ und schaltet „Dieser Quelle vertrauen“ ein.',
+			'Tippt auf „Installieren“. Schlägt Google einen Scan vor, lasst ihn laufen und tippt danach noch einmal auf „Installieren“.',
+		],
+		ui: {
+			anyway: 'Trotzdem herunterladen',
+			open: 'Öffnen',
+			allow: 'Dieser Quelle vertrauen',
+			install: 'Installieren',
+		},
+		why: 'Android fragt bei jeder App nach, die nicht von Google Play kommt.',
+		scan: 'Scannt den Code mit der Kamera eures Android-Handys.',
+		more: 'Mehr zur Android-App',
+		close: 'Schließen',
+	},
+	iphone: {
+		system: 'Für iPhone',
+		facts: 'Kostenlos, ohne App Store',
+		open: 'ManaWG öffnen',
+		steps: [
+			'Öffnet ManaWG in Safari. Tippt in der Adresszeile auf das Menü und dann auf „Teilen“.',
+			'Tippt auf „Mehr anzeigen“.',
+			'Tippt auf „Zum Home-Bildschirm“.',
+			'Tippt auf „Hinzufügen“. Danach öffnet ihr ManaWG wie jede andere App.',
+		],
+		ui: { share: 'Teilen', more: 'Mehr anzeigen', home: 'Zum Home-Bildschirm', add: 'Hinzufügen' },
+		older:
+			'Bei älterem iOS liegt „Teilen“ in der Leiste am unteren Rand: das Quadrat mit dem Pfeil.',
+		scan: 'Scannt den Code mit der Kamera eures iPhones.',
 	},
 	film: {
 		banquet: {
@@ -63,12 +100,11 @@ export const de: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari: Seitenmenü, „Teilen“, „Mehr anzeigen“, „Zum Home-Bildschirm“.',
+				steps: 'Über Safari auf den Home-Bildschirm, ohne App Store.',
 			},
 			{
 				name: 'Android',
 				steps: 'Als App zum Herunterladen, ohne Google Play. Für Android\u00a07 oder neuer.',
-				link: 'Zur Android-App',
 			},
 			{
 				name: 'Computer',

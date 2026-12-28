@@ -7,7 +7,7 @@ export const it: HomeCopy = {
 		description:
 			'L’app gratuita e senza pubblicità per coinquilini: dividete le spese, organizzate il piano pulizie e fate la spesa insieme, dal browser.',
 		imageAlt:
-			'L’app gratuita per coinquilini: titolo e pulsante tra incisioni verdi di una casa, figure e una nave',
+			'L’app gratuita per coinquilini: logo e titolo tra incisioni verdi di una casa, figure e una nave',
 	},
 	skip: 'Vai al contenuto',
 	header: { cta: 'Crea una casa' },
@@ -16,6 +16,48 @@ export const it: HomeCopy = {
 		sub: 'Gestite insieme spese, lista della spesa e pulizie. Senza pubblicità, direttamente nel browser.',
 		create: 'Crea una casa',
 		next: 'Vai alla sezione successiva',
+	},
+	android: {
+		system: 'Per Android',
+		install: 'Installa l’app',
+		facts: 'Gratis, {size}\u00a0MB, da Android\u00a07 in poi',
+		download: 'Scarica l’app',
+		steps: [
+			'Il browser vi avvisa sul file. Toccate «Scarica comunque».',
+			'Toccate «Apri». Se il messaggio è già sparito, scorrete verso il basso dal bordo superiore e toccate «manawg.apk».',
+			'La prima volta: toccate «Impostazioni» e attivate «Consenti da questa origine».',
+			'Toccate «Installa». Se Google propone una scansione, lasciatela finire e toccate di nuovo «Installa».',
+		],
+		ui: {
+			anyway: 'Scarica comunque',
+			open: 'Apri',
+			allow: 'Consenti da questa origine',
+			install: 'Installa',
+		},
+		why: 'Android lo chiede per ogni app che non arriva da Google Play.',
+		scan: 'Scansionate il codice con la fotocamera del vostro telefono Android.',
+		more: 'Altro sull’app per Android',
+		close: 'Chiudi',
+	},
+	iphone: {
+		system: 'Per iPhone',
+		facts: 'Gratis, senza App Store',
+		open: 'Apri ManaWG',
+		steps: [
+			'Aprite ManaWG in Safari. Toccate il menu nella barra degli indirizzi, poi «Condividi».',
+			'Toccate «Visualizza altro».',
+			'Toccate «Aggiungi alla schermata Home».',
+			'Toccate «Aggiungi». Da quel momento ManaWG si apre come qualsiasi altra app.',
+		],
+		ui: {
+			share: 'Condividi',
+			more: 'Visualizza altro',
+			home: 'Aggiungi alla schermata Home',
+			add: 'Aggiungi',
+		},
+		older:
+			'Nelle versioni precedenti di iOS «Condividi» è nella barra in basso: il quadrato con la freccia.',
+		scan: 'Scansionate il codice con la fotocamera del vostro iPhone.',
 	},
 	film: {
 		banquet: {
@@ -63,13 +105,12 @@ export const it: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari: «Menu della pagina», «Condividi», «Aggiungi alla schermata Home».',
+				steps: 'Da Safari alla schermata Home, senza App Store.',
 			},
 			{
 				name: 'Android',
 				steps:
 					'App da scaricare da questo sito, senza Google Play. Per Android\u00a07 o versioni successive.',
-				link: 'Vai all’app per Android',
 			},
 			{
 				name: 'Computer',

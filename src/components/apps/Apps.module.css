@@ -1,0 +1,333 @@
+/* The ways to the app: the badges, the windows they open, and what the phone asks on the way, in pictures. */
+
+/* Black beside the green button, so the two are never taken for one another */
+.badge {
+	--ink: #0a0a0a;
+	gap: 12px;
+	padding: 0 26px 0 22px;
+	color: #fcfcfc;
+	text-align: left;
+}
+.robot {
+	width: 34px;
+	fill: #3ddc84;
+}
+.phone {
+	height: 38px;
+	margin: 0 3px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+}
+.tile {
+	fill: #3ddc84;
+	stroke: none;
+}
+/* A phone shows only its own badge. Only iOS knows the touch callout. */
+@supports (-webkit-touch-callout: none) {
+	.android {
+		display: none;
+	}
+}
+@supports not (-webkit-touch-callout: none) {
+	@media (hover: none) and (pointer: coarse) {
+		.iphone {
+			display: none;
+		}
+	}
+}
+.lines {
+	display: grid;
+	font-size: 17px;
+	line-height: 1.15;
+}
+.small {
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.dialog {
+	width: min(440px, 100vw - 32px);
+	max-width: none;
+	max-height: min(860px, 100dvh - 32px);
+	margin: auto;
+	padding: 0;
+	border: 0;
+	background: #fcfcfc;
+	color: #0a0a0a;
+	text-align: left;
+	overscroll-behavior: contain;
+}
+.dialog::backdrop {
+	background: rgb(10 10 10 / 0.62);
+}
+:global(html):has(.dialog[open]) {
+	overflow: hidden;
+}
+.sheet {
+	position: relative;
+	padding: 28px 28px 20px;
+}
+.close {
+	position: absolute;
+	top: 12px;
+	right: 16px;
+}
+.close button,
+.more {
+	min-height: 44px;
+	padding: 0 12px;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-size: 14px;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	cursor: pointer;
+}
+.more {
+	display: inline-flex;
+	align-items: center;
+	padding: 0;
+	margin-top: 12px;
+}
+.app {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding-right: 72px;
+}
+.app img {
+	border-radius: 16px;
+}
+.app h2 {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.2;
+	outline: none;
+}
+.app p {
+	margin: 4px 0 0;
+	font-size: 14px;
+	line-height: 1.35;
+}
+.get {
+	width: 100%;
+	margin: 22px 0 28px;
+}
+
+.steps {
+	display: grid;
+	gap: 26px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+}
+.steps li {
+	position: relative;
+	padding-left: 40px;
+	counter-increment: step;
+}
+.steps li::before {
+	content: counter(step);
+	position: absolute;
+	left: 0;
+	top: -1px;
+	font-family: var(--font-display);
+	font-size: 32px;
+	line-height: 1;
+	color: #0a6938;
+}
+.steps p {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.4;
+}
+/* A window of the phone in outline */
+.picture {
+	display: grid;
+	gap: 10px;
+	max-width: 330px;
+	margin-top: 12px;
+	padding: 16px;
+	border-radius: 20px;
+	background: #e9ecea;
+	font-family: system-ui, Roboto, sans-serif;
+	font-size: 15px;
+}
+.bar {
+	height: 8px;
+	border-radius: 4px;
+	background: #bcc4bf;
+}
+.row,
+.head,
+.actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+.row {
+	justify-content: space-between;
+}
+.head {
+	gap: 10px;
+}
+.head img {
+	border-radius: 50%;
+}
+.home img {
+	border-radius: 9px;
+}
+.actions {
+	justify-content: flex-end;
+	margin-top: 6px;
+}
+.tap {
+	padding: 9px 14px;
+	border-radius: 20px;
+	background: #0a6938;
+	color: #fcfcfc;
+	font-weight: 500;
+	line-height: 1.2;
+}
+.row .tap {
+	white-space: nowrap;
+}
+.switch {
+	flex: none;
+	width: 46px;
+	height: 28px;
+	border-radius: 14px;
+	background: radial-gradient(circle at 32px 50%, #fcfcfc 9px, #0a6938 10px);
+}
+/* The signs of iOS */
+.sign {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.menu {
+	display: grid;
+	gap: 12px;
+	justify-items: start;
+}
+.menu .tap,
+.address .tap,
+.circles .tap {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.menu .bar {
+	margin-left: 14px;
+}
+/* The address bar under the page, with the page menu at its left end */
+.address {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 4px;
+	padding: 5px;
+	border-radius: 24px;
+	background: #fcfcfc;
+}
+.circles {
+	display: grid;
+	grid-template-columns: repeat(4, 48px);
+	justify-content: space-between;
+	row-gap: 8px;
+}
+.circles i,
+.circles .tap {
+	height: 48px;
+	justify-content: center;
+	padding: 0;
+	border-radius: 50%;
+}
+.circles i {
+	background: #d3d9d5;
+}
+/* The name under the last circle */
+.circles span {
+	grid-column: 1 / -1;
+	justify-self: end;
+	font-size: 13px;
+}
+.why {
+	margin: 26px 0 0;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.scan {
+	display: flex;
+	align-items: center;
+	gap: 22px;
+	margin: 26px 0 30px;
+}
+.scan p {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+/* On a phone the window comes up from the foot, where the thumb is */
+@media (max-width: 600px) {
+	.dialog {
+		width: 100vw;
+		max-height: calc(100dvh - 24px);
+		margin: auto 0 0;
+	}
+	.sheet {
+		padding: 24px 20px calc(16px + env(safe-area-inset-bottom));
+	}
+}
+@media (max-width: 360px) {
+	.scan {
+		display: block;
+	}
+	.steps li {
+		padding-left: 32px;
+	}
+	.picture {
+		padding: 12px;
+	}
+	.row {
+		gap: 8px;
+	}
+	.row .tap {
+		padding-inline: 10px;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.dialog[open] {
+		animation: up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	@keyframes up {
+		from {
+			opacity: 0;
+			translate: 0 32px;
+		}
+	}
+}
+@media (forced-colors: active) {
+	.robot,
+	.tile {
+		fill: currentColor;
+	}
+	.tap,
+	.switch,
+	.picture {
+		border: 1px solid;
+	}
+}

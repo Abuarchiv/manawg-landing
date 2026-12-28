@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Fragment } from 'react';
+import { AndroidSteps } from '@/components/apps/AndroidSteps';
 import { JsonLd } from '@/components/JsonLd';
+import { HOME_COPY } from '@/content/home';
 import { appUrl } from '@/lib/app-origin';
 import { type FullLocale, LANGUAGES, localiseHref, PATHS, SIGNUP_PATH } from '@/lib/locale';
 import { pageMetadata } from '@/lib/page-metadata';
@@ -342,7 +344,11 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 					className="py-7 md:py-9 md:grid md:grid-cols-12 md:gap-8 scroll-mt-6"
 				>
 					<h2 className={sectionTitle}>{heading}</h2>
-					{lines.length > 1 ? (
+					{t.download && heading === t.sections[0]?.[0] ? (
+						<div className="md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere]">
+							<AndroidSteps copy={HOME_COPY[locale].android} />
+						</div>
+					) : lines.length > 1 ? (
 						<ListTag
 							className={`m-0 pl-5 md:col-start-6 md:col-span-6 max-w-[62ch] [overflow-wrap:anywhere] text-[17px] md:text-[18px] leading-[1.65] text-(--text) flex flex-col gap-2 ${numbered ? '' : 'list-disc'}`}
 						>

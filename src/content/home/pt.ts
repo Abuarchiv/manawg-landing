@@ -6,7 +6,7 @@ export const pt: HomeCopy = {
 		description:
 			'A app grátis, sem anúncios e de código aberto para colegas de casa: dividir despesas, escala de limpezas e lista de compras. Corre no browser.',
 		imageAlt:
-			'A app gratuita para a casa: título e botão entre gravuras verdes de uma casa, figuras e um navio',
+			'A app gratuita para a casa: logótipo e título entre gravuras verdes de uma casa, figuras e um navio',
 	},
 	skip: 'Ir para o conteúdo',
 	header: { cta: 'Criar uma casa' },
@@ -15,6 +15,48 @@ export const pt: HomeCopy = {
 		sub: 'Despesas, compras e limpezas geridas em conjunto. Sem anúncios, diretamente no browser.',
 		create: 'Criar uma casa',
 		next: 'Ir para a secção seguinte',
+	},
+	android: {
+		system: 'Para Android',
+		install: 'Instalar a app',
+		facts: 'Grátis, {size}\u00a0MB, Android\u00a07 ou mais recente',
+		download: 'Transferir a app',
+		steps: [
+			'O browser avisa sobre o ficheiro. Toquem em “Transferir mesmo assim”.',
+			'Toquem em “Abrir”. Se a mensagem já desapareceu, deslizem para baixo a partir do topo do ecrã e toquem em “manawg.apk”.',
+			'Na primeira vez: toquem em “Definições” e ativem “Permitir desta fonte”.',
+			'Toquem em “Instalar”. Se a Google sugerir uma análise, deixem-na terminar e toquem de novo em “Instalar”.',
+		],
+		ui: {
+			anyway: 'Transferir mesmo assim',
+			open: 'Abrir',
+			allow: 'Permitir desta fonte',
+			install: 'Instalar',
+		},
+		why: 'O Android pergunta isto em todas as apps que não vêm do Google Play.',
+		scan: 'Leiam o código com a câmara do vosso telemóvel Android.',
+		more: 'Mais sobre a app para Android',
+		close: 'Fechar',
+	},
+	iphone: {
+		system: 'Para iPhone',
+		facts: 'Grátis, sem App Store',
+		open: 'Abrir o ManaWG',
+		steps: [
+			'Abram o ManaWG no Safari. Toquem no menu da barra de endereço e depois em “Partilhar”.',
+			'Toquem em “Ver mais”.',
+			'Toquem em “Adicionar ao ecrã principal”.',
+			'Toquem em “Adicionar”. A partir daí, o ManaWG abre como qualquer outra app.',
+		],
+		ui: {
+			share: 'Partilhar',
+			more: 'Ver mais',
+			home: 'Adicionar ao ecrã principal',
+			add: 'Adicionar',
+		},
+		older:
+			'Nas versões mais antigas do iOS, “Partilhar” está na barra inferior: o quadrado com a seta.',
+		scan: 'Leiam o código com a câmara do vosso iPhone.',
 	},
 	film: {
 		banquet: {
@@ -62,13 +104,12 @@ export const pt: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari: menu da página, “Partilhar”, “Adicionar ao ecrã principal”, “Adicionar”.',
+				steps: 'Pelo Safari no ecrã principal, sem App Store.',
 			},
 			{
 				name: 'Android',
 				steps:
 					'App para descarregar neste site, sem Google Play. Para Android\u00a07 ou mais recente.',
-				link: 'Ver a app para Android',
 			},
 			{
 				name: 'Computador',

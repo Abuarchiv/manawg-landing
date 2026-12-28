@@ -7,7 +7,7 @@ export const nl: HomeCopy = {
 		description:
 			'De gratis app voor huisgenoten, zonder reclame: kosten delen, schoonmaakrooster en boodschappenlijst. Open source, in de browser en zonder app store.',
 		imageAlt:
-			'De gratis app voor jullie huis: titel en knop tussen groene gravures van een huis, figuren en een schip',
+			'De gratis app voor jullie huis: logo en titel tussen groene gravures van een huis, figuren en een schip',
 	},
 	skip: 'Naar de inhoud',
 	header: { cta: 'Huis aanmaken' },
@@ -16,6 +16,42 @@ export const nl: HomeCopy = {
 		sub: 'Beheer samen uitgaven, boodschappen en schoonmaak. Zonder reclame, direct in de browser.',
 		create: 'Huis aanmaken',
 		next: 'Naar het volgende onderdeel',
+	},
+	android: {
+		system: 'Voor Android',
+		install: 'App installeren',
+		facts: 'Gratis, {size}\u00a0MB, Android\u00a07 of nieuwer',
+		download: 'App downloaden',
+		steps: [
+			'De browser waarschuwt voor het bestand. Tik op “Toch downloaden”.',
+			'Tik op “Openen”. Is de melding al weg, veeg dan vanaf de bovenrand omlaag en tik op “manawg.apk”.',
+			'De eerste keer: tik op “Instellingen” en zet “Toestaan van deze bron” aan.',
+			'Tik op “Installeren”. Stelt Google een scan voor, laat die dan lopen en tik daarna nog een keer op “Installeren”.',
+		],
+		ui: {
+			anyway: 'Toch downloaden',
+			open: 'Openen',
+			allow: 'Toestaan van deze bron',
+			install: 'Installeren',
+		},
+		why: 'Android vraagt dit bij elke app die niet uit Google Play komt.',
+		scan: 'Scan de code met de camera van jullie Android-telefoon.',
+		more: 'Meer over de Android-app',
+		close: 'Sluiten',
+	},
+	iphone: {
+		system: 'Voor iPhone',
+		facts: 'Gratis, zonder App Store',
+		open: 'ManaWG openen',
+		steps: [
+			'Open ManaWG in Safari. Tik in de adresbalk op het menu en dan op “Deel”.',
+			'Tik op “Toon meer”.',
+			'Tik op “Zet op beginscherm”.',
+			'Tik op “Voeg toe”. Daarna opent ManaWG zoals elke andere app.',
+		],
+		ui: { share: 'Deel', more: 'Toon meer', home: 'Zet op beginscherm', add: 'Voeg toe' },
+		older: 'In oudere versies van iOS staat “Deel” in de balk onderaan: het vierkant met de pijl.',
+		scan: 'Scan de code met de camera van jullie iPhone.',
 	},
 	film: {
 		banquet: {
@@ -63,13 +99,12 @@ export const nl: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari: paginamenu, “Deel”, “Zet op beginscherm”, “Voeg toe”.',
+				steps: 'Via Safari op het beginscherm, zonder App Store.',
 			},
 			{
 				name: 'Android',
 				steps:
 					'App om van deze site te downloaden, zonder Google Play. Voor Android\u00a07 of nieuwer.',
-				link: 'Naar de Android-app',
 			},
 			{
 				name: 'Computer',

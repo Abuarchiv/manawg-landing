@@ -7,7 +7,7 @@ export const pl: HomeCopy = {
 		description:
 			'Darmowa aplikacja dla współlokatorów, bez reklam i z otwartym kodem: dzielenie rachunków, grafik sprzątania i wspólne zakupy. W przeglądarce.',
 		imageAlt:
-			'Aplikacja dla współlokatorów: tytuł i przycisk między zielonymi rycinami domu, postaci i statku',
+			'Aplikacja dla współlokatorów: logo i tytuł między zielonymi rycinami domu, postaci i statku',
 	},
 	skip: 'Przejdź do treści',
 	header: { cta: 'Utwórzcie mieszkanie' },
@@ -16,6 +16,43 @@ export const pl: HomeCopy = {
 		sub: 'Wspólnie zarządzajcie wydatkami, zakupami i sprzątaniem. Za darmo i bez reklam, w przeglądarce.',
 		create: 'Utwórzcie mieszkanie',
 		next: 'Do następnej sekcji',
+	},
+	android: {
+		system: 'Na Androida',
+		install: 'Zainstaluj aplikację',
+		facts: 'Za darmo, {size}\u00a0MB, Android\u00a07 lub nowszy',
+		download: 'Pobierz aplikację',
+		steps: [
+			'Przeglądarka ostrzega przed plikiem. Dotknijcie „Pobierz mimo to”.',
+			'Dotknijcie „Otwórz”. Jeśli komunikat już zniknął, przesuńcie palcem w dół od górnej krawędzi i dotknijcie „manawg.apk”.',
+			'Za pierwszym razem: dotknijcie „Ustawienia” i włączcie „Zezwalaj z tego źródła”.',
+			'Dotknijcie „Zainstaluj”. Jeśli Google zaproponuje skanowanie, poczekajcie, aż się skończy, i jeszcze raz dotknijcie „Zainstaluj”.',
+		],
+		ui: {
+			anyway: 'Pobierz mimo to',
+			open: 'Otwórz',
+			allow: 'Zezwalaj z tego źródła',
+			install: 'Zainstaluj',
+		},
+		why: 'Android pyta o to przy każdej aplikacji spoza Google Play.',
+		scan: 'Zeskanujcie kod aparatem telefonu z Androidem.',
+		more: 'Więcej o aplikacji na Androida',
+		close: 'Zamknij',
+	},
+	iphone: {
+		system: 'Na iPhone’a',
+		facts: 'Za darmo, bez App Store',
+		open: 'Otwórz ManaWG',
+		steps: [
+			'Otwórzcie ManaWG w Safari. Dotknijcie menu na pasku adresu, a potem „Udostępnij”.',
+			'Dotknijcie „Pokaż więcej”.',
+			'Dotknijcie „Do ekranu głównego”.',
+			'Dotknijcie „Dodaj”. Od tej chwili ManaWG otwiera się jak każda inna aplikacja.',
+		],
+		ui: { share: 'Udostępnij', more: 'Pokaż więcej', home: 'Do ekranu głównego', add: 'Dodaj' },
+		older:
+			'W starszych wersjach systemu iOS „Udostępnij” znajduje się na dolnym pasku: to kwadrat ze strzałką.',
+		scan: 'Zeskanujcie kod aparatem iPhone’a.',
 	},
 	film: {
 		banquet: {
@@ -63,13 +100,12 @@ export const pl: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari: menu strony, „Udostępnij”, „Dodaj do ekranu początkowego”, „Dodaj”.',
+				steps: 'Przez Safari na ekran główny, bez App Store.',
 			},
 			{
 				name: 'Android',
 				steps:
 					'Aplikacja do pobrania z tej strony, bez Google Play. Na Androida\u00a07 lub nowszego.',
-				link: 'Zobacz aplikację na Androida',
 			},
 			{
 				name: 'Komputer',

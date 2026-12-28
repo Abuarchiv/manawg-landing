@@ -7,7 +7,7 @@ export const en: HomeCopy = {
 		description:
 			'The free, ad-free and open-source app for flatmates and roommates: split bills, run a cleaning rota and shop together. In English, in the browser.',
 		imageAlt:
-			'The free app for shared flats: title and button between green engravings of a house, figures and a ship',
+			'The free app for shared flats: logo and title between green engravings of a house, figures and a ship',
 	},
 	skip: 'Skip to content',
 	header: { cta: 'Create a flat' },
@@ -16,6 +16,43 @@ export const en: HomeCopy = {
 		sub: 'Manage bills, shopping and chores together. No ads, right in the browser.',
 		create: 'Create a flat',
 		next: 'To the next section',
+	},
+	android: {
+		system: 'For Android',
+		install: 'Install the app',
+		facts: 'Free, {size}\u00a0MB, Android\u00a07 or newer',
+		download: 'Download the app',
+		steps: [
+			'The browser warns you about the file. Tap “Download anyway”.',
+			'Tap “Open”. If the message is already gone, swipe down from the top edge and tap “manawg.apk”.',
+			'The first time: tap “Settings” and turn on “Allow from this source”.',
+			'Tap “Install”. If Google suggests a scan, let it run and then tap “Install” again.',
+		],
+		ui: {
+			anyway: 'Download anyway',
+			open: 'Open',
+			allow: 'Allow from this source',
+			install: 'Install',
+		},
+		why: 'Android asks about every app that does not come from Google Play.',
+		scan: 'Scan the code with the camera of your Android phone.',
+		more: 'More about the Android app',
+		close: 'Close',
+	},
+	iphone: {
+		system: 'For iPhone',
+		facts: 'Free, no App Store',
+		open: 'Open ManaWG',
+		steps: [
+			'Open ManaWG in Safari. Tap the menu in the address bar, then “Share”.',
+			'Tap “View More”.',
+			'Tap “Add to Home Screen”.',
+			'Tap “Add”. From then on ManaWG opens like any other app.',
+		],
+		ui: { share: 'Share', more: 'View More', home: 'Add to Home Screen', add: 'Add' },
+		older:
+			'On older versions of iOS, “Share” is in the bar at the bottom: the square with the arrow.',
+		scan: 'Scan the code with the camera of your iPhone.',
 	},
 	film: {
 		banquet: {
@@ -63,13 +100,12 @@ export const en: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari: page menu, “Share”, “View More”, “Add to Home Screen”.',
+				steps: 'Through Safari onto the home screen, no App Store needed.',
 			},
 			{
 				name: 'Android',
 				steps:
 					'Download the app from this site, no Google Play needed. For Android\u00a07 or newer.',
-				link: 'Get the Android app',
 			},
 			{
 				name: 'Computer',

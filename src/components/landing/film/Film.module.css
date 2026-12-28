@@ -225,12 +225,9 @@
 	font-size: clamp(16px, calc(1.3 * var(--u)), 26px);
 	color: var(--ink);
 }
-/* The mark is a stencil: the ink of the page shows through it */
-.mark {
-	width: 1.2em;
-	height: 1em;
-	background: currentColor;
-	mask: url(/manawg-mark-white-240.webp) center / contain no-repeat;
+.brand img {
+	width: 1.7em;
+	height: 1.7em;
 }
 /* The floor of the size is for a page zoomed in */
 .title {
@@ -262,11 +259,29 @@
 .lead span {
 	display: block;
 }
+/* The ways in side by side: the browser and the app on each kind of phone. Where the plates leave less room the two
+   badges of a computer stand under the button. */
+.ways {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+}
+@media (hover: hover) and (max-width: 1600px) and (min-aspect-ratio: 4 / 5) {
+	.ways {
+		display: grid;
+		grid-template-columns: auto auto;
+	}
+	.ways > :first-child {
+		grid-column: 1 / -1;
+		justify-self: center;
+	}
+}
 /* As the page opens the title gains its ink letter by letter from a fifth of it;
    then the sentence and the button rise into place. They hold their start only while they wait, so hover and the
    reduced-motion rule keep the last word. */
 .lead span,
-.hero .go {
+.hero .ways {
 	animation: rise 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
 }
 .lead span {
@@ -275,7 +290,7 @@
 .lead span + span {
 	animation-delay: 0.23s;
 }
-.hero .go {
+.hero .ways {
 	animation-delay: 0.3s;
 }
 .title [data-shown] > span {
@@ -539,6 +554,9 @@
 	.hero .scene {
 		--end: calc(125vw + 360px);
 	}
+	.ways {
+		display: grid;
+	}
 	/* The offer of another language: one quiet row under the button, above the plate and not across it */
 	.hint {
 		width: 100%;
@@ -618,7 +636,7 @@
 	.crown,
 	.garden,
 	.lead span,
-	.hero .go,
+	.hero .ways,
 	.title [data-shown] > span {
 		mask-image: none;
 		animation: none;

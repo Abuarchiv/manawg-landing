@@ -7,7 +7,7 @@ export const tr: HomeCopy = {
 		description:
 			'Ev arkadaşları için ücretsiz, reklamsız uygulama: giderleri bölüşün, temizlik çizelgesi ve alışveriş listesi tutun. Tarayıcıda çalışır, mağaza gerekmez.',
 		imageAlt:
-			'Ev arkadaşları için uygulama: ev, figürler ve gemi içeren yeşil gravürler arasında başlık ve düğme',
+			'Ev arkadaşları için uygulama: ev, figürler ve gemi içeren yeşil gravürler arasında logo ve başlık',
 	},
 	skip: 'İçeriğe geç',
 	header: { cta: 'Ortak ev kurun' },
@@ -16,6 +16,37 @@ export const tr: HomeCopy = {
 		sub: 'Giderleri, alışverişi ve temizliği birlikte yönetin. Ücretsiz, reklamsız ve doğrudan tarayıcıda.',
 		create: 'Ortak ev kurun',
 		next: 'Sonraki bölüme geç',
+	},
+	android: {
+		system: 'Android için',
+		install: 'Uygulamayı yükleyin',
+		facts: 'Ücretsiz, {size}\u00a0MB, Android\u00a07 ve üzeri',
+		download: 'Uygulamayı indirin',
+		steps: [
+			'Tarayıcı dosya için uyarı gösterir. “Yine de indir”e dokunun.',
+			'“Aç”a dokunun. Bildirim kaybolduysa ekranın üst kenarından aşağı kaydırın ve “manawg.apk”ya dokunun.',
+			'İlk seferde: “Ayarlar”a dokunun ve “Bu kaynaktan izin ver”i açın.',
+			'“Yükle”ye dokunun. Google tarama önerirse bitmesini bekleyin, ardından tekrar “Yükle”ye dokunun.',
+		],
+		ui: { anyway: 'Yine de indir', open: 'Aç', allow: 'Bu kaynaktan izin ver', install: 'Yükle' },
+		why: 'Android, Google Play’den gelmeyen her uygulamada bunu sorar.',
+		scan: 'Kodu Android telefonunuzun kamerasıyla tarayın.',
+		more: 'Android uygulaması hakkında daha fazla bilgi',
+		close: 'Kapat',
+	},
+	iphone: {
+		system: 'iPhone için',
+		facts: 'Ücretsiz, App Store gerekmez',
+		open: 'ManaWG’yi aç',
+		steps: [
+			'ManaWG’yi Safari’de açın. Adres çubuğundaki menüye, ardından “Paylaş”a dokunun.',
+			'“Daha Fazla”ya dokunun.',
+			'“Ana Ekrana Ekle”ye dokunun.',
+			'“Ekle”ye dokunun. ManaWG artık diğer uygulamalar gibi açılır.',
+		],
+		ui: { share: 'Paylaş', more: 'Daha Fazla', home: 'Ana Ekrana Ekle', add: 'Ekle' },
+		older: 'Eski iOS sürümlerinde “Paylaş” alttaki çubuktadır: oklu kare.',
+		scan: 'Kodu iPhone’unuzun kamerasıyla tarayın.',
 	},
 	film: {
 		banquet: {
@@ -63,13 +94,12 @@ export const tr: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari: sayfa menüsü, “Paylaş”, “Ana Ekrana Ekle”, “Ekle”.',
+				steps: 'Safari üzerinden ana ekrana, App Store gerekmez.',
 			},
 			{
 				name: 'Android',
 				steps:
 					'Uygulamayı bu siteden indirebilirsiniz, Google Play gerekmez. Android\u00a07 ve üzeri için.',
-				link: 'Android uygulamasına git',
 			},
 			{
 				name: 'Bilgisayar',

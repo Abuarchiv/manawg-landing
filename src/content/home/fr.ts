@@ -7,7 +7,7 @@ export const fr: HomeCopy = {
 		description:
 			'L’appli de colocation gratuite et sans pub, en français : dépenses partagées, planning ménage et courses communes. Dans le navigateur.',
 		imageAlt:
-			'L’appli gratuite pour la coloc : titre et bouton entre des gravures vertes d’une maison, de personnages et d’un navire',
+			'L’appli gratuite pour la coloc : logo et titre entre des gravures vertes d’une maison, de personnages et d’un navire',
 	},
 	skip: 'Aller au contenu',
 	header: { cta: 'Créer une coloc' },
@@ -16,6 +16,43 @@ export const fr: HomeCopy = {
 		sub: 'Gérez ensemble les dépenses, les courses et le ménage. Sans pub, directement dans le navigateur.',
 		create: 'Créer une coloc',
 		next: 'Aller à la section suivante',
+	},
+	android: {
+		system: 'Pour Android',
+		install: 'Installer l’appli',
+		facts: 'Gratuit, {size}\u00a0Mo, Android\u00a07 ou version ultérieure',
+		download: 'Télécharger l’appli',
+		steps: [
+			'Le navigateur vous met en garde contre le fichier. Touchez «\u00a0Télécharger quand même\u00a0».',
+			'Touchez «\u00a0Ouvrir\u00a0». Si le message a disparu, balayez l’écran depuis le bord supérieur vers le bas et touchez «\u00a0manawg.apk\u00a0».',
+			'La première fois\u00a0: touchez «\u00a0Paramètres\u00a0» et activez «\u00a0Autoriser depuis cette source\u00a0».',
+			'Touchez «\u00a0Installer\u00a0». Si Google propose une analyse, laissez-la se terminer, puis touchez de nouveau «\u00a0Installer\u00a0».',
+		],
+		ui: {
+			anyway: 'Télécharger quand même',
+			open: 'Ouvrir',
+			allow: 'Autoriser depuis cette source',
+			install: 'Installer',
+		},
+		why: 'Android pose ces questions pour chaque appli qui ne vient pas de Google Play.',
+		scan: 'Scannez le code avec l’appareil photo de votre téléphone Android.',
+		more: 'En savoir plus sur l’appli Android',
+		close: 'Fermer',
+	},
+	iphone: {
+		system: 'Pour iPhone',
+		facts: 'Gratuit, sans App Store',
+		open: 'Ouvrir ManaWG',
+		steps: [
+			'Ouvrez ManaWG dans Safari. Touchez le menu dans la barre d’adresse, puis «\u00a0Partager\u00a0».',
+			'Touchez «\u00a0En voir plus\u00a0».',
+			'Touchez «\u00a0Sur l’écran d’accueil\u00a0».',
+			'Touchez «\u00a0Ajouter\u00a0». ManaWG s’ouvre ensuite comme n’importe quelle autre appli.',
+		],
+		ui: { share: 'Partager', more: 'En voir plus', home: 'Sur l’écran d’accueil', add: 'Ajouter' },
+		older:
+			'Sur les versions plus anciennes d’iOS, «\u00a0Partager\u00a0» se trouve dans la barre du bas\u00a0: le carré avec la flèche.',
+		scan: 'Scannez le code avec l’appareil photo de votre iPhone.',
 	},
 	film: {
 		banquet: {
@@ -63,13 +100,12 @@ export const fr: HomeCopy = {
 		ways: [
 			{
 				name: 'iPhone',
-				steps: 'Safari : menu de la page, « Partager », « Sur l’écran d’accueil ».',
+				steps: 'Depuis Safari sur l’écran d’accueil, sans App Store.',
 			},
 			{
 				name: 'Android',
 				steps:
 					'Appli à télécharger sur ce site, sans passer par Google Play. Pour Android\u00a07 ou version ultérieure.',
-				link: 'Voir l’appli Android',
 			},
 			{
 				name: 'Ordinateur',
