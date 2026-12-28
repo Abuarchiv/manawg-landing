@@ -124,7 +124,8 @@ export default function TermsPage() {
 					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
-					. Wir prüfen jede Meldung und entfernen rechtswidrige Inhalte unverzüglich.
+					. In der Android-App kannst du Einträge und Mitglieder auch direkt melden. Wir prüfen jede
+					Meldung und entfernen rechtswidrige Inhalte unverzüglich.
 				</p>
 			</section>
 
