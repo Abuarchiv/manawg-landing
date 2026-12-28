@@ -28,8 +28,8 @@ export const fullLocale = (locale: Locale): FullLocale => (locale === 'de' ? 'de
 /** Languages that have the home page only; it is rendered by app/(intl). */
 export const HOME_ONLY = LOCALES.filter((l) => l !== 'de' && l !== 'en');
 
-/** Interface languages of the app itself. */
-export const APP_LOCALES: readonly Locale[] = ['de', 'en', 'es'];
+/** Languages of the app demo in public/app-demo. The app itself has every language in LANGUAGES. */
+export const DEMO_LOCALES: readonly Locale[] = ['de', 'en', 'es'];
 
 /** German is the site's default and has no prefix. */
 export const homePath = (locale: Locale): string => (locale === 'de' ? '/' : `/${locale}`);
@@ -48,11 +48,13 @@ export const PATHS = {
 	de: {
 		guides: '/ratgeber',
 		about: '/ueber-manawg',
+		android: '/android',
 		feed: '/feed.xml',
 	},
 	en: {
 		guides: '/en/guides',
 		about: '/en/about-manawg',
+		android: '/en/android',
 		feed: '/en/feed.xml',
 	},
 } as const;
@@ -112,6 +114,7 @@ export const TOPIC_SLUG_EN: Readonly<Record<string, string>> = {
 	'open-source-splitwise-alternativen': 'open-source-splitwise-alternatives',
 	'putzplan-selbst-hosten': 'self-hosted-chore-tracker',
 	'ki-assistent': 'ai-assistant',
+	android: 'android',
 	'wg-kosten-teilen-app': 'app-to-split-flat-costs',
 	'putzplan-wg-app-kostenlos': 'free-cleaning-rota-app',
 };

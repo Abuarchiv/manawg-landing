@@ -5,7 +5,7 @@ export const fr: HomeCopy = {
 	meta: {
 		title: 'Appli coloc gratuite : dépenses, ménage, courses | ManaWG',
 		description:
-			'L’appli de colocation gratuite et sans pub : dépenses partagées, planning ménage et courses, dans le navigateur. Appli en anglais, allemand ou espagnol.',
+			'L’appli de colocation gratuite et sans pub, en français : dépenses partagées, planning ménage et courses communes. Dans le navigateur.',
 		imageAlt:
 			'L’appli gratuite pour la coloc : titre et bouton entre des gravures vertes d’une maison, de personnages et d’un navire',
 	},
@@ -59,7 +59,7 @@ export const fr: HomeCopy = {
 	],
 	install: {
 		title: 'Sans store',
-		lead: 'ManaWG fonctionne dans le navigateur et s’ajoute à l’écran d’accueil. L’appli n’existe qu’en anglais, en allemand et en espagnol.',
+		lead: 'ManaWG fonctionne dans le navigateur et s’ajoute à l’écran d’accueil.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -67,7 +67,9 @@ export const fr: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome : « Plus », « Installer et créer un raccourci », « Installer ».',
+				steps:
+					'Appli à télécharger sur ce site, sans passer par Google Play. Pour Android\u00a07 ou version ultérieure.',
+				link: 'Voir l’appli Android',
 			},
 			{
 				name: 'Ordinateur',

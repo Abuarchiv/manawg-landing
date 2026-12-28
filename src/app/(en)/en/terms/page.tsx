@@ -28,8 +28,9 @@ export default function TermsPage() {
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">1. Scope</h2>
 				<p>
-					These terms apply to your use of the ManaWG web app, which helps people organise a shared
-					flat (a WG, or Wohngemeinschaft). The operator is Abubakar Abditube. You can reach him at{' '}
+					These terms apply to your use of ManaWG in the browser and as an app for Android, which
+					helps people organise a shared flat (a WG, or Wohngemeinschaft). The operator is Abubakar
+					Abdi Tube. You can reach him at{' '}
 					<a href="mailto:info@manawg.com" className="break-words">
 						info@manawg.com
 					</a>
@@ -56,7 +57,9 @@ export default function TermsPage() {
 					You sign in with your Google account or with an email address and a password or a one-time
 					email code. You are responsible for the content you post. Protect your device and the
 					browser access stored on it against unauthorised use. You must not post unlawful content,
-					misuse ManaWG or carry out automated attacks.
+					misuse ManaWG or carry out automated attacks. Harassment, threats, hate speech, sexual
+					content, content that glorifies violence, and other people’s private data without their
+					permission are not allowed either.
 				</p>
 			</section>
 

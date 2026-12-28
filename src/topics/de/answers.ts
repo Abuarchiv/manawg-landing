@@ -7,7 +7,7 @@ const CHECKED = 'Stand 22. November 2026';
 export const ANSWERS_DE: Record<string, Topic> = {
 	'wg-kosten-teilen-app': {
 		link: 'WG-Kosten teilen per App',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-11-22',
 		title: 'WG-Kosten teilen: App kostenlos, ohne Limit | ManaWG',
 		description:
@@ -63,7 +63,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 					[
 						'Plattform',
 						'App Store, Google Play, Web-App',
-						'Web-App (PWA), kein App Store',
+						'Web-App (PWA), Android-App als Datei, kein App Store',
 						'nicht geprüft',
 						'nicht geprüft',
 					],
@@ -108,7 +108,7 @@ export const ANSWERS_DE: Record<string, Topic> = {
 			],
 			[
 				'Muss ich die App aus dem App Store laden?',
-				'Nein. ManaWG läuft im Browser unter app.manawg.com und lässt sich als PWA auf den Home-Bildschirm von iPhone, Android oder Desktop legen. Eine Version im App Store oder bei Google Play gibt es nicht.',
+				'Nein. ManaWG läuft im Browser unter app.manawg.com und lässt sich als PWA auf den Home-Bildschirm von iPhone, Android oder Desktop legen. Eine Version im App Store oder bei Google Play gibt es nicht. Für Android gibt es zusätzlich eine [App zum Herunterladen](/android).',
 			],
 			[
 				'Kann ich alte Ausgaben aus Splitwise oder Tricount mitnehmen?',

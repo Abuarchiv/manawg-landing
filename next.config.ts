@@ -82,7 +82,7 @@ const nextConfig: NextConfig = {
 				'/apple-touch-icon.png',
 				'/show/:path*',
 				'/manawg-mark-white-240.webp',
-				'/manawg-mark-white.png',
+				'/manawg-mark-glass.svg',
 				'/favicon-96.png',
 				'/icon-192.png',
 			].map((source) => ({ source, headers: [{ key: 'Cache-Control', value: publicCache }] })),
@@ -103,6 +103,8 @@ const nextConfig: NextConfig = {
 		];
 	},
 	experimental: {
+		// Has its own switch next to agentRules, else next dev still writes an AGENTS.md.
+		agentUpgrade: false,
 		globalNotFound: true,
 		inlineCss: true,
 	},

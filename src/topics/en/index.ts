@@ -1,5 +1,6 @@
 import type { Topic } from '../types.ts';
 import { AI_ASSISTANT_EN } from './ai-assistant.ts';
+import { ANDROID_EN } from './android.ts';
 import { ANSWERS_EN } from './answers.ts';
 import { GUIDES_EN_HOME } from './guides-home.ts';
 import { GUIDES_EN_MONEY } from './guides-money.ts';
@@ -16,4 +17,5 @@ export const TOPICS_EN: Record<string, Topic> = {
 	...OPEN_SOURCE_EN,
 	...AI_ASSISTANT_EN,
 	...ANSWERS_EN,
+	...ANDROID_EN,
 };

@@ -84,7 +84,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Gibt es eine App zum Aufteilen von WG-Kosten?',
-				'Ja, zum Beispiel ManaWG: kostenlos, auf Deutsch, Englisch und Spanisch, mit Salden, Ausgleichsvorschlägen und Fixkosten. Sie läuft im Browser, ein App Store ist nicht nötig.',
+				'Ja, zum Beispiel ManaWG: kostenlos, in neun Sprachen, mit Salden, Ausgleichsvorschlägen und Fixkosten. Sie läuft im Browser, ein App Store ist nicht nötig.',
 			],
 		],
 	},
@@ -383,7 +383,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Gibt es eine App für die WG-Kasse?',
-				'Ja, ManaWG ist kostenlos, auf Deutsch, Englisch und Spanisch, ohne Werbung und zeigt Salden und Ausgleichsvorschläge.',
+				'Ja, ManaWG ist kostenlos, in neun Sprachen, ohne Werbung und zeigt Salden und Ausgleichsvorschläge.',
 			],
 		],
 	},
@@ -657,7 +657,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Nur Screenshots statt Datei?',
-				'Liegt keine CSV-Datei vor, wählt ihr als Quelle Screenshot. ManaWG liest ein Foto oder Bildschirmfoto einer Ausgabenliste per Texterkennung im Browser und zeigt das Ergebnis zum Korrigieren. Erkannt werden nur Eurobeträge, und das Lesen kann bis zu 30 Sekunden dauern. Die Texterkennung versteht deutschen und englischen Text, bei spanischer Oberfläche zusätzlich spanischen. Eine CSV-Datei ist genauer und der bessere Weg, wenn es sie gibt. Die Splitwise- und Splid-Importe lesen auch Dateien mit spanischen Spaltenüberschriften.',
+				'Liegt keine CSV-Datei vor, wählt ihr als Quelle Screenshot. ManaWG liest ein Foto oder Bildschirmfoto einer Ausgabenliste per Texterkennung im Browser und zeigt das Ergebnis zum Korrigieren. Erkannt werden nur Eurobeträge, und das Lesen kann bis zu 30 Sekunden dauern. Die Texterkennung versteht deutschen und englischen Text, dazu die Sprache der Oberfläche. Eine CSV-Datei ist genauer und der bessere Weg, wenn es sie gibt. Die Splitwise- und Splid-Importe lesen auch Dateien mit spanischen Spaltenüberschriften.',
 			],
 			[
 				'Import rückgängig machen',
@@ -724,7 +724,7 @@ export const GUIDES_DE_MONEY: Record<string, Topic> = {
 			],
 			[
 				'Was ihr tun könnt',
-				'Wartet bis zum nächsten Tag, wechselt zu Pro oder nutzt eine andere App.\nManaWG ist eine kostenlose WG-App ohne Bezahlstufe und kennt kein Tages- oder Monatslimit für Ausgaben. Beträge tragt ihr in Euro ein, die App ist auf Deutsch, Englisch und Spanisch verfügbar und fasst bis zu 20 aktive Mitglieder.\nAlte Ausgaben aus Splitwise übernehmt ihr per CSV-Import mit Vorschau, siehe [Umstieg](/splitwise-splid-wechseln). Einen Vergleich findet ihr unter [Splitwise-Alternative](/splitwise-alternative). Wer eine quelloffene Alternative zum Selbsthosten sucht, findet mehrere unter [Open-Source-Splitwise-Alternativen](/open-source-splitwise-alternativen).',
+				'Wartet bis zum nächsten Tag, wechselt zu Pro oder nutzt eine andere App.\nManaWG ist eine kostenlose WG-App ohne Bezahlstufe und kennt kein Tages- oder Monatslimit für Ausgaben. Beträge tragt ihr in Euro ein, die App ist in neun Sprachen verfügbar und fasst bis zu 20 aktive Mitglieder.\nAlte Ausgaben aus Splitwise übernehmt ihr per CSV-Import mit Vorschau, siehe [Umstieg](/splitwise-splid-wechseln). Einen Vergleich findet ihr unter [Splitwise-Alternative](/splitwise-alternative). Wer eine quelloffene Alternative zum Selbsthosten sucht, findet mehrere unter [Open-Source-Splitwise-Alternativen](/open-source-splitwise-alternativen).',
 			],
 		],
 		tables: [

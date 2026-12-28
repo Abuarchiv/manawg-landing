@@ -15,12 +15,12 @@ export default function PrivacyPage() {
 			locale="de"
 			page="privacy"
 			title="Datenschutzerklärung"
-			intro={<p className="text-sm text-(--text) mb-8">Stand: 25. Dezember 2026</p>}
+			intro={<p className="text-sm text-(--text) mb-8">Stand: 28. Dezember 2026</p>}
 		>
 			{/* 1. Controller */}
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">1. Verantwortlicher</h2>
-				<p>Abubakar Abditube</p>
+				<p>Abubakar Abdi Tube</p>
 				<p>
 					E-Mail:{' '}
 					<a href="mailto:info@manawg.com" className="break-words">
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">2. Datenschutzbeauftragter</h2>
 				<p>
-					ManaWG wird von Abubakar Abditube privat betrieben. Ein Datenschutzbeauftragter ist nicht
+					ManaWG wird von Abubakar Abdi Tube privat betrieben. Ein Datenschutzbeauftragter ist nicht
 					benannt.
 				</p>
 			</section>
@@ -42,11 +42,13 @@ export default function PrivacyPage() {
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">3. Wer wir sind</h2>
 				<p>
-					ManaWG ist eine App für Wohngemeinschaften. Wir verkaufen keine personenbezogenen Daten
-					und schalten keine Werbung. Für die Produktanalyse übermitteln wir nur die in Abschnitt 4f
-					beschriebenen Angaben an PostHog Cloud EU. Die Konten, die du zur Anmeldung und für deine
-					WG-Mitgliedschaft anlegst, sind davon getrennt; dazu steht mehr in Abschnitt 4a. Der
-					Quellcode der App ist als Open Source unter der Apache-Lizenz 2.0 veröffentlicht.
+					ManaWG ist eine App für Wohngemeinschaften. Es gibt sie im Browser und als App für
+					Android; beide nutzen dasselbe Konto und dieselben Daten. Wir verkaufen keine
+					personenbezogenen Daten und schalten keine Werbung. Für die Produktanalyse übermitteln wir
+					nur die in Abschnitt 4f beschriebenen Angaben an PostHog Cloud EU. Die Konten, die du zur
+					Anmeldung und für deine WG-Mitgliedschaft anlegst, sind davon getrennt; dazu steht mehr in
+					Abschnitt 4a. Der Quellcode der App ist als Open Source unter der Apache-Lizenz 2.0
+					veröffentlicht.
 				</p>
 			</section>
 
@@ -88,8 +90,11 @@ export default function PrivacyPage() {
 					<li>
 						<strong>Speicherdauer:</strong> Kontodaten speichern wir, bis du dein Konto über{' '}
 						<em>Einstellungen → Zugang → „Konto löschen“</em> löschst. Lokale Daten bleiben im
-						Browser, bis du dessen Speicher manuell löschst; offline vorgemerkte Aktionen samt
-						Belegfotos hält die App bis zu etwa 7 Tage vor, bis sie synchronisiert sind.
+						Browser, bis du dessen Speicher manuell löschst, und in der Android-App, bis du dich
+						abmeldest oder die App löschst. Nur die Liste ausgeblendeter Mitglieder bleibt auch nach
+						dem Abmelden auf dem Gerät, bis du dein Konto in der App löschst oder die App entfernst.
+						Im Browser offline vorgemerkte Aktionen samt Belegfotos hält ManaWG bis zu etwa 7 Tage
+						vor, bis sie synchronisiert sind.
 					</li>
 					<li>
 						<strong>Empfänger und Auftragsverarbeiter:</strong> Supabase für Anmeldung und
@@ -121,10 +126,10 @@ export default function PrivacyPage() {
 						<strong>Speicherdauer:</strong> Gemeinsame WG-Daten bleiben erhalten, solange die WG
 						besteht. Wenn ein Mitglied die WG verlässt, werden diese Daten nicht deshalb gelöscht.
 						Wird die WG dauerhaft gelöscht, entfernen wir die zugehörigen Daten aus der aktiven
-						Datenbank. Löschst du dein Konto, während andere in der WG bleiben, bleibt dein
-						Anzeigename an den von dir erfassten Ausgaben und Beiträgen stehen, damit die übrigen
-						Mitglieder weiter korrekt abrechnen können (Art. 6 Abs. 1 lit. f DSGVO). Die Verknüpfung
-						dieser Einträge mit deinem Konto wird entfernt.
+						Datenbank. Löschst du dein Konto und hat noch ein anderes aktives Mitglied der WG ein
+						Konto, bleibt dein Anzeigename an den von dir erfassten Ausgaben und Beiträgen stehen,
+						damit die übrigen Mitglieder weiter korrekt abrechnen können (Art. 6 Abs. 1 lit. f
+						DSGVO). Die Verknüpfung dieser Einträge mit deinem Konto wird entfernt.
 					</li>
 					<li>
 						<strong>Empfänger und Auftragsverarbeiter:</strong> Supabase für das Datenbankhosting.
@@ -143,6 +148,12 @@ export default function PrivacyPage() {
 					<li>
 						<strong>Zweck:</strong> Für einen sicheren, stabilen Betrieb, die Fehlersuche und den
 						Schutz vor Missbrauch.
+					</li>
+					<li>
+						<strong>Android-App:</strong> Lädst du die Datei der App von manawg.com herunter, ist
+						das eine gewöhnliche Anfrage an unseren Server, wie der Aufruf einer Seite. Die App
+						fragt außerdem bei unserem Server ab, welche Version aktuell ist. In beiden Fällen
+						erhält der Server die technischen Angaben jeder Anfrage, etwa die IP-Adresse.
 					</li>
 					<li>
 						<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes
@@ -344,8 +355,8 @@ export default function PrivacyPage() {
 					</li>
 					<li>
 						<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO (deine Einwilligung über
-						die Abfrage des Browsers). Du kannst sie jederzeit in den App-Einstellungen oder im
-						Browser widerrufen.
+						die Abfrage des Browsers). Du kannst sie jederzeit in ManaWG, im Browser oder in den
+						Einstellungen des Handys widerrufen.
 					</li>
 					<li>
 						<strong>Verarbeitete Daten:</strong> Die vom Browser erzeugte Push-Adresse, deren
@@ -522,6 +533,13 @@ export default function PrivacyPage() {
 					auf eine andere Sprache, merkt sich das Cookie manawg_hint das, bis du den Browser
 					schließt. Im Local Storage und im Session Storage legt die Website nichts ab.
 				</p>
+				<p className="mt-3">
+					Die Android-App speichert auf dem Gerät die Anmeldung, die zuletzt geöffnete WG und welche
+					Mitglieder du ausgeblendet hast. Legst du nach dem Antippen einer Einladung erst ein Konto
+					an, merkt sie sich die Einladung dafür höchstens eine Stunde. Die App selbst enthält keine
+					Produktanalyse und kein Werkzeug für Absturzberichte. Öffnest du aus ihr eine Seite im
+					Browser, gilt dort Abschnitt <a href="#4f">4f</a>.
+				</p>
 			</section>
 
 			{/* 8. Data subject rights */}
@@ -540,14 +558,15 @@ export default function PrivacyPage() {
 					<li>
 						<strong>Art. 17 DSGVO</strong>: Löschung. Du kannst dein Konto jederzeit löschen. Wähle
 						dazu <em>Einstellungen → Zugang → „Konto löschen“</em>. Dabei werden deine Anmeldedaten
-						entfernt und du verlässt alle WGs. Daten einer WG, in der du allein bist, werden aus der
-						aktiven Datenbank entfernt; zugehörige Fotos siehe Abschnitt <a href="#4d">4d</a>.
-						Bleiben weitere Mitglieder in einer WG, bleibt dein Anzeigename an deinen bisherigen
-						Beiträgen stehen (siehe Abschnitt <a href="#4b">4b</a>). Wer in der WG Admin ist, kann
-						sie über <em>Einstellungen → Zugang → „WG dauerhaft löschen“</em> unwiderruflich
-						entfernen. Dann werden alle Mitglieder, Ausgaben, Listen, Aufgaben und Pinnwand-Beiträge
-						der WG aus der aktiven Datenbank entfernt. Der Abruf zugehöriger Bilder wird sofort
-						gesperrt; die physische Löschung folgt später (siehe Abschnitt <a href="#4d">4d</a>
+						entfernt und du verlässt alle WGs. Daten einer WG, in der kein anderes aktives Mitglied
+						ein Konto hat, werden aus der aktiven Datenbank entfernt; zugehörige Fotos siehe
+						Abschnitt <a href="#4d">4d</a>. In den übrigen WGs bleibt dein Anzeigename an deinen
+						bisherigen Beiträgen stehen (siehe Abschnitt <a href="#4b">4b</a>). Wer in der WG Admin
+						ist, kann sie über <em>Einstellungen → Zugang → „WG dauerhaft löschen“</em>{' '}
+						unwiderruflich entfernen. Dann werden alle Mitglieder, Ausgaben, Listen, Aufgaben und
+						Pinnwand-Beiträge der WG aus der aktiven Datenbank entfernt. Der Abruf zugehöriger
+						Bilder wird sofort gesperrt; die physische Löschung folgt später (siehe Abschnitt{' '}
+						<a href="#4d">4d</a>
 						). Du kannst eine weitergehende Löschung per E-Mail an{' '}
 						<a href="mailto:info@manawg.com" className="break-words">
 							info@manawg.com
@@ -604,6 +623,35 @@ export default function PrivacyPage() {
 					jederzeit mit Wirkung für die Zukunft widerrufen. Der Widerruf berührt die Rechtmäßigkeit
 					der Verarbeitung vor dem Widerruf nicht (Art. 7 Abs. 3 DSGVO). Für Push-Benachrichtigungen
 					siehe Abschnitt <a href="#4g">4g</a>.
+				</p>
+			</section>
+
+			{/* Account deletion, linked from the app */}
+			<section>
+				<h2 id="konto-loeschen" className="text-lg font-semibold text-(--text) mb-2">
+					Konto löschen
+				</h2>
+				<ul className="list-disc pl-5 space-y-1">
+					<li>
+						<strong>In der Android-App:</strong> „WG und Konto“ öffnen und „Konto löschen“ wählen.
+						Bist du in keiner WG, steht es auf der Seite mit deinen WGs.
+					</li>
+					<li>
+						<strong>Im Browser:</strong> <em>Einstellungen → Zugang → „Konto löschen“</em>.
+					</li>
+					<li>
+						<strong>Ohne Anmeldung:</strong> Schreib von der E-Mail-Adresse deines Kontos an{' '}
+						<a href="mailto:info@manawg.com" className="break-words">
+							info@manawg.com
+						</a>
+						.
+					</li>
+				</ul>
+				<p className="mt-2">
+					Gelöscht werden deine Anmeldedaten, deine Mitgliedschaften, deine Push-Adressen und WGs,
+					in denen kein anderes aktives Mitglied ein Konto hat, samt allen Einträgen und Salden. In
+					den übrigen WGs bleiben deine Einträge mit deinem Anzeigenamen stehen, damit die
+					Abrechnung stimmt (siehe Abschnitt <a href="#4b">4b</a>).
 				</p>
 			</section>
 

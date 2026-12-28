@@ -17,7 +17,7 @@ export default function PrivacyPage() {
 			page="privacy"
 			title="Privacy policy"
 			intro=<p className="text-sm text-(--text) mb-8">
-				Last updated: 25 December 2026. This is a convenience translation. Only the{' '}
+				Last updated: 28 December 2026. This is a convenience translation. Only the{' '}
 				<a href="/datenschutz" hrefLang="de" lang="de" className={TEXT_LINK}>
 					German version
 				</a>{' '}
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
 			{/* 1. Controller */}
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">1. Controller</h2>
-				<p>Abubakar Abditube</p>
+				<p>Abubakar Abdi Tube</p>
 				<p>
 					Email:{' '}
 					<a href="mailto:info@manawg.com" className="break-words">
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">2. Data protection officer</h2>
 				<p>
-					ManaWG is run privately by Abubakar Abditube. No data protection officer has been
+					ManaWG is run privately by Abubakar Abdi Tube. No data protection officer has been
 					appointed.
 				</p>
 			</section>
@@ -49,11 +49,12 @@ export default function PrivacyPage() {
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">3. Who we are</h2>
 				<p>
-					ManaWG is an app for shared flats (WGs, or Wohngemeinschaften). We do not sell personal
-					data and we do not show ads. For product analytics we send only the details described in
-					section 4f to PostHog Cloud EU. The accounts you create to sign in and to be a member of
-					your flat are separate from this; section 4a has more on them. The app’s source code is
-					published as open source under the Apache License 2.0.
+					ManaWG is an app for shared flats (WGs, or Wohngemeinschaften). It runs in the browser and
+					as an app for Android; both use the same account and the same data. We do not sell
+					personal data and we do not show ads. For product analytics we send only the details
+					described in section 4f to PostHog Cloud EU. The accounts you create to sign in and to be
+					a member of your flat are separate from this; section 4a has more on them. The app’s
+					source code is published as open source under the Apache License 2.0.
 				</p>
 			</section>
 
@@ -90,8 +91,11 @@ export default function PrivacyPage() {
 					<li>
 						<strong>Retention:</strong> We keep account data until you delete your account under{' '}
 						<em>Settings → Access → Delete account</em>. Local data stays in the browser until you
-						clear its storage manually; actions queued offline, including receipt photos, are kept
-						for up to about 7 days until they are synced.
+						clear its storage manually, and in the Android app until you sign out or delete the app.
+						Only the list of members you have hidden stays on the device after you sign out, until
+						you delete your account in the app or remove the app. Actions queued offline in the
+						browser, including receipt photos, are kept for up to about 7 days until they are
+						synced.
 					</li>
 					<li>
 						<strong>Recipients and processors:</strong> Supabase for sign-in and database hosting;
@@ -121,10 +125,10 @@ export default function PrivacyPage() {
 						<strong>Retention:</strong> Shared flat data is kept for as long as the flat exists.
 						When a member leaves the flat, this data is not deleted for that reason. If the flat is
 						deleted permanently, we remove the related data from the active database. If you delete
-						your account while others stay in the flat, your display name remains on the expenses
-						and contributions you recorded, so that the remaining members can keep settling up
-						correctly (Art. 6(1)(f) GDPR). The link between these entries and your account is
-						removed.
+						your account and another active member of the flat has an account, your display name
+						remains on the expenses and contributions you recorded, so that the remaining members
+						can keep settling up correctly (Art. 6(1)(f) GDPR). The link between these entries and
+						your account is removed.
 					</li>
 					<li>
 						<strong>Recipients and processors:</strong> Supabase for database hosting.
@@ -142,6 +146,12 @@ export default function PrivacyPage() {
 					<li>
 						<strong>Purpose:</strong> For secure, stable operation, troubleshooting and protection
 						against misuse.
+					</li>
+					<li>
+						<strong>Android app:</strong> Downloading the app’s file from manawg.com is a normal
+						request to our server, like opening a page. The app also asks our server which version
+						is current. In both cases the server receives the technical details of any request, such
+						as the IP address.
 					</li>
 					<li>
 						<strong>Legal basis:</strong> Art. 6(1)(f) GDPR (our legitimate interest in secure and
@@ -333,9 +343,9 @@ export default function PrivacyPage() {
 						expenses, tasks or messages if you switch on notifications.
 					</li>
 					<li>
-						<strong>Legal basis:</strong> Art. 6(1)(a) GDPR (your consent, given through the
-						browser’s prompt). You can withdraw it at any time in the app settings or in the
-						browser.
+						<strong>Legal basis:</strong> Art. 6(1)(a) GDPR (your consent, given through the prompt
+						of the browser). You can withdraw it at any time in ManaWG, in the browser or in the
+						phone’s settings.
 					</li>
 					<li>
 						<strong>Data processed:</strong> The push address generated by the browser, its keys,
@@ -508,6 +518,13 @@ export default function PrivacyPage() {
 					it closed until you close the browser. The website stores nothing in local storage or in
 					session storage.
 				</p>
+				<p className="mt-3">
+					The Android app stores on the device your sign-in, the flat you opened last and which
+					members you have hidden. If you tap an invitation and first create an account, it
+					remembers the invitation for that, for one hour at most. The app itself contains no
+					product analytics and no crash reporting tool. If you open a page in the browser from it,
+					section <a href="#4f">4f</a> applies there.
+				</p>
 			</section>
 
 			{/* 8. Data subject rights */}
@@ -526,14 +543,14 @@ export default function PrivacyPage() {
 					<li>
 						<strong>Art. 17 GDPR</strong>: erasure. You can delete your account at any time. Choose{' '}
 						<em>Settings → Access → Delete account</em>. This removes your sign-in details and you
-						leave all flats. Data of a flat in which you are the only member is removed from the
-						active database; for the related photos see section <a href="#4d">4d</a>. If other
-						members stay in a flat, your display name remains on your earlier contributions (see
-						section <a href="#4b">4b</a>). The flat’s admin can remove it irrevocably under{' '}
-						<em>Settings → Access → Delete flat permanently</em>. All members, expenses, lists,
-						tasks and noticeboard posts of the flat are then removed from the active database.
-						Access to the related images is blocked straight away; the physical deletion follows
-						later (see section <a href="#4d">4d</a>
+						leave all flats. Data of a flat in which no other active member has an account is
+						removed from the active database; for the related photos see section{' '}
+						<a href="#4d">4d</a>. In all other flats, your display name remains on your earlier
+						contributions (see section <a href="#4b">4b</a>). The flat’s admin can remove it
+						irrevocably under <em>Settings → Access → Delete flat permanently</em>. All members,
+						expenses, lists, tasks and noticeboard posts of the flat are then removed from the
+						active database. Access to the related images is blocked straight away; the physical
+						deletion follows later (see section <a href="#4d">4d</a>
 						). You can request more extensive deletion by emailing{' '}
 						<a href="mailto:info@manawg.com" className="break-words">
 							info@manawg.com
@@ -591,6 +608,35 @@ export default function PrivacyPage() {
 					time with effect for the future. Withdrawal does not affect the lawfulness of processing
 					carried out before it (Art. 7(3) GDPR). For push notifications, see section{' '}
 					<a href="#4g">4g</a>.
+				</p>
+			</section>
+
+			{/* Account deletion, linked from the app */}
+			<section>
+				<h2 id="delete-account" className="text-lg font-semibold text-(--text) mb-2">
+					Delete your account
+				</h2>
+				<ul className="list-disc pl-5 space-y-1">
+					<li>
+						<strong>In the Android app:</strong> open “Flat and account” and choose “Delete
+						account”. If you are not in a flat, it is on the page with your flats.
+					</li>
+					<li>
+						<strong>In the browser:</strong> <em>Settings → Access → Delete account</em>.
+					</li>
+					<li>
+						<strong>Without signing in:</strong> write to{' '}
+						<a href="mailto:info@manawg.com" className="break-words">
+							info@manawg.com
+						</a>{' '}
+						from the email address of your account.
+					</li>
+				</ul>
+				<p className="mt-2">
+					This deletes your sign-in details, your memberships, your push addresses and flats in
+					which no other active member has an account, including all entries and balances. In all
+					other flats, your entries stay with your display name so that the accounts add up (see
+					section <a href="#4b">4b</a>).
 				</p>
 			</section>
 

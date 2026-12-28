@@ -59,7 +59,7 @@ export const tr: HomeCopy = {
 	],
 	install: {
 		title: 'Mağazasız',
-		lead: 'ManaWG tarayıcıda çalışır ve ana ekrana eklenebilir. Uygulama şimdilik yalnızca İngilizce, Almanca ve İspanyolca.',
+		lead: 'ManaWG tarayıcıda çalışır ve ana ekrana eklenebilir.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -67,7 +67,9 @@ export const tr: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: “Diğer”, “Yükle ve kısayol oluştur”, “Yükle”.',
+				steps:
+					'Uygulamayı bu siteden indirebilirsiniz, Google Play gerekmez. Android\u00a07 ve üzeri için.',
+				link: 'Android uygulamasına git',
 			},
 			{
 				name: 'Bilgisayar',
@@ -106,7 +108,7 @@ export const tr: HomeCopy = {
 	},
 	schema: {
 		description:
-			'ManaWG ile ev arkadaşları giderleri bölüşür, alışveriş listesi ve temizlik çizelgesi tutar, takvimde plan yapar. Uygulama ücretsizdir ve tarayıcıda çalışır. Uygulamanın dilleri İngilizce, Almanca ve İspanyolcadır.',
+			'ManaWG ile ev arkadaşları giderleri bölüşür, alışveriş listesi ve temizlik çizelgesi tutar, takvimde plan yapar. Uygulama ücretsizdir ve tarayıcıda çalışır.',
 		featureList: [
 			'Gider paylaşımı',
 			'Alışveriş listesi',

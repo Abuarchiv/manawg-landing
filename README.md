@@ -28,6 +28,7 @@
 - **Guides and calculators** in German and English, from splitting the rent to a cleaning rota you
   can print.
 - **A demo** of the app that runs in the browser without an account.
+- **[The Android app](https://manawg.com/en/android)** to download, with the steps to install it.
 - **Legal pages** in German, with English translations.
 
 <p align="center">

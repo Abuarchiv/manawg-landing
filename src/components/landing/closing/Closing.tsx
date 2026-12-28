@@ -3,28 +3,17 @@
 import { type CSSProperties, Fragment } from 'react';
 import { LanguageLink } from '@/components/LanguageLink';
 import { appUrl } from '@/lib/app-origin';
-import { fullLocale, homePath, LANGUAGES, LOCALES } from '@/lib/locale';
+import { homePath, LANGUAGES, LOCALES } from '@/lib/locale';
 import { useDict } from '../dict';
 import f from '../film/Film.module.css';
 import { Art, scene } from '../film/parts';
+import { SitePage } from '../SitePage';
 import s from './Closing.module.css';
 import { Questions } from './Questions';
 
 // The end of the page: the questions put to the sphinx (Questions.tsx). Then Nyx draws the night up over the page, a
 // star-strewn cloth in both hands, rising faster than the page does. In it the title and the button, and in the same block of ink the footer. The page ends
 // on an engraved band.
-
-/** A link to another page of the site; it says so when that page is in English and this one is not. */
-function SitePage({ href, children }: { href: string; children: string }) {
-	const { locale } = useDict();
-	const foreign = fullLocale(locale) !== locale;
-	return (
-		<a href={href} hrefLang={foreign ? LANGUAGES.en.lang : undefined}>
-			{children}
-			{foreign && '\u00a0(EN)'}
-		</a>
-	);
-}
 
 /** The word that starts the second row where a narrow window breaks the title: the two rows of about one length. */
 function balanced(words: readonly string[]) {

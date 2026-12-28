@@ -30,12 +30,12 @@ export interface HomeCopy {
 	show: readonly { name: string; text: string }[];
 	/**
 	 * On the phone: the title, what it takes, the way onto a home screen on each kind of device in the words of its
-	 * own menus.
+	 * own menus. Android has an app to download: `link` leads to its page.
 	 */
 	install: {
 		title: string;
 		lead: string;
-		ways: readonly { name: string; steps: string }[];
+		ways: readonly { name: string; steps: string; link?: string }[];
 	};
 	/** Question and answer pairs; also the source of the FAQPage schema. */
 	faq: readonly (readonly [question: string, answer: string])[];

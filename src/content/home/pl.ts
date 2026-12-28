@@ -59,7 +59,7 @@ export const pl: HomeCopy = {
 	],
 	install: {
 		title: 'Bez sklepu z aplikacjami',
-		lead: 'ManaWG działa w przeglądarce i można go dodać do ekranu głównego. Aplikacja jest na razie tylko po angielsku, niemiecku i hiszpańsku.',
+		lead: 'ManaWG działa w przeglądarce i można go dodać do ekranu głównego.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -67,7 +67,9 @@ export const pl: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: „Więcej”, „Zainstaluj i utwórz skrót”, „Zainstaluj”.',
+				steps:
+					'Aplikacja do pobrania z tej strony, bez Google Play. Na Androida\u00a07 lub nowszego.',
+				link: 'Zobacz aplikację na Androida',
 			},
 			{
 				name: 'Komputer',

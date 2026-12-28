@@ -45,7 +45,7 @@ export const en: HomeCopy = {
 			text: 'The next chore goes to whoever has done the least so far.',
 		},
 		{
-			name: 'Pinboard',
+			name: 'Noticeboard',
 			text: 'Questions, requests and notices to the whole flat, plus a chat.',
 		},
 		{
@@ -67,7 +67,9 @@ export const en: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: menu, “Install and create shortcut”, “Install”.',
+				steps:
+					'Download the app from this site, no Google Play needed. For Android\u00a07 or newer.',
+				link: 'Get the Android app',
 			},
 			{
 				name: 'Computer',
