@@ -8,7 +8,7 @@ import { type FullLocale, LANGUAGES, localiseHref, PATHS, SIGNUP_PATH } from '@/
 import { pageMetadata } from '@/lib/page-metadata';
 import { schemaIds } from '@/lib/schema-ids';
 import DaySplit from './DaySplit';
-import { artOf, gutter, Interlude, mono, TextPage, TopicCta, title } from './frame';
+import { artOf, gutter, Interlude, mono, TextPage, TopicCta, TopicDownload, title } from './frame';
 import { glue, glueNumber } from './glue-number';
 import RentCalculator from './RentCalculator';
 import RotaGenerator from './RotaGenerator';
@@ -238,7 +238,7 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 			? { '@type': 'Organization', name: t.guest.name, url: t.guest.url }
 			: {
 					'@type': 'Person',
-					name: 'Abubakar Abditube',
+					name: 'Abubakar Abdi Tube',
 					url: `${site}${PATHS[locale].about}`,
 				},
 		// Name and URL included directly so the article is complete even without a resolved @id (Rich Results Test).
@@ -416,7 +416,11 @@ export function TopicPage({ locale, slug: topicSlug }: { locale: FullLocale; slu
 			{faqSchema && <JsonLd data={faqSchema} />}
 
 			<div className={`${gutter} flex-1`}>
-				<TopicCta locale={locale} createLabel={t.createCtaLabel} />
+				{t.download ? (
+					<TopicDownload {...t.download} />
+				) : (
+					<TopicCta locale={locale} createLabel={t.createCtaLabel} />
+				)}
 				{t.guest && (
 					<p className={`${mono} mt-10 md:mt-16 mb-0 md:ml-[calc((100%+2rem)*5/12)] max-w-[60ch]`}>
 						Gastbeitrag von {t.guest.name} im Rahmen einer Kooperation.

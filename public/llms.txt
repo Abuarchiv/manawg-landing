@@ -1,6 +1,6 @@
 # ManaWG
 
-> ManaWG ist eine kostenlose deutsch-, englisch- und spanischsprachige WG-App (WG = Wohngemeinschaft). Mitbewohner teilen Ausgaben, führen eine gemeinsame Einkaufsliste, organisieren einen rotierenden Putzplan und halten Absprachen an einer Pinnwand fest. Die App läuft im Browser und lässt sich ohne App Store auf den Home-Bildschirm installieren.
+> ManaWG ist eine kostenlose WG-App in neun Sprachen (WG = Wohngemeinschaft). Mitbewohner teilen Ausgaben, führen eine gemeinsame Einkaufsliste, organisieren einen rotierenden Putzplan und halten Absprachen an einer Pinnwand fest. Die App läuft im Browser und lässt sich ohne App Store auf den Home-Bildschirm installieren. Für Android gibt es sie zusätzlich als App zum Herunterladen.
 
 Hinweis zum Namen: ManaWG ist eine Haushalts-App für Wohngemeinschaften und hat nichts mit WireGuard zu tun.
 
@@ -8,7 +8,7 @@ Hinweis zum Namen: ManaWG ist eine Haushalts-App für Wohngemeinschaften und hat
 
 - Ausgaben teilen: gleichmäßig oder mit eigenen Beträgen pro Person, Salden, Ausgleich mit möglichst wenigen Überweisungen
 - Fixkosten und Monatsabrechnung: wiederkehrende Kosten wie Miete oder Internet
-- Import: passende vorhandene CSV-Dateien aus Splitwise, Splid, Tricount (nur Exporte aus Versionen vor 8) und Settle Up übernehmen (Vorschau, rückgängig); Foto oder Bildschirmfoto einer Ausgabenliste per Texterkennung einlesen, Foto am einzelnen Beleg nur als Anhang
+- Import: passende vorhandene CSV-Dateien aus Splitwise, Splid, Tricount (nur Exporte aus Versionen vor 8) und Settle Up übernehmen (Vorschau, rückgängig); Foto oder Bildschirmfoto einer Ausgabenliste per Texterkennung einlesen, aus dem Foto eines einzelnen Belegs Betrag, Geschäft und Datum übernehmen
 - Einkaufsliste und Vorräte: eine Liste für alle, abgehakte Einkäufe direkt als Ausgabe eintragen
 - Putzplan: Aufgaben wiederholen sich, rotieren fair, abwesende Mitbewohner werden übersprungen
 - Kalender (auch als Kalender-Abo), Pinnwand und Chat
@@ -38,6 +38,7 @@ Hinweis zum Namen: ManaWG ist eine Haushalts-App für Wohngemeinschaften und hat
 - [Putzplan-App kostenlos](https://manawg.com/putzplan-wg-app-kostenlos): Kurzantwort, fünf Schritte, Vergleich mit Flatastic, Splitwise und Tricount
 - [Open-Source-Splitwise-Alternativen](https://manawg.com/open-source-splitwise-alternativen): ManaWG, Spliit, SplitPro, Cospend, IHateMoney, Abrechnung nach Lizenz, Selbst-Hosting, Handy und Import
 - [Häufige Fragen](https://manawg.com/faq)
+- [Android-App](https://manawg.com/android): APK zum Herunterladen, Installation, Aktualisieren, Prüfsumme
 
 ## Ratgeber
 
@@ -86,7 +87,7 @@ Hinweis zum Namen: ManaWG ist eine Haushalts-App für Wohngemeinschaften und hat
 ## Rahmen
 
 - Preis: kostenlos
-- Sprachen der App: Deutsch, Englisch und Spanisch (englische Fassung dieser Datei: https://manawg.com/en/llms.txt)
+- Sprachen der App: Deutsch, Englisch, Spanisch, Französisch, Italienisch, Niederländisch, Polnisch, Portugiesisch und Türkisch (englische Fassung dieser Datei: https://manawg.com/en/llms.txt)
 - Sprachen der Website: die Startseite in neun Sprachen (Deutsch, Englisch, Spanisch, Französisch, Italienisch, Niederländisch, Polnisch, Portugiesisch, Türkisch), alle weiteren Seiten auf Deutsch und Englisch
-- Plattform: Web-App (PWA) für iPhone, Android und Desktop
+- Plattform: Web-App (PWA) für iPhone, Android und Desktop, dazu eine App für Android 7 oder neuer (APK, nicht bei Google Play)
 - Keine Werbung; Daten liegen in Frankfurt am Main (EU)

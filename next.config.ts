@@ -103,6 +103,8 @@ const nextConfig: NextConfig = {
 		];
 	},
 	experimental: {
+		// Has its own switch next to agentRules, else next dev still writes an AGENTS.md.
+		agentUpgrade: false,
 		globalNotFound: true,
 		inlineCss: true,
 	},

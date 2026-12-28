@@ -3,6 +3,8 @@ export interface Topic {
 	link: string;
 	/** Optional page-specific label for the tracked create-flat CTA. */
 	createCtaLabel?: string;
+	/** The page offers the Android app: its download button, with a line about the file, takes the place of the create-flat CTA under the title. */
+	download?: { label: string; note: string };
 	title: string;
 	description: string;
 	h1: string;

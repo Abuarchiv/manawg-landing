@@ -10,7 +10,7 @@ export const UI_DE: TopicUi = {
 	breadcrumbLabel: 'Brotkrumen',
 	contents: 'Inhalt',
 	by: 'Von',
-	authorName: 'Abubakar Abditube (ManaWG)',
+	authorName: 'Abubakar Abdi Tube (ManaWG)',
 	published: 'Veröffentlicht am',
 	updated: 'Aktualisiert am',
 	faqHeading: () => 'Häufige Fragen',

@@ -19,7 +19,7 @@ export default function LegalNoticePage() {
 		>
 			<section>
 				<h2 className="text-lg font-semibold text-(--text) mb-2">Betreiber</h2>
-				<p>Abubakar Abditube</p>
+				<p>Abubakar Abdi Tube</p>
 				<p className="mt-2">ManaWG wird privat und kostenlos betrieben.</p>
 			</section>
 

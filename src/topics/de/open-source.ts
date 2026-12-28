@@ -5,14 +5,14 @@ import type { Topic } from '../types.ts';
 export const OPEN_SOURCE_DE: Record<string, Topic> = {
 	'open-source-wg-app': {
 		link: 'Open-Source-WG-App',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-10-29',
 		title: 'Open-Source-WG-App zum Selbsthosten | ManaWG',
 		description:
 			'ManaWG ist eine Open-Source-WG-App unter Apache-2.0: kostenlos unter app.manawg.com nutzen oder per Docker selbst hosten. Splitwise-Alternative ohne Werbung.',
 		h1: 'Eine Open-Source-App für WGs: kostenlos nutzen oder selbst hosten',
 		intro:
-			'ManaWG ist Open Source unter der Apache-Lizenz 2.0. Die gehostete App unter app.manawg.com ist kostenlos und werbefrei, und wer die Daten auf einer eigenen Maschine haben will, startet eine Kopie mit Docker Compose. ManaWG ist eine Splitwise-Alternative für Mitbewohner. Die App gibt es auf Deutsch, Englisch und Spanisch, Beträge rechnet sie in Euro.',
+			'ManaWG ist Open Source unter der Apache-Lizenz 2.0. Die gehostete App unter app.manawg.com ist kostenlos und werbefrei, und wer die Daten auf einer eigenen Maschine haben will, startet eine Kopie mit Docker Compose. ManaWG ist eine Splitwise-Alternative für Mitbewohner. Die App gibt es in neun Sprachen, Beträge rechnet sie in Euro.',
 		sources: [
 			['ManaWG-App-Repository (GitHub)', 'https://github.com/Abuarchiv/manawg'],
 			[
@@ -56,7 +56,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Grenzen',
-				'In der App tragt ihr Beträge nur in Euro ein, Wechselkurse gibt es nicht. Franken, US-Dollar und Pfund lassen sich nur über die API buchen.\nEine WG fasst höchstens 20 aktive Mitglieder.\nEine Bankanbindung gibt es nicht: Ihr überweist selbst und markiert Beträge als bezahlt.\nEs ist eine Web-App, die ihr auf den Home-Bildschirm legt, keine App aus einem Store.\nSelbst gehostet: Die Anmeldung braucht ein SMTP-Konto, und Google-Anmeldung und Push-Meldungen bleiben aus, bis ihr eigene Schlüssel einrichtet.\nSelbst gehostet: Datum, Erinnerungen und Monatsgrenzen folgen der Berliner Zeit, egal in welcher Zeitzone der Server läuft; das lässt sich nicht einstellen.\nSelbst gehostet: Updates, Backups, Rechtstexte und Support liegen bei euch. Fragen gehen an die GitHub Discussions.',
+				'In der App tragt ihr Beträge nur in Euro ein, Wechselkurse gibt es nicht. Franken, US-Dollar und Pfund lassen sich nur über die API buchen.\nEine WG fasst höchstens 20 aktive Mitglieder.\nEine Bankanbindung gibt es nicht: Ihr überweist selbst und markiert Beträge als bezahlt.\nEs ist eine Web-App, die ihr auf den Home-Bildschirm legt, keine App aus einem Store. Die [Android-App](/android) gibt es als Datei.\nSelbst gehostet: Die Android-App von dieser Website verbindet sich nur mit app.manawg.com.\nSelbst gehostet: Die Anmeldung braucht ein SMTP-Konto, und Google-Anmeldung und Push-Meldungen bleiben aus, bis ihr eigene Schlüssel einrichtet.\nSelbst gehostet: Datum, Erinnerungen und Monatsgrenzen folgen der Berliner Zeit, egal in welcher Zeitzone der Server läuft; das lässt sich nicht einstellen.\nSelbst gehostet: Updates, Backups, Rechtstexte und Support liegen bei euch. Fragen gehen an die GitHub Discussions.',
 			],
 		],
 		faq: [
@@ -80,7 +80,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 	},
 	'open-source-splitwise-alternativen': {
 		link: 'Open-Source-Splitwise-Alternativen',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-11-06',
 		title: 'Open-Source-Splitwise-Alternativen zum Selbsthosten | ManaWG',
 		description:
@@ -139,7 +139,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 					[
 						'ManaWG',
 						'Docker Compose, oder Vercel und Supabase',
-						'Installierbare PWA, offline, Push',
+						'Installierbare PWA, offline, Push; Android-App als APK',
 					],
 					['Spliit', 'Docker-Image mit PostgreSQL, oder Vercel', 'PWA'],
 					[
@@ -203,7 +203,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Selbst hosten und Handy',
-				'Fünf der sechs laufen als Docker-Image oder mit einer Compose-Datei. Cospend ist die Ausnahme: Es ist eine App in einer Nextcloud, die ihr schon betreibt. IHateMoney lässt sich auch mit pip installieren, Abrechnung gibt es als Debian-Paket. Vier sind als PWA auf dem Startbildschirm installierbar (ManaWG, Spliit, SplitPro, Abrechnung). IHateMoney und Cospend sind Web-Apps, für Cospend nennt die README Android-Clients. Spliit, SplitPro und IHateMoney nennen in der README außerdem eine gehostete Instanz zum Ausprobieren, Abrechnung eine Demo-Instanz.',
+				'Fünf der sechs laufen als Docker-Image oder mit einer Compose-Datei. Cospend ist die Ausnahme: Es ist eine App in einer Nextcloud, die ihr schon betreibt. IHateMoney lässt sich auch mit pip installieren, Abrechnung gibt es als Debian-Paket. Vier sind als PWA auf dem Startbildschirm installierbar (ManaWG, Spliit, SplitPro, Abrechnung). Für ManaWG gibt es außerdem eine [Android-App](/android). IHateMoney und Cospend sind Web-Apps, für Cospend nennt die README Android-Clients. Spliit, SplitPro und IHateMoney nennen in der README außerdem eine gehostete Instanz zum Ausprobieren, Abrechnung eine Demo-Instanz.',
 			],
 			[
 				'Schwerpunkt und Import',
@@ -247,7 +247,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 	},
 	'putzplan-selbst-hosten': {
 		link: 'Putzplan selbst hosten',
-		updated: '2026-12-22',
+		updated: '2026-12-27',
 		published: '2026-11-08',
 		title: 'Putzplan selbst hosten: Open-Source-WG-App | ManaWG',
 		description:
@@ -291,7 +291,7 @@ export const OPEN_SOURCE_DE: Record<string, Topic> = {
 			],
 			[
 				'Grenzen',
-				'ManaWG ist eine Web-App, die ihr auf den Home-Bildschirm legt, keine App aus einem Store.\nSelbst gehostet: Eine öffentliche Instanz braucht ein SMTP-Konto für die Anmeldung, und Google-Anmeldung und Push-Meldungen bleiben aus, bis ihr eigene Schlüssel einrichtet. Für Push baut ihr zusätzlich ein eigenes Image, wie es die Self-Hosting-Anleitung beschreibt.\nDatum, Erinnerungen und Monatsgrenzen folgen der Berliner Zeit, egal in welcher Zeitzone der Server läuft.\nEine WG fasst höchstens 20 aktive Mitglieder.\nFür die Ausgaben gibt es keine Bankanbindung.\nUpdates, Backups und Support sind eure Sache: Das Repository hat Backup- und Restore-Skripte und eine Anleitung fürs Aktualisieren, Fragen gehen an GitHub Discussions.',
+				'ManaWG ist eine Web-App, die ihr auf den Home-Bildschirm legt, keine App aus einem Store. Die [Android-App](/android) von dieser Website verbindet sich nur mit app.manawg.com.\nSelbst gehostet: Eine öffentliche Instanz braucht ein SMTP-Konto für die Anmeldung, und Google-Anmeldung und Push-Meldungen bleiben aus, bis ihr eigene Schlüssel einrichtet. Für Push baut ihr zusätzlich ein eigenes Image, wie es die Self-Hosting-Anleitung beschreibt.\nDatum, Erinnerungen und Monatsgrenzen folgen der Berliner Zeit, egal in welcher Zeitzone der Server läuft.\nEine WG fasst höchstens 20 aktive Mitglieder.\nFür die Ausgaben gibt es keine Bankanbindung.\nUpdates, Backups und Support sind eure Sache: Das Repository hat Backup- und Restore-Skripte und eine Anleitung fürs Aktualisieren, Fragen gehen an GitHub Discussions.',
 			],
 			[
 				'Oder die gehostete App nutzen',

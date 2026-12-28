@@ -62,7 +62,7 @@ export const GROUPS: Array<{
 			'putzplan-selbst-hosten',
 		],
 	},
-	{ id: 'about', name: 'Über ManaWG', slugs: ['ueber-manawg', 'faq'] },
+	{ id: 'about', name: 'Über ManaWG', slugs: ['ueber-manawg', 'faq', 'android'] },
 ];
 
 const groupOfSlug = (slug: string) => GROUPS.find((g) => g.slugs.includes(slug));
@@ -150,6 +150,7 @@ const READ_NEXT: Record<string, string[]> = {
 	'putzplan-wg-app-kostenlos': ['putzplan', 'putzplan-vorlage', 'flatastic-alternative'],
 	faq: ['wg-app', 'wg-kasse', 'putzplan'],
 	'ueber-manawg': ['faq', 'wg-app', 'beste-wg-app'],
+	android: ['wg-app', 'faq', 'open-source-wg-app'],
 };
 
 /** Three related pages: guides first get the matching feature page, features first get their guides, then the page's own group. */

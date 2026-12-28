@@ -9,6 +9,7 @@ export function homeLinks(locale: Locale) {
 		invite: '/signup',
 		login: '/login',
 		guides: PATHS[full].guides,
+		android: PATHS[full].android,
 		legalNotice: LEGAL_PAGES.notice[full].path,
 		privacy: LEGAL_PAGES.privacy[full].path,
 		terms: LEGAL_PAGES.terms[full].path,

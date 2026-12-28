@@ -59,7 +59,7 @@ export const nl: HomeCopy = {
 	],
 	install: {
 		title: 'Zonder app store',
-		lead: 'ManaWG werkt in de browser en kan op het beginscherm. De app is er alleen in het Engels, Duits en Spaans.',
+		lead: 'ManaWG werkt in de browser en kan op het beginscherm.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -67,7 +67,9 @@ export const nl: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: “Meer”, “Installeren en snelkoppeling maken”, “Installeren”.',
+				steps:
+					'App om van deze site te downloaden, zonder Google Play. Voor Android\u00a07 of nieuwer.',
+				link: 'Naar de Android-app',
 			},
 			{
 				name: 'Computer',

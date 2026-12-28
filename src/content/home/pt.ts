@@ -58,7 +58,7 @@ export const pt: HomeCopy = {
 	],
 	install: {
 		title: 'Sem loja de apps',
-		lead: 'O ManaWG funciona no browser e pode ser adicionado ao ecrã principal. A app só está em inglês, alemão e espanhol.',
+		lead: 'O ManaWG funciona no browser e pode ser adicionado ao ecrã principal.',
 		ways: [
 			{
 				name: 'iPhone',
@@ -66,7 +66,9 @@ export const pt: HomeCopy = {
 			},
 			{
 				name: 'Android',
-				steps: 'Chrome: “Mais”, “Instalar e criar atalho”, “Instalar”.',
+				steps:
+					'App para descarregar neste site, sem Google Play. Para Android\u00a07 ou mais recente.',
+				link: 'Ver a app para Android',
 			},
 			{
 				name: 'Computador',
