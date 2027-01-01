@@ -83,6 +83,41 @@ for (const locale of LOCALES) {
 			expect(pathOf(await fallback.getAttribute('href'))).toBe('/');
 		});
 
+		test('animated sentences are sent and read out as sentences', async ({ page }) => {
+			const response = await page.goto(homePath(locale));
+			const texts = await page.evaluate(
+				(html) => {
+					const doc = new DOMParser().parseFromString(html, 'text/html');
+					const split = doc.querySelectorAll('h1, [data-scrub], :has(> [data-shown])');
+					return [...split]
+						.filter((el) => !el.closest('h1 *'))
+						.map((el) => {
+							const drawn = [...el.querySelectorAll('[data-shown]')]
+								.map((row) => row.textContent)
+								.join('');
+							// What is left for a screen reader, piece by piece
+							const nodes = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+							const spoken: string[] = [];
+							while (nodes.nextNode())
+								if (!nodes.currentNode.parentElement?.closest('[aria-hidden="true"]'))
+									spoken.push(nodes.currentNode.nodeValue ?? '');
+							return {
+								title: el.tagName === 'H1',
+								scrub: el.matches('[data-scrub]'),
+								drawn,
+								spoken,
+							};
+						});
+				},
+				(await response?.text()) ?? '',
+			);
+			expect(texts.filter(({ scrub }) => scrub).length).toBeGreaterThan(1);
+			// The title is drawn in rows and read out with the name before it
+			const words = (text: string) => text.replace(/\s/g, '');
+			for (const { title, drawn, spoken } of texts)
+				expect(spoken.map(words)).toEqual([words(title ? `ManaWG. ${drawn}` : drawn)]);
+		});
+
 		test('scrolls to the end without errors', async ({ page, baseURL }) => {
 			const problems = watch(page, baseURL);
 			await page.goto(`${homePath(locale)}?qa=1`);
@@ -94,7 +129,7 @@ for (const locale of LOCALES) {
 			);
 			expect(overflow).toBeLessThanOrEqual(0);
 			// The stage of the column clips its titles, so a title too long for the window shows up only here
-			const cut = await page.locator('#bild-2 h2 span').evaluateAll((titles) =>
+			const cut = await page.locator('#bild-2 h2 [data-shown]').evaluateAll((titles) =>
 				titles.flatMap((title) => {
 					const text = document.createRange();
 					text.selectNodeContents(title);

@@ -306,8 +306,8 @@ export function Film() {
 									'--fit-word': Math.min(1, 10.6 / Math.max(...words.map((w) => w.length))),
 								} as CSSProperties
 							}
-							aria-label={`ManaWG. ${hero.title.join('')}`}
 						>
+							<span className="sr-only select-none">{`ManaWG. ${hero.title.join('')}`}</span>
 							{rows.map((row, k) => (
 								<span key={row} className={s.titleRow}>
 									<Split
