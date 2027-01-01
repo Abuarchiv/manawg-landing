@@ -6,14 +6,14 @@ import { COMPARISON_ROWS, comparisonTable, MANAWG_CELLS, NOT_CHECKED } from './c
 export const TOPICS_DE_CORE: Record<string, Topic> = {
 	'wg-app': {
 		link: 'WG-App',
-		updated: '2026-12-28',
+		updated: '2027-01-01',
 		published: '2026-10-10',
 		title: 'WG-App kostenlos, ohne Werbung: Kasse, Putzplan | ManaWG',
 		description:
 			'Kostenlose WG-App ohne Werbung und ohne Abo, im Browser statt App Store: Ausgaben teilen, Putzplan, Einkaufsliste, Kalender. Demo ohne Konto testen.',
 		h1: 'Die WG-App für Geld, Putzen, Einkauf und Termine',
 		intro:
-			'ManaWG bündelt Ausgaben, Putzplan, Einkauf, Vorräte, Kalender, Chat und Pinnwand in einer kostenlosen App in neun Sprachen. Eine Person erstellt die WG und teilt den Einladungslink. Sobald die anderen beigetreten sind, könnt ihr die App gemeinsam nutzen.',
+			'Mit der kostenlosen WG-App ManaWG teilt ihr Ausgaben, organisiert den Putzplan und führt eine gemeinsame Einkaufsliste. Ihr gründet eine WG? Eine Person legt sie in der App an und schickt den Einladungslink in den WG-Chat. Du hast schon einen Link bekommen? Öffne ihn und tritt der bestehenden WG bei. Du brauchst keine zweite WG anzulegen.',
 		sections: [
 			[
 				'Warum eine App statt Zettel und WhatsApp',

@@ -47,14 +47,14 @@ function comparisonTable(
 export const TOPICS_EN_CORE: Record<string, Topic> = {
 	'flat-share-app': {
 		link: 'Flat-share app',
-		updated: '2026-12-28',
+		updated: '2027-01-01',
 		published: '2026-10-29',
 		title: 'Free flatmate app: split bills, rota, shopping | ManaWG',
 		description:
 			'ManaWG is a free flat-share app for flatmates and roommates, not a room search: expenses, cleaning rota, shopping list, calendar and chat in your browser.',
 		h1: 'The flat-share app for money, cleaning, shopping and plans',
 		intro:
-			'ManaWG brings expenses, cleaning rota, shopping, supplies, calendar, chat and noticeboard into one free app for flatmates and roommates in shared flats (WGs, as they are called in Germany), in nine languages. One flatmate creates the flat and shares an invite link. Once the others join, you can use the app together.',
+			'ManaWG is a free flat-share app for splitting bills, sharing a cleaning rota and keeping a shopping list together. Setting up your flat? One flatmate creates it in the app and shares the invite link in your group chat. Already have a link? Open it to join your flatmates. You don’t need to create another flat.',
 		sections: [
 			[
 				'Why an app instead of notes and WhatsApp',
