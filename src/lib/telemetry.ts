@@ -200,7 +200,8 @@ function safeRequestOrigin(value: unknown): string | undefined {
 /** Keep only technical error types, stack traces, request methods and origins. */
 export function sanitizeSentryEvent<T>(event: T): T {
 	const safe = event as unknown as SentryEventShape;
-	delete safe.user;
+	// Sentry fills a missing place with the city of the sender's address, even if it stores no address.
+	safe.user = { geo: {} };
 	delete safe.message;
 	delete safe.logentry;
 	delete safe.extra;

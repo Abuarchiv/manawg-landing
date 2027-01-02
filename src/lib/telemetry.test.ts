@@ -80,7 +80,7 @@ test('Sentry keeps stack traces but removes personal error and request data', ()
 	};
 
 	const sanitized = sanitizeSentryEvent(event) as typeof event;
-	assert.equal(sanitized.user, undefined);
+	assert.deepEqual(sanitized.user, { geo: {} });
 	assert.equal(sanitized.message, undefined);
 	assert.equal(sanitized.logentry, undefined);
 	assert.equal(sanitized.extra, undefined);
@@ -293,6 +293,9 @@ for (const [type, frame, event] of [
 				const inferIp = body.match(/"infer_ip":"\w+"/g) ?? [];
 				assert.ok(inferIp.length > 0, 'the envelope says what Sentry may do with the address');
 				assert.deepEqual([...new Set(inferIp)], ['"infer_ip":"never"']);
+				// Without an empty place, Sentry derives the visitor's city from the sender's address.
+				const event = JSON.parse(body.split('\n')[2] ?? '') as { user?: unknown };
+				assert.deepEqual(event.user, { geo: {} });
 			}
 		} finally {
 			restore();
