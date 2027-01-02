@@ -286,6 +286,14 @@ for (const [type, frame, event] of [
 			assert.ok(sent, `the original ${type} (frame ${frame}) reaches Sentry`);
 			assert.equal(sent.type, 'TypeError');
 			assert.equal(sent.value, '[redacted]');
+			// With `auto`, Sentry would store the visitor's IP address with the event.
+			const envelopes = sentryBodies.slice(from).filter((body) => body.includes('"exception"'));
+			assert.ok(envelopes.length > 0);
+			for (const body of envelopes) {
+				const inferIp = body.match(/"infer_ip":"\w+"/g) ?? [];
+				assert.ok(inferIp.length > 0, 'the envelope says what Sentry may do with the address');
+				assert.deepEqual([...new Set(inferIp)], ['"infer_ip":"never"']);
+			}
 		} finally {
 			restore();
 		}

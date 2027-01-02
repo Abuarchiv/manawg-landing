@@ -245,6 +245,8 @@ function loadSentry(dsn: string) {
 				dsn,
 				environment: 'production',
 				release: process.env.NEXT_PUBLIC_RELEASE ?? 'local',
+				// Sends `infer_ip: never`, or Sentry would store the visitor's IP address with each event.
+				dataCollection: { userInfo: false },
 				// No release health: the privacy policy promises no session data.
 				integrations: (integrations) =>
 					integrations.filter((integration) => integration.name !== 'BrowserSession'),
