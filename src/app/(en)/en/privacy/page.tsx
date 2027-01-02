@@ -17,7 +17,7 @@ export default function PrivacyPage() {
 			page="privacy"
 			title="Privacy policy"
 			intro=<p className="text-sm text-(--text) mb-8">
-				Last updated: 28 December 2026. This is a convenience translation. Only the{' '}
+				Last updated: 2 January 2027. This is a convenience translation. Only the{' '}
 				<a href="/datenschutz" hrefLang="de" lang="de" className={TEXT_LINK}>
 					German version
 				</a>{' '}
@@ -432,9 +432,10 @@ export default function PrivacyPage() {
 						<strong>Resend, Inc.</strong> (USA): in production, sends the confirmation, sign-in code
 						and password-reset emails triggered by Supabase Auth and the app’s own emails
 						(invitations, welcome and set-up notes, the message about a new flatmate, payment
-						reminders, the monthly statement, messages about moving out and deleting an account).
-						The sender is noreply@manawg.com (see section 4a). The transfer relies on EU standard
-						contractual clauses or the EU-US Data Privacy Framework.
+						reminders, the monthly statement, messages about moving out and deleting an account, and
+						up to two reminders to invite flatmates while you are the only one in your flat (you can
+						unsubscribe)). The sender is noreply@manawg.com (see section 4a). The transfer relies on
+						EU standard contractual clauses or the EU-US Data Privacy Framework.
 					</li>
 					<li>
 						<strong>Oracle (Oracle Corporation, Oracle Deutschland)</strong>: has hosted the

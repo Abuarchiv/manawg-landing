@@ -10,8 +10,8 @@ const pages = {
 const text = (file: string) => readFileSync(file, 'utf8').replace(/\s+/g, ' ');
 
 test('both privacy texts show the same last-updated date', () => {
-	assert.match(text(pages['de/datenschutz']), /Stand: 28\. Dezember 2026/);
-	assert.match(text(pages['en/privacy']), /Last updated: 28 December 2026/);
+	assert.match(text(pages['de/datenschutz']), /Stand: 2\. Januar 2027/);
+	assert.match(text(pages['en/privacy']), /Last updated: 2 January 2027/);
 });
 
 test('both privacy texts list invite analytics and share methods', () => {

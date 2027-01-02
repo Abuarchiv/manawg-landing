@@ -15,7 +15,7 @@ export default function PrivacyPage() {
 			locale="de"
 			page="privacy"
 			title="Datenschutzerklärung"
-			intro={<p className="text-sm text-(--text) mb-8">Stand: 28. Dezember 2026</p>}
+			intro={<p className="text-sm text-(--text) mb-8">Stand: 2. Januar 2027</p>}
 		>
 			{/* 1. Controller */}
 			<section>
@@ -446,9 +446,10 @@ export default function PrivacyPage() {
 						ausgelösten Bestätigungs-E-Mails, Anmeldecodes und E-Mails zum Zurücksetzen des
 						Passworts sowie die eigenen E-Mails der App (Einladungen, Willkommens- und
 						Einrichtungshinweise, die Nachricht über neue Mitbewohner, Zahlungserinnerungen,
-						Monatsabrechnung, Nachrichten zu Auszug und Kontolöschung). Absender ist
-						noreply@manawg.com (siehe Abschnitt 4a). Die Übermittlung stützt sich auf
-						EU-Standardvertragsklauseln oder das EU-US Data Privacy Framework.
+						Monatsabrechnung, Nachrichten zu Auszug und Kontolöschung sowie bis zu zwei
+						Erinnerungen, Mitbewohner einzuladen, solange du allein in deiner WG bist
+						(abbestellbar)). Absender ist noreply@manawg.com (siehe Abschnitt 4a). Die Übermittlung
+						stützt sich auf EU-Standardvertragsklauseln oder das EU-US Data Privacy Framework.
 					</li>
 					<li>
 						<strong>Oracle (Oracle Corporation, Oracle Deutschland)</strong>: hostet seit November
