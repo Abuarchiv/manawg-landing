@@ -622,7 +622,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 	},
 	'mitbewohner-kuendigen': {
 		link: 'Mitbewohner kündigen',
-		updated: '2026-12-22',
+		updated: '2027-01-02',
 		published: '2026-10-20',
 		title: 'Mitbewohner kündigen, auch ohne Mietvertrag | ManaWG',
 		description:
@@ -665,7 +665,7 @@ export const GUIDES_DE_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Auszug vereinbart: laufende Kosten nach Tagen teilen',
-				'Wenn alle einverstanden sind, könnt ihr laufende Kosten wie das Internet nach Tagen teilen.\nBeispiel: Das Internet kostet 30 € für 30 Tage. Eine Person bleibt die ganze Zeit, eine zieht nach Tag 10 aus, die neue zieht an Tag 11 ein.\nRechnung: 30 + 10 + 20 sind zusammen 60 Tage, also 0,50 € pro Person und Tag.\nErgebnis: Wer bleibt, zahlt 15 €, wer auszieht, 5 €, und wer einzieht, 10 €.\nMit euren eigenen Daten rechnet das der [Tagesgenau-Rechner](/nebenkosten-tagesgenau-rechner).\nFür künftige gemeinsame Ausgaben könnt ihr die neue Person per Link in eure WG in ManaWG einladen. Die [ManaWG-Demo](/demo) zeigt die App mit Beispieldaten, ohne Anmeldung.',
+				'Wenn alle einverstanden sind, könnt ihr laufende Kosten wie das Internet nach Tagen teilen.\nBeispiel: Das Internet kostet 30 € für 30 Tage. Eine Person bleibt die ganze Zeit, eine zieht nach Tag 10 aus, die neue zieht an Tag 11 ein.\nRechnung: 30 + 10 + 20 sind zusammen 60 Tage, also 0,50 € pro Person und Tag.\nErgebnis: Wer bleibt, zahlt 15 €, wer auszieht, 5 €, und wer einzieht, 10 €.\nMit euren eigenen Daten rechnet das der [Tagesgenau-Rechner](/nebenkosten-tagesgenau-rechner).\nWer bleibt, schickt der neuen Person den Einladungslink zur bestehenden WG in ManaWG direkt im privaten Chat. So könnt ihr den Betrag gleich zusammen prüfen.\nNachricht zum Kopieren (Betrag und Tage anpassen)\n„Willkommen in der WG! Fürs Internet komme ich ab deinem Einzug auf 10 € für 20 Tage. Passt das für dich? Über den Link in der nächsten Nachricht kannst du unserer WG in ManaWG beitreten.“\nDie [ManaWG-Demo](/demo) zeigt die App mit Beispieldaten, ohne Anmeldung.',
 			],
 			[
 				'Bevor es so weit kommt',
