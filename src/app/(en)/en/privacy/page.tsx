@@ -144,14 +144,34 @@ export default function PrivacyPage() {
 				</h3>
 				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
-						<strong>Purpose:</strong> For secure, stable operation, troubleshooting and protection
-						against misuse.
+						<strong>Purpose:</strong> For secure, stable operation, finding errors and slow
+						processes, and protection against misuse.
 					</li>
 					<li>
 						<strong>Android app:</strong> Downloading the app’s file from manawg.com is a normal
 						request to our server, like opening a page. The app also asks our server which version
 						is current. In both cases the server receives the technical details of any request, such
 						as the IP address.
+					</li>
+					<li>
+						<strong>Error reports from the app:</strong> If Sentry is enabled for the app, an error
+						report carries at most a reason from a fixed list (for example network or db-timeout)
+						instead of the error message, along with an error code of the database or the system
+						where there is one and the affected page without the flat code. Reports from the browser
+						also contain the browser, operating system, device class, whether the app is installed,
+						whether the page was machine translated, and the pages and requests opened before, with
+						cleaned addresses. Reports from the Android app contain only the error type, reason,
+						position in the program code, time, app version, build number, operating system, device
+						class and whether the error ended the app or brought up the error page. With reports
+						from the browser and the Android app, the IP address reaches Sentry with the request;
+						the app instructs Sentry not to store it and not to derive a place from it.
+					</li>
+					<li>
+						<strong>Timing on the app’s server:</strong> If Sentry is enabled for the app, its
+						server measures for about one in five requests how long they take. For this, Sentry
+						receives the HTTP method, the route without the flat code, the status, the time and
+						duration of each step, database queries without their values and, for outgoing requests,
+						the service they go to, but neither your IP address nor user details.
 					</li>
 					<li>
 						<strong>Legal basis:</strong> Art. 6(1)(f) GDPR (our legitimate interest in secure and
@@ -161,8 +181,8 @@ export default function PrivacyPage() {
 						<strong>Retention:</strong> The error entries of the web server (Caddy) on our server
 						are overwritten continuously once their storage reaches about 30 MB. If ManaWG
 						temporarily runs at Vercel, Vercel logs are kept for 30 days at most. If Sentry is
-						enabled for the deployment in question, the deletion period for error events depends on
-						the applicable Sentry plan.{' '}
+						enabled for the deployment in question, the deletion period for error events and timings
+						depends on the applicable Sentry plan.{' '}
 						<a
 							href="https://docs.sentry.io/security-legal-pii/security/data-retention-periods/"
 							target="_blank"
@@ -188,8 +208,8 @@ export default function PrivacyPage() {
 						Request paths are cleaned; values from URL queries and fragments, flat codes, calendar
 						access tokens and signed file URLs are made unrecognisable. The Sentry integration adds
 						neither user details nor automatically detected IP addresses to error events. It does
-						not send automatically collected session data or performance traces. On the website,
-						query values and fragments are removed from page addresses.
+						not send automatically collected session data, and it sends timings only from the app’s
+						server. On the website, query values and fragments are removed from page addresses.
 					</li>
 					<li>
 						<strong>Transfer to third countries:</strong> The server is located in the EU (Frankfurt
@@ -275,9 +295,11 @@ export default function PrivacyPage() {
 				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Purpose:</strong> To develop ManaWG further, we record page views and count how
-						often a flat is created, someone joins a flat and how many visitors complete the steps
-						from sign-up to the first expense. On this website (manawg.com) we count page views and
-						how often someone opens the app or the demo from here.
+						often a flat is created, someone joins a flat, how many visitors complete the steps from
+						sign-up to the first expense and where they stop, which features are used, how fast
+						pages load and how often error pages appear. In the Android app we record only what is
+						named for it under “Events”. On this website (manawg.com) we count page views and how
+						often someone opens the app or the demo from here.
 					</li>
 					<li>
 						<strong>Legal basis:</strong> Art. 6(1)(f) GDPR (our legitimate interest in developing
@@ -289,33 +311,56 @@ export default function PrivacyPage() {
 					</li>
 					<li>
 						<strong>Recipients and processors:</strong> PostHog Inc. processes the data via PostHog
-						Cloud EU in Frankfurt (eu.i.posthog.com). The app sends only page views and the events
-						wg_created, wg_joined, signup_submitted, signup_confirmed, login_completed,
-						invite_opened, invite_join_clicked, invite_join_failed, first_expense_created,
-						invite_card_shown, invite_card_shared, solo_invite_shared, invite_card_dismissed,
-						invite_step_shown, invite_step_shared, invite_step_skipped, signup_started,
-						first_chore_completed and first_shopping_item_added; the website sends only page views
-						and the events app_link_clicked and demo_link_clicked. These events describe a step (for
-						example a sign-up, a sign-in, opening an invitation link or the first expense of a flat
-						that the app shows) and carry no details about the person. Additional properties are,
-						for invite_join_failed, the API error code (for example invite_expired), which consists
-						of lowercase letters, digits and underscores; otherwise other is sent; for
-						solo_invite_shared, method is share or copy; and for invite_card_shared and
-						invite_step_shared, method is share, copy or whatsapp. Other events, and extra details
-						passed on by app features, are removed before sending. Also sent are an event identifier
-						(UUID), the time, the project identifier, a technical assignment identifier, the
-						hostname, the page path and the browser identifier. In the app, placeholders replace
-						flat codes and invitation tokens in the page path. The website also sends the domain of
-						the referring page (for example www.google.com), never its full address, and with
-						app_link_clicked and demo_link_clicked the fixed id of the button (for example
+						Cloud EU in Frankfurt (eu.i.posthog.com).
+					</li>
+					<li>
+						<strong>Events:</strong> In the browser, the app sends only page views, the loading
+						times of each loaded page once ($web_vitals) and the events wg_created, wg_joined,
+						signup_form_used, google_started, auth_failed, signup_submitted, signup_confirmed,
+						login_completed, invite_opened, invite_join_clicked, invite_join_failed,
+						first_expense_created, invite_card_shown, invite_card_shared, solo_invite_shared,
+						invite_card_dismissed, invite_step_shown, invite_step_shared, invite_step_skipped,
+						invite_sheet_shared, invite_share_cancelled, signup_started, first_chore_completed,
+						first_shopping_item_added, feature_used, error_shown, pwa_installed, push_enabled and
+						prompt_step. The Android app sends only views of its pages and the events wg_created,
+						wg_joined, signup_submitted, signup_confirmed, login_completed, auth_failed,
+						invite_opened, invite_join_failed, feature_used, error_shown and push_enabled; the
+						website sends only page views and the events app_link_clicked and demo_link_clicked.
+						These events describe a step (for example a sign-up, a sign-in, opening an invitation
+						link or the first expense of a flat that the app shows) and carry no details about the
+						person. Additional properties are, for invite_join_failed and auth_failed, the error
+						code (for example invite_expired), which consists of lowercase letters, digits and
+						underscores; otherwise other is sent; for auth_failed also the sign-in step (for example
+						google or password); for solo_invite_shared and invite_sheet_shared, method is share or
+						copy; for invite_card_shared and invite_step_shared, method is share, copy, whatsapp or
+						qr; for feature_used, the area (for example expenses) and the action (create, update,
+						delete or complete), never the content; for prompt_step, whether notifications or the
+						installation were offered and what became of the offer (for example shown or dismissed);
+						for error_shown, the place of the error page (for example wg-expenses); and for
+						$web_vitals, the measured values LCP, CLS, INP and FCP. Other events, and extra details
+						passed on by app features, are removed before sending.
+					</li>
+					<li>
+						<strong>Details sent along:</strong> Every event contains an event identifier (UUID),
+						the time, the project identifier, a technical assignment identifier, the hostname, the
+						page path and the browser identifier; instead of the browser identifier, the Android app
+						gives only its name, its version and the operating system. In the app, placeholders
+						replace flat codes and invitation tokens in the page path. The app also sends the
+						operating system, device class, selected language, app version and whether it runs in
+						the browser, installed or as the Android app, and in the browser also the browser’s
+						name. The website and the app in the browser also send the domain of the referring page
+						(for example www.google.com), never its full address. With app_link_clicked and
+						demo_link_clicked the website sends the fixed id of the button (for example
 						hero_create). If the address that was opened contains utm_source, utm_medium or ref (for
-						example from a directory listing or a shared link), the website sends their values, but
-						only if each consists of at most 40 letters, digits, dots, hyphens or underscores; other
-						values are discarded. Only campaign identifiers assigned by ManaWG itself are meant (for
-						example the name of a directory), not personal details. In the browser these values are
-						only held in the memory of the open page (no cookie, no local storage); at PostHog they
-						are stored like the other event data (see retention period). The IP address reaches
-						PostHog with the request.
+						example from a directory listing or a shared link), the website and the app in the
+						browser send their values, but only if each consists of at most 40 letters, digits,
+						dots, hyphens or underscores; other values are discarded. The app sends the domain and
+						these values only with the first page view and with the steps around signing in,
+						creating a flat, inviting and the first entries. Only campaign identifiers assigned by
+						ManaWG itself are meant (for example the name of a directory), not personal details. In
+						the browser these values are only held in the memory of the open page (no cookie, no
+						local storage); at PostHog they are stored like the other event data (see retention
+						period). The IP address reaches PostHog with the request.
 					</li>
 					<li>
 						<strong>Processing region and transfers to third countries:</strong> PostHog Cloud EU in
@@ -324,14 +369,14 @@ export default function PrivacyPage() {
 				</ul>
 				<p className="mb-3">
 					Product analytics runs without analytics cookies and stores nothing in the browser’s local
-					storage for this purpose. Only for the events signup_confirmed and login_completed, the
-					app sets a technical one-time cookie after you follow the confirmation link or sign in
-					with Google (see section 7). ManaWG does not build analytics profiles; automatic click
-					capture, session recordings and surveys are not enabled. Names, email addresses, flat
-					names, flat codes, messages, shopping data and financial data are not sent. For its
-					analysis, PostHog may form an identifier that changes daily from the IP address, browser
-					identifier and domain. Browser protection features or content blockers can prevent the
-					analytics; ManaWG keeps working in that case.
+					storage or on the phone for this purpose. Only for the events signup_confirmed and
+					login_completed, the app sets a technical one-time cookie after you follow the
+					confirmation link or sign in with Google (see section 7). ManaWG does not build analytics
+					profiles; automatic click capture, session recordings and surveys are not enabled. Names,
+					email addresses, flat names, flat codes, messages, shopping data and financial data are
+					not sent. For its analysis, PostHog may form an identifier that changes daily from the IP
+					address, browser identifier and domain. Browser protection features or content blockers
+					can prevent the analytics in the browser; ManaWG keeps working in that case.
 				</p>
 
 				<h3 id="4g" className="text-base font-semibold text-(--text) mb-2 mt-4">
@@ -457,8 +502,9 @@ export default function PrivacyPage() {
 						Frankfurt am Main (see section 4f).
 					</li>
 					<li>
-						<strong>Sentry (Functional Software, Inc.)</strong>: investigates technical errors if
-						Sentry is enabled for the app deployment in question (see section 4c). See{' '}
+						<strong>Sentry (Functional Software, Inc.)</strong>: investigates technical errors and
+						measures timings on the app’s server if Sentry is enabled for the app deployment in
+						question (see section 4c). See{' '}
 						<a href="https://sentry.io/privacy/" target="_blank" rel="noopener noreferrer">
 							Sentry’s privacy notices
 						</a>{' '}
@@ -525,9 +571,9 @@ export default function PrivacyPage() {
 				<p className="mt-3">
 					The Android app stores on the device your sign-in, the flat you opened last and which
 					members you have hidden. If you tap an invitation and first create an account, it
-					remembers the invitation for that, for one hour at most. The app itself contains no
-					product analytics and no crash reporting tool. If you open a page in the browser from it,
-					section <a href="#4f">4f</a> applies there.
+					remembers the invitation for that, for one hour at most. For error reports (section{' '}
+					<a href="#4c">4c</a>) and product analytics (section <a href="#4f">4f</a>) it stores
+					nothing on the device.
 				</p>
 			</section>
 

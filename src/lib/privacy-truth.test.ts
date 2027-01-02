@@ -45,6 +45,30 @@ test('both privacy texts list invite analytics and share methods', () => {
 	}
 });
 
+test('both privacy texts name every event of the web app and of the Android app', () => {
+	const android = ['auth_failed', 'invite_opened', 'feature_used', 'error_shown', 'push_enabled'];
+	const web = [
+		...android,
+		'$web_vitals',
+		'signup_form_used',
+		'google_started',
+		'invite_sheet_shared',
+		'invite_share_cancelled',
+		'pwa_installed',
+		'prompt_step',
+	];
+	const split = {
+		'en/privacy': 'The Android app sends only',
+		'de/datenschutz': 'Die Android-App sendet nur',
+	};
+	for (const [name, file] of Object.entries(pages)) {
+		const events = text(file).match(/<strong>(Events|Ereignisse):.*?<\/li>/)?.[0] ?? '';
+		const [inBrowser = '', inAndroid = ''] = events.split(split[name as keyof typeof split]);
+		for (const event of web) assert.ok(inBrowser.includes(event), `${name}, web: ${event}`);
+		for (const event of android) assert.ok(inAndroid.includes(event), `${name}, Android: ${event}`);
+	}
+});
+
 test('the privacy texts do not name jsDelivr, because the app serves the OCR files itself', () => {
 	for (const [name, file] of Object.entries(pages)) {
 		assert.doesNotMatch(text(file), /jsdelivr/i, name);

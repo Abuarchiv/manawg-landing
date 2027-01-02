@@ -146,14 +146,34 @@ export default function PrivacyPage() {
 				</h3>
 				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
-						<strong>Zweck:</strong> Für einen sicheren, stabilen Betrieb, die Fehlersuche und den
-						Schutz vor Missbrauch.
+						<strong>Zweck:</strong> Für einen sicheren, stabilen Betrieb, die Suche nach Fehlern und
+						langsamen Abläufen und den Schutz vor Missbrauch.
 					</li>
 					<li>
 						<strong>Android-App:</strong> Lädst du die Datei der App von manawg.com herunter, ist
 						das eine gewöhnliche Anfrage an unseren Server, wie der Aufruf einer Seite. Die App
 						fragt außerdem bei unserem Server ab, welche Version aktuell ist. In beiden Fällen
 						erhält der Server die technischen Angaben jeder Anfrage, etwa die IP-Adresse.
+					</li>
+					<li>
+						<strong>Fehlerberichte der App:</strong> Ist Sentry für die App aktiviert, steht in
+						einem Fehlerbericht statt der Fehlermeldung höchstens ein Grund aus einer festen Liste
+						(etwa network oder db-timeout), dazu gegebenenfalls ein Fehlercode der Datenbank oder
+						des Systems und die betroffene Seite ohne WG-Code. Berichte aus dem Browser enthalten
+						außerdem Browser, Betriebssystem, Geräteklasse, ob die App installiert ist, ob die Seite
+						maschinell übersetzt wurde und die zuvor aufgerufenen Seiten und Anfragen mit
+						bereinigter Adresse. Berichte der Android-App enthalten nur Fehlertyp, Grund, Stelle im
+						Programmcode, Zeitpunkt, App-Version, Build-Nummer, Betriebssystem, Geräteklasse und ob
+						der Fehler die App beendet oder die Fehlerseite ausgelöst hat. Die IP-Adresse erreicht
+						Sentry bei Berichten aus dem Browser und der Android-App mit der Anfrage; die App weist
+						Sentry an, sie nicht zu speichern und daraus keinen Ort abzuleiten.
+					</li>
+					<li>
+						<strong>Laufzeitmessung auf dem Server der App:</strong> Ist Sentry für die App
+						aktiviert, misst ihr Server bei etwa jeder fünften Anfrage, wie lange sie dauert. Sentry
+						erhält dazu die HTTP-Methode, die Route ohne WG-Code, den Status, Zeitpunkt und Dauer
+						der einzelnen Schritte, Datenbankabfragen ohne ihre Werte und bei ausgehenden Anfragen
+						den Zieldienst, aber weder deine IP-Adresse noch Nutzerangaben.
 					</li>
 					<li>
 						<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes
@@ -164,7 +184,7 @@ export default function PrivacyPage() {
 						Server werden fortlaufend überschrieben, sobald ihr Speicher etwa 30 MB erreicht. Läuft
 						ManaWG vorübergehend bei Vercel, bleiben die Vercel-Logs höchstens 30 Tage gespeichert.
 						Wenn Sentry für die jeweilige Bereitstellung aktiviert ist, richtet sich die Löschfrist
-						der Fehlerereignisse nach dem geltenden Sentry-Tarif.{' '}
+						der Fehlerereignisse und Laufzeitmessungen nach dem geltenden Sentry-Tarif.{' '}
 						<a
 							href="https://docs.sentry.io/security-legal-pii/security/data-retention-periods/"
 							target="_blank"
@@ -192,8 +212,8 @@ export default function PrivacyPage() {
 						URL-Abfragen und Fragmenten, WG-Codes, Kalender-Zugriffstokens und signierte Datei-URLs
 						werden unkenntlich gemacht. Die Sentry-Einbindung fügt Fehlerereignissen weder
 						Nutzerangaben noch automatisch ermittelte IP-Adressen hinzu. Automatisch erfasste
-						Sitzungsdaten und Performance-Traces sendet sie nicht. Auf der Website werden
-						Abfragewerte und Fragmente aus Seitenadressen entfernt.
+						Sitzungsdaten sendet sie nicht, Laufzeitmessungen nur vom Server der App. Auf der
+						Website werden Abfragewerte und Fragmente aus Seitenadressen entfernt.
 					</li>
 					<li>
 						<strong>Drittlandübermittlung:</strong> Der Server steht in der EU (Frankfurt am Main).
@@ -282,10 +302,12 @@ export default function PrivacyPage() {
 				<ul className="list-disc pl-5 space-y-1 mb-3">
 					<li>
 						<strong>Zweck:</strong> Um ManaWG weiterzuentwickeln, erfassen wir Seitenaufrufe und
-						zählen, wie oft eine WG erstellt wird, jemand einer WG beitritt und wie viele Besucher
-						die Schritte von der Registrierung bis zur ersten Ausgabe abschließen. Auf dieser
-						Website (manawg.com) zählen wir Seitenaufrufe und wie oft jemand von hier aus die App
-						oder die Demo öffnet.
+						zählen, wie oft eine WG erstellt wird, jemand einer WG beitritt, wie viele Besucher die
+						Schritte von der Registrierung bis zur ersten Ausgabe abschließen und wo sie abbrechen,
+						welche Funktionen genutzt werden, wie schnell Seiten laden und wie oft Fehlerseiten
+						erscheinen. In der Android-App erfassen wir davon nur, was unter „Ereignisse“ für sie
+						genannt ist. Auf dieser Website (manawg.com) zählen wir Seitenaufrufe und wie oft jemand
+						von hier aus die App oder die Demo öffnet.
 					</li>
 					<li>
 						<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes
@@ -298,35 +320,57 @@ export default function PrivacyPage() {
 					</li>
 					<li>
 						<strong>Empfänger und Auftragsverarbeiter:</strong> PostHog Inc. verarbeitet die Daten
-						über PostHog Cloud EU in Frankfurt (eu.i.posthog.com). Die App sendet nur Seitenaufrufe
-						und die Ereignisse wg_created, wg_joined, signup_submitted, signup_confirmed,
+						über PostHog Cloud EU in Frankfurt (eu.i.posthog.com).
+					</li>
+					<li>
+						<strong>Ereignisse:</strong> Im Browser sendet die App nur Seitenaufrufe, je geladener
+						Seite einmal deren Ladezeiten ($web_vitals) und die Ereignisse wg_created, wg_joined,
+						signup_form_used, google_started, auth_failed, signup_submitted, signup_confirmed,
 						login_completed, invite_opened, invite_join_clicked, invite_join_failed,
 						first_expense_created, invite_card_shown, invite_card_shared, solo_invite_shared,
 						invite_card_dismissed, invite_step_shown, invite_step_shared, invite_step_skipped,
-						signup_started, first_chore_completed und first_shopping_item_added, die Website nur
-						Seitenaufrufe und die Ereignisse app_link_clicked und demo_link_clicked. Diese
-						Ereignisse beschreiben einen Schritt (etwa eine Registrierung, eine Anmeldung, das
+						invite_sheet_shared, invite_share_cancelled, signup_started, first_chore_completed,
+						first_shopping_item_added, feature_used, error_shown, pwa_installed, push_enabled und
+						prompt_step. Die Android-App sendet nur Aufrufe ihrer Seiten und die Ereignisse
+						wg_created, wg_joined, signup_submitted, signup_confirmed, login_completed, auth_failed,
+						invite_opened, invite_join_failed, feature_used, error_shown und push_enabled, die
+						Website nur Seitenaufrufe und die Ereignisse app_link_clicked und demo_link_clicked.
+						Diese Ereignisse beschreiben einen Schritt (etwa eine Registrierung, eine Anmeldung, das
 						Öffnen eines Einladungslinks oder die erste in der App sichtbare Ausgabe einer WG) und
 						tragen keine Angaben zur Person. Zusätzliche Eigenschaften sind bei invite_join_failed
-						der Fehlercode der API (etwa invite_expired), der aus Kleinbuchstaben, Ziffern und
-						Unterstrichen besteht; sonst wird other gesendet; bei solo_invite_shared die Eigenschaft
-						method mit share oder copy und bei invite_card_shared und invite_step_shared die
-						Eigenschaft method mit share, copy oder whatsapp. Andere Ereignisse und zusätzliche
-						Angaben, die App-Funktionen übergeben, werden vor dem Senden entfernt. Mitgesendet
-						werden außerdem eine Ereigniskennung (UUID), der Zeitpunkt, die Projektkennung, eine
-						technische Zuordnungskennung, der Hostname, der Seitenpfad und die Browserkennung. In
-						der App ersetzen Platzhalter die WG-Codes und Einladungstokens im Seitenpfad. Die
-						Website sendet zusätzlich die Domain der verweisenden Seite (etwa www.google.com), nie
-						deren vollständige Adresse, und bei app_link_clicked und demo_link_clicked die feste
-						Kennung des Knopfs (etwa hero_create). Enthält die aufgerufene Adresse die Angaben
-						utm_source, utm_medium oder ref (etwa aus einem Verzeichniseintrag oder einem geteilten
-						Link), sendet die Website deren Wert mit, aber nur, wenn er aus höchstens 40 Buchstaben,
-						Ziffern, Punkten, Bindestrichen oder Unterstrichen besteht; andere Werte werden
-						verworfen. Gemeint sind nur von ManaWG selbst vergebene Kampagnenkennungen (etwa der
-						Name eines Verzeichnisses), keine persönlichen Angaben. Im Browser werden diese Angaben
-						nur im Arbeitsspeicher der geöffneten Seite gehalten (kein Cookie, kein lokaler
-						Speicher); bei PostHog werden sie wie die übrigen Ereignisdaten gespeichert (siehe
-						Speicherdauer). Die IP-Adresse erreicht PostHog mit der Anfrage.
+						und auth_failed der Fehlercode (etwa invite_expired), der aus Kleinbuchstaben, Ziffern
+						und Unterstrichen besteht; sonst wird other gesendet; bei auth_failed auch der Schritt
+						der Anmeldung (etwa google oder password); bei solo_invite_shared und
+						invite_sheet_shared die Eigenschaft method mit share oder copy und bei
+						invite_card_shared und invite_step_shared die Eigenschaft method mit share, copy,
+						whatsapp oder qr; bei feature_used der Bereich (etwa expenses) und die Aktion (create,
+						update, delete oder complete), nie der Inhalt; bei prompt_step, ob Benachrichtigungen
+						oder die Installation angeboten wurden und was mit dem Angebot geschah (etwa shown oder
+						dismissed); bei error_shown die Stelle der Fehlerseite (etwa wg-expenses) und bei
+						$web_vitals die Messwerte LCP, CLS, INP und FCP. Andere Ereignisse und zusätzliche
+						Angaben, die App-Funktionen übergeben, werden vor dem Senden entfernt.
+					</li>
+					<li>
+						<strong>Mitgesendete Angaben:</strong> Jedes Ereignis enthält eine Ereigniskennung
+						(UUID), den Zeitpunkt, die Projektkennung, eine technische Zuordnungskennung, den
+						Hostnamen, den Seitenpfad und die Browserkennung; die Android-App nennt statt der
+						Browserkennung nur ihren Namen, ihre Version und das Betriebssystem. In der App ersetzen
+						Platzhalter die WG-Codes und Einladungstokens im Seitenpfad. Die App sendet zusätzlich
+						Betriebssystem, Geräteklasse, eingestellte Sprache, App-Version und ob sie im Browser,
+						installiert oder als Android-App läuft, im Browser auch dessen Namen. Website und App im
+						Browser senden zusätzlich die Domain der verweisenden Seite (etwa www.google.com), nie
+						deren vollständige Adresse. Bei app_link_clicked und demo_link_clicked sendet die
+						Website die feste Kennung des Knopfs (etwa hero_create). Enthält die aufgerufene Adresse
+						die Angaben utm_source, utm_medium oder ref (etwa aus einem Verzeichniseintrag oder
+						einem geteilten Link), senden Website und App im Browser deren Wert mit, aber nur, wenn
+						er aus höchstens 40 Buchstaben, Ziffern, Punkten, Bindestrichen oder Unterstrichen
+						besteht; andere Werte werden verworfen. Die App sendet Domain und Werte nur beim ersten
+						Seitenaufruf und bei den Schritten rund um Anmeldung, WG-Gründung, Einladung und erste
+						Einträge. Gemeint sind nur von ManaWG selbst vergebene Kampagnenkennungen (etwa der Name
+						eines Verzeichnisses), keine persönlichen Angaben. Im Browser werden diese Angaben nur
+						im Arbeitsspeicher der geöffneten Seite gehalten (kein Cookie, kein lokaler Speicher);
+						bei PostHog werden sie wie die übrigen Ereignisdaten gespeichert (siehe Speicherdauer).
+						Die IP-Adresse erreicht PostHog mit der Anfrage.
 					</li>
 					<li>
 						<strong>Verarbeitungsregion und Drittlandübermittlungen:</strong> PostHog Cloud EU in
@@ -335,14 +379,15 @@ export default function PrivacyPage() {
 				</ul>
 				<p className="mb-3">
 					Die Produktanalyse läuft ohne Analyse-Cookies und speichert dafür nichts im lokalen
-					Browserspeicher. Nur für die Ereignisse signup_confirmed und login_completed setzt die App
-					nach dem Klick auf den Bestätigungslink oder nach der Anmeldung über Google ein
-					technisches Einmal-Cookie (siehe Abschnitt 7). ManaWG erstellt keine Analyseprofile;
-					automatische Klickerfassung, Sitzungsaufzeichnungen und Umfragen sind nicht aktiviert.
-					Namen, E-Mail-Adressen, WG-Namen, WG-Codes, Nachrichten, Einkaufs- und Finanzdaten werden
-					nicht übertragen. Für die Auswertung kann PostHog aus IP-Adresse, Browserkennung und
-					Domain eine täglich wechselnde Kennung bilden. Schutzfunktionen des Browsers oder
-					Inhaltsblocker können die Analyse verhindern; ManaWG funktioniert dann weiter.
+					Browserspeicher oder auf dem Handy. Nur für die Ereignisse signup_confirmed und
+					login_completed setzt die App nach dem Klick auf den Bestätigungslink oder nach der
+					Anmeldung über Google ein technisches Einmal-Cookie (siehe Abschnitt 7). ManaWG erstellt
+					keine Analyseprofile; automatische Klickerfassung, Sitzungsaufzeichnungen und Umfragen
+					sind nicht aktiviert. Namen, E-Mail-Adressen, WG-Namen, WG-Codes, Nachrichten, Einkaufs-
+					und Finanzdaten werden nicht übertragen. Für die Auswertung kann PostHog aus IP-Adresse,
+					Browserkennung und Domain eine täglich wechselnde Kennung bilden. Schutzfunktionen des
+					Browsers oder Inhaltsblocker können die Analyse im Browser verhindern; ManaWG funktioniert
+					dann weiter.
 				</p>
 
 				<h3 id="4g" className="text-base font-semibold text-(--text) mb-2 mt-4">
@@ -471,8 +516,9 @@ export default function PrivacyPage() {
 						Frankfurt am Main (siehe Abschnitt 4f).
 					</li>
 					<li>
-						<strong>Sentry (Functional Software, Inc.)</strong>: untersucht technische Fehler, wenn
-						Sentry für die jeweilige App-Bereitstellung aktiviert ist (siehe Abschnitt 4c).{' '}
+						<strong>Sentry (Functional Software, Inc.)</strong>: untersucht technische Fehler und
+						misst Laufzeiten auf dem Server der App, wenn Sentry für die jeweilige
+						App-Bereitstellung aktiviert ist (siehe Abschnitt 4c).{' '}
 						<a href="https://sentry.io/privacy/" target="_blank" rel="noopener noreferrer">
 							Datenschutzhinweise von Sentry
 						</a>{' '}
@@ -540,9 +586,9 @@ export default function PrivacyPage() {
 				<p className="mt-3">
 					Die Android-App speichert auf dem Gerät die Anmeldung, die zuletzt geöffnete WG und welche
 					Mitglieder du ausgeblendet hast. Legst du nach dem Antippen einer Einladung erst ein Konto
-					an, merkt sie sich die Einladung dafür höchstens eine Stunde. Die App selbst enthält keine
-					Produktanalyse und kein Werkzeug für Absturzberichte. Öffnest du aus ihr eine Seite im
-					Browser, gilt dort Abschnitt <a href="#4f">4f</a>.
+					an, merkt sie sich die Einladung dafür höchstens eine Stunde. Für die Fehlerberichte
+					(Abschnitt <a href="#4c">4c</a>) und die Produktanalyse (Abschnitt <a href="#4f">4f</a>)
+					speichert sie nichts auf dem Gerät.
 				</p>
 			</section>
 
