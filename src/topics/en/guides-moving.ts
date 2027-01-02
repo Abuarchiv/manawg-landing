@@ -664,7 +664,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 	},
 	'asking-a-flatmate-to-leave': {
 		link: 'Asking a flatmate to leave',
-		updated: '2026-12-22',
+		updated: '2027-01-02',
 		published: '2026-10-29',
 		title: 'Asking a flatmate to leave in Germany | ManaWG',
 		description:
@@ -707,7 +707,7 @@ export const GUIDES_EN_MOVING: Record<string, Topic> = {
 			],
 			[
 				'Move-out agreed: splitting running costs by day',
-				'If everyone agrees, you can split running costs such as the internet by day.\nExample: the internet costs €30 for 30 days. One person stays the whole time, one moves out after day 10 and the new one moves in on day 11.\nCalculation: 30 + 10 + 20 makes 60 days in total, so €0.50 per person per day.\nResult: the person who stays pays €15, the one moving out €5 and the one moving in €10.\nThe [split by days calculator](/split-bill-by-days-calculator) does this with your own dates.\nFor future shared expenses, you can invite the new person to your flat in ManaWG with a link. The [ManaWG demo](/demo) shows the app with sample data, no sign-up needed.',
+				'If everyone agrees, you can split running costs such as the internet by day.\nExample: the internet costs €30 for 30 days. One person stays the whole time, one moves out after day 10 and the new one moves in on day 11.\nCalculation: 30 + 10 + 20 makes 60 days in total, so €0.50 per person per day.\nResult: the person who stays pays €15, the one moving out €5 and the one moving in €10.\nThe [split by days calculator](/split-bill-by-days-calculator) does this with your own dates.\nA flatmate who’s staying can send the new flatmate a private message with an invite link to the existing flat in ManaWG. That gives them a chance to check the split together.\nMessage to copy (replace the amount and days with your own)\n“Welcome to the flat! I make your share of the internet bill €10 for the 20 days since you moved in. Does that sound right? I’ll send you a link to join our flat in ManaWG in my next message.”\nThe [ManaWG demo](/demo) shows the app with sample data, no sign-up needed.',
 			],
 			[
 				'Before it comes to that',
